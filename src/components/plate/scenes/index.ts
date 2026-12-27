@@ -135,8 +135,8 @@ export const SCENES: Scene[] = [
 		{
 			id: "layouts",
 			name: "Layouts",
-			left: ["bento-grid"],
-			right: ["masonry-layout"],
+			left: ["full-bleed", "zigzag-layout", "bento-grid"],
+			right: ["split-layout", "masonry-layout"],
 		},
 		() => import("./layouts").then((m) => m.Layouts),
 	),

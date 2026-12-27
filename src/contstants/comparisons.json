@@ -70,5 +70,23 @@
 		"title": "Checkbox vs Switch",
 		"description": "Checkbox Group: counts once you save or send.\n Switch: works the moment you flip it.",
 		"entries": ["checkbox-group", "switch"]
+	},
+	{
+		"slug": "bento-grid-vs-masonry-layout",
+		"title": "Bento Grid vs Masonry Layout",
+		"description": "Bento Grid: boxes in sizes you choose, fitted into one tidy block.\n Masonry Layout: columns of one width, each item as tall as it is.",
+		"entries": ["bento-grid", "masonry-layout"]
+	},
+	{
+		"slug": "split-layout-vs-zigzag-layout",
+		"title": "Split Layout vs Zigzag Layout",
+		"description": "Split Layout: words and picture side by side, once.\n Zigzag Layout: several such rows that swap sides each time.",
+		"entries": ["split-layout", "zigzag-layout"]
+	},
+	{
+		"slug": "full-bleed-vs-split-layout",
+		"title": "Full-bleed Section vs Split Layout",
+		"description": "Full-bleed Section: the picture takes the whole width.\n Split Layout: the picture takes one half, the words the other.",
+		"entries": ["full-bleed", "split-layout"]
 	}
 ]

@@ -280,11 +280,20 @@ const PHOTOS = {
 export type PhotoName = keyof typeof PHOTOS;
 
 /** A picture from the club's album, drawn in the page's own tones. */
-export function Photo({ of, at = "xMidYMid" }: { of: PhotoName; at?: string }) {
+export function Photo({
+	of,
+	at = "xMidYMid",
+	wide = false,
+}: {
+	of: PhotoName;
+	at?: string;
+	/** Shows more of what is left and right of it, for a wide frame. */
+	wide?: boolean;
+}) {
 	return (
 		<svg
 			className="ph"
-			viewBox="0 0 200 150"
+			viewBox={wide ? "-100 0 400 150" : "0 0 200 150"}
 			preserveAspectRatio={`${at} slice`}
 			aria-hidden="true"
 		>
