@@ -1,35 +1,39 @@
-A heatmap is a **two-dimensional color matrix** — a grid of cells indexed by two categorical or binned variables whose fill intensity encodes magnitude across every pairing.
+A heatmap is a table where color stands in for numbers: the stronger the color, the higher the value. You spot the busy and quiet places without reading a figure.
 
-The pattern is **hotspots across two dimensions**: use when users need to scan intersections for peaks, cold spots, or diagonal correlations across a dense table. Unlike an [Activity Heatmap](/content/activity-heatmap) locked to calendar dates, a general heatmap maps arbitrary row and column pairs such as hour-by-weekday or service-by-region. Unlike a grouped bar chart, hundreds of combinations stay readable without cramped bars.
+Use it to compare two things at once, such as weekday and hour. Color gives a quick impression, not an exact number, so show the value when people point at a cell. For days of the year, use an [Activity Heatmap](/content/activity-heatmap).
 
 ## Also known as
 
-- **Heatmap chart** — general library name for Cartesian matrix color plots
-- **Heatmap matrix** — emphasizes the row-by-column grid structure
-- **Density grid** — used when cell color encodes concentration of observations
-- **Color matrix** — tabular data visualization where fill encodes numeric scale
+- **Heat map**
+- **Heatmap chart**
+- **Matrix heatmap**
+- **Click heatmap** — different: colored spots on a picture of a web page that show where people click
+- **Correlation matrix** — the version that shows how closely pairs of numbers are related
 
 ## Component Anatomy
 
 | Part | Role |
 |------|------|
-| **Chart** (Root) | Matrix container — row/column domains, color scale interpolation, and cell padding |
-| **Cell** | Rectangular tile at one `(x, y)` intersection shaded by its mapped value |
-| **XAxis** | Horizontal category or bucket labels along the top or bottom edge |
-| **YAxis** | Vertical category or bucket labels along the left edge |
-| **ColorScale** | Continuous or stepped ramp legend mapping color shades to minimum and maximum values |
-| **Tooltip** | Hover readout reporting the exact row, column, and cell value |
+| **Chart** (Root) | The whole grid |
+| **Cell** | One value; stronger color means higher |
+| **XAxis** | Names across, such as the hours of the day |
+| **YAxis** | Names down the side, such as the weekdays |
+| **ColorScale** | Shows which shade means how much |
+| **Tooltip** | The exact value when you point at a cell |
 
 ## Common use cases
 
-Use a heatmap when users need to **uncover patterns across the intersection of two dimensions**:
+Use a heatmap when you want to **find the high and low spots in a big table of numbers**:
 
-- **Traffic by hour and weekday** — identifying peak load windows and quiet maintenance slots
-- **Correlation matrices** — visualizing positive and negative relationships across variables
-- **Regional or feature coverage** — spotting adoption gaps across customer segments and modules
-- **Error rates by service and endpoint** — highlighting failing hotspots across a microservice grid
-- **Click or schedule density** — comparing utilization across rooms, zones, or shifts
+- **Busy times** — weekday down the side, hours across
+- **Schools** — subjects and classes, colored by result
+- **Rooms** — when each one is used
+- **Links between numbers** — which ones rise and fall together
 
-Avoid a heatmap when users need **high numeric precision** (people judge length far more accurately than color shade — use a bar chart or dot plot for few categories), when one axis is **long continuous time** without clear periodicity, or when **diverging values lack a neutral midpoint**. Do not pick color ramps without checking contrast if numbers are printed inside cells.
+Avoid a heatmap when exact numbers matter (use a data table), when there are only a few values (use a bar chart), or when every cell is a day (use an activity heatmap). Red and green side by side look the same to many people.
 
-**Default** heatmaps use a sequential single-hue or perceptually uniform palette starting from a muted zero/low tone. **Diverging** heatmaps split from a neutral midpoint when data spans negative to positive (such as variance or correlation). Include a **ColorScale** legend with min/max anchors and cross-highlight active row/column labels on hover.
+**One color from pale to strong** suits plain amounts. **Two colors with a neutral middle** suit values above and below zero. **Text in the cells** has to stay readable on the strongest shade.
+
+## In a prompt
+
+Use one color from pale to strong, and show the exact value on hover.

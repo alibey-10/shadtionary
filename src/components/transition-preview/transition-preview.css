@@ -4,16 +4,16 @@
  * Timeline per pass: hold A 0–35%, transition 35–65%, hold B 65–100%.
  * Animations alternate, so every loop shows forward, then back navigation.
  * Selectors are scoped to `.trx`; keyframes are prefixed with `tx-`.
- * Colors come from the site theme, so previews follow light and dark mode.
+ * Colors are the plate tokens in styles.css, so previews follow light and dark mode.
  */
 .trx {
-	--bar: color-mix(in oklab, var(--foreground) 13%, transparent);
-	--bar-strong: color-mix(in oklab, var(--foreground) 26%, transparent);
+	--bar: color-mix(in oklab, var(--pl-ink) 13%, transparent);
+	--bar-strong: color-mix(in oklab, var(--pl-ink) 26%, transparent);
 	position: relative;
 	aspect-ratio: 16 / 9;
 	overflow: hidden;
 	isolation: isolate;
-	background: var(--background);
+	background: var(--pl-paper);
 }
 .trx * {
 	animation-duration: calc(var(--base, 3s) / var(--rate, 1));
@@ -26,10 +26,10 @@
 	position: absolute;
 	inset: 0;
 	overflow: hidden;
-	background: var(--background);
+	background: var(--pl-paper);
 }
-.trx .scr.b {
-	background: color-mix(in oklab, var(--primary) 8%, var(--background));
+.trx .b {
+	background: color-mix(in oklab, var(--pl-a) 8%, var(--pl-paper));
 	opacity: 0;
 }
 .trx .scr i,
@@ -63,7 +63,7 @@
 .trx .th0,
 .trx .hero,
 .trx .morph {
-	--fill: var(--primary);
+	--fill: var(--pl-a);
 }
 .trx .row {
 	position: absolute;
@@ -87,7 +87,7 @@
 .trx .tile {
 	position: absolute;
 	z-index: 3;
-	background: var(--foreground);
+	background: var(--pl-slab);
 }
 .trx .morph,
 .trx .curtain {
@@ -320,7 +320,7 @@
 }
 .t-flip .scr {
 	inset: 10% 16%;
-	border: 1px solid var(--border);
+	border: 1px solid var(--pl-n2);
 	border-radius: 10px;
 	backface-visibility: hidden;
 }
@@ -388,7 +388,7 @@
 	display: block;
 	inset: 0;
 	border-radius: 0;
-	--fill: var(--foreground);
+	--fill: var(--pl-slab);
 	animation-name: tx-curtain;
 }
 .t-curtain .b {
@@ -571,7 +571,7 @@
 }
 
 .t-sheet {
-	background: var(--foreground);
+	background: var(--pl-slab);
 }
 .t-sheet .a {
 	border-radius: 10px;
@@ -616,9 +616,9 @@
 }
 .t-pop .b {
 	inset: 16% 22%;
-	border: 1px solid var(--border);
+	border: 1px solid var(--pl-n2);
 	border-radius: 10px;
-	background: var(--background);
+	background: var(--pl-paper);
 	box-shadow: 0 12px 30px rgb(0 0 0 / 0.2);
 	animation-name: tx-pop;
 }
@@ -651,9 +651,9 @@
 	inset: 17% 5% auto auto;
 	width: 40%;
 	height: 56%;
-	border: 1px solid var(--border);
+	border: 1px solid var(--pl-n2);
 	border-radius: 8px;
-	background: var(--background);
+	background: var(--pl-paper);
 	box-shadow: 0 10px 24px rgb(0 0 0 / 0.16);
 	transform-origin: 100% 0;
 	animation-name: tx-origin;
@@ -677,7 +677,7 @@
 
 .t-cube {
 	perspective: 900px;
-	background: var(--foreground);
+	background: var(--pl-slab);
 }
 .t-cube .scr {
 	backface-visibility: hidden;

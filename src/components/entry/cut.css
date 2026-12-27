@@ -1,0 +1,39 @@
+.cut {
+	position: relative;
+	overflow: hidden;
+	contain: strict;
+	background: var(--pl-paper);
+	color: var(--pl-ink);
+	pointer-events: none;
+	user-select: none;
+}
+.cut-page {
+	position: absolute;
+	top: 0;
+	left: 0;
+	width: 1120px;
+	transform-origin: 0 0;
+}
+.cut-ring {
+	position: absolute;
+	border: 3px solid var(--pl-a);
+	border-radius: 8px;
+}
+/* In place on its page: everything else steps back. */
+.cut:is([data-of="page"], [data-of="place"]) .cut-ring {
+	outline: 2000px solid color-mix(in srgb, var(--pl-field) 66%, transparent);
+}
+.cut[data-of="page"] .cut-ring {
+	border: 0;
+}
+.cut[data-of="place"] .cut-ring {
+	border-width: 2px;
+	border-radius: 4px;
+}
+.cut-source {
+	position: fixed;
+	top: 0;
+	left: -9999px;
+	width: 1120px;
+	visibility: hidden;
+}

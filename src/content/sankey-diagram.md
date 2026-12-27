@@ -1,34 +1,38 @@
-A sankey diagram is a **proportional flow plot** — vertical columns of nodes joined by curved ribbons whose thickness encodes how much quantity moves from each source to each destination.
+A Sankey diagram shows how an amount splits up and moves from one place to the next. The thicker the band, the more flows through it.
 
-The pattern is **splitting and merging flows**: use when readers need to trace where a whole originates, how it branches across intermediate steps, and where it lands. Unlike a [Funnel Chart](/content/funnel-chart) that tracks drops along one straight sequence, a sankey shows many-to-many branching and conservation across stages. Unlike a [Treemap](/content/treemap), connections between stages are the primary story.
+Use it to follow money, energy or visitors from where they come in to where they end up. In every block in the middle, what comes in must also go out. If there is one path with people dropping out, use a [Funnel Chart](/content/funnel-chart).
 
 ## Also known as
 
-- **Sankey chart** — standard component name in Recharts, ECharts, and BI tools
-- **Flow diagram** — general UI name highlighting movement across categories
-- **Alluvial diagram** — closely related variant tracking how fixed cohorts re-group across discrete dimensions
+- **Sankey chart**
+- **Sankey graph**
+- **Flow diagram** — a wider name that also covers process charts with boxes and arrows
+- **Alluvial diagram** — a close relative that shows how groups change over time
 
 ## Component Anatomy
 
 | Part | Role |
 |------|------|
-| **Chart** (Root) | Flow layout container — node alignment, column spacing, and conservation math |
-| **Node** | Vertical bar representing a source, intermediate step, or final outcome |
-| **Link** (Ribbon) | Smooth curved band connecting two nodes, sized in proportion to flow volume |
-| **StageColumn** | Vertical rank aligning nodes that belong to the same step or layer |
-| **NodeLabel** | Name and aggregated value placed beside each node |
-| **Tooltip** | Hover readout displaying the source, target, flow magnitude, and percentage share |
+| **Chart** (Root) | The whole diagram |
+| **Node** | A block that something flows into or out of |
+| **Link** (Ribbon) | A band between two blocks; thicker means more |
+| **StageColumn** | Blocks that belong to the same step |
+| **NodeLabel** | Name and amount of a block |
+| **Tooltip** | The exact amount when you point at a band |
 
 ## Common use cases
 
-Use a sankey diagram when users need to **follow how totals redistribute across connected stages**:
+Use a Sankey diagram when you want to show **where something comes from and where it ends up**:
 
-- **Budget and P&L flows** — tracing revenue streams through cost categories into profit
-- **User navigation paths** — showing how landing sources branch across key pages to conversion or exit
-- **Time and resource allocation** — mapping tracked hours from client vs internal work to project types
-- **Energy or material balance** — visualizing supply inputs splitting into end uses and losses
-- **Job or sales attribution** — following channels through qualification stages to final outcomes
+- **Money** — where a budget comes from and what it pays for
+- **Energy** — from source to use, with what is lost
+- **Websites** — which pages people go to next
+- **Elections** — how voters moved between parties
 
-Avoid a sankey diagram when **links cross heavily** in spaghetti tangles, when there are **dozens of tiny nodes** (group minor items into "Other"), or when **cyclical loops** violate left-to-right flow clarity. Do not scale ribbon widths arbitrarily — incoming and outgoing band sums on each node must reconcile visibly.
+Avoid a Sankey diagram when there is only one path (use a funnel chart), when you only show shares (use a pie chart or a treemap), or when dozens of small bands cross each other (group them as "Other"). Read it from left to right.
 
-**Default** sankeys flow left-to-right across 2–5 clean **StageColumns** with translucent **Links** that brighten on hover while dimming unrelated paths. **Hover isolation** makes dense networks readable by lighting up every upstream and downstream ribbon attached to the inspected **Node**.
+**Pointing at a band** should make it stand out and fade the others. **The two sides** of a middle block must match: what comes in also goes out, even if part of it is a loss.
+
+## In a prompt
+
+The thicker a band, the bigger its amount. Pointing at a band makes it stand out and fades the others.

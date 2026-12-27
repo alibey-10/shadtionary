@@ -1,33 +1,40 @@
-A wizard is a **multi-step flow** that guides users through a complex task in ordered stages — combining a step indicator, per-step content panels, and navigation actions so each screen stays focused and progress stays visible.
+A wizard takes you through a long task one screen at a time, with Back and Next buttons. You meet it when you set up an account or check out.
 
-The pattern is **decomposed completion**: break work that would overwhelm on one page into a sequence with validation at each stage, optional review before submit, and clear forward/back controls. Unlike a single long form, a wizard sequences cognitive load; unlike tabs, steps are usually completed in order with accumulated state. A **stepper** is often embedded inside a wizard as the progress chrome, but the wizard owns the full flow — data, validation, and submission.
+Use it when a task is long or new to people, and each step depends on the one before. The row of numbered steps at the top is a [Stepper](/content/stepper); the wizard is the whole flow. If people need to jump around freely, use [Tabs](/content/tabs).
 
 ## Also known as
 
-- **Multi-step form** — common name when the wizard collects input across stages
+- **Multi-step form**
+- **Setup wizard**
+- **Step-by-step form**
+- **Setup assistant** — the name on Apple devices
+- **Onboarding flow** — when it welcomes a new user
 
 ## Component Anatomy
 
 | Part | Role |
 |------|------|
-| **Root** | State container — current step, collected data, linear vs branching flow |
-| **Header** | Workflow title and context — often persistent across all steps |
-| **Stepper** | Progress indicator — shows completed, current, and upcoming steps |
-| **Step** | One stage in the sequence — wraps content and validation for that phase |
-| **Content** | Active step panel — form fields, instructions, or review summary |
-| **Footer** | Action bar — Back, Next, Cancel, and Finish/Submit |
-| **Review** | Optional final step — summarizes choices before irreversible submit |
+| **Root** | The whole flow, from the first screen to the last |
+| **Header** | Name of the task, shown on every screen |
+| **Stepper** | Shows which step you are on and what is left |
+| **Step** | One screen of the task |
+| **Content** | What you fill in or read on this screen |
+| **Footer** | Bottom row with Back, Next and Finish |
+| **Review** | Last look at your answers before you send them |
 
 ## Common use cases
 
-Use a wizard when users must **complete a long or unfamiliar process** in manageable chunks:
+Use a wizard when a task is **too long or too new to put on one screen**:
 
-- **Checkout and onboarding** — account setup, profile, preferences, verification
-- **Applications and compliance** — loan, permit, KYC, or benefits flows with gated stages
-- **Product or workspace setup** — connect integrations, invite teammates, configure defaults
-- **Admin create flows** — provision a resource across configuration, access, and confirm steps
-- **Guided data entry** — surveys or wizards where each step depends on the previous answers
+- **New accounts** — profile, preferences, first project
+- **Applications** — a loan, a visa or insurance
+- **Imports** — choose a file, match the columns, check, import
+- **Setting things up** — software, a printer or a bank account
 
-Avoid a wizard when the task fits **one screen**, when users need to **jump freely between unrelated sections** (use tabs), or when you are showing **historical events** rather than guiding live work (use a timeline). Do not split trivial forms into many one-field steps — roughly three to seven stages keeps the path scannable.
+Avoid a wizard when everything fits on one screen (use a plain form), when people come back to it every day (show it all at once), or when the parts have no order (use tabs). Going back must never delete what people have entered.
 
-**Full-page** wizards suit long setup flows with room for help text. **Modal or drawer** wizards work when the task is secondary to the page behind it. **Linear** flows require valid input before advancing; **branching** wizards skip or add steps based on earlier answers. Pair with a **stepper**, **progress bar**, or compact **Step X of Y** label depending on how much horizontal space you have.
+**A last check** before sending lets people correct mistakes. **Saving along the way** helps when the task takes more than a few minutes. **Skipping steps** that do not apply makes a long wizard feel short.
+
+## In a prompt
+
+Show one screen at a time with Back and Next, and show all the answers for a last check before sending.

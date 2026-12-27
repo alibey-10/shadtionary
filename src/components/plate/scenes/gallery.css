@@ -1,0 +1,285 @@
+.sc-gal .nb {
+	display: flex;
+	align-items: center;
+	gap: 40px;
+	padding: 12px 28px;
+	border-bottom: 2px solid var(--sc-line);
+}
+.sc-gal .links {
+	display: flex;
+	gap: 26px;
+	font-size: 16px;
+	font-weight: 600;
+}
+.sc-gal .links .on {
+	box-shadow: 0 3px 0 var(--pl-a);
+}
+.sc-gal .avs {
+	display: flex;
+	margin-left: auto;
+}
+.sc-gal .avs > span {
+	width: 40px;
+	height: 40px;
+	display: grid;
+	place-items: center;
+	border: 2px solid var(--pl-paper);
+	border-radius: 50%;
+	overflow: hidden;
+	font-size: 14px;
+	font-weight: 700;
+	background: var(--pl-n2);
+}
+/* So small that a face needs more contrast than a photo does. */
+.dark .sc-gal .avs .ph {
+	--ph-dark: color-mix(in oklab, var(--pl-paper) 60%, black);
+	--ph-warm: color-mix(in oklab, var(--pl-ink) 72%, var(--pl-a));
+}
+.sc-gal .avs > span + span {
+	margin-left: -10px;
+}
+.sc-gal .avs .cnt {
+	background: var(--pl-slab);
+	color: var(--pl-on-slab);
+}
+.sc-gal .gbody {
+	padding: 20px 28px 32px;
+}
+.sc-gal .crumbs {
+	display: inline-block;
+	font-size: 14px;
+}
+.sc-gal .crumbs ol,
+.sc-gal .crumbs li {
+	display: flex;
+	align-items: center;
+	gap: 9px;
+}
+.sc-gal .crumbs i {
+	color: var(--pl-n3);
+	font-style: normal;
+}
+.sc-gal .crumbs .lk {
+	color: var(--pl-n4);
+	text-decoration: underline;
+	text-decoration-color: var(--pl-n3);
+	text-underline-offset: 3px;
+}
+.sc-gal .crumbs b {
+	font-weight: 650;
+	color: var(--pl-ink);
+}
+.sc-gal .gbar {
+	display: flex;
+	align-items: center;
+	gap: 24px;
+	margin: 16px 0 22px;
+}
+.sc-gal .gbar .n {
+	margin-right: auto;
+	color: var(--pl-n4);
+}
+.sc-gal .tg {
+	display: flex;
+	border: 2px solid var(--sc-line);
+	border-radius: 9px;
+	overflow: hidden;
+}
+.sc-gal .tg button {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	height: 36px;
+	padding: 0 15px;
+	font-weight: 600;
+}
+.sc-gal .tg button + button {
+	border-left: 2px solid var(--sc-line);
+}
+.sc-gal .tg button[aria-pressed="true"] {
+	background: var(--sc-solid);
+	color: var(--sc-on-solid);
+}
+/* The open list floats over the photos, so its box takes no room. */
+.sc-gal .selbox {
+	position: relative;
+	width: 252px;
+	height: 40px;
+	z-index: 2;
+}
+.sc-gal .sel {
+	position: absolute;
+	inset: 0 0 auto;
+	border-radius: 10px;
+	background: var(--pl-paper);
+}
+/* Square, and larger than the photo under it, so that no corner sticks out. */
+.sc-gal .sel::before {
+	content: "";
+	position: absolute;
+	inset: 0 -6px -8px;
+	z-index: -1;
+	background: var(--pl-paper);
+}
+.sc-gal .trg {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	width: 100%;
+	height: 40px;
+	padding: 0 14px;
+	border: 2px solid var(--sc-line);
+	border-radius: 9px;
+	font-weight: 600;
+}
+.sc-gal .menu {
+	margin-top: 6px;
+	padding: 6px;
+	border: 2px solid var(--sc-line);
+	border-radius: 10px;
+}
+.sc-gal .menu[data-closed] {
+	display: none;
+}
+.sc-gal .menu button {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	width: 100%;
+	height: 31px;
+	padding: 0 8px;
+	border-radius: 6px;
+}
+.sc-gal .menu button:hover {
+	background: var(--pl-n1);
+}
+.sc-gal .menu button[aria-selected="true"] {
+	background: var(--pl-n1);
+	font-weight: 650;
+}
+.sc-gal .ml {
+	display: block;
+	padding: 1px 8px 3px;
+	font-size: 14px;
+	color: var(--pl-n4);
+}
+.sc-gal .menu hr {
+	margin: 5px 8px;
+	border-top: 2px solid var(--pl-n2);
+}
+.sc-gal .gcards {
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	gap: 18px;
+}
+.sc-gal .gcard {
+	display: flex;
+	flex-direction: column;
+	background: var(--pl-paper);
+	border: 1px solid var(--pl-line);
+	border-radius: 12px;
+	overflow: hidden;
+}
+.sc-gal .gcard-media {
+	aspect-ratio: 4 / 3;
+	overflow: hidden;
+	background: var(--pl-n1);
+}
+.sc-gal .gcard-body {
+	display: flex;
+	flex-direction: column;
+	flex: 1;
+	padding: 13px 14px 12px;
+}
+.sc-gal .gcard-head {
+	display: flex;
+	align-items: flex-start;
+	justify-content: space-between;
+	gap: 10px;
+}
+.sc-gal .gcard-text h4 {
+	margin: 0;
+	font-size: 16px;
+	font-weight: 700;
+	letter-spacing: -0.01em;
+	line-height: 1.25;
+	color: var(--pl-ink);
+}
+.sc-gal .gcard-text p {
+	margin-top: 3px;
+	font-size: 13.5px;
+	line-height: 1.4;
+	color: var(--pl-n4);
+}
+.sc-gal .gcard-save {
+	flex: none;
+	display: grid;
+	place-items: center;
+	width: 32px;
+	height: 32px;
+	margin: -4px -4px 0 0;
+	border-radius: 8px;
+	color: var(--pl-n4);
+	transition:
+		color 0.15s,
+		background-color 0.15s;
+}
+.sc-gal .gcard-save:hover {
+	background: var(--pl-n1);
+	color: var(--pl-ink);
+}
+.sc-gal .gcard-save[aria-pressed="true"] {
+	color: var(--pl-a);
+}
+.sc-gal .gcard-foot {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	margin-top: auto;
+	padding-top: 10px;
+	border-top: 1px solid var(--pl-line);
+	font-size: 13px;
+	color: var(--pl-n4);
+	font-variant-numeric: tabular-nums;
+}
+.sc-gal .gcard-head + .gcard-foot {
+	margin-top: 14px;
+}
+.sc-gal .gcards[data-view="rows"] {
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.sc-gal .gcards[data-view="rows"] .gcard {
+	flex-direction: row;
+}
+.sc-gal .gcards[data-view="rows"] .gcard-media {
+	width: 184px;
+	min-height: 138px;
+	flex: none;
+	aspect-ratio: auto;
+}
+.sc-gal .gcards[data-view="rows"] .gcard-body {
+	padding: 12px 14px;
+}
+.sc-gal .gcards[data-view="rows"] .gcard-head + .gcard-foot {
+	margin-top: auto;
+	padding-top: 10px;
+}
+.sc-gal .logos {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	margin-top: 28px;
+	padding-top: 24px;
+	border-top: 2px solid var(--sc-line);
+}
+.sc-gal .logos > div {
+	display: flex;
+	gap: 34px;
+}
+.sc-gal .logos b {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	font-size: 18px;
+	font-stretch: 110%;
+}

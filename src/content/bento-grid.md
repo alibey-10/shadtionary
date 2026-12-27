@@ -1,32 +1,38 @@
-A bento grid is an **asymmetric tile layout** of unequal cells — larger tiles for primary content, smaller ones for supporting pieces. The name comes from the **Japanese bento box**: a lunch tray with compartments of different sizes that form one balanced meal.
+A bento grid is a block of boxes in different sizes that fit together neatly, like a Japanese lunch box. The biggest box holds the most important thing.
 
-The pattern is **compositional hierarchy**: use when a section should feel like one designed composition, not a uniform card deck. Spans are intentional (unlike masonry), and cell size encodes importance (unlike a flat product grid).
+Use it to show a handful of different things in one section, with size telling people where to look first. Unlike a [Masonry Layout](/content/masonry-layout), the sizes are chosen by a designer, not by how tall the content happens to be.
 
 ## Also known as
 
-- **Bento box** — modular compartments of unequal size arranged as one balanced composition
+- **Bento layout**
+- **Bento box**
+- **Bento box grid**
+- **Tile layout** — a looser name for any grid of tiles
 
 ## Component Anatomy
 
 | Part | Role |
 |------|------|
-| **BentoGrid** (Root) | CSS Grid container — column/row tracks, gap, and overall composition bounds |
-| **BentoCell** | Individual tile — may span multiple columns and/or rows to signal priority |
-| **CellMedia** | Optional image, illustration, chart, or decorative fill inside a cell |
-| **CellHeader** | Title or label block at the top of a cell |
-| **CellContent** | Body — metrics, short copy, icons, or supporting UI within a cell |
-| **CellFooter** | Optional bottom row — CTA, metadata, or secondary action |
+| **BentoGrid** (Root) | The whole block of boxes, with even gaps between them |
+| **BentoCell** | One box; bigger boxes hold more important things |
+| **CellMedia** | Picture, drawing or chart that fills part of a box |
+| **CellHeader** | Title at the top of a box |
+| **CellContent** | Main text or number inside a box |
+| **CellFooter** | Bottom line of a box, such as a link or small note |
 
 ## Common use cases
 
-Use a bento grid when the user needs to **scan mixed content with clear visual priority** in one section:
+Use a bento grid when one section holds **a few different things and some matter more than others**:
 
-- **Product and feature showcases** — hero feature in a large cell, supporting specs in smaller tiles (Apple-style marketing)
-- **Dashboard overviews** — KPI tiles, charts, and status cards at different weights
-- **Portfolio or case-study highlights** — project media and blurbs in an editorial mosaic
-- **Landing page sections** — mix of illustration, quote, metric, and CTA without a flat equal grid
-- **App home hubs** — shortcuts and widgets sized by frequency or importance
+- **Product features** — the main feature in the big box, the rest around it
+- **Dashboards** — one large chart with small figures beside it
+- **Portfolios** — one project up front, others in support
+- **Home screens** — shortcuts and widgets in different sizes
 
-Avoid a bento grid when items are **equal peers that must compare fairly** (use a uniform card grid), when content is **tabular or sequential** (use a table or list), or when the set is **long and unbounded** (use pagination or a feed — bentos work best under roughly nine cells). Do not randomize spans; if every cell looks equally loud, the hierarchy is broken.
+Avoid a bento grid when all items matter equally (use cards of one size), when the content is a list or has an order (use a data table or a timeline), or when the number of items keeps growing (use a masonry layout). Sizes need a reason: if every box shouts, none stands out.
 
-**Marketing** bentos favor a large hero cell plus two or three support tiles and a wide closer. **Dashboard** bentos tighten gaps and lean on metrics and charts. **Responsive** layouts usually collapse multi-span cells into a single column on small viewports — preserve reading order in the DOM so stack order still makes sense. Keep shared radius, gap, and surface treatment so the grid reads as one composition, not a pile of unrelated cards.
+**Five to nine boxes** is a good range. **On phones** the boxes stack in one column, so put them in an order that also makes sense from top to bottom.
+
+## In a prompt
+
+Make the most important box the biggest, and stack the boxes in one column on phones.

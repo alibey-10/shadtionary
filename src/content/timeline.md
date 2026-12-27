@@ -1,43 +1,45 @@
-A timeline is a **vertical sequence** of **events** arranged along a shared axis — each entry shows when something happened, what it was, and optional supporting detail. A spine line and markers tie the items together so order and progression read at a glance.
+A timeline is a list of events in the order they happened, joined by a line. Each dot on the line is one event, with its time and a short text.
 
-The pattern is **chronological narrative**: surface a history, workflow, or activity stream where **sequence matters**. Unlike a flat list, the axis emphasizes before-and-after; unlike a table, it favors scannable story over dense comparison.
+Use it when the order matters, such as a delivery, a history of changes or the story of a company. If people need to sort or compare the events, use a [Data Table](/content/data-table).
 
 ## Also known as
 
 - **Activity feed**
+- **Activity log**
 - **Event history**
-- **Chronological list**
-- **Status tracker**
-- **Activity stream**
-- **Audit log** — dashboards and admin tools
-- **Roadmap**
-- **Milestone view** — marketing or project timelines
-- **Stepper** — related but usually a finite wizard with an explicit current step
+- **Vertical timeline**
+- **Order tracker** — the version that follows a delivery
+- **Audit log** — the version that records who changed what
+- **Roadmap** — when the events are plans
+- **Stepper** — different: it shows where you are in a task; see [Stepper](/content/stepper)
 
 ## Component Anatomy
 
 | Part | Role |
 |------|------|
-| **Root** | List container — sets layout position (left, right, alternate, center) and wires context |
-| **Item** | One row in the sequence — wraps marker and content as a list item |
-| **Marker** | Dot or icon on the spine — signals status, category, or event type |
-| **Connector** | Vertical line between markers — shows continuity (often implicit via CSS) |
-| **Content** | Groups the readable body beside the marker |
-| **Title** | Primary label — names the event or milestone |
-| **Description** | Supporting text — detail, summary, or secondary context |
-| **Time** | Timestamp or date — when the event occurred |
-| **Spacer** | Optional empty column — balances content in center or alternate layouts |
+| **Root** | The whole list of events |
+| **Item** | One event |
+| **Marker** | The dot or icon on the line |
+| **Connector** | The line that joins the events |
+| **Content** | Everything written about the event |
+| **Title** | What happened, in a few words |
+| **Description** | A little more detail |
+| **Time** | When it happened |
+| **Spacer** | Empty side that keeps a two-sided timeline balanced |
 
 ## Common use cases
 
-Use a timeline when users need to **follow a sequence over time**:
+Use a timeline when **the order of events is the point**:
 
-- **Order and delivery tracking** — shipment stages, ticket status, onboarding steps completed
-- **Activity and audit history** — account changes, admin actions, version changelogs
-- **Project milestones** — releases, phase completions, roadmap checkpoints
-- **Personal or social feeds** — notifications, comments, profile activity (when order matters)
-- **About and marketing stories** — company history, product evolution, case-study beats
+- **Deliveries** — packed, shipped, out for delivery
+- **History** — who changed what, and when
+- **Projects** — what was finished in which month
+- **Company story** — the year it began and what came next
 
-Avoid a timeline when **time order is irrelevant** (use a grid or table), when there are **only one or two items** (a simple card or alert is enough), or when users must **compare many fields across rows** (a data table sorts and filters better). Do not cram **long-form content** into every item — link out or expand on demand.
+Avoid a timeline when the order does not matter (use cards or a list), when people sort and compare (use a data table), or when they are in the middle of a task (use a stepper). To show how long things take, use a Gantt chart.
 
-**Left-aligned** timelines suit dashboards and detail panels. **Alternate** or **center** layouts work on marketing pages where entries deserve equal visual weight. **Icon markers** help when status is more than decorative color — pair variants with labels for accessibility.
+**Newest first** suits news and logs. **Oldest first** suits a story. **Icons** on the line help only when they stand for clearly different kinds of events.
+
+## In a prompt
+
+Show the events in order, with the newest first.

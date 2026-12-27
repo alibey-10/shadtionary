@@ -1,36 +1,40 @@
-A waterfall chart is a **sequential bridge plot** — floating bars that step upward for additions and downward for subtractions from an opening total to a closing total.
+A waterfall chart shows how you get from one total to another, one step at a time. Each floating bar adds to the total or takes something away.
 
-The pattern is **running balance across steps**: use when readers need to see how individual positive and negative factors explain the gap between two totals. Unlike a standard bar chart, intermediate bars float from the prior cumulative value rather than starting at zero. Unlike a stacked bar, each contributor stands in its own column so direction and sequence stay legible.
+Use it to explain a change, such as how last year's profit became this year's. The first and last bars stand on zero; the ones between them hang where the bar before stopped.
 
 ## Also known as
 
-- **Bridge chart** — finance term for walking from a starting figure to an ending figure
-- **Cascade chart** — emphasizes the step-by-step rise and fall across categories
-- **Flying bricks chart** — informal name from the appearance of floating delta segments
+- **Bridge chart**
+- **Cascade chart**
+- **Flying bricks chart**
+- **Waterfall diagram** — in project planning, waterfall is a way of working in fixed phases, not a chart
 
 ## Component Anatomy
 
 | Part | Role |
 |------|------|
-| **Chart** (Root) | Plot container — step sequence, cumulative math, and semantic color mapping |
-| **Bar** | Rectangular column — anchored to zero for totals or floating between running subtotals for deltas |
-| **Connector** | Thin horizontal guide linking the end height of one step to the start of the next |
-| **Baseline** | Zero reference line anchoring opening, intermediate subtotal, and closing bars |
-| **XAxis** | Ordered step labels from opening state through drivers to closing state |
-| **YAxis** | Shared numeric scale spanning the full cumulative range |
-| **Tooltip** | Step readout showing both the delta and the resulting running total |
-| **Legend** | Semantic key distinguishing increases, decreases, and totals |
+| **Chart** (Root) | The whole chart |
+| **Bar** | A total, or one step up or down |
+| **Connector** | Thin line from the end of one bar to the next |
+| **Baseline** | The zero line the totals stand on |
+| **XAxis** | Name of each step, in order |
+| **YAxis** | Numbers up the side |
+| **Tooltip** | The step and the total so far when you point at a bar |
+| **Legend** | Which color means more, less or a total |
 
 ## Common use cases
 
-Use a waterfall chart when users need to **explain how a starting total became an ending total**:
+Use a waterfall chart when you want to explain **how one total turned into another**:
 
-- **MRR and revenue bridges** — opening MRR plus new business and expansion minus churn to closing MRR
-- **Profit and loss breakdowns** — gross revenue stepped down through COGS, payroll, and operating expenses to net income
-- **Variance analysis** — budgeted cost adjusted by favorable and unfavorable drivers to actual spend
-- **Headcount movement** — starting team size plus hires and transfers minus departures
-- **Inventory or cash flow** — inflows and outflows over a fiscal period
+- **Profit** — income, minus each cost, down to what is left
+- **Budget** — what was planned, what changed, what was spent
+- **Staff** — people at the start, joined, left, people now
+- **Stock** — what came in and what went out
 
-Avoid a waterfall chart when **steps have no meaningful cumulative order** (use a bar chart), when there are **dozens of tiny contributors** (group smaller items into an "Other" bucket), or when **intermediate values cross zero repeatedly** in ways that obscure the scale. Do not omit connectors — without them, floating bars lose the visual chain of cause and effect.
+Avoid a waterfall chart when the steps do not add up to a total (use a bar chart), when you follow one number over time (use a line chart), or when there are dozens of tiny steps (group them as "Other"). Draw totals in a different color from the steps.
 
-**Default** waterfalls anchor the first and last bars to the **Baseline** in a neutral total color while encoding gains and losses in distinct hues. **Subtotal** waterfalls pin intermediate checkpoints back to zero mid-way through long bridges. Show delta labels directly above or inside each **Bar**, and surface the running total in the **Tooltip** so readers never have to add steps mentally.
+**Up and down** need two clearly different colors, and a plus or minus sign for people who cannot tell them apart. **A total in the middle** helps when there are many steps.
+
+## In a prompt
+
+The first and last bars stand on zero, and each bar between them starts where the one before stopped. Use different colors for up and down.

@@ -1,0 +1,128 @@
+import entries from "@/contstants/data.json";
+
+export type Part = { name: string; role: string };
+/** What the pages need to know about every Entry, parsed on the server. */
+export type WordBody = {
+	slug: string;
+	def: string;
+	parts: Part[];
+	/** How it should behave, as part of a prompt. */
+	ask: string;
+};
+export type Word = WordBody & { title: string; aka: string[] };
+
+const entryBySlug = new Map(entries.map((entry) => [entry.slug, entry]));
+
+export const titleOf = (slug: string) =>
+	entryBySlug.get(slug)?.title.replace(/ \(.+\)$/, "") ?? slug;
+
+export const akaOf = (slug: string): string[] =>
+	entryBySlug.get(slug)?.alsoCalled ?? [];
+
+export const splitAka = (aka: string): string[] =>
+	aka
+		.split(",")
+		.map((part) => part.trim())
+		.filter(Boolean);
+
+export function toWord(body: WordBody): Word {
+	return {
+		...body,
+		title: titleOf(body.slug),
+		aka: entryBySlug.get(body.slug)?.alsoCalled ?? [],
+	};
+}
+
+/** The anatomy entry for a name written on a drawing, e.g. "Chart". */
+export const partFor = (parts: Part[], name: string) =>
+	parts.find((p) => p.name === name) ??
+	parts.find((p) => p.name.startsWith(name));
+
+/**
+ * A part's name in code as plain words: "InputOTPSlot" of the Input OTP is its
+ * "Slot", and "DropOffIndicator" a "Drop-off indicator".
+ */
+export const plainName = (name: string, title: string) =>
+	name.replace(/\b[A-Z][a-z]*[A-Z]\w*/g, (code) => {
+		const own = title.replaceAll(" ", "").toLowerCase();
+		const rest = code.toLowerCase().startsWith(own)
+			? code.slice(own.length)
+			: code;
+		if (!rest)
+			return title.replace(/ [A-Z][a-z]+/g, (word) => word.toLowerCase());
+		if (!/^[A-Z]/.test(rest)) return code;
+		const words = rest
+			.replace(/([a-z])([A-Z])/g, "$1 $2")
+			.replace("Drop Off", "Drop-off");
+		return words[0] + words.slice(1).toLowerCase();
+	});
+
+/** "Input OTP" as it reads inside a sentence: "an input OTP". */
+export function inSentence(title: string) {
+	const words = title.replace(/\b(?!Gantt|Sankey)[A-Z][a-z]+/g, (w) =>
+		w.toLowerCase(),
+	);
+	if (title === "Tabs") return words;
+	return `${/^[aeiou]/i.test(words) ? "an" : "a"} ${words}`;
+}
+
+/** "A tooltip is a tiny label. It ..." without the name: "is a tiny label." */
+function gistOf(word: Word) {
+	const name = word.title.toLowerCase();
+	const start = word.def.toLowerCase().indexOf(name);
+	if (start < 0 || start > 3) return "";
+	const rest = word.def.slice(start + name.length).trim();
+	const sentence = rest.match(/^.+?[.](?=\s|$)/)?.[0] ?? rest;
+	// Leave out "like a light switch", which gives it away.
+	const again = sentence.toLowerCase().indexOf(name);
+	return again > 0
+		? `${sentence.slice(0, sentence.lastIndexOf(",", again))}.`
+		: sentence;
+}
+
+/** What it is without saying its name, for the guessing game. */
+export function clueFor(word: Word) {
+	const gist = gistOf(word);
+	return gist && `${gist.startsWith("are ") ? "They" : "It"} ${gist}`;
+}
+
+/** Whether a part is one you can see, and not just the component itself. */
+const isVisible = ({ name, role }: Part) =>
+	!/^(Root|Field|FieldSet)$|(Provider|Portal|Positioner|Viewport|Anchor|Spacer|Def)$/.test(
+		name,
+	) && !/^(The whole|Invisible|Holds) |^Top part with|together$/.test(role);
+
+const CHARTS =
+	/-(chart|plot|diagram)$|heatmap|^(cohort-grid|sparkline|bar-list|distribution-bar|histogram|treemap)$/;
+
+/** What only the person asking knows, left open at the end of the request. */
+function blankFor(slug: string) {
+	if (/^(tooltip|popover|hover-card|context-menu)$/.test(slug))
+		return "Attach it to: [which element]";
+	if (CHARTS.test(slug)) return "Show this data: [which data]";
+	return undefined;
+}
+
+/**
+ * A request for the component that is ready to paste into an AI tool: what it
+ * is, the parts it should have, and how it should behave.
+ */
+export function promptFor(word: Word) {
+	const gist = gistOf(word);
+	const what = /^(is|are) /.test(gist)
+		? gist.replace(/^\w+ /, "")
+		: `it ${gist}`;
+	const parts = word.parts.filter(isVisible).map(({ name, role }) => {
+		const start = role.slice(0, 2);
+		return `- ${name}: ${start.toLowerCase()}${role.slice(2)}`;
+	});
+	return [
+		`Add ${inSentence(word.title)} to this page: ${what}`,
+		"Its parts:",
+		...parts,
+		word.ask,
+		blankFor(word.slug),
+	]
+		.filter(Boolean)
+		.join("\n");
+}

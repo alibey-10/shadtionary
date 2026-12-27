@@ -1,35 +1,41 @@
-An area chart is a **filled time-series plot** — a line whose region down to a baseline (usually zero) is shaded, so magnitude over time reads as a mass, not only a stroke.
+An area chart is a line chart with the space under the line filled in. It shows how an amount goes up and down over time, and the fill makes it feel like volume.
 
-The pattern is **volume over a continuous axis**: use when users need to see how a quantity grows, shrinks, or accumulates along an ordered scale (time, sequence, or bins). Unlike a line chart, the fill encodes magnitude under the curve. Unlike a bar chart, the series is continuous rather than discrete categories.
+Use it for amounts that add up, such as visitors, sales or storage. With several lines, the fills hide each other, so use a [Line Chart](/content/line-chart) instead. The scale should start at zero, or the fill misleads.
 
 ## Also known as
 
-- **Area graph** — the name used interchangeably in visualization literature
+- **Area graph**
+- **Filled line chart**
+- **Mountain chart** — common in stock charts
+- **Stacked area chart** — the version with several areas on top of each other
 
 ## Component Anatomy
 
 | Part | Role |
 |------|------|
-| **Chart** (Root) | Plot container — data, series colors, stack type, and animation |
-| **Area** | One filled series — stroke, fill, curve, and optional point markers |
-| **Grid** | Horizontal split lines behind the plot |
-| **XAxis** | Category axis — tick labels along the baseline |
-| **YAxis** | Value axis — tick labels along the magnitude scale |
-| **Tooltip** | Hover readout for the nearest category |
-| **Legend** | Series key overlay — optional, often clickable to isolate a series |
-| **Range selector** | Optional slider under the plot for zooming a window of the series |
-| **Dot** | Resting and hover point markers on a series |
+| **Chart** (Root) | The whole chart |
+| **Area** | The filled shape under the line |
+| **Grid** | Faint lines that help you read the height |
+| **XAxis** | Labels along the bottom, usually dates |
+| **YAxis** | Numbers up the side |
+| **Tooltip** | The exact value when you point at a spot |
+| **Legend** | Which color stands for what |
+| **Range selector** | Slider below the chart to zoom in on a period |
+| **Dot** | Marks one exact point on the line |
 
 ## Common use cases
 
-Use an area chart when users need to **read magnitude along a continuous axis**:
+Use an area chart when you want to show **how much there is over time**, not only which way it moves:
 
-- **Product metrics** — visits, sign-ups, or revenue over weeks and months
-- **Cumulative totals** — running users, backlog size, or storage consumed
-- **Mix over time** — stacked new vs returning, or plan tiers as a share of the whole
-- **Capacity and usage** — CPU, bandwidth, or seat utilization against a baseline
-- **Comparisons with volume** — this period vs last, where the fill shows how far apart the series sit
+- **Visitors** — how many each day
+- **Storage** — how it fills up
+- **Sales** — how much came in each month
+- **Mix over time** — new and returning customers, stacked
 
-Avoid an area chart when values are **unordered categories** (use bars), when users must **compare many thin series** (use lines — overlapping fills hide each other), or when the question is a **snapshot mix** at one moment (use a pie or stacked bar). Do not fill a series that is not anchored to a meaningful baseline — a fill from an arbitrary axis implies accumulation that the data may not have.
+Avoid an area chart when you compare several lines (use a line chart), when the things have no order, such as countries (use a bar chart), or when you show one moment (use a pie chart). The fill must start at zero.
 
-**Default** areas overlay independent series. **Stacked** areas add series on top of each other so the top edge is the total; **100% stacked** areas normalize each category to a share of the whole. Fills are usually a **solid** wash or a **gradient** that fades toward the baseline. Curves range from **linear** and **smooth** to **step** for event-like jumps. Pair a **Tooltip** and **Legend** on dashboards; add a **range selector** when the series is long enough that users need to zoom a window.
+**Stacked areas** add up, so the top edge is the total. **100% stacked areas** always fill the chart and show how the shares shift. **The lowest area** in a stack is the only one that is easy to read exactly.
+
+## In a prompt
+
+Start the scale at zero.

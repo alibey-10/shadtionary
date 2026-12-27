@@ -1,31 +1,38 @@
-A site header is a **persistent top band** — usually a `<header>` with an implicit banner landmark — that carries brand identity, primary destinations, and site-wide utilities so users can orient and move without hunting through the page body.
+A site header is the strip across the top of every page that holds the logo, the main links and buttons such as Search or Sign in.
 
-The pattern is **global chrome**: use when every view needs the same home base for wayfinding and account-level actions. Unlike a navigation bar, the header is the whole strip — brand and utilities included — not only the destination links. Unlike a page or section header, it is site-wide and not the title of the content below. Unlike a top app bar, it is not scoped to one screen’s title and local actions.
+It stays the same from page to page, so people always know which site they are on and how to get around. The row of links inside it is the [Navigation Bar](/content/navigation-bar).
 
 ## Also known as
 
-- **Global header** — design-system name for the same site-wide top chrome
+- **Header**
+- **Top bar**
+- **Global header**
+- **Masthead**
+- **App bar** — the name in Material Design, where it often holds the title of one screen
 
 ## Component Anatomy
 
 | Part | Role |
 |------|------|
-| **Header** (Root) | The `<header>` banner landmark — persistent site-wide top chrome |
-| **Brand** | Logo and/or site name — usually links home |
-| **Navbar** | Primary destinations — typically a nested Navigation Bar |
-| **Actions** | Utility cluster — search, theme, account, cart, or primary CTA |
-| **MobileTrigger** | Compact control that opens a sheet or drawer when nav collapses |
+| **Header** (Root) | The whole strip across the top |
+| **Brand** | Logo or name of the site; click it to go home |
+| **Navbar** | Links to the main parts of the site |
+| **Actions** | Buttons on the far side, such as Search, Cart or Sign in |
+| **MobileTrigger** | Hamburger button (☰) that opens the links on a phone |
 
 ## Common use cases
 
-Use a site header when the product needs a **stable home base** across pages:
+Use a site header when every page needs **the same way home and around**:
 
-- **Marketing sites** — Logo, Product / Pricing / Docs, and a Get started CTA
-- **SaaS app shells** — Brand, workspace sections, search, and account menu
-- **Docs hubs** — Logo, section links, search, and theme or version switcher
-- **E-commerce storefronts** — Brand, categories, search, and cart
-- **Content platforms** — Brand, primary sections, and signed-in utilities
+- **Company sites** — logo, main links and a "Get started" button
+- **Apps** — logo, search and your account
+- **Documentation** — logo, search and a version switcher
+- **Shops** — logo, categories, search and cart
 
-Avoid a site header when chrome is **only the current view’s title and actions** (use a top app bar), when navigation is **local to one page** (use tabs or in-page anchors), or when the strip would **duplicate a dense sidebar** without adding brand or utilities. Do not nest another banner `<header>` for the same global band — one site-wide landmark is enough.
+Avoid a site header when the strip only holds the title of one screen (use an app bar), or when a side menu already holds the logo and the links (leave it out). Do not fill it with everything: one main button is enough.
 
-**Static** headers scroll with the page. **Sticky** or **fixed** headers stay available on long scrolls — keep height modest so content is not crowded. On small viewports, collapse the **Navbar** behind a **MobileTrigger** into a sheet or drawer; keep **Brand** and critical **Actions** visible. Prefer a real `<header>` (and nested `<nav>` for destinations) over a generic `div` so assistive tech can jump to the banner landmark.
+**A sticky header** stays in view while you scroll, so keep it short in height. **On phones** the logo and one or two buttons stay, and the links fold into a hamburger button.
+
+## In a prompt
+
+Keep it short in height and fixed to the top while the page scrolls, and fold the links into a hamburger button on phones.

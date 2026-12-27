@@ -1,0 +1,1132 @@
+import {
+	camEase,
+	clamp01,
+	hopCamera,
+	hopDuration,
+	type TransitionMode,
+	transitionChannels,
+} from "./camera-math";
+import {
+	around,
+	assignSides,
+	between,
+	fitView,
+	frameOf,
+	holePath,
+	type Label,
+	landing,
+	matPath,
+	mix,
+	NARROW,
+	overlaps,
+	PAD,
+	type Point,
+	partAt,
+	pinSpot,
+	type Rect,
+	type Side,
+	spread,
+	type Target,
+	toScreen,
+	untangle,
+	type View,
+} from "./label-layout";
+
+/** A leader line's end: a point of the page, plus a nudge in screen pixels. */
+type Anchor = Point & { dx: number; dy: number };
+type Kind = "part" | "sub";
+type Row = {
+	key: string;
+	node: HTMLElement;
+	lines: SVGPathElement[];
+	dot: SVGCircleElement | null;
+	size: { w: number; h: number };
+	anchor: Anchor;
+};
+type Found = {
+	rect: Rect;
+	side?: Side;
+	fx?: number;
+	fy?: number;
+};
+
+const SIDES = ["left", "right", "top", "bottom"] as const;
+/** From the edge of the drawing to the name, sideways and up or down. */
+const REACH = { x: 34, y: 42 };
+
+export const reducedMotion = () =>
+	window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+/** Changes the camera or the stage make themselves, not the drawing. */
+const OURS = new Set(["inert", "data-away", "data-around", "data-hide-z"]);
+/** Transitions that leave everything where it is. */
+const STILL = /color|fill|stroke|shadow|outline|decoration|opacity/;
+
+const SEEN = { visibilityProperty: true, opacityProperty: true };
+
+const nameOf = (labels: Label[]) => labels.map((l) => l.key + l.side).join();
+const num = (value: string | undefined) =>
+	value === undefined || value === "" ? undefined : Number(value);
+
+/** What can be seen of a part of `owner`, e.g. of a strip that slides. */
+function seenOf(el: Element, owner: Element, toPage: (r: DOMRect) => Rect) {
+	let rect = toPage(el.getBoundingClientRect());
+	for (
+		let up = el.parentElement;
+		up && up !== owner.parentElement;
+		up = up.parentElement
+	) {
+		if (getComputedStyle(up).overflow === "visible") continue;
+		const c = toPage(up.getBoundingClientRect());
+		const x = Math.max(rect.x, c.x);
+		const y = Math.max(rect.y, c.y);
+		rect = {
+			x,
+			y,
+			w: Math.min(rect.x + rect.w, c.x + c.w) - x,
+			h: Math.min(rect.y + rect.h, c.y + c.h) - y,
+		};
+	}
+	return rect;
+}
+
+/**
+ * Moves the drawing on a PlateStage and keeps the names, lines, ring and mask
+ * on it. It writes to the DOM directly, because it runs on every frame.
+ */
+export class PlateCamera {
+	/** The part that is zoomed in, or was until the zoom out ends. */
+	focus: string | null = null;
+	/** The part that is pointed out on the whole page. */
+	hot: string | null = null;
+	/** Another part pointed out next to it. */
+	also: string | null = null;
+	/** On narrow stages, moves closer to `hot`. */
+	near = false;
+	/** Called when a part's own parts come or go while it is open. */
+	onParts: (labels: Label[]) => void = () => {};
+	/** Called when the whole page is back in view. */
+	onRest: () => void = () => {};
+
+	private open = false;
+	/** The part currently masked and isolated (`A` on hop exit, `B` on enter/settled). */
+	private spotlight: string | null = null;
+	private view: View = { x: 0, y: 0, s: 1 };
+	private tall = 0;
+	private wide = 0;
+	private zoom = 0;
+	private iso = 0;
+	private sub = 0;
+	private part = 1;
+	private raf = 0;
+	private targets = new Map<string, Target & Omit<Found, "rect">>();
+	private subs = new Map<string, Found>();
+	private texts: Rect[] = [];
+	private rows = new Map<string, Row[]>();
+	/** Unnamed twins of a part, marked `data-clear`: pins keep off them. */
+	private clear: Rect[] = [];
+	private pins: { node: HTMLElement; key: string; at: Anchor }[] = [];
+	/** Logical target's corner radius if its own border is its outline. */
+	private focusFrame: number | null = null;
+	/** Active spotlight's corner radius if its own border is its outline. */
+	private spotFrame: number | null = null;
+	/** How far anything of the active spotlight sticks out of it. */
+	private spotOut = 0;
+	private awayEls: Element[] = [];
+	private aroundEls: Element[] = [];
+	private hideZEls: Element[] = [];
+	/** Deferred until after hydration so SSR attributes on scene children stay intact. */
+	private allowDomMarks = false;
+	/** Where the stage was when the drawing was last placed on it. */
+	private top = 0;
+
+	constructor(private root: HTMLElement) {}
+
+	private el<T extends Element>(selector: string) {
+		return this.root.querySelector<T>(selector);
+	}
+	private get box() {
+		return this.el<HTMLElement>(".pl-view") as HTMLElement;
+	}
+	/** The drawing itself, which on narrow stages can be wider than its box. */
+	private get world() {
+		return this.el<HTMLElement>(".pl-world") as HTMLElement;
+	}
+	private get page() {
+		return this.el<HTMLElement>(".pl-page") as HTMLElement;
+	}
+	get narrow() {
+		return this.root.clientWidth < NARROW;
+	}
+	get isScrollable() {
+		return (
+			!this.narrow &&
+			!this.open &&
+			!this.root.hasAttribute("data-quiz") &&
+			!this.root.hasAttribute("data-locked")
+		);
+	}
+	private find(slug: string) {
+		return this.page.querySelector<HTMLElement>(
+			`[data-p="${CSS.escape(slug)}"]`,
+		);
+	}
+	/** Whether the page's own code has arrived and drawn something visible. */
+	get drawn() {
+		return (
+			this.root.clientWidth > 64 &&
+			Boolean(this.page?.offsetWidth) &&
+			Boolean(this.page.querySelector("[data-p]"))
+		);
+	}
+	/** Between the open part and its outline. */
+	private get pad() {
+		if (this.focusFrame !== null) return 0;
+		return this.narrow ? PAD.narrow : PAD.wide;
+	}
+	/** Between the active spotlight and its outline. */
+	private get spotPad() {
+		if (this.spotFrame !== null) return 0;
+		return this.narrow ? PAD.narrow : PAD.wide;
+	}
+	get element() {
+		return this.focus ? this.find(this.focus) : null;
+	}
+
+	private getToPage() {
+		const { page } = this;
+		const o = page.getBoundingClientRect();
+		const scale = o.width / page.offsetWidth || 1;
+		// Browsers lay out in 64ths of a pixel. Without rounding to those, what is
+		// left of the scale tips the names back and forth while the camera follows.
+		const px = (n: number) => Math.round((n / scale) * 64) / 64;
+		return (r: DOMRect): Rect => ({
+			x: px(r.x - o.x),
+			y: px(r.y - o.y),
+			w: px(r.width),
+			h: px(r.height),
+		});
+	}
+
+	private applySurround(s: {
+		out: number;
+		frame: number | null;
+		near: string;
+		far: string;
+	}) {
+		this.spotOut = s.out;
+		this.spotFrame = s.frame;
+		this.root.toggleAttribute("data-framed", s.frame !== null);
+		this.root.style.setProperty("--near", s.near);
+		this.root.style.setProperty("--far", s.far);
+	}
+
+	setDomMarks(on: boolean) {
+		if (this.allowDomMarks === on) return;
+		this.allowDomMarks = on;
+		if (on && this.drawn) {
+			this.applySpotlight(this.spotlight);
+			this.draw();
+		} else if (!on) {
+			for (const el of this.awayEls) el.removeAttribute("data-away");
+			for (const el of this.aroundEls) el.removeAttribute("data-around");
+			for (const el of this.hideZEls) el.removeAttribute("data-hide-z");
+			this.awayEls = [];
+			this.aroundEls = [];
+			this.hideZEls = [];
+		}
+	}
+
+	private applySpotlight(slug: string | null) {
+		for (const el of this.awayEls) el.removeAttribute("data-away");
+		for (const el of this.aroundEls) el.removeAttribute("data-around");
+		for (const el of this.hideZEls) el.removeAttribute("data-hide-z");
+		this.awayEls = [];
+		this.aroundEls = [];
+		this.hideZEls = [];
+
+		const el = slug ? this.find(slug) : null;
+		if (slug && el) {
+			if (this.allowDomMarks) {
+				for (
+					let cur: Element = el;
+					cur.parentElement && !cur.classList.contains("pl-page");
+					cur = cur.parentElement
+				) {
+					if (cur !== el) {
+						this.aroundEls.push(cur);
+						cur.setAttribute("data-around", "");
+					}
+					for (const other of cur.parentElement.children) {
+						if (other === cur) continue;
+						this.awayEls.push(other);
+						other.setAttribute("data-away", "");
+					}
+				}
+				for (const z of this.page.querySelectorAll("[data-z]")) {
+					if (z === el || el.contains(z) || z.contains(el)) continue;
+					this.hideZEls.push(z);
+					z.setAttribute("data-hide-z", "");
+				}
+			}
+			this.spotlight = slug;
+			this.applySurround(this.surround(el, this.getToPage()));
+		} else {
+			this.spotlight = null;
+			this.spotFrame = null;
+			this.spotOut = 0;
+			this.root.removeAttribute("data-framed");
+		}
+	}
+
+	private measure() {
+		const revealForRead = Boolean(this.focus && this.spotlight !== this.focus);
+		const hadClose = revealForRead && this.root.hasAttribute("data-close");
+		const hadIsolating =
+			revealForRead && this.root.hasAttribute("data-isolating");
+		if (hadClose) this.root.removeAttribute("data-close");
+		if (hadIsolating) this.root.removeAttribute("data-isolating");
+		try {
+			const { page } = this;
+			const toPage = this.getToPage();
+			this.targets = new Map();
+			for (const el of page.querySelectorAll<HTMLElement>("[data-p]")) {
+				const key = el.dataset.p as string;
+				const rect = toPage(el.getBoundingClientRect());
+				if (this.targets.has(key) || !rect.w) continue;
+				this.targets.set(key, {
+					key,
+					rect,
+					z: Number(el.dataset.z ?? 0),
+					fx: num(el.dataset.ax),
+					fy: num(el.dataset.ay),
+				});
+			}
+
+			this.subs = new Map();
+			const owner = this.element;
+			this.focusFrame = null;
+			if (owner) {
+				const s = this.surround(owner, toPage);
+				this.focusFrame = s.frame;
+				if (this.spotlight === this.focus) this.applySurround(s);
+			} else if (this.spotlight === null) {
+				this.spotFrame = null;
+				this.spotOut = 0;
+				this.root.removeAttribute("data-framed");
+			}
+			for (const el of owner?.querySelectorAll<HTMLElement>("[data-s]") ?? []) {
+				const key = el.dataset.s as string;
+				if (this.subs.has(key)) continue;
+				if (el.parentElement?.closest("[data-p]") !== owner) continue;
+				if (!el.checkVisibility(SEEN)) continue;
+				const rect = seenOf(el, owner as Element, toPage);
+				if (rect.w <= 0 || rect.h <= 0) continue;
+				// On an element that is also a part, these belong to the part's name.
+				const own = !el.dataset.p;
+				this.subs.set(key, {
+					rect,
+					side: el.dataset.side as Side | undefined,
+					fx: own ? num(el.dataset.ax) : undefined,
+					fy: own ? num(el.dataset.ay) : undefined,
+				});
+			}
+
+			this.clear = [
+				...(owner?.querySelectorAll<HTMLElement>("[data-clear]") ?? []),
+			].map((el) => toPage(el.getBoundingClientRect()));
+
+			// Everything a dot or pin should not sit on: words, and small drawings.
+			this.texts = [];
+			const range = document.createRange();
+			// Close up, nothing but the part itself is there.
+			const all = (this.open && owner) || page;
+			const walk = document.createTreeWalker(all, NodeFilter.SHOW_TEXT);
+			for (let n = walk.nextNode(); n; n = walk.nextNode()) {
+				if (!n.textContent?.trim()) continue;
+				if (n.parentElement?.closest("title,option,style")) continue;
+				range.selectNodeContents(n);
+				for (const r of range.getClientRects()) this.texts.push(toPage(r));
+			}
+			for (const el of all.querySelectorAll("svg,input")) {
+				const r = toPage(el.getBoundingClientRect());
+				if (r.w < 44 && r.h < 44) this.texts.push(r);
+			}
+		} finally {
+			if (hadClose) this.root.setAttribute("data-close", "");
+			if (hadIsolating) this.root.setAttribute("data-isolating", "");
+		}
+	}
+
+	/** Find out how the open part ends, and on what it lies. */
+	private surround(owner: HTMLElement, toPage: (r: DOMRect) => Rect) {
+		const own = toPage(owner.getBoundingClientRect());
+		let { x, y } = own;
+		let right = x + own.w;
+		let bottom = y + own.h;
+		for (const el of owner.querySelectorAll("*")) {
+			const r = toPage(el.getBoundingClientRect());
+			if (r.w < 3 || r.h < 3) continue;
+			if (
+				r.x > x - 1 &&
+				r.y > y - 1 &&
+				r.x + r.w < right + 1 &&
+				r.y + r.h < bottom + 1
+			)
+				continue;
+			if (!el.checkVisibility(SEEN)) continue;
+			const seen = seenOf(el, owner, toPage);
+			if (seen.w <= 0 || seen.h <= 0) continue;
+			x = Math.min(x, seen.x);
+			y = Math.min(y, seen.y);
+			right = Math.max(right, seen.x + seen.w);
+			bottom = Math.max(bottom, seen.y + seen.h);
+		}
+		const out = Math.max(
+			own.x - x,
+			own.y - y,
+			right - own.x - own.w,
+			bottom - own.y - own.h,
+		);
+		const frame = out < 1 ? frameOf(owner) : null;
+
+		// What it lies on, and what the whole page does: seen around the part.
+		let near = "";
+		let far = "";
+		for (
+			let up = owner.parentElement;
+			up && up !== this.world;
+			up = up.parentElement
+		) {
+			if (up === this.page) continue;
+			const color = getComputedStyle(up).backgroundColor;
+			if (/^rgba\(.*, 0\)$|\/ 0\)$|^transparent$/.test(color)) continue;
+			near ||= color;
+			far = color;
+		}
+		return {
+			out,
+			frame,
+			near: near || "var(--pl-paper)",
+			far: far || "var(--pl-paper)",
+		};
+	}
+
+	/** The open part's own parts, in reading order, with the side for each. */
+	private labels(): Label[] {
+		const own = this.focus && this.targets.get(this.focus)?.rect;
+		if (!own) return [];
+		const rects = new Map([...this.subs].map(([key, s]) => [key, s.rect]));
+		const forced = new Map(
+			[...this.subs].flatMap(([key, s]) => (s.side ? [[key, s.side]] : [])),
+		);
+		const line = Math.max(12, own.h / 12);
+		const order = (l: Label) => {
+			const r = rects.get(l.key) as Rect;
+			return Math.round(r.y / line) * 1e5 + r.x;
+		};
+		const { page } = this;
+		const { flat } = fitView(
+			this.root.clientWidth,
+			this.box.clientHeight,
+			{ w: page.offsetWidth, h: page.offsetHeight },
+			own,
+			this.pad,
+		);
+		return assignSides(own, rects, flat, forced, (r, side) =>
+			between(r, own, side, this.texts),
+		).sort((a, b) => order(a) - order(b));
+	}
+
+	private goal() {
+		const W = this.root.clientWidth;
+		const H = this.box.clientHeight;
+		const size = { w: this.page.offsetWidth, h: this.page.offsetHeight };
+		if (this.open && this.focus) {
+			const r = this.targets.get(this.focus)?.rect;
+			if (r) {
+				const sides = new Set(this.labels().map((l) => l.side));
+				return fitView(
+					W,
+					H,
+					size,
+					r,
+					this.pad,
+					sides.size ? sides.has("top") || sides.has("bottom") : undefined,
+					sides.size ? sides.has("left") || sides.has("right") : undefined,
+				);
+			}
+		}
+		const whole = fitView(W, this.isScrollable ? 0 : H, size, null);
+		const r = this.hot && this.targets.get(this.hot)?.rect;
+		if (!this.near || !this.narrow || !r) return whole;
+		const s = Math.max(
+			whole.s,
+			Math.min(whole.s * 2.1, (W * 0.8) / r.w, (whole.h * 0.8) / r.h),
+		);
+		const keep = (at: number, view: number, page: number) =>
+			Math.min(16, Math.max(view - page * s - 16, at));
+		return {
+			s,
+			x: keep(W / 2 - (r.x + r.w / 2) * s, W, size.w),
+			y: keep(whole.h / 2 - (r.y + r.h / 2) * s, whole.h, size.h),
+			w: whole.w,
+			h: whole.h,
+		};
+	}
+
+	/** Decide where each line lands and in which order the names stand. */
+	private plan() {
+		const { root, narrow } = this;
+		this.rows = new Map();
+		this.pins = [];
+		const goal = this.goal();
+		const screen = (r: Rect) => toScreen(r, goal);
+		const texts = this.texts.map(screen);
+		const W = goal.w;
+		const H = narrow || this.isScrollable ? goal.h : this.box.clientHeight;
+		const back = (p: Point, ref: Rect): Anchor => {
+			// Hold on to a point of the part, so that the line follows the zoom.
+			const x = Math.max(ref.x, Math.min(ref.x + ref.w, p.x));
+			const y = Math.max(ref.y, Math.min(ref.y + ref.h, p.y));
+			return {
+				x: (x - goal.x) / goal.s,
+				y: (y - goal.y) / goal.s,
+				dx: p.x - x,
+				dy: p.y - y,
+			};
+		};
+
+		if (narrow) {
+			const taken: Point[] = [];
+			const all = [
+				...[...this.subs.values()].map((s) => s.rect),
+				...this.clear,
+			].map(screen);
+			for (const node of root.querySelectorAll<HTMLElement>(".pl-pin")) {
+				const key = node.dataset.key as string;
+				const found = this.subs.get(key);
+				node.style.visibility = found ? "" : "hidden";
+				if (!found) continue;
+				const r = screen(found.rect);
+				const others = all.filter((o) => !around(o, r));
+				const bounds = { x: 2, y: 2, w: W - 4, h: H - 4 };
+				const p = pinSpot(r, texts, others, taken, bounds);
+				taken.push(p);
+				this.pins.push({ node, key, at: back(p, r) });
+			}
+			return;
+		}
+
+		const kinds: Kind[] = this.open ? ["sub"] : ["part"];
+		for (const kind of kinds) {
+			const from = kind === "part" ? this.targets : this.subs;
+			const own =
+				kind === "part"
+					? { x: 0, y: 0, w: this.page.offsetWidth, h: this.page.offsetHeight }
+					: this.targets.get(this.focus ?? "")?.rect;
+			if (!own) continue;
+			const pad = kind === "part" ? 0 : this.pad;
+			const ownBox = screen(own);
+			const all = [...from.values()].map((f) => screen(f.rect));
+			for (const side of SIDES) {
+				const beside = side === "left" || side === "right";
+				const edge = {
+					left: ownBox.x - pad,
+					right: ownBox.x + ownBox.w + pad,
+					top: ownBox.y - pad,
+					bottom: ownBox.y + ownBox.h + pad,
+				}[side];
+				const rows: (Row & {
+					at: number;
+					size: { w: number; h: number };
+				})[] = [];
+				for (const node of root.querySelectorAll<HTMLElement>(
+					`.pl-lb[data-kind="${kind}"][data-side="${side}"]`,
+				)) {
+					const key = node.dataset.key as string;
+					const id = `${kind}:${key}`;
+					const found = from.get(key);
+					node.style.visibility = found ? "" : "hidden";
+					const g = root.querySelector<SVGGElement>(
+						`.pl-ld[data-line="${CSS.escape(id)}"]`,
+					);
+					if (g) g.style.visibility = found ? "" : "hidden";
+					if (!found) continue;
+					const r = screen(found.rect);
+					const { fx, fy } = found;
+					const p = landing(
+						r,
+						side,
+						edge,
+						texts,
+						all.filter(
+							(b) =>
+								b.w * b.h < r.w * r.h * 0.8 &&
+								b.x >= r.x - 2 &&
+								b.y >= r.y - 2 &&
+								b.x + b.w <= r.x + r.w + 2 &&
+								b.y + b.h <= r.y + r.h + 2,
+						),
+						beside
+							? (fy ?? (kind === "part" && r.h > 90 ? 24 / r.h : 0.5))
+							: (fx ?? 0.5),
+					);
+					// Written in the scene: use exactly that spot.
+					if (fx !== undefined) p.x = r.x + r.w * fx;
+					if (fy !== undefined) p.y = r.y + r.h * fy;
+					rows.push({
+						key,
+						node,
+						lines: [...(g?.querySelectorAll("path") ?? [])],
+						dot: g?.querySelector("circle") ?? null,
+						size: { w: node.offsetWidth, h: node.offsetHeight },
+						anchor: back(p, r),
+						at: beside ? p.y : p.x,
+					});
+				}
+				const sorted = untangle(
+					rows.map((row) => ({
+						row,
+						at: row.at,
+						size: this.lengthOf(row, kind, beside),
+						x: row.anchor.x * goal.s + goal.x + row.anchor.dx,
+						y: row.anchor.y * goal.s + goal.y + row.anchor.dy,
+					})),
+					10,
+					(beside ? H : W) - 10,
+					edge + (side === "left" || side === "top" ? -10 : 10),
+					beside,
+				);
+				this.rows.set(
+					`${kind}:${side}`,
+					sorted.map((s) => s.row),
+				);
+			}
+		}
+	}
+
+	private lengthOf(row: Row, kind: Kind, beside: boolean) {
+		if (!beside) return row.size.w + 22;
+		return row.size.h + (kind === "part" ? 4 : 16);
+	}
+
+	private place(kind: Kind, own: Rect, pad: number, v: View) {
+		const W = this.root.clientWidth;
+		const H =
+			this.narrow || this.isScrollable ? this.tall : this.box.clientHeight;
+		for (const side of SIDES) {
+			const rows = this.rows.get(`${kind}:${side}`);
+			if (!rows?.length) continue;
+			const beside = side === "left" || side === "right";
+			const dir = side === "left" || side === "top" ? -1 : 1;
+			const edge = {
+				left: own.x - pad,
+				right: own.x + own.w + pad,
+				top: own.y - pad,
+				bottom: own.y + own.h + pad,
+			}[side];
+			const ends = rows.map((row) => ({
+				x: row.anchor.x * v.s + v.x + row.anchor.dx,
+				y: row.anchor.y * v.s + v.y + row.anchor.dy,
+			}));
+			const lengths = rows.map((row) => this.lengthOf(row, kind, beside));
+			const pos = spread(
+				rows.map((_, i) => ({
+					at: beside ? ends[i].y : ends[i].x,
+					size: lengths[i],
+				})),
+				10,
+				(beside ? H : W) - 10,
+			);
+			rows.forEach((row, i) => {
+				const { x, y } = ends[i];
+				const c = pos[i] + lengths[i] / 2;
+				const { w, h } = row.size;
+				const bend = edge + dir * 10;
+				let line: string;
+				if (beside) {
+					const left = dir < 0 ? edge - REACH.x - w : edge + REACH.x;
+					row.node.style.transform = `translate(${left}px,${c - h / 2}px)`;
+					line = `M${edge + dir * (REACH.x - 6)} ${c}H${bend}L${x} ${y}`;
+				} else {
+					const top = dir < 0 ? edge - REACH.y - h : edge + REACH.y;
+					row.node.style.transform = `translate(${c - w / 2}px,${top}px)`;
+					line = `M${c} ${edge + dir * (REACH.y - 6)}V${bend}L${x} ${y}`;
+				}
+				// The pale outline only where the line runs over the drawing.
+				const start = beside ? { x: bend, y: c } : { x: c, y: bend };
+				const span = beside ? x - start.x : y - start.y;
+				const t = span ? Math.min(1, (dir * -12) / span) : 1;
+				const over = `M${mix(start.x, x, t)} ${mix(start.y, y, t)}L${x} ${y}`;
+				row.lines[0]?.setAttribute("d", over);
+				row.lines[1]?.setAttribute("d", line);
+				row.dot?.setAttribute("cx", String(x));
+				row.dot?.setAttribute("cy", String(y));
+			});
+		}
+	}
+
+	/** Another hole, for the part to compare with, unless they overlap. */
+	private second(first: Rect, v: View) {
+		const r = this.also && this.targets.get(this.also)?.rect;
+		if (!r || overlaps(first, r)) return "";
+		const hole = holePath(0, 0, toScreen(r, v), 4);
+		return hole.slice(hole.indexOf("Z") + 1);
+	}
+
+	/** What floats over a corner of the lit part is not lit with it. */
+	private floats(lit: Target | undefined, v: View) {
+		if (!lit) return "";
+		const { x, y, w, h } = lit.rect;
+		let path = "";
+		for (const { key, rect: r, z } of this.targets.values()) {
+			if (z <= lit.z || key === this.also || !overlaps(r, lit.rect)) continue;
+			if (around(r, lit.rect) || around(lit.rect, r)) continue;
+			const left = Math.max(x, r.x);
+			const top = Math.max(y, r.y);
+			const a = toScreen(
+				{
+					x: left,
+					y: top,
+					w: Math.min(x + w, r.x + r.w) - left,
+					h: Math.min(y + h, r.y + r.h) - top,
+				},
+				v,
+			);
+			// Filled twice is not filled, so this puts back what the hole took.
+			path += `M${a.x} ${a.y - (top > y ? 0 : 4)}h${a.w}V${a.y + a.h}h${-a.w}Z`;
+		}
+		return path;
+	}
+
+	private outline(rect: Element | null, a: Rect | undefined, gap: number) {
+		if (!rect || !a) return;
+		const h = a.h + gap * 2;
+		for (const [name, value] of Object.entries({
+			x: a.x - gap,
+			y: a.y - gap,
+			width: a.w + gap * 2,
+			height: h,
+			rx: Math.min(14, h / 2),
+		}))
+			rect.setAttribute(name, String(value));
+	}
+
+	private tag(node: HTMLElement | null, a: Rect | undefined) {
+		if (!node || !a) return;
+		const W = this.wide;
+		const above = a.y > 46;
+		const x = Math.max(8, Math.min(a.x - 4, W - node.offsetWidth - 8));
+		const y = above ? a.y - 12 : a.y + a.h + 12;
+		node.style.transform = `translate(${x}px,${y}px) translateY(${above ? "-100%" : "0"})`;
+	}
+
+	private draw() {
+		const { root, box, page } = this;
+		const v = this.view;
+		const k = this.zoom;
+		const { narrow } = this;
+		box.style.height = narrow ? `${this.tall}px` : "";
+		root.style.height = this.isScrollable ? `${this.tall}px` : "";
+		this.world.style.width = narrow ? `${this.wide}px` : "";
+		const W = narrow ? this.wide : root.clientWidth;
+		const H = narrow || this.isScrollable ? this.tall : box.clientHeight;
+		page.style.transform = `translate(${v.x}px,${v.y}px) scale(${v.s})`;
+		const moving = this.raf !== 0;
+		root.style.setProperty("--k", k.toFixed(3));
+		root.style.setProperty("--iso", this.iso.toFixed(3));
+		root.style.setProperty("--sub", this.sub.toFixed(3));
+		root.style.setProperty("--part", this.part.toFixed(3));
+		root.toggleAttribute("data-moving", moving);
+		root.toggleAttribute(
+			"data-close",
+			!moving && this.open && this.zoom > 0.99 && this.allowDomMarks,
+		);
+		root.toggleAttribute("data-isolating", moving && this.iso > 0.001);
+		root.toggleAttribute("data-iso-deep", moving && this.iso > 0.85);
+
+		const hot = this.hot ? this.targets.get(this.hot)?.rect : undefined;
+		const rect = this.spotlight ? this.targets.get(this.spotlight)?.rect : hot;
+		if (rect) {
+			const a = toScreen(rect, v);
+			const gap = this.spotlight
+				? mix(rect.x < 2 ? -1 : 4, this.spotPad, k)
+				: 4;
+			const corner =
+				this.spotlight && this.spotFrame !== null
+					? mix(14, this.spotFrame * v.s, k)
+					: undefined;
+			this.el(".pl-ink > .pl-mask")?.setAttribute(
+				"d",
+				holePath(W, H + 2, a, gap, corner) +
+					this.second(rect, v) +
+					(this.spotlight
+						? ""
+						: this.floats(this.targets.get(this.hot ?? ""), v)),
+			);
+			// Covers what is next to the part inside its outline.
+			if (this.spotlight)
+				this.el(".pl-ink > .pl-mat")?.setAttribute(
+					"d",
+					matPath(a, gap, 6 + this.spotOut * v.s),
+				);
+			this.outline(this.el(".pl-ink > .pl-ring:not(.also)"), a, gap);
+			if (narrow) this.tag(this.el(".pl-tag:not(.also)"), a);
+		}
+		const also = this.also ? this.targets.get(this.also)?.rect : undefined;
+		if (also) {
+			const a = toScreen(also, v);
+			this.outline(this.el(".pl-ink > .pl-ring.also"), a, 4);
+			if (narrow) this.tag(this.el(".pl-tag.also"), a);
+		}
+
+		for (const { node, at } of this.pins)
+			node.style.transform = `translate(${at.x * v.s + v.x + at.dx}px,${at.y * v.s + v.y + at.dy}px) translate(-50%,-50%)`;
+		if (narrow) return;
+		if (this.open) {
+			const own = this.focus && this.targets.get(this.focus)?.rect;
+			if (own && this.spotlight === this.focus && this.sub > 0.001)
+				this.place("sub", toScreen(own, v), this.pad, v);
+		} else if (this.part > 0.001) {
+			// The names wait where the whole page will be, and fade in.
+			const { offsetWidth: w, offsetHeight: h } = page;
+			const rest = this.goal();
+			this.place("part", toScreen({ x: 0, y: 0, w, h }, rest), 0, rest);
+		}
+	}
+
+	/** Place everything for the current state at once, without moving. */
+	settle() {
+		if (!this.drawn) return;
+		cancelAnimationFrame(this.raf);
+		this.raf = 0;
+		if (!this.isScrollable) this.root.style.height = "";
+		this.measure();
+		this.applySpotlight(this.open ? this.focus : null);
+		this.zoom = this.open ? 1 : 0;
+		this.iso = this.open ? 1 : 0;
+		this.sub = this.open ? 1 : 0;
+		this.part = this.open ? 0 : 1;
+		const { w, h, s, x, y } = this.goal();
+		if (![s, x, y].every(Number.isFinite)) return;
+		if (this.isScrollable) this.root.style.height = `${h}px`;
+		this.top = this.offset;
+		this.view = { s, x, y };
+		this.tall = h;
+		this.wide = w;
+		if (this.narrow) this.box.style.height = `${h}px`;
+		this.plan();
+		this.draw();
+		if (!this.open) this.focus = null;
+	}
+
+	private get offset() {
+		return this.root.getBoundingClientRect().top + window.scrollY;
+	}
+
+	/** Start over on `slug`, or on the whole page. */
+	reset(slug: string | null) {
+		this.focus = slug;
+		this.open = Boolean(slug);
+		if (!this.isScrollable) this.root.style.height = "";
+		// Whatever was scrolled to, by hand or by the focus, was somewhere else.
+		this.box.scrollTo(0, 0);
+		this.settle();
+		return this.show(this.labels());
+	}
+
+	/** Zoom to `slug`, or back out to the whole page. */
+	go(slug: string | null) {
+		if (!this.drawn) {
+			if (!slug) this.onRest();
+			return [];
+		}
+		const prevFocus = this.focus;
+		const prevSpot = this.spotlight;
+		const wasOpen = this.open;
+		const oldScrollY = window.scrollY;
+		const oldViewTop = this.top - oldScrollY;
+		const prevTall = this.tall;
+		const initial = {
+			k: this.zoom,
+			iso: this.iso,
+			sub: this.sub,
+			part: this.part,
+		};
+		const from = {
+			...this.view,
+			w: this.wide || this.root.clientWidth,
+			h: this.tall || this.box.clientHeight,
+		};
+
+		this.open = Boolean(slug);
+		this.focus = slug ?? prevFocus;
+		if (reducedMotion()) {
+			if (slug && !this.narrow && oldScrollY > 0) {
+				window.scrollTo({ top: 0, behavior: "instant" });
+			}
+			const labels = this.reset(slug);
+			if (!slug) this.onRest();
+			return labels;
+		}
+
+		const mode: TransitionMode =
+			wasOpen && slug && prevFocus && prevFocus !== slug
+				? "hop"
+				: !wasOpen && slug
+					? "open"
+					: wasOpen && !slug
+						? "close"
+						: "settle";
+
+		// Go on from what is in sight, if the drawing was scrolled sideways.
+		from.x -= this.box.scrollLeft;
+		this.box.scrollTo(0, 0);
+
+		let closeTall: number | null = null;
+		if (mode === "open" && !this.narrow) {
+			this.root.style.height = "";
+			if (oldScrollY > 0) window.scrollTo({ top: 0, behavior: "instant" });
+			const newViewTop = this.root.getBoundingClientRect().top;
+			this.top = newViewTop + window.scrollY;
+			if (oldViewTop + prevTall > 0) {
+				from.y += oldViewTop - newViewTop;
+				this.view = { ...this.view, y: from.y };
+			}
+			this.measure();
+		} else if (mode === "close" && !this.narrow) {
+			this.measure();
+			const wholeGoal = this.goal();
+			if (this.isScrollable) {
+				closeTall = wholeGoal.h;
+				this.tall = wholeGoal.h;
+				this.root.style.height = `${wholeGoal.h}px`;
+				if (prevFocus) {
+					const r = this.targets.get(prevFocus)?.rect;
+					if (r) {
+						const stageDocTop =
+							this.root.getBoundingClientRect().top + window.scrollY;
+						const centerDocY =
+							stageDocTop + (r.y + r.h / 2) * wholeGoal.s + wholeGoal.y;
+						const vh = window.innerHeight;
+						if (centerDocY > vh - 120) {
+							const scrollTarget = Math.max(
+								0,
+								Math.min(
+									stageDocTop + wholeGoal.h - vh + 64,
+									Math.round(centerDocY - vh * 0.52),
+								),
+							);
+							window.scrollTo({ top: scrollTarget, behavior: "instant" });
+						}
+					}
+				}
+			}
+			const newViewTop = this.root.getBoundingClientRect().top;
+			this.top = newViewTop + window.scrollY;
+			from.y += oldViewTop - newViewTop;
+			this.view = { ...this.view, y: from.y };
+		} else {
+			if (!this.narrow) {
+				const newViewTop = this.root.getBoundingClientRect().top;
+				from.y += oldViewTop - newViewTop;
+				this.top = newViewTop + window.scrollY;
+			}
+			this.measure();
+		}
+		if (mode === "hop") {
+			// Keep the outgoing spotlight locked on A during exit; hide labels immediately
+			// so the synchronous relabel() right after go() never flashes B on A's view.
+			if (prevSpot ?? prevFocus) {
+				this.spotlight = prevSpot ?? prevFocus;
+			}
+			this.sub = 0;
+			this.part = 0;
+		} else if (mode === "open") {
+			this.applySpotlight(slug);
+			this.sub = 0;
+			this.iso = 0;
+		}
+
+		const fromRect =
+			mode === "hop" ? this.targets.get(this.spotlight ?? "")?.rect : undefined;
+		const toRect =
+			mode === "hop" && slug ? this.targets.get(slug)?.rect : undefined;
+		const end = this.focus ? this.targets.get(this.focus)?.rect : undefined;
+		const px = end ? end.x + end.w / 2 : this.page.offsetWidth / 2;
+		const py = end ? end.y + end.h / 2 : this.page.offsetHeight / 2;
+		const ms =
+			mode === "hop"
+				? fromRect && toRect
+					? hopDuration(fromRect, toRect)
+					: 640
+				: mode === "open"
+					? 680
+					: mode === "close"
+						? this.near
+							? 420
+							: 540
+						: 420;
+		const start = performance.now();
+		cancelAnimationFrame(this.raf);
+		const frame = (now: number) => {
+			const t = clamp01((now - start) / ms);
+			const e = camEase(t);
+			const to = this.goal();
+			const ch = transitionChannels(mode, t, initial, this.open);
+			if (mode === "hop" && ch.phase === "enter" && this.spotlight !== slug)
+				this.applySpotlight(slug);
+			if (mode === "close" && ch.k <= 0.001 && this.spotlight !== null)
+				this.applySpotlight(null);
+			this.zoom = ch.k;
+			this.iso = ch.iso;
+			this.sub = ch.sub;
+			this.part = ch.part;
+			if (mode === "hop" && fromRect && toRect) {
+				const whole = fitView(
+					this.root.clientWidth,
+					this.box.clientHeight,
+					{ w: this.page.offsetWidth, h: this.page.offsetHeight },
+					null,
+				);
+				const next = hopCamera(
+					from,
+					to,
+					whole.s,
+					fromRect,
+					toRect,
+					this.narrow,
+					e,
+				);
+				this.view = { s: next.s, x: next.x, y: next.y };
+				this.tall = next.h;
+				this.wide = next.w;
+			} else {
+				const s = Math.exp(mix(Math.log(from.s), Math.log(to.s), e));
+				const sx = mix(from.x + px * from.s, to.x + px * to.s, e);
+				const sy = mix(from.y + py * from.s, to.y + py * to.s, e);
+				this.view = { s, x: sx - px * s, y: sy - py * s };
+				this.tall = closeTall ?? mix(from.h, to.h, e);
+				this.wide = mix(from.w, to.w, e);
+			}
+			if (t < 1) {
+				this.draw();
+				this.raf = requestAnimationFrame(frame);
+			} else {
+				this.settle();
+				if (this.open) this.tell();
+				else this.onRest();
+			}
+		};
+		this.raf = requestAnimationFrame(frame);
+		this.draw();
+		return this.show(this.labels());
+	}
+
+	/** The names in the DOM have changed: place them. */
+	relabel() {
+		if (!this.drawn) return;
+		this.plan();
+		this.draw();
+	}
+
+	/** Something may have changed size: the window, a font, or an open part. */
+	refresh() {
+		if (!this.drawn) return;
+		if (this.raf) {
+			this.measure();
+			this.plan();
+		} else this.settle();
+		if (this.open) this.tell();
+	}
+
+	/** Pass it on if other parts can be seen now than the ones handed out. */
+	private tell() {
+		const labels = this.labels();
+		if (nameOf(labels) !== this.shown) this.onParts(this.show(labels));
+	}
+
+	/** Keep up with the open part while something in it moves. */
+	follow() {
+		if (!this.open) return;
+		const running = performance.now() < this.until;
+		this.until = performance.now() + 420;
+		if (running) return;
+		const step = () => {
+			this.refresh();
+			if (this.open && performance.now() < this.until)
+				this.trail = requestAnimationFrame(step);
+			else this.until = 0;
+		};
+		cancelAnimationFrame(this.trail);
+		this.trail = requestAnimationFrame(step);
+	}
+	private until = 0;
+	private trail = 0;
+
+	/** Notice whatever changes in the drawing, however that comes about. */
+	watch() {
+		const { page } = this;
+		const seen = new MutationObserver((list) => {
+			const other = (m: MutationRecord) =>
+				m.type !== "attributes" ||
+				(m.target !== page && !OURS.has(m.attributeName ?? ""));
+			if (list.some(other)) this.follow();
+		});
+		seen.observe(page, {
+			attributes: true,
+			characterData: true,
+			childList: true,
+			subtree: true,
+		});
+		const follow = (e: Event) => {
+			if (e instanceof TransitionEvent && STILL.test(e.propertyName)) return;
+			this.follow();
+		};
+		const events = [
+			"input",
+			"scroll",
+			"transitionrun",
+			"transitionend",
+			"animationend",
+		];
+		for (const name of events) page.addEventListener(name, follow, true);
+		return () => {
+			seen.disconnect();
+			for (const name of events) page.removeEventListener(name, follow, true);
+		};
+	}
+
+	/** Remember which labels were handed out, to notice when they change. */
+	private show(labels: Label[]) {
+		this.shown = nameOf(labels);
+		return labels;
+	}
+	private shown = "";
+
+	point(slug: string | null) {
+		this.hot = slug;
+		this.draw();
+	}
+
+	at(clientX: number, clientY: number, touch: boolean) {
+		const b = this.world.getBoundingClientRect();
+		const { x, y, s } = this.view;
+		return partAt(
+			this.targets.values(),
+			{ x: (clientX - b.x - x) / s, y: (clientY - b.y - y) / s },
+			touch ? 34 / s : 0,
+		);
+	}
+
+	stop() {
+		cancelAnimationFrame(this.raf);
+		cancelAnimationFrame(this.trail);
+		this.raf = 0;
+		this.until = 0;
+		this.root.removeAttribute("data-moving");
+		this.root.removeAttribute("data-isolating");
+		this.root.removeAttribute("data-iso-deep");
+	}
+}

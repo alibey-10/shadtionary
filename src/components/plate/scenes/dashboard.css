@@ -1,0 +1,455 @@
+.sc-dash {
+	/* The palest fill: an area under a line, a bar behind a name, a quiet day. */
+	--dash-soft: var(--pl-n1);
+	padding: 28px 32px 36px;
+}
+.dark .sc-dash {
+	--dash-soft: #322f28;
+}
+.sc-dash .top {
+	display: flex;
+	align-items: baseline;
+	gap: 16px;
+	margin-bottom: 20px;
+}
+.sc-dash .cols {
+	display: grid;
+	grid-template-columns: 760px 276px;
+	justify-content: space-between;
+}
+.sc-dash .main,
+.sc-dash .side {
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+	gap: 24px;
+}
+.sc-dash .kpis {
+	display: grid;
+	grid-template-columns: repeat(3, 1fr);
+	gap: 20px;
+}
+.sc-dash .sp {
+	width: fit-content;
+	display: flex;
+	align-items: center;
+	gap: 14px;
+	margin-top: 1px;
+	padding-right: 4px;
+}
+.sc-dash .sp b {
+	font-size: 28px;
+	line-height: 1;
+	font-weight: 750;
+	letter-spacing: -0.01em;
+	white-space: nowrap;
+}
+.sc-dash .box {
+	border-top: 1px solid var(--pl-line-strong);
+	padding-top: 10px;
+}
+.sc-dash .box > svg {
+	width: 100%;
+	display: block;
+}
+.sc-dash .bh,
+.sc-dash caption {
+	margin-bottom: 8px;
+	font-weight: 700;
+	text-align: left;
+}
+.sc-dash .key,
+.sc-dash .key span {
+	display: flex;
+	align-items: center;
+}
+.sc-dash .key span {
+	gap: 4px;
+	margin-left: 26px;
+	font-size: 14px;
+	font-weight: 450;
+	color: var(--pl-n4);
+}
+.sc-dash .key i {
+	width: 12px;
+	height: 12px;
+	border-radius: 3px;
+}
+.sc-dash .key i:first-of-type {
+	margin-left: 4px;
+}
+.sc-dash .key i:last-of-type {
+	margin-right: 4px;
+}
+.sc-dash .br {
+	position: relative;
+	z-index: 0;
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	height: 26px;
+	padding: 0 2px 0 10px;
+	margin-top: 4px;
+}
+.sc-dash .br i {
+	position: absolute;
+	inset: 0 auto 0 0;
+	z-index: -1;
+	border-radius: 5px;
+	background: var(--dash-soft);
+}
+.sc-dash :is(.br b, td, .dn b) {
+	font-variant-numeric: tabular-nums;
+}
+.sc-dash .dt {
+	position: relative;
+}
+.sc-dash .dt caption {
+	height: 30px;
+	line-height: 30px;
+}
+.sc-dash .tb {
+	position: absolute;
+	top: 4px;
+	right: 0;
+	display: flex;
+	gap: 8px;
+}
+.sc-dash .tb > * {
+	height: 32px;
+	padding: 0 10px;
+	border: 2px solid var(--sc-line);
+	border-radius: 9px;
+	font-weight: 600;
+}
+.sc-dash .tb label {
+	width: 184px;
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	font-weight: 450;
+}
+/* Easier to hit on a phone, where all of this is drawn smaller. */
+.sc-dash .tb label::before {
+	content: "";
+	position: absolute;
+	inset: -12px 0 0;
+	width: 184px;
+}
+.sc-dash .tb svg {
+	flex: none;
+}
+.sc-dash .tb input {
+	width: 100%;
+}
+.sc-dash .tb [aria-pressed="true"] {
+	background: var(--sc-solid);
+	color: var(--sc-on-solid);
+}
+.sc-dash table {
+	width: 100%;
+	text-align: left;
+}
+.sc-dash th,
+.sc-dash td {
+	height: 28px;
+	padding: 0;
+	border-bottom: 1.5px solid var(--pl-n2);
+}
+.sc-dash :is(th, td):nth-child(4),
+.sc-dash :is(th, td):nth-child(5) {
+	text-align: right;
+}
+.sc-dash :is(th, td):nth-child(6) {
+	padding-left: 44px;
+}
+.sc-dash :is(th, td):last-child {
+	width: 34px;
+	padding-left: 7px;
+}
+.sc-dash td.none {
+	padding: 0;
+	color: var(--pl-n4);
+}
+.sc-dash tfoot td {
+	border: 0;
+	font-weight: 700;
+}
+/* Under the times above it, after the four columns it spans. */
+.sc-dash tfoot td:nth-child(2) {
+	text-align: right;
+}
+.sc-dash th {
+	color: var(--pl-n4);
+}
+.sc-dash th button {
+	display: inline-flex;
+	align-items: center;
+	gap: 5px;
+	font-weight: 600;
+}
+.sc-dash th[aria-sort] {
+	color: var(--pl-ink);
+}
+.sc-dash .pg {
+	display: flex;
+	justify-content: flex-end;
+	align-items: center;
+	gap: 10px;
+	margin-top: 5px;
+	color: var(--pl-n4);
+}
+.sc-dash .pg > span:last-child {
+	display: flex;
+	color: var(--pl-ink);
+}
+.sc-dash .pg button,
+.sc-dash .cc button {
+	width: 28px;
+	height: 26px;
+	display: grid;
+	place-items: center;
+	border-radius: 6px;
+}
+.sc-dash .pg button:disabled {
+	color: var(--pl-n3);
+	cursor: default;
+}
+.sc-dash :is(.pg, .cc) path {
+	fill: none;
+	stroke: currentColor;
+	stroke-width: 2.2;
+}
+.sc-dash th button:focus-visible {
+	outline: none;
+	text-decoration: underline 3px var(--pl-a);
+	text-underline-offset: 4px;
+}
+.sc-dash .trg {
+	width: 100%;
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	height: 42px;
+	padding: 0 12px;
+	border: 2px solid var(--sc-line);
+	border-radius: 9px;
+	font-size: 16px;
+	font-weight: 650;
+}
+.sc-dash .cal {
+	margin-top: 7px;
+	padding: 10px 11px;
+	border-radius: 11px;
+	background: var(--pl-slab);
+	color: var(--pl-on-slab);
+}
+.sc-dash .cal[data-shut] {
+	visibility: hidden;
+}
+.sc-dash .cc {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	padding-left: 8px;
+	font-size: 17px;
+	font-weight: 700;
+}
+.sc-dash .cc span {
+	display: flex;
+	gap: 4px;
+}
+.sc-dash .wk,
+.sc-dash .mg > div {
+	display: grid;
+	grid-template-columns: repeat(7, 1fr);
+	text-align: center;
+}
+.sc-dash .wk {
+	margin: 4px 0 2px;
+	font-size: 14px;
+	opacity: 0.75;
+}
+.sc-dash .mg {
+	height: 138px;
+	display: grid;
+	grid-auto-rows: 1fr;
+}
+.sc-dash .mg button {
+	border-radius: 7px;
+	font-size: 15px;
+	font-weight: 550;
+}
+.sc-dash .mg button:hover {
+	background: color-mix(in srgb, currentColor 16%, transparent);
+}
+.sc-dash .mg button[aria-pressed="true"] {
+	background: var(--pl-a);
+	color: var(--pl-on-a);
+	font-weight: 750;
+}
+.sc-dash .dn {
+	display: flex;
+	align-items: center;
+	gap: 20px;
+	padding-right: 2px;
+}
+/* Room for the line to the menu, which runs below the ring. */
+.sc-dash .box:has(.dn) {
+	padding-bottom: 16px;
+}
+.sc-dash .dn ul {
+	flex: 1;
+	display: grid;
+	gap: 6px;
+}
+.sc-dash .dn li {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+}
+.sc-dash .dn i {
+	width: 13px;
+	height: 13px;
+	border-radius: 4px;
+}
+.sc-dash .dn b {
+	margin-left: auto;
+	font-weight: 700;
+}
+.sc-dash .tm li {
+	position: relative;
+	width: fit-content;
+	padding: 0 0 7px 25px;
+	line-height: 1.3;
+}
+.sc-dash .tm li:last-child {
+	padding-bottom: 0;
+}
+.sc-dash .tm i {
+	position: absolute;
+	left: 0;
+	top: 3px;
+	width: 14px;
+	height: 14px;
+	border-radius: 50%;
+	background: var(--pl-paper);
+	border: 3px solid var(--sc-chart);
+}
+.sc-dash .tm li:last-child i {
+	border-color: var(--pl-a);
+	background: var(--pl-a);
+}
+.sc-dash .tm em {
+	position: absolute;
+	left: 6px;
+	top: 17px;
+	bottom: -3px;
+	width: 2px;
+	background: var(--sc-chart);
+}
+.sc-dash .tm p {
+	width: fit-content;
+}
+.sc-dash .tm b {
+	font-weight: 700;
+}
+.sc-dash .tm time {
+	margin-left: 8px;
+	color: var(--pl-n4);
+}
+.sc-dash .dd {
+	position: absolute;
+	right: 0;
+	top: 69px;
+	width: 172px;
+}
+/* Up close, the row behind stays out of the picture. */
+.stage[data-open][data-close] .sc-dash .dd {
+	background: var(--pl-paper);
+}
+.sc-dash .dd > button {
+	display: grid;
+	place-items: center;
+	width: 34px;
+	height: 26px;
+	margin-left: auto;
+	border-radius: 7px;
+	background: var(--sc-solid);
+	color: var(--sc-on-solid);
+}
+.sc-dash .dd > div {
+	margin-top: 5px;
+	padding: 5px;
+	border: 2px solid var(--sc-line);
+	border-radius: 11px;
+	background: var(--pl-paper);
+}
+.sc-dash .dd > div[data-shut] {
+	visibility: hidden;
+}
+.sc-dash .dd > div > * {
+	width: 100%;
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	height: 29px;
+	padding: 0 9px;
+	border-radius: 6px;
+	font-weight: 550;
+}
+.sc-dash .dd > div > span {
+	height: 25px;
+	font-size: 14px;
+	color: var(--pl-n4);
+}
+.sc-dash .dd [role="menuitem"]:is(:hover, :focus-visible),
+.sc-dash .dd span + [role="menuitem"] {
+	background: var(--pl-n1);
+}
+.sc-dash .dd [role="menuitem"]:focus-visible {
+	outline-offset: -3px;
+}
+.sc-dash .dd kbd {
+	font: inherit;
+	color: var(--pl-n4);
+}
+.sc-dash .dd hr {
+	height: 0;
+	margin: 4px 0;
+	border-top: 2px solid var(--pl-n2);
+	border-radius: 0;
+}
+.sc-dash .trg:focus-visible,
+.sc-dash .dd > button:focus-visible {
+	outline-offset: -3px;
+}
+/* On a phone the page is drawn small: what you tap reaches past its edges. */
+@container stage (width < 860px) {
+	.sc-dash :is(.tb > *, .pg button, th button) {
+		position: relative;
+	}
+	.sc-dash :is(.tb > *, .pg button, th button)::after {
+		content: "";
+		position: absolute;
+		inset: -8px -4px -4px;
+	}
+	.sc-dash .pg button::after {
+		inset: -8px -7px;
+	}
+	.sc-dash .dt th button::after {
+		inset: -13px -12px;
+	}
+	.sc-dash .pg > span:last-child {
+		gap: 14px;
+	}
+	.sc-dash th {
+		height: 38px;
+	}
+	.sc-dash .dd {
+		top: 79px;
+	}
+	.sc-dash .tb > * {
+		height: 36px;
+	}
+}

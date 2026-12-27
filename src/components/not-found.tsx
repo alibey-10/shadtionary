@@ -1,39 +1,76 @@
-import { ArrowLeft01Icon, ArrowRight01Icon } from "@hugeicons/core-free-icons";
-import { HugeiconsIcon } from "@hugeicons/react";
 import { Link, useLocation } from "@tanstack/react-router";
-import { Button } from "@/components/ui/button";
+import * as React from "react";
+
+import { linkTo } from "@/components/plate/links";
+import { SEARCH_INPUT_ID } from "@/components/site-search";
+import { buttonVariants } from "@/components/ui/button";
+import type { Hit } from "@/lib/search";
+import { cn } from "@/lib/utils";
+
+/** "/content/modal-dialog" was probably about "modal dialog". */
+const wordsIn = (pathname: string) => {
+	const last = pathname.split("/").filter(Boolean).at(-1) ?? "";
+	try {
+		return decodeURIComponent(last).replace(/[-_+.]+/g, " ");
+	} catch {
+		return last;
+	}
+};
 
 export function NotFound() {
-	const location = useLocation();
+	const { pathname } = useLocation();
+	const [hits, setHits] = React.useState<Hit[]>([]);
+
+	React.useEffect(() => {
+		let current = true;
+		void import("@/lib/search").then(({ search }) => {
+			if (!current) return;
+			const { hits } = search(wordsIn(pathname));
+			setHits(hits.filter(({ score }) => score >= 30).slice(0, 3));
+		});
+		return () => {
+			current = false;
+		};
+	}, [pathname]);
 
 	return (
-		<div className="flex min-h-full flex-1 flex-col px-3 md:px-10 lg:px-16">
-			<div className="flex min-h-full flex-1 flex-col xl:border-x border-dashed items-center justify-center">
-				<header className="w-full">
-					<div className="mx-auto px-4 py-10 md:max-w-5xl md:px-8 md:py-20 text-center space-y-3">
-						<p className="font-bold text-muted-foreground uppercase tracking-tight">
-							404
-						</p>
-						<h1 className="font-extrabold text-xl tracking-tight lg:text-5xl">
-							Page not found
-						</h1>
-						<p className="text-lg text-muted-foreground text-pretty text-center">
-							We couldn&apos;t find{" "}
-							<code className="rounded bg-muted px-1.5 py-0.5 text-foreground text-sm">
-								{location.pathname}
-							</code>
-							. It may have been moved or doesn&apos;t exist yet.
-						</p>
-						<div className="flex flex-col items-center justify-center gap-4 pt-4">
-							<Link to="/">
-								<Button size="lg">
-									<HugeiconsIcon icon={ArrowLeft01Icon} strokeWidth={2} />
-									Back to home
-								</Button>
-							</Link>
-						</div>
-					</div>
-				</header>
+		<div className="lost">
+			<div className="lost-plate" aria-hidden="true">
+				<span className="lost-page">404</span>
+				<span className="lost-line" />
+				<span className="lost-name">?</span>
+			</div>
+			<h1>There is no page here</h1>
+			<p>
+				The address <code>{pathname}</code> may be old or mistyped.
+			</p>
+			{hits.length ? (
+				<div className="lost-near">
+					<p>Were you looking for one of these?</p>
+					<ul>
+						{hits.map(({ item, via }) => (
+							<li key={`${item.kind}-${item.slug}`}>
+								<Link {...linkTo(item)}>{item.title}</Link>
+								{via ? ` (also called ${via})` : null}
+							</li>
+						))}
+					</ul>
+				</div>
+			) : null}
+			<div className="lost-buttons">
+				<button
+					type="button"
+					className={cn(buttonVariants({ size: "lg" }))}
+					onClick={() => document.getElementById(SEARCH_INPUT_ID)?.focus()}
+				>
+					Search the dictionary
+				</button>
+				<Link
+					to="/"
+					className={cn(buttonVariants({ variant: "outline", size: "lg" }))}
+				>
+					Go to the home page
+				</Link>
 			</div>
 		</div>
 	);

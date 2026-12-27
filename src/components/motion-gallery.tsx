@@ -1,349 +1,314 @@
 import {
 	Cancel01Icon,
-	Copy01Icon,
 	PauseIcon,
 	PlayIcon,
 	Search01Icon,
-	Tick02Icon,
 } from "@hugeicons/core-free-icons";
 import { HugeiconsIcon } from "@hugeicons/react";
-import { useLocation } from "@tanstack/react-router";
+import { Link, useLocation } from "@tanstack/react-router";
 import * as React from "react";
-
-import { GithubCta } from "@/components/github-cta";
-import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardTitle } from "@/components/ui/card";
+import { linkTo } from "@/components/plate/links";
 import {
-	InputGroup,
-	InputGroupAddon,
-	InputGroupButton,
-	InputGroupInput,
-	InputGroupText,
-} from "@/components/ui/input-group";
-import { cn } from "@/lib/utils";
+	MOTION,
+	type MotionItem,
+	type MotionKind,
+	MotionPreview,
+	usePlayback,
+} from "@/components/plate/motion-preview";
+import {
+	CopyPrompt,
+	MotionPrompt,
+	type PromptUse,
+} from "@/components/plate/motion-prompt";
+import "@/components/plate/plate.css";
+import { Synonyms } from "@/components/synonyms";
+import { splitAka } from "@/lib/words";
+import "./motion-gallery.css";
 
-export type GalleryItem = {
-	slug: string;
-	category: string;
-	name: string;
-	aka: string;
-	desc: string;
-	prompt: string;
-	how?: string;
-};
+/** Examples in the first screenful, rendered on the server as well. */
+const EAGER = 6;
 
-export type GalleryCategory = {
-	id: string;
-	name: string;
-	note: string;
-};
+/** The word list is only needed once someone reaches for the search box. */
+const loadSearch = () => import("@/lib/search");
+type Search = Awaited<ReturnType<typeof loadSearch>>["search"];
 
-export type Playback = {
-	rate: number;
-	paused: boolean;
-};
-
-type MotionGalleryProps<T extends GalleryItem> = {
-	title: string;
-	intro: React.ReactNode;
-	categories: GalleryCategory[];
-	items: T[];
-	/** Noun for the result count and placeholder, e.g. { one: "style", other: "styles" }. */
-	noun: { one: string; other: string };
-	renderPreview: (item: T, playback: Playback) => React.ReactNode;
-};
-
-const RATES = [0.5, 1, 2] as const;
-
-function matchesQuery(
-	item: GalleryItem,
-	category: GalleryCategory | undefined,
-	query: string,
-): boolean {
-	return [item.name, item.aka, item.desc, item.prompt, category?.name ?? ""]
-		.join(" ")
-		.toLowerCase()
-		.includes(query);
+/** What the site search finds among the styles or the transitions, best first. */
+function find(search: Search, kind: MotionKind, query: string) {
+	const { one, items } = MOTION[kind];
+	const { hits, corrected } = search(query);
+	const slugs = hits
+		.filter((hit) => hit.item.kind === one)
+		.map((hit) => hit.item.slug);
+	const best = hits[0]?.item;
+	return {
+		corrected,
+		items: slugs.flatMap(
+			(slug) => items.find((item) => item.slug === slug) ?? [],
+		),
+		/** The word itself, if it is not one of these at all. */
+		elsewhere: best && best.kind !== one ? best : undefined,
+	};
 }
 
-/**
- * Page layout shared by the Styles and Transitions pages: intro, a search bar,
- * a sticky playback toolbar, then one bordered title row and card grid per
- * category.
- */
-export function MotionGallery<T extends GalleryItem>({
-	title,
+/** The Styles and Transitions pages: every live example side by side. */
+export function MotionGallery({
+	kind,
 	intro,
-	categories,
-	items,
-	noun,
-	renderPreview,
-}: MotionGalleryProps<T>) {
-	const [rate, setRate] = React.useState<number>(1);
-	const [paused, setPaused] = React.useState(false);
+}: {
+	kind: MotionKind;
+	intro: string;
+}) {
+	const { one, items, categories } = MOTION[kind];
+	const { paused, setPaused, slow, setSlow, rate } = usePlayback();
+	/** With everything paused, the one example that plays anyway. */
+	const [solo, setSolo] = React.useState<string | null>(null);
 	const [query, setQuery] = React.useState("");
-	const normalizedQuery = query.trim().toLowerCase();
-	const highlighted = useHashHighlight();
+	// The server never sees the hash, so the card is marked after hydration.
+	const hash = useLocation({ select: (location) => location.hash });
+	const [target, setTarget] = React.useState("");
+	React.useEffect(() => setTarget(hash), [hash]);
 
-	React.useEffect(() => {
-		if (window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) {
-			setPaused(true);
-		}
-	}, []);
+	const [search, setSearch] = React.useState<Search | null>(null);
+	const load = () => {
+		void loadSearch().then((module) => setSearch(() => module.search));
+	};
+	const [use, setUse] = React.useState<PromptUse>("page");
 
-	const categoryById = new Map(categories.map((c) => [c.id, c]));
-	const filteredItems = normalizedQuery
-		? items.filter((item) =>
-				matchesQuery(item, categoryById.get(item.category), normalizedQuery),
-			)
-		: items;
+	const wanted = query.trim();
+	const found = wanted && search ? find(search, kind, wanted) : null;
 
-	const visible = categories.filter((c) =>
-		filteredItems.some((item) => item.category === c.id),
+	const cards = (list: MotionItem[]) => (
+		<ul>
+			{list.map((item) => (
+				<Card
+					key={item.slug}
+					kind={kind}
+					item={item}
+					eager={!found && items.indexOf(item) < EAGER}
+					target={target === item.slug}
+					paused={paused && solo !== item.slug}
+					rate={rate}
+					use={use}
+					onUse={setUse}
+					onSolo={
+						paused
+							? () => setSolo(solo === item.slug ? null : item.slug)
+							: undefined
+					}
+				/>
+			))}
+		</ul>
 	);
 
 	return (
-		<div className="flex min-h-full flex-1 flex-col px-3 md:px-10 lg:px-16">
-			<div className="flex min-h-full flex-1 flex-col xl:border-x border-dashed">
-				<header>
-					<div className="py-10 md:py-12 md:max-w-5xl px-4 md:px-8 border-x mx-auto border-dashed">
-						<h1 className="lg:text-4xl text-xl font-extrabold tracking-tight">
-							{title}
-						</h1>
-						<p className="mt-2 max-w-2xl text-lg text-muted-foreground text-pretty">
-							{intro}
-						</p>
-						<GithubCta />
-					</div>
-					<div className="border-t border-dashed">
-						<InputGroup className="h-12 px-1 md:max-w-5xl mx-auto rounded-none border-y-0 md:px-6 border-dashed border-border focus-within:bg-input/40 duration-75 has-[[data-slot=input-group-control]:focus-visible]:border-border has-[[data-slot=input-group-control]:focus-visible]:ring-0 dark:bg-transparent dark:focus-within:bg-input/40">
-							<InputGroupInput
-								type="text"
-								placeholder={`Search ${noun.other}...`}
-								className="h-full ml-1.5"
-								value={query}
-								onChange={(event) => setQuery(event.target.value)}
-								autoComplete="off"
-							/>
-							<InputGroupAddon>
-								<HugeiconsIcon icon={Search01Icon} className="size-4" />
-							</InputGroupAddon>
-							<InputGroupAddon align="inline-end" className="pr-1">
-								<InputGroupText className="tabular-nums">
-									{filteredItems.length}{" "}
-									{filteredItems.length === 1 ? noun.one : noun.other}
-								</InputGroupText>
-								{query ? (
-									<InputGroupButton
-										size="icon-sm"
-										aria-label="Clear search"
-										onClick={() => setQuery("")}
-									>
-										<HugeiconsIcon icon={Cancel01Icon} className="size-4" />
-									</InputGroupButton>
-								) : null}
-							</InputGroupAddon>
-						</InputGroup>
-					</div>
-				</header>
-				<div className="sticky top-14 z-40 border-t border-dashed bg-background/80 backdrop-blur-sm">
-					<div
-						role="toolbar"
-						aria-label="Playback"
-						className="flex flex-wrap items-center gap-1 md:max-w-5xl mx-auto border-x border-b border-dashed px-4 md:px-8 py-2"
-					>
-						<fieldset
-							aria-label="Playback speed"
-							className="flex items-center gap-1"
+		<div className="plate gal">
+			<header className="ghead">
+				<h1>
+					{items.length} {kind}, side by side
+				</h1>
+				<p>{intro}</p>
+				<Link to="/" search={{ view: kind }} className="pbtn">
+					Look at one at a time
+				</Link>
+			</header>
+			<div className="gbar">
+				<search className="gfind">
+					<HugeiconsIcon icon={Search01Icon} size={20} strokeWidth={2} />
+					<input
+						type="text"
+						value={query}
+						onChange={(e) => {
+							setQuery(e.target.value);
+							load();
+						}}
+						onFocus={load}
+						onKeyDown={(e) => e.key === "Escape" && setQuery("")}
+						placeholder={`Search ${kind}`}
+						aria-label={`Search ${kind}`}
+						autoComplete="off"
+						enterKeyHint="search"
+					/>
+					<span className="gcount" aria-live="polite">
+						{found ? `${found.items.length} found` : ""}
+					</span>
+					{query ? (
+						<button
+							type="button"
+							aria-label="Clear the search"
+							onClick={() => setQuery("")}
 						>
-							<span className="mr-1 text-sm text-muted-foreground">Speed</span>
-							{RATES.map((r) => (
-								<Button
-									key={r}
-									size="sm"
-									variant={rate === r ? "secondary" : "ghost"}
-									aria-pressed={rate === r}
-									onClick={() => setRate(r)}
-									className="tabular-nums"
-								>
-									{r}×
-								</Button>
-							))}
-						</fieldset>
-						<span aria-hidden className="mx-2 h-5 w-px bg-border" />
-						<Button
-							size="sm"
-							variant="outline"
-							onClick={() => setPaused((p) => !p)}
-						>
-							<HugeiconsIcon
-								icon={paused ? PlayIcon : PauseIcon}
-								className="size-4"
-							/>
-							{paused ? "Play all" : "Pause all"}
-						</Button>
-					</div>
-				</div>
-				<section
-					className="motion-gallery flex w-full flex-1 flex-col"
-					data-paused={paused}
-					style={{ "--rate": rate } as React.CSSProperties}
-				>
-					{visible.length === 0 ? (
-						<div className="w-full flex-1 md:max-w-5xl mx-auto border-x border-dashed px-4 md:px-8 py-10">
-							<p className="text-center text-muted-foreground">
-								No {noun.other} match &ldquo;{query}&rdquo;.
-							</p>
-						</div>
+							<HugeiconsIcon icon={Cancel01Icon} size={18} strokeWidth={2} />
+						</button>
 					) : null}
-					{visible.map((category, index) => {
-						const group = filteredItems.filter(
-							(s) => s.category === category.id,
-						);
-						const isLast = index === visible.length - 1;
-
-						return (
-							<div
-								key={category.id}
-								id={category.id}
-								className={cn("flex flex-col scroll-mt-28", isLast && "flex-1")}
-							>
-								<div
-									className={cn(
-										"border-b border-dashed",
-										index > 0 && "border-t",
-									)}
-								>
-									<div className="flex flex-wrap items-baseline gap-x-3 gap-y-1 md:max-w-5xl mx-auto border-x border-dashed px-4 md:px-8 py-4">
-										<h2 className="text-sm font-bold uppercase tracking-tight">
-											{category.name}
-										</h2>
-										<p className="text-sm text-muted-foreground">
-											{category.note}
-										</p>
-									</div>
-								</div>
-								<div className="w-full flex-1 md:max-w-5xl mx-auto border-x border-dashed px-4 md:px-8 py-10">
-									<ul className="grid gap-4 sm:grid-cols-2 lg:gap-8 md:gap-6">
-										{group.map((item) => (
-											<li
-												key={item.slug}
-												id={item.slug}
-												className="scroll-mt-28"
-											>
-												<GalleryCard
-													item={item}
-													highlighted={highlighted === item.slug}
-												>
-													{renderPreview(item, { rate, paused })}
-												</GalleryCard>
-											</li>
-										))}
-									</ul>
-								</div>
-							</div>
-						);
-					})}
-				</section>
+				</search>
+				<button
+					type="button"
+					className="pbtn gplay"
+					onClick={() => {
+						setPaused(!paused);
+						setSolo(null);
+					}}
+				>
+					<HugeiconsIcon
+						icon={paused ? PlayIcon : PauseIcon}
+						size={18}
+						strokeWidth={2.2}
+					/>
+					<span className="gwide">{paused ? "Play all" : "Pause all"}</span>
+				</button>
+				<button
+					type="button"
+					className="pbtn"
+					aria-pressed={slow}
+					onClick={() => setSlow(!slow)}
+				>
+					<span>
+						Slow<span className="gwide"> motion</span>
+					</span>
+				</button>
 			</div>
+			{found ? (
+				<section
+					className="ggroup"
+					data-empty={found.items.length ? undefined : ""}
+				>
+					<div className="gname">
+						<h2>
+							{found.items.length
+								? `Best matches for “${found.corrected ?? wanted}”`
+								: `No ${one} found for “${wanted}”`}
+						</h2>
+						{found.elsewhere ? (
+							<p>
+								Looking for{" "}
+								<Link {...linkTo(found.elsewhere)}>
+									{found.elsewhere.title}
+								</Link>
+								? It is a {found.elsewhere.kind}.
+							</p>
+						) : null}
+						{found.items.length || found.elsewhere ? null : (
+							<p>
+								Try a plainer word, such as{" "}
+								{kind === "styles"
+									? "“3D”, “paper” or “retro”"
+									: "“fade”, “slide” or “list”"}
+								.
+							</p>
+						)}
+						{found.items.length ? null : (
+							<button
+								type="button"
+								className="pbtn"
+								onClick={() => setQuery("")}
+							>
+								Show all {items.length} {kind}
+							</button>
+						)}
+					</div>
+					{found.items.length ? cards(found.items) : null}
+				</section>
+			) : (
+				categories.map((category) => (
+					<section key={category.id} id={category.id} className="ggroup">
+						<div className="gname">
+							<h2>{category.name}</h2>
+							<p>{category.note}</p>
+						</div>
+						{cards(items.filter((i) => i.category === category.id))}
+					</section>
+				))
+			)}
 		</div>
+	);
+}
+
+function Card({
+	kind,
+	item,
+	eager,
+	target,
+	paused,
+	rate,
+	use,
+	onUse,
+	onSolo,
+}: {
+	kind: MotionKind;
+	item: MotionItem;
+	eager: boolean;
+	/** The page was opened on this one, through a link to `#slug`. */
+	target: boolean;
+	paused?: boolean;
+	rate: number;
+	/** Which prompt to show; the same on every card. */
+	use: PromptUse;
+	onUse: (use: PromptUse) => void;
+	/** Plays or pauses just this one; only while everything else is paused. */
+	onSolo?: () => void;
+}) {
+	const [ref, near] = useNear<HTMLLIElement>(eager);
+	return (
+		<li ref={ref} id={item.slug} className="gcard" data-target={target}>
+			<div className="gshot">
+				{near ? (
+					<MotionPreview
+						kind={kind}
+						slug={item.slug}
+						paused={paused}
+						rate={rate}
+					/>
+				) : (
+					<div className="mprev" />
+				)}
+				{onSolo ? (
+					<button
+						type="button"
+						aria-label={`${paused ? "Play" : "Pause"} ${item.name}`}
+						onClick={onSolo}
+					>
+						<HugeiconsIcon
+							icon={paused ? PlayIcon : PauseIcon}
+							size={18}
+							strokeWidth={2.2}
+						/>
+					</button>
+				) : null}
+			</div>
+			<h3>
+				<Link to="/" search={{ view: kind, item: item.slug }}>
+					{item.name}
+				</Link>
+			</h3>
+			<Synonyms
+				items={splitAka(item.aka)}
+				variant="chips"
+				label={false}
+				className="gaka"
+			/>
+			<p className="gdesc">{item.desc}</p>
+			{item.how ? <p className="gbuilt">Built with: {item.how}</p> : null}
+			<MotionPrompt item={item} use={use} onUse={onUse}>
+				<CopyPrompt item={item} use={use} className="pbtn" />
+			</MotionPrompt>
+		</li>
 	);
 }
 
 /**
- * The slug in the URL hash, cleared after a moment, so a card reached from a
- * link (such as a home page search result) is briefly outlined.
+ * Whether an element is near the viewport. It turns off again, so a long page only ever animates what can be seen.
  */
-function useHashHighlight(): string | null {
-	const hash = useLocation({ select: (location) => location.hash });
-	const [highlighted, setHighlighted] = React.useState<string | null>(null);
-
+function useNear<T extends Element>(initial: boolean) {
+	const ref = React.useRef<T>(null);
+	const [near, setNear] = React.useState(initial);
 	React.useEffect(() => {
-		if (!hash) return;
-		setHighlighted(hash);
-		const id = setTimeout(() => setHighlighted(null), 1600);
-		return () => clearTimeout(id);
-	}, [hash]);
-
-	return highlighted;
-}
-
-function GalleryCard({
-	item,
-	highlighted,
-	children,
-}: {
-	item: GalleryItem;
-	highlighted: boolean;
-	children: React.ReactNode;
-}) {
-	return (
-		<Card
-			className={cn(
-				"h-full gap-0 rounded-2xl bg-secondary/60 p-[2.5px] ring-0 ring-primary/60 transition-shadow duration-700 dark:bg-secondary/40",
-				highlighted && "ring-2 duration-150",
-			)}
-		>
-			<div className="overflow-hidden rounded-xl border border-b-[3px]">
-				{children}
-			</div>
-			<CardContent className="flex flex-1 flex-col gap-2 pt-4 pb-4">
-				<CardTitle className="uppercase font-bold tracking-tight text-sm">
-					{item.name}
-				</CardTitle>
-				<p className="text-xs text-muted-foreground">Also called: {item.aka}</p>
-				<p className="text-sm text-muted-foreground text-pretty">{item.desc}</p>
-				{item.how ? (
-					<p className="text-xs text-muted-foreground">
-						<span className="font-semibold text-foreground">Built with:</span>{" "}
-						{item.how}
-					</p>
-				) : null}
-				<PromptCopy prompt={item.prompt} className="mt-auto pt-2" />
-			</CardContent>
-		</Card>
-	);
-}
-
-function PromptCopy({
-	prompt,
-	className,
-}: {
-	prompt: string;
-	className?: string;
-}) {
-	const [copied, setCopied] = React.useState(false);
-
-	React.useEffect(() => {
-		if (!copied) return;
-		const id = setTimeout(() => setCopied(false), 1400);
-		return () => clearTimeout(id);
-	}, [copied]);
-
-	return (
-		<div className={cn("flex items-stretch gap-2", className)}>
-			<code className="flex-1 rounded-lg border border-dashed bg-background/60 px-2.5 py-1.5 font-mono text-xs leading-relaxed">
-				{prompt}
-			</code>
-			<Button
-				size="icon-sm"
-				variant="outline"
-				aria-label={copied ? "Copied" : "Copy prompt"}
-				className="self-start"
-				onClick={async () => {
-					try {
-						await navigator.clipboard.writeText(prompt);
-						setCopied(true);
-					} catch {
-						setCopied(false);
-					}
-				}}
-			>
-				<HugeiconsIcon
-					icon={copied ? Tick02Icon : Copy01Icon}
-					className="size-4"
-				/>
-			</Button>
-		</div>
-	);
+		if (!ref.current) return;
+		const observer = new IntersectionObserver(
+			(entries) => setNear(entries[entries.length - 1].isIntersecting),
+			{ rootMargin: "300px 0px" },
+		);
+		observer.observe(ref.current);
+		return () => observer.disconnect();
+	}, []);
+	return [ref, near] as const;
 }

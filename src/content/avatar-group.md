@@ -1,31 +1,38 @@
-An avatar group is a **cluster of overlapping user images** that shows several people in a compact row — team members, chat participants, or collaborators — without listing every name inline.
+An avatar group is a row of small, overlapping profile pictures that shows who is involved. It often ends with a count such as +3 for the people who do not fit.
 
-The pattern is **stacked identity**: use when space is tight but the user needs to see who is involved at a glance. Each avatar is a circle (or rounded square) with negative overlap so more faces fit in one line. Unlike a single avatar, a group signals multiplicity — a team, audience, or shared resource. Unlike a user list, it stays visual and scannable until the user expands or navigates for full detail.
+Use it when space is tight but it helps to see who is on a team, in a chat or working on a document. A list of names tells you more but takes more room, so the group often links to one.
 
 ## Also known as
 
-- **Avatar stack** — overlapping avatars in a horizontal or vertical pile
+- **Avatar stack**
+- **Facepile** — the name in older Microsoft Fluent, which now says avatar group
+- **Stacked avatars**
+- **Overlapping avatars**
 
 ## Component Anatomy
 
 | Part | Role |
 |------|------|
-| **AvatarGroup** (Root) | Container that lays out avatars with overlapping spacing and shared size context |
-| **Avatar** | Individual avatar wrapper — repeated for each person in the group |
-| **AvatarImage** | Profile photo when available |
-| **AvatarFallback** | Initials or icon when the image is missing or fails to load |
-| **AvatarGroupCount** | Overflow indicator — typically `+N` for avatars hidden beyond a `max` limit |
+| **AvatarGroup** (Root) | The whole row of overlapping pictures |
+| **Avatar** | One person's circle |
+| **AvatarImage** | The person's photo |
+| **AvatarFallback** | Initials or an icon when there is no photo |
+| **AvatarGroupCount** | How many more people there are, such as +3 |
 
 ## Common use cases
 
-Use an avatar group when the user needs a **quick visual headcount** without opening a full roster:
+Use an avatar group when you want to show **who is involved in very little space**:
 
-- **Team and project cards** — show core members on a workspace or repo summary
-- **Group chat headers** — indicate active participants beside the conversation title
-- **Collaboration surfaces** — editors, commenters, or viewers on a shared document
-- **Social proof** — faces beside “liked by” or “joined by” summaries
-- **Assignee clusters** — multiple owners on a task or ticket row
+- **Projects and teams** — the main people on a card
+- **Group chats** — who is in the conversation
+- **Shared documents** — who is looking or editing right now
+- **Tasks** — more than one person in charge
+- **Social proof** — a few faces beside "Joined by 2,000 people"
 
-Avoid an avatar group when **every person must be named** in the layout — use a vertical user list or table. Do not show **dozens of avatars** without a count cap; truncate with `AvatarGroupCount` and link to the full list. For a **single user**, one avatar is enough. If avatars are **clickable actions** (add member, open profile menu), ensure each target has adequate hit area and does not rely on hover alone on touch devices.
+Avoid an avatar group when every name matters (use a list of names), or when there is only one person (use a single avatar). Do not show dozens of faces: show three to five and a count.
 
-**Default** groups show three to five avatars with a `+N` overflow badge. **Small** groups use tighter overlap and `sm` avatars for dense tables. **Interactive** groups lift or tooltip each avatar on hover to reveal names. **Vertical** stacks rotate the overlap for sidebar or timeline layouts. Keep overlap consistent so rings or borders do not clip awkwardly — a shared background ring (`ring-background`) is common for separation.
+**A thin ring** in the page color around each circle keeps the overlapping pictures apart. **Names** should appear when you point at a face, and be there for screen readers too.
+
+## In a prompt
+
+Overlap the pictures with a thin ring around each one, and show the name on hover.

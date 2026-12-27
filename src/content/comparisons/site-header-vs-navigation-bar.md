@@ -1,29 +1,30 @@
-**Site header** and **navigation bar** often get named as if they were the same strip. They nest: the header is the **whole top band** (brand, destinations, utilities), while the navbar is only the **destination links** inside it. Picking language wrong usually shows up as a `<header>` that is nothing but links, or a `<nav>` stuffed with logo, search, and account chrome.
+The **site header** is the whole strip across the top of a page, and the **navigation bar** is only the row of links inside it. The header also holds the logo and buttons such as Search or Sign in. If one of the links opens a panel with more links, that part is a [Navigation Menu](/content/navigation-menu).
 
 ## Key differences
 
 | | **Site Header** | **Navigation Bar** |
 |---|-----------|----------|
-| **What it is** | Full persistent top chrome | Primary destination link strip |
-| **Landmark** | `<header>` banner | `<nav>` |
-| **Usually includes** | Brand, navbar, utility actions | Top-level routes only |
-| **Typical home** | Site-wide page chrome | Nested inside the site header |
-| **Also called** | Global header, masthead, top bar | Navbar, top nav, header nav |
+| **What it is** | The whole top strip | The row of links |
+| **What is in it** | Logo, links, search, cart, sign in | Links to the main parts of the site |
+| **HTML element** | `<header>` | `<nav>` |
+| **Where it sits** | At the top of every page | Usually inside the site header |
+| **On a phone** | Stays, with the logo and a few buttons | Often folds into a hamburger button |
+| **Also called** | Header, top bar, masthead | Navbar, main menu, top nav |
 
 ## Common use cases for Site Header
 
-A **stable home base** across pages when brand and utilities belong with wayfinding:
+The **same top strip on every page**:
 
-- **Marketing sites** — Logo, Product / Pricing / Docs, and a Get started CTA
-- **SaaS app shells** — Brand, workspace sections, search, and account menu
-- **Docs hubs** — Logo, section links, search, and theme or version switcher
-- **E-commerce storefronts** — Brand, categories, search, and cart
+- **Company sites** — logo, main links and a "Get started" button
+- **Apps** — logo, sections, search and your account
+- **Documentation** — logo, search and a version switcher
+- **Shops** — logo, categories, search and cart
 
 ## Common use cases for Navigation Bar
 
-A **destination list** when you need peer routes without owning the surrounding chrome:
+The **links to the main parts** of a site:
 
-- **Header nav rows** — Product, Pricing, Docs beside the logo and CTA
-- **App section links** — Main workspace destinations next to brand and account controls
-- **Docs section strips** — Guides, API, Examples in the top chrome
-- **Store category links** — Catalog destinations beside logo and cart
+- **Company sites** — Product, Prices, About, Contact
+- **Apps** — Home, Projects, Reports
+- **Documentation** — Guides, Reference, Examples
+- **Shops** — Women, Men, Kids, Sale

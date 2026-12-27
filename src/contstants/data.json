@@ -2,91 +2,97 @@
 	{
 		"slug": "combo-chart",
 		"title": "Combo Chart",
-		"description": "A combo chart is a multi-series plot that layers two chart types — usually bars and a line — on one shared category axis so related measures on different scales can be read together.",
+		"description": "A combo chart puts two kinds of chart in one, usually bars with a line on top, sometimes with a second (dual) axis for the line.",
 		"alsoCalled": [
-			"composed chart",
 			"combination chart",
+			"combined chart",
 			"mixed chart",
-			"dual-axis chart"
+			"composed chart",
+			"bar and line chart"
 		],
 		"tags": []
 	},
 	{
 		"slug": "waterfall-chart",
 		"title": "Waterfall Chart",
-		"description": "A waterfall chart is a bridge plot of floating bars that walks from an opening total through positive and negative steps to a closing total.",
+		"description": "A waterfall chart shows how you get from one total to another, one step at a time.",
 		"alsoCalled": ["bridge chart", "cascade chart", "flying bricks chart"],
 		"tags": []
 	},
 	{
 		"slug": "histogram",
 		"title": "Histogram",
-		"description": "A histogram is a distribution plot of contiguous bins along a continuous numeric scale, so the shape, spread, and skew of a dataset read as adjacent bar heights.",
+		"description": "A histogram shows how often values fall in each range, such as how many people are 20 to 29, 30 to 39 and so on.",
 		"alsoCalled": [
-			"frequency distribution chart",
-			"distribution histogram",
-			"latency histogram"
+			"distribution chart",
+			"frequency chart",
+			"frequency distribution"
 		],
 		"tags": []
 	},
 	{
 		"slug": "sparkline",
 		"title": "Sparkline",
-		"description": "A sparkline is an axis-free micro chart placed inline beside a KPI or table value, so directional trend reads at a glance without taking up a full plot card.",
-		"alsoCalled": ["inline trend", "mini chart", "micro chart"],
+		"description": "A sparkline is a tiny line chart without numbers or scales, placed next to a figure.",
+		"alsoCalled": ["mini chart", "micro chart", "spark chart", "inline chart"],
 		"tags": []
 	},
 	{
 		"slug": "bar-list",
 		"title": "Bar List",
-		"description": "A bar list is a ranked vertical list of inline horizontal bars with labels and values, so top categories compare cleanly without full chart axes or gridlines.",
-		"alsoCalled": ["ranked bars", "inline bar list", "horizontal bar list"],
+		"description": "A bar list is a ranking where each row has a name, a number and a bar behind or beside it.",
+		"alsoCalled": [
+			"ranked bar list",
+			"horizontal bar list",
+			"inline bar chart"
+		],
 		"tags": []
 	},
 	{
 		"slug": "distribution-bar",
 		"title": "Distribution Bar",
-		"description": "A distribution bar is a single 100% stacked horizontal strip split into proportional segments, so part-to-whole composition reads in one compact row.",
+		"description": "A distribution bar is one bar split into colored parts that add up to 100%, such as the bar that shows what fills up your phone storage.",
 		"alsoCalled": [
 			"segmented bar",
 			"stacked progress bar",
-			"proportional bar",
-			"breakdown bar"
+			"storage bar",
+			"category bar"
 		],
 		"tags": []
 	},
 	{
 		"slug": "donut-chart",
 		"title": "Donut Chart",
-		"description": "A donut chart is a circular part-to-whole plot with a hollow center, so category shares read as ring arcs around a headline total or summary metric.",
-		"alsoCalled": ["doughnut chart", "ring chart", "share chart"],
+		"description": "A donut chart is a ring cut into colored parts, where each part shows its share of the whole.",
+		"alsoCalled": ["doughnut chart", "ring chart", "donut graph"],
 		"tags": []
 	},
 	{
 		"slug": "funnel-chart",
 		"title": "Funnel Chart",
-		"description": "A funnel chart is a sequential stage plot whose narrowing segments encode how volume drops off across steps in a linear process.",
-		"alsoCalled": ["conversion funnel", "pipeline chart", "stage funnel"],
+		"description": "A funnel chart shows how many people are left after each step, such as visit, sign up and buy.",
+		"alsoCalled": ["conversion funnel", "sales funnel", "funnel diagram"],
 		"tags": []
 	},
 	{
 		"slug": "cohort-grid",
 		"title": "Cohort Grid",
-		"description": "A cohort grid is a triangular retention matrix that tracks grouped cohorts across elapsed intervals, using cell shading to expose decay and stabilization patterns.",
+		"description": "A cohort grid is a table that shows how many people from each starting group are still around after one week, two weeks and so on. Also known as a retention table.",
 		"alsoCalled": [
+			"cohort table",
 			"cohort chart",
 			"retention table",
-			"retention matrix",
-			"retention triangle"
+			"retention heatmap"
 		],
 		"tags": []
 	},
 	{
 		"slug": "activity-heatmap",
 		"title": "Activity Heatmap",
-		"description": "An activity heatmap is a calendar grid of daily cells shaded by intensity, so streaks, weekday rhythms, and quiet stretches across months read at a glance.",
+		"description": "An activity heatmap is a year of small squares, one for each day, with a stronger color on busier days.",
 		"alsoCalled": [
 			"contribution graph",
+			"contribution calendar",
 			"calendar heatmap",
 			"activity calendar"
 		],
@@ -95,393 +101,484 @@
 	{
 		"slug": "heatmap",
 		"title": "Heatmap",
-		"description": "A heatmap is a two-dimensional matrix whose cells encode magnitude with color intensity, so clusters, hotspots, and gaps across two variables stand out immediately.",
-		"alsoCalled": [
-			"heatmap chart",
-			"heatmap matrix",
-			"density grid",
-			"color matrix"
-		],
+		"description": "A heatmap is a table where color stands in for numbers: the stronger the color, the higher the value.",
+		"alsoCalled": ["heat map", "heatmap chart", "matrix heatmap"],
 		"tags": []
 	},
 	{
 		"slug": "treemap",
 		"title": "Treemap",
-		"description": "A treemap is a space-filling plot of nested rectangles whose areas encode value, so hierarchical totals and part-to-whole share read inside one compact frame.",
-		"alsoCalled": [
-			"treemap chart",
-			"squarified treemap",
-			"hierarchical tile chart"
-		],
+		"description": "A treemap is a rectangle filled with smaller rectangles, where a bigger one means a bigger share.",
+		"alsoCalled": ["tree map", "treemap chart", "treemap diagram"],
 		"tags": []
 	},
 	{
 		"slug": "sankey-diagram",
 		"title": "Sankey Diagram",
-		"description": "A sankey diagram is a flow plot of nodes linked by proportional ribbons, so how a total splits, merges, and moves between stages reads as band thickness.",
-		"alsoCalled": ["sankey chart", "flow diagram", "alluvial diagram"],
+		"description": "A Sankey diagram is a flow diagram that shows how an amount splits up and moves from one place to the next, with thicker bands for bigger amounts.",
+		"alsoCalled": ["Sankey chart", "Sankey graph"],
 		"tags": []
 	},
 	{
 		"slug": "gantt-chart",
 		"title": "Gantt Chart",
-		"description": "A gantt chart is a horizontal schedule plot of task bars positioned along a timeline, so start dates, durations, overlaps, milestones, and dependencies read together.",
-		"alsoCalled": ["project schedule chart", "timeline chart", "roadmap chart"],
+		"description": "A Gantt chart is a project plan drawn as bars on a calendar, one bar for each task, with milestones and links between tasks.",
+		"alsoCalled": [
+			"Gantt diagram",
+			"project timeline",
+			"timeline view",
+			"project schedule"
+		],
 		"tags": []
 	},
 	{
 		"slug": "dot-plot",
 		"title": "Dot Plot",
-		"description": "A dot plot is a categorical comparison chart that encodes values as positioned markers along a shared scale rather than filled bar area, keeping dense comparisons uncluttered.",
-		"alsoCalled": [
-			"Cleveland dot plot",
-			"dot comparison",
-			"dumbbell chart",
-			"strip plot"
-		],
+		"description": "A dot plot marks values with dots along a line for each item. With two dots joined per line, as in before and after, it is a dumbbell chart.",
+		"alsoCalled": ["dot chart", "Cleveland dot plot", "dumbbell chart"],
 		"tags": []
 	},
 	{
 		"slug": "scatter-plot",
 		"title": "Scatter Plot",
-		"description": "A scatter plot is a Cartesian plot of points positioned by two continuous variables, so correlation, clusters, and outliers read as spatial distribution — with optional bubble size for a third measure.",
-		"alsoCalled": ["scatter chart", "scatter graph", "XY plot", "bubble chart"],
+		"description": "A scatter plot is a field of dots, one for each item, placed by two numbers. When the dots also differ in size, it is a bubble chart.",
+		"alsoCalled": ["scatter chart", "scatter graph", "XY chart", "scattergram"],
 		"tags": []
 	},
 	{
 		"slug": "radial-chart",
 		"title": "Radial Chart",
-		"description": "A radial chart is a polar plot of concentric bars, so each value reads as an arc length around a shared center rather than a length from a straight baseline.",
-		"alsoCalled": ["radial bar chart", "circular bar chart", "polar bar chart"],
+		"description": "A radial chart is a set of rings inside each other, where a longer ring means a bigger number. With one ring it works as a gauge or progress ring.",
+		"alsoCalled": ["radial bar chart", "circular bar chart", "activity rings"],
 		"tags": []
 	},
 	{
 		"slug": "radar-chart",
 		"title": "Radar Chart",
-		"description": "A radar chart is a polar plot of values on radiating axes, so a profile across several metrics reads as a polygon rather than a set of bars.",
-		"alsoCalled": ["spider chart", "spider web chart", "star plot"],
+		"description": "A radar chart scores one thing on several points at once, on lines that spread out from the center.",
+		"alsoCalled": ["spider chart", "web chart", "star plot"],
 		"tags": []
 	},
 	{
 		"slug": "pie-chart",
 		"title": "Pie Chart",
-		"description": "A pie chart is a circular plot of slices, so each value reads as a share of one whole rather than a length from a shared baseline.",
-		"alsoCalled": ["circle chart", "pie graph"],
+		"description": "A pie chart is a circle cut into slices, where each slice shows its share of the whole.",
+		"alsoCalled": ["pie graph", "circle graph"],
 		"tags": []
 	},
 	{
 		"slug": "bar-chart",
 		"title": "Bar Chart",
-		"description": "A bar chart is a plot of rectangular bars along a categorical axis, so each value reads as a length from a shared baseline rather than a connected stroke.",
+		"description": "A bar chart compares amounts with bars: the longer the bar, the bigger the number.",
 		"alsoCalled": ["bar graph", "column chart"],
 		"tags": []
 	},
 	{
 		"slug": "line-chart",
 		"title": "Line Chart",
-		"description": "A line chart is a plot of connected points along an ordered axis, so change over time reads as a stroke rather than a filled mass.",
-		"alsoCalled": ["line graph", "line plot", "trend chart"],
+		"description": "A line chart joins points with a line to show how something changes over time.",
+		"alsoCalled": ["line graph", "trend chart", "time series chart"],
 		"tags": []
 	},
 	{
 		"slug": "area-chart",
 		"title": "Area Chart",
-		"description": "An area chart is a line plot with the region between the series and the baseline filled, so change over time reads as a shaded mass rather than a stroke alone.",
-		"alsoCalled": ["area graph", "filled line chart"],
+		"description": "An area chart is a line chart with the space under the line filled in.",
+		"alsoCalled": ["area graph", "filled line chart", "mountain chart"],
 		"tags": []
 	},
 	{
 		"slug": "site-header",
 		"title": "Site Header",
-		"description": "A site header is the persistent top band — usually a banner landmark — that holds brand, primary navigation, and site-wide utilities so users can orient and move without leaving the page chrome.",
-		"alsoCalled": ["global header", "masthead", "top bar"],
+		"description": "A site header is the strip across the top of every page that holds the logo, the main links and buttons such as Search or Sign in.",
+		"alsoCalled": ["header", "top bar", "global header", "masthead"],
 		"tags": ["<header />"]
 	},
 	{
 		"slug": "navigation-bar",
 		"title": "Navigation Bar",
-		"description": "A navigation bar is the primary link strip — usually a nav landmark — that lists top-level destinations inside the site header, separate from brand and utility actions.",
-		"alsoCalled": ["navbar", "top nav", "header nav"],
+		"description": "A navigation bar is the row of links to the main parts of a site, usually across the top. On phones it often folds into a hamburger menu.",
+		"alsoCalled": ["navbar", "nav bar", "main menu", "top nav"],
 		"tags": ["<nav />"]
 	},
 	{
 		"slug": "logo-cloud",
 		"title": "Logo Cloud",
-		"description": "A logo cloud is a compact grid or strip of brand marks — clients, partners, or integrations — shown together as social proof without asking the user to read a list.",
-		"alsoCalled": ["logo grid", "trusted-by", "brand showcase"],
+		"description": "A logo cloud is a quiet group of company logos on a page, often under the words \"Trusted by\".",
+		"alsoCalled": [
+			"logo wall",
+			"logo strip",
+			"client logos",
+			"trusted by section"
+		],
 		"tags": []
 	},
 	{
 		"slug": "marquee",
 		"title": "Marquee",
-		"description": "A marquee is an endlessly looping strip of content — logos, quotes, or chips — that scrolls horizontally or vertically so a long set fits a short viewport without pagination.",
-		"alsoCalled": ["ticker", "infinite scroller", "logo ticker"],
+		"description": "A marquee is a strip of logos, quotes or words that keeps sliding past on its own and never ends.",
+		"alsoCalled": [
+			"ticker",
+			"logo ticker",
+			"scrolling banner",
+			"auto-scroller"
+		],
 		"tags": []
 	},
 	{
 		"slug": "masonry-layout",
 		"title": "Masonry Layout",
-		"description": "A masonry layout packs items of varying heights into vertical columns — like a brick wall — filling gaps so the grid stays dense without empty row cells.",
-		"alsoCalled": ["waterfall layout", "pinterest grid", "brick layout"],
+		"description": "A masonry layout is a set of columns filled with pictures or cards of different heights, with no holes between them.",
+		"alsoCalled": [
+			"masonry grid",
+			"Pinterest layout",
+			"waterfall layout",
+			"staggered grid"
+		],
 		"tags": []
 	},
 	{
 		"slug": "bento-grid",
 		"title": "Bento Grid",
-		"description": "A bento grid is an asymmetric layout of unequal tiles — named after the Japanese bento box — where larger cells spotlight primary content and smaller ones hold supporting pieces.",
-		"alsoCalled": ["bento box", "dashboard grid", "bento box layout"],
+		"description": "A bento grid is a block of boxes in different sizes that fit together neatly, like a Japanese lunch box.",
+		"alsoCalled": ["bento layout", "bento box", "bento box grid"],
 		"tags": []
 	},
 	{
 		"slug": "avatar-group",
 		"title": "Avatar Group",
-		"description": "An avatar group is a cluster of overlapping user images — compact circles that show team members, chat participants, or collaborators at a glance, often with a +N count for overflow.",
-		"alsoCalled": ["avatar stack", "stacked avatars", "team avatars"],
+		"description": "An avatar group is a row of small, overlapping profile pictures that shows who is involved.",
+		"alsoCalled": [
+			"avatar stack",
+			"facepile",
+			"stacked avatars",
+			"overlapping avatars"
+		],
 		"tags": []
 	},
 	{
 		"slug": "combobox",
 		"title": "Combobox (Autocomplete)",
-		"description": "A combobox is a searchable single-choice control — a text input paired with a filterable option list so users type to narrow long catalogs and pick one predefined value without leaving the form.",
-		"alsoCalled": ["autocomplete", "typeahead", "searchable select"],
+		"description": "A combobox is a text box with a list under it that gets shorter as you type.",
+		"alsoCalled": [
+			"autocomplete",
+			"typeahead",
+			"searchable select",
+			"searchable dropdown"
+		],
 		"tags": ["<Combobox />"]
 	},
 	{
 		"slug": "popover",
 		"title": "Popover",
-		"description": "A popover is a click-open floating panel anchored to a trigger — revealing interactive content like a short form, picker, or settings cluster without leaving the page or blocking the full viewport.",
-		"alsoCalled": ["floating panel", "flyout", "popup panel"],
+		"description": "A popover is a small panel that opens next to the button you click and holds things you can use, such as a few settings.",
+		"alsoCalled": ["flyout", "floating panel", "popup panel"],
 		"tags": ["<Popover />"]
 	},
 	{
 		"slug": "hover-card",
 		"title": "Hover Card",
-		"description": "A hover card is a rich floating preview that appears on hover or focus — anchored to a link, avatar, or mention to show structured context like a profile, link summary, or record detail without leaving the page.",
-		"alsoCalled": ["link preview", "profile preview", "flyout card"],
+		"description": "A hover card is a small preview that appears when you rest the mouse on a link, a name or a picture.",
+		"alsoCalled": [
+			"preview card",
+			"link preview",
+			"hover preview",
+			"profile preview"
+		],
 		"tags": ["<HoverCard />"]
 	},
 	{
 		"slug": "tooltip",
 		"title": "Tooltip",
-		"description": "A tooltip is a brief descriptive label that appears on hover or keyboard focus — anchored to a trigger element to explain an icon, control, or truncated text without leaving the page.",
-		"alsoCalled": ["hint", "hover text", "infotip"],
+		"description": "A tooltip is a tiny label that appears when you rest the mouse on something, or reach it with the keyboard.",
+		"alsoCalled": ["hint", "hover text", "info bubble", "infotip"],
 		"tags": ["<Tooltip />"]
 	},
 	{
 		"slug": "data-table",
 		"title": "Data Table",
-		"description": "A data table is a tabular layout for browsing structured records — column headers, sortable rows, filtering, pagination, and row actions for datasets too large or interactive for a static HTML table.",
-		"alsoCalled": ["data grid", "datagrid"],
+		"description": "A data table is a list of records in rows and columns that you can sort, filter and page through.",
+		"alsoCalled": ["data grid", "table", "sortable table"],
 		"tags": ["<Table />"]
 	},
 	{
 		"slug": "lightbox",
 		"title": "Lightbox",
-		"description": "A lightbox is a fullscreen media overlay that enlarges an image, video, or embed above a dimmed page — opened from a thumbnail with optional gallery navigation and minimal chrome.",
-		"alsoCalled": ["image modal", "photo viewer", "media overlay"],
+		"description": "A lightbox shows a photo or video large on top of the darkened page after you click its small version.",
+		"alsoCalled": [
+			"image viewer",
+			"photo viewer",
+			"image popup",
+			"image modal"
+		],
 		"tags": []
 	},
 	{
 		"slug": "slider",
 		"title": "Slider",
-		"description": "A slider is a range input control that lets users pick a numeric value — or span of values — by dragging a thumb along a track with immediate visual feedback.",
-		"alsoCalled": ["range slider", "range input", "volume slider"],
+		"description": "A slider is a line with a handle you drag to set a number, such as volume or price.",
+		"alsoCalled": ["range slider", "range input", "trackbar"],
 		"tags": ["<input type=\"range\" />", "<Slider />"]
 	},
 	{
 		"slug": "input-otp",
 		"title": "Input OTP",
-		"description": "An input OTP is a fixed-length code entry control — individual slots that show expected length, auto-advance focus, and support paste for SMS, email, and two-factor verification codes.",
+		"description": "An input OTP is a row of small boxes, one for each digit, where you type a code sent to you by text or email. OTP is short for one-time password.",
 		"alsoCalled": [
 			"OTP input",
-			"one-time password input",
-			"verification code field"
+			"verification code input",
+			"PIN input",
+			"one-time code field"
 		],
 		"tags": ["<InputOTP />"]
 	},
 	{
 		"slug": "textarea",
 		"title": "Textarea",
-		"description": "A textarea is a multi-line input for longer free-form text — label, resizable control, and optional helper or error text for comments, descriptions, feedback, and other paragraph-length entry.",
-		"alsoCalled": ["multi-line text input", "text area", "multiline input"],
+		"description": "A textarea is a large box for typing more than one line, such as a message or a review.",
+		"alsoCalled": ["text area", "multi-line text field", "comment box"],
 		"tags": ["<Textarea />"]
 	},
 	{
 		"slug": "text-field",
 		"title": "Text Field",
-		"description": "A text field is a single-line input for short free-form values — label, bordered control, and optional helper or error text for names, emails, search, and other typed entry.",
-		"alsoCalled": ["input field", "text input", "input box"],
+		"description": "A text field is a box for typing one short line, such as a name, an email or a search.",
+		"alsoCalled": ["text input", "input field", "text box", "input"],
 		"tags": ["<input type=\"text\" />"]
 	},
 	{
 		"slug": "toggle-group",
 		"title": "Toggle Group (Segmented Control)",
-		"description": "A toggle group is a segmented row of toggle buttons that share one container — each item stays pressed or unpressed, with single-select or multi-select rules across the set.",
-		"alsoCalled": ["segmented control", "button group"],
+		"description": "A toggle group is a set of buttons joined together where the picked one stays pressed.",
+		"alsoCalled": [
+			"segmented control",
+			"segmented button",
+			"toggle button group"
+		],
 		"tags": []
 	},
 	{
 		"slug": "switch",
 		"title": "Switch",
-		"description": "A switch is a binary toggle control that slides between on and off states — a pill-shaped track and thumb that signals an immediate setting change when activated.",
-		"alsoCalled": ["toggle switch", "toggle"],
+		"description": "A switch turns one setting on or off, like a light switch.",
+		"alsoCalled": ["toggle switch", "toggle", "on/off switch"],
 		"tags": ["<button role=\"switch\" />"]
 	},
 	{
 		"slug": "radio-group",
 		"title": "Radio Group",
-		"description": "A radio group is a single-select list control that presents related options where only one choice can be active — circular indicators and labels, with each selection clearing the others.",
-		"alsoCalled": ["radio buttons", "option group"],
+		"description": "A radio group is a list of round buttons where you can pick only one.",
+		"alsoCalled": ["radio buttons", "radio button group", "option buttons"],
 		"tags": ["<input type=\"radio\" />"]
 	},
 	{
 		"slug": "checkbox-group",
 		"title": "Checkbox Group",
-		"description": "A checkbox group is a set of related binary toggles that lets users select zero or more options — independent checkboxes under a shared legend, each with its own label.",
-		"alsoCalled": ["checkbox list", "multi-select checkboxes"],
+		"description": "A checkbox group is a list of small square boxes where you can tick as many as you like, or none.",
+		"alsoCalled": ["checkboxes", "checkbox list", "tick boxes"],
 		"tags": ["<input type=\"checkbox\" />"]
 	},
 	{
 		"slug": "wizard",
 		"title": "Wizard",
-		"description": "A wizard is a multi-step flow that guides users through a complex task in ordered stages — step indicator, per-step content panels, and navigation actions that keep each screen focused.",
-		"alsoCalled": ["multi-step form"],
+		"description": "A wizard takes you through a long task one screen at a time, with Back and Next buttons.",
+		"alsoCalled": [
+			"multi-step form",
+			"setup wizard",
+			"step-by-step form",
+			"setup assistant"
+		],
 		"tags": []
 	},
 	{
 		"slug": "stepper",
 		"title": "Stepper",
-		"description": "A stepper is a progress guide through a finite sequence of steps — numbered indicators, labels, and connectors that show where the user is in a wizard or multi-step flow.",
-		"alsoCalled": ["steps", "step navigation", "step nav", "step list"],
+		"description": "A stepper is a row of numbered steps that shows how far you are in a task, such as a checkout. It is not the plus and minus number stepper.",
+		"alsoCalled": [
+			"steps",
+			"step indicator",
+			"progress steps",
+			"progress tracker"
+		],
 		"tags": []
 	},
 	{
 		"slug": "context-menu",
 		"title": "Context Menu",
-		"description": "A context menu is a floating list of actions that opens on right-click or long-press over a target — offering commands relevant to what the user pointed at.",
-		"alsoCalled": ["right-click menu", "contextual menu", "shortcut menu"],
+		"description": "A context menu is a list of actions that opens where you right-click, or press and hold on a phone.",
+		"alsoCalled": [
+			"right-click menu",
+			"contextual menu",
+			"shortcut menu",
+			"long-press menu"
+		],
 		"tags": [],
 		"similarTo": ["dropdown-menu"]
 	},
 	{
 		"slug": "navigation-menu",
 		"title": "Navigation Menu",
-		"description": "A navigation menu is a collection of site links — often with hover or focus flyouts — that helps users move between sections without leaving the top-level chrome.",
-		"alsoCalled": ["nav menu", "site nav", "mega menu"],
+		"description": "A navigation menu is a site menu in which some links open a panel with more links, often called a mega menu when the panel is wide.",
+		"alsoCalled": ["mega menu", "flyout menu", "nav menu", "site menu"],
 		"tags": ["<nav />"]
 	},
 	{
 		"slug": "dropdown-menu",
 		"title": "Dropdown Menu",
-		"description": "A dropdown menu is a floating list of actions opened by a trigger — buttons, icons, or avatars — so users can run commands without leaving the page.",
-		"alsoCalled": ["action menu", "overflow menu", "popup menu"],
+		"description": "A dropdown menu is a list of actions that opens when you click a button, such as the three dots beside an item or your profile picture.",
+		"alsoCalled": [
+			"action menu",
+			"overflow menu",
+			"three-dot menu",
+			"pull-down menu"
+		],
 		"tags": [],
 		"similarTo": ["select"]
 	},
 	{
 		"slug": "select",
 		"title": "Select",
-		"description": "A select is a form control that lets users choose one option from a closed list. A trigger shows the current value, and a dropdown panel reveals the choices.",
-		"alsoCalled": ["dropdown", "dropdown select", "picker"],
+		"description": "A select is a form field that shows one choice and opens a list of the others when you click it. Most people call it a dropdown.",
+		"alsoCalled": ["dropdown", "dropdown list", "select menu", "select box"],
 		"tags": ["<Select />"],
 		"similarTo": ["dropdown-menu"]
 	},
 	{
 		"slug": "sheet",
 		"title": "Sheet",
-		"description": "A sheet is a slide-out panel that enters from an edge of the screen — top, right, bottom, or left — to present supplementary content, forms, or actions without navigating away.",
-		"alsoCalled": ["side sheet", "slide-over panel", "off-canvas panel"],
+		"description": "A sheet is a panel that slides in from the side of the screen and covers part of the page, such as a shopping cart, filters or a hamburger menu.",
+		"alsoCalled": [
+			"side panel",
+			"side sheet",
+			"slide-over",
+			"off-canvas panel"
+		],
 		"tags": []
 	},
 	{
 		"slug": "drawer",
 		"title": "Drawer",
-		"description": "A drawer is a sliding panel that enters from an edge of the screen — bottom, top, left, or right — to present supplementary content or actions without navigating away.",
-		"alsoCalled": ["sheet", "bottom sheet", "slide-over panel"],
+		"description": "A drawer is a panel that slides in from the edge of the screen, on phones usually up from the bottom, and that you can swipe away.",
+		"alsoCalled": ["bottom sheet", "slide-up panel", "tray"],
 		"tags": []
 	},
 	{
 		"slug": "alert",
 		"title": "Alert",
-		"description": "An alert is an inline status banner that surfaces important feedback — success, warning, error, or neutral information — without blocking the page.",
-		"alsoCalled": ["inline alert", "banner", "callout"],
+		"description": "An alert is a message box that sits in the page and tells you something important, such as an error or a warning. Unlike a toast, it stays put.",
+		"alsoCalled": ["banner", "callout", "notice", "inline message"],
 		"tags": []
 	},
 	{
 		"slug": "timeline",
 		"title": "Timeline",
-		"description": "A timeline is a vertical sequence of events along a shared axis — markers, timestamps, and descriptions that make chronological order easy to scan.",
-		"alsoCalled": ["activity feed", "event history", "status tracker"],
+		"description": "A timeline is a list of events in the order they happened, joined by a line.",
+		"alsoCalled": [
+			"activity feed",
+			"activity log",
+			"event history",
+			"vertical timeline"
+		],
 		"tags": []
 	},
 	{
 		"slug": "time-input",
 		"title": "Time Input",
-		"description": "A time input is a native form field that uses the browser's built-in time picker via type=\"time\" — compact, accessible, and ideal for simple time-of-day entry.",
-		"alsoCalled": ["time field", "native time picker", "HTML5 time input"],
+		"description": "A time input is a form field for a time of day that uses the browser's own time picker.",
+		"alsoCalled": ["time field", "native time picker"],
 		"tags": ["<input type=\"time\" />"]
 	},
 	{
 		"slug": "date-input",
 		"title": "Date Input",
-		"description": "A date input is a native form field that uses the browser's built-in date picker via type=\"date\" compact, accessible, and ideal for simple single-date entry.",
-		"alsoCalled": ["date field", "native date picker", "HTML5 date input"],
+		"description": "A date input is a form field for one date that uses the browser's own date picker.",
+		"alsoCalled": ["date field", "native date picker"],
 		"tags": ["<input type=\"date\" />"]
 	},
 	{
 		"slug": "date-picker",
 		"title": "Date Picker",
-		"description": "A date picker is a form field that opens a calendar popover for choosing a single date or range — combining a trigger, formatted label, and month grid.",
-		"alsoCalled": ["date selector", "calendar picker"],
-		"tags": ["<input type=\"date\" />"]
+		"description": "A date picker is a field that opens a small calendar when you click it, so you can choose a day or a date range instead of typing it.",
+		"alsoCalled": [
+			"datepicker",
+			"calendar picker",
+			"date selector",
+			"calendar popup"
+		],
+		"tags": ["<Popover />", "<Calendar />"]
 	},
 	{
 		"slug": "calendar",
 		"title": "Calendar",
-		"description": "A calendar is a date grid for browsing months and selecting days — single dates, ranges, or multiple days — often embedded in forms and popovers.",
-		"alsoCalled": ["date picker", "date calendar", "month grid"],
+		"description": "A calendar is a month laid out as a grid of days, so you can pick a date by clicking it.",
+		"alsoCalled": [
+			"month view",
+			"calendar grid",
+			"day picker",
+			"inline calendar"
+		],
 		"tags": []
 	},
 	{
 		"slug": "tabs",
 		"title": "Tabs",
-		"description": "Tabs organize related content into labeled panels, showing one section at a time while keeping every option visible in a trigger row.",
-		"alsoCalled": ["tabbed interface", "tab panel", "tab bar"],
+		"description": "Tabs are a row of labels above one shared area, like dividers in a folder.",
+		"alsoCalled": [
+			"tab strip",
+			"tabbed panels",
+			"tabbed interface",
+			"tab list"
+		],
 		"tags": ["<div role=\"tablist\"></div>"]
 	},
 	{
 		"slug": "carousel",
 		"title": "Carousel",
-		"description": "A carousel is a UI component that displays a series of images or content in a scrollable area. It is commonly used to showcase products, images, or other content in a visually appealing way.",
-		"alsoCalled": ["slider", "image slider"],
+		"description": "A carousel is a row of pictures or cards that shows one or a few at a time.",
+		"alsoCalled": [
+			"image slider",
+			"slideshow",
+			"image carousel",
+			"content slider"
+		],
 		"tags": []
 	},
 	{
 		"slug": "accordion",
 		"title": "Accordion",
-		"description": "An accordion is a UI component that displays a series of content in a vertically stacked list. It is commonly used to showcase products, images, or other content in a visually appealing way.",
-		"alsoCalled": ["accordion menu", "accordion list"],
+		"description": "An accordion is a stack of headings that open and close to show or hide the text under each one, like the questions in an FAQ.",
+		"alsoCalled": [
+			"expandable sections",
+			"collapsible sections",
+			"expansion panels",
+			"collapse"
+		],
 		"tags": ["<details></details>", "<summary></summary>"]
 	},
 	{
 		"slug": "breadcrumb",
 		"title": "Breadcrumb",
-		"description": "A breadcrumb is a UI component that displays a series of content in a horizontally stacked list. It is commonly used to showcase products, images, or other content in a visually appealing way.",
-		"alsoCalled": ["breadcrumb menu", "breadcrumb list"],
+		"description": "A breadcrumb is a small row of links that shows where you are in a site, such as Home / Shoes / Boots.",
+		"alsoCalled": [
+			"breadcrumbs",
+			"breadcrumb trail",
+			"breadcrumb navigation",
+			"page path"
+		],
 		"tags": ["<nav aria-label=\"breadcrumb\"></nav>"]
 	},
 	{
 		"slug": "card",
 		"title": "Card",
-		"description": "A card is a UI component that displays a series of content in a horizontally stacked list. It is commonly used to showcase products, images, or other content in a visually appealing way.",
-		"alsoCalled": ["card menu", "card list"],
+		"description": "A card is a box that keeps everything about one thing together: a picture, a title, a short text and a button.",
+		"alsoCalled": ["tile", "panel", "content card"],
 		"tags": []
 	},
 	{
 		"slug": "dialog",
 		"title": "Dialog",
-		"description": "A dialog is a modal surface that appears above the page to capture focused attention for a task, decision, or message.",
-		"alsoCalled": ["modal", "modal dialog", "popup"],
+		"description": "A dialog is a box that opens on top of the page and waits for you to answer or close it.",
+		"alsoCalled": ["modal", "modal dialog", "popup", "dialog box"],
 		"tags": ["<dialog />"]
 	}
 ]

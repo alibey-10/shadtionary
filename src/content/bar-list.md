@@ -1,34 +1,39 @@
-A bar list is a **ranked inline bar table** — a vertical stack of category rows where a proportional horizontal bar sits behind or beside each label and its formatted value.
+A bar list is a ranking where each row has a name, a number and a bar behind or beside it. You often see it on dashboards for top pages or top countries.
 
-The pattern is **compact ranked breakdown**: use when users want to scan the top items in a category along with exact numbers and readable labels. Unlike a full horizontal [Bar Chart](/content/bar-chart), a bar list drops axes, ticks, and gridlines in favor of typographic alignment. Unlike a plain text table, the background fill gives instant visual proportion across rows.
+Use it when people want names and exact numbers first, and the bars only help them compare. It has no scale or grid lines, so it fits in a small box. For a full chart, use a [Bar Chart](/content/bar-chart).
 
 ## Also known as
 
-- **Ranked bars** — emphasizes sorting items from highest to lowest contribution
-- **Inline bar list** — describes bars embedded inside list rows rather than a chart canvas
-- **Horizontal bar list** — distinguishes the list pattern from vertical column charts
+- **Ranked bar list**
+- **Horizontal bar list**
+- **Inline bar chart**
+- **Data bars** — the name in Excel for bars drawn inside table cells
+- **Top list** — a loose name on analytics dashboards
 
 ## Component Anatomy
 
 | Part | Role |
 |------|------|
-| **BarList** (Root) | Vertical stack container — sorting order, max-scale calculation, and row spacing |
-| **Row** | Single item container pairing label, proportional bar fill, and right-aligned value |
-| **BarFill** | Tinted horizontal strip scaled relative to the largest item (or total) |
-| **Label** | Category name, route path, or entity title, often paired with an icon or link |
-| **Value** | Tabular right-aligned count, total, or percentage share |
-| **Header** | Optional column labels (such as Page / Visitors / Share) when multiple figures appear |
+| **BarList** (Root) | The whole ranking, biggest first |
+| **Row** | One item: its name, bar and number |
+| **BarFill** | The bar; the longest one belongs to the top item |
+| **Label** | Name of the item, such as a page or country |
+| **Value** | The number, lined up at the right |
+| **Header** | Small titles above the names and numbers |
 
 ## Common use cases
 
-Use a bar list when users need to **rank top contributors inside a compact dashboard card**:
+Use a bar list when people want to see **what is at the top, with exact numbers**:
 
-- **Top pages and routes** — most visited URLs alongside visitor counts and share
-- **Referrers and channels** — search engines, social sources, and direct traffic ranked by sessions
-- **Country or device mix** — geographic or browser leaders with flags or icons
-- **Error or slow-query leaders** — endpoints generating the highest volume of failures
-- **Team or workspace activity** — busiest projects or repositories in a summary widget
+- **Websites** — most visited pages
+- **Visitors** — top countries, browsers or devices
+- **Sources** — which sites send people to you
+- **Shops** — best-selling products
 
-Avoid a bar list when categories follow an **ordered time sequence** (use a vertical bar or line chart), when **tiny differences must be measured against grid ticks**, or when **hundreds of rows** require multi-column sorting and filtering (use a [Data Table](/content/data-table)). Do not truncate long labels inside narrow fills without ellipsis or tooltip support, and do not sort arbitrarily unless items have a natural fixed order.
+Avoid a bar list when the items are dates (use a line chart or a bar chart), when the parts should add up to 100% (use a distribution bar), or when people need to sort and filter hundreds of rows (use a data table). Five to ten rows is a good length, with a link to the rest.
 
-**Default** bar lists normalize the largest bar to 100% width so relative scale stays readable even when the top item is modest. **Share-scaled** lists scale bars against the overall total instead. Keep **Value** numbers in `tabular-nums` so digits align cleanly down the right column.
+**The longest bar** fills the row, and the others are measured against it. **Long names** can run over the bar, so keep the bar light enough to read the text on it.
+
+## In a prompt
+
+Sort it with the biggest first, and let the longest bar fill the row.

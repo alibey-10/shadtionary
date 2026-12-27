@@ -1,31 +1,38 @@
-A marquee is an **endlessly looping strip** of repeated content — logos, testimonials, chips, or media — that scrolls through a clipped viewport. Items leave one edge and reappear at the other so the set feels continuous without a start or end.
+A marquee is a strip of logos, quotes or words that keeps sliding past on its own and never ends. When the last item leaves, the first one follows.
 
-The pattern is **ambient continuity**: use when a long peer set should stay visible in a short band without pagination, dots, or swipe controls. Unlike a carousel, users do not step through slides; the track moves on its own (often with pause-on-hover). Unlike a static logo row, overflow is intentional and the loop never settles.
+Use it to hint at a long list in a short space, not for anything people must read. Unlike a [Carousel](/content/carousel), it has no arrows or slides. Give people a way to pause it, and stop it for those who ask their device for less motion.
 
 ## Also known as
 
-- **Ticker** — continuously scrolling strip, as in news or stock tickers
+- **Ticker** — as in news and stock tickers
+- **Logo ticker**
+- **Scrolling banner**
+- **Auto-scroller**
+- **Marquee tag** — the old HTML `<marquee>` tag, now deprecated
 
 ## Component Anatomy
 
 | Part | Role |
 |------|------|
-| **Marquee** (Root) | Overflow-hidden viewport — direction, speed, gap, and pause behavior |
-| **Track** | Animated strip that holds items; usually duplicated so the loop is seamless |
-| **Item** | One unit in the strip — logo, card, quote, or chip |
-| **Gap** | Spacing between items along the scroll axis |
-| **Fade** | Optional edge mask — softens the clip so content eases in and out |
+| **Marquee** (Root) | The window the strip slides through |
+| **Track** | The moving strip, repeated so there is no gap |
+| **Item** | One logo, quote or word in the strip |
+| **Gap** | Space between two items |
+| **Fade** | Soft edge where items appear and disappear |
 
 ## Common use cases
 
-Use a marquee when the user should **absorb a peer set at a glance** without stopping to navigate:
+Use a marquee when you want to **hint at a long list** that nobody needs to read in full:
 
-- **Logo and partner rows** — trusted brands, integrations, and sponsor strips on marketing pages
-- **Testimonial shelves** — short quotes that keep moving so the section stays compact
-- **Announcement or news tickers** — lightweight headlines or status chips across a header band
-- **Tech or tag clouds** — skills, stack badges, or category chips in a continuous ribbon
-- **Social proof media** — avatar rows, press mentions, or product screenshots on a loop
+- **Logos** — dozens of customers in one line
+- **Quotes** — short reviews that slide past
+- **News and prices** — headlines or stocks across the top
+- **Topics** — skills, cities or tags as decoration
 
-Avoid a marquee when items carry **critical information** users must read in full (motion and clipping fight comprehension), when the set is **very small** (a static row is clearer), or when users need to **compare or choose** specific items (use a grid, list, or carousel with controls). Prefer **pause on hover/focus**, respect `prefers-reduced-motion`, and keep speed slow enough to scan.
+Avoid a marquee when people have to read it all (use a plain list), when there are only a few items (use a logo cloud or a plain row), or when people should pick one (use a carousel or a grid). Moving text is hard to read, and some people feel unwell from it.
 
-**Horizontal** marquees suit logo bars and quote shelves; **vertical** ones suit tall side panels or stacked cards. **Reverse** and multi-row layouts (opposite directions) add visual energy without changing the pattern. Edge **fades** are cosmetic — they do not replace accessible alternatives for essential content.
+**Pausing** when you point at it is good, but it also needs a way to stop it on a touch screen. **Two rows** that move in opposite directions are common for quotes. **Slow** is better than fast.
+
+## In a prompt
+
+The strip loops without a gap, pauses on hover and stops for people who ask for less motion.

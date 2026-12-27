@@ -1,29 +1,29 @@
-**Dropdown menu** and **select** both open a floating list from a trigger, so they look alike when open. They solve different jobs: a menu runs **commands**, a select commits a **form value**. Choosing the wrong one usually shows up as awkward forms, missing selected-state, or action lists that feel like settings fields.
+A **dropdown menu** does something when you pick an item, while a **select** stores the item you picked as an answer. Both open a list from a button and look alike when open, so check what happens after the click: if something runs, it is a menu; if the button now shows your choice, it is a select.
 
 ## Key differences
 
 | | **Dropdown Menu** | **Select** |
 |---|-----------|----------|
-| **Primary job** | Trigger actions (edit, share, delete) | Pick one value for a field |
-| **After choosing** | Runs a command, then closes | Stores the selection; trigger shows the value |
-| **Form role** | Not a form control | Form control with a persisted value |
-| **Typical trigger** | Button, icon, or avatar | Field-like control with current value or placeholder |
-| **Also called** | Action menu, overflow menu, popup menu | Dropdown, picker, listbox |
+| **What it is for** | Running an action, such as Rename or Delete | Choosing one answer, such as a status |
+| **After you pick** | The action runs and the menu closes | The field shows your choice |
+| **Part of a form** | No | Yes, the answer is sent with the form |
+| **What you click to open it** | A button, three dots or a profile picture | A field that shows the current choice |
+| **Also called** | Action menu, overflow menu, three-dot menu | Dropdown, dropdown list, select box |
 
 ## Common use cases for Dropdown Menu
 
-A **compact set of commands** near a control or content item:
+A **short list of actions** close to the thing they act on:
 
-- **Account and app chrome** — profile, settings, theme, sign out
-- **Overflow actions** — more options on a toolbar, table row, or card
-- **File and document commands** — share, duplicate, download, rename
-- **Destructive actions** — delete or archive, often marked with a danger style
+- **Account menus** — profile, settings, theme, sign out
+- **More actions** — the three dots on a table row, a card or a toolbar
+- **File actions** — share, duplicate, download, rename
+- **Risky actions** — delete or archive, often in red
 
 ## Common use cases for Select
 
-A **single value from a known set**, kept as form or filter state:
+**One answer from a fixed list**, kept as part of a form or filter:
 
-- **Form fields** — country, status, role, priority, timezone
+- **Form fields** — status, role, priority, size
 - **Filters** — sort order, category, page size
-- **Settings** — theme, language, notification frequency
-- **Grouped options** — cities by region, plans by tier, fruits by type
+- **Settings** — language, theme, how often to send email
+- **Grouped options** — cities by region, plans by price

@@ -1,0 +1,113 @@
+.sc {
+	/* Solid small controls: a checked box, the filled part of a slider. */
+	--sc-solid: var(--pl-ink);
+	--sc-on-solid: var(--pl-paper);
+	--sc-line: var(--pl-ink);
+	--sc-chart: var(--pl-ink);
+	width: 1120px;
+	background: var(--pl-paper);
+	border-radius: 14px;
+	overflow: hidden;
+	border: 1.5px solid var(--sc-line);
+	font-size: 15px;
+	line-height: 1.4;
+	position: relative;
+}
+.dark .sc {
+	--sc-solid: #3e3a31;
+	--sc-on-solid: #e4dfd2;
+	--sc-line: #545044;
+	--sc-chart: #9c9788;
+}
+.sc h3 {
+	font-size: 30px;
+	font-weight: 750;
+	letter-spacing: -0.02em;
+	line-height: 1.1;
+}
+.sc input,
+.sc textarea {
+	background: transparent;
+	font: inherit;
+	outline: none;
+}
+.sc button {
+	cursor: pointer;
+}
+.sc :is(button, input, textarea):focus-visible,
+.sc .fr:has(input:focus-visible) {
+	outline: 3px solid var(--pl-a);
+	outline-offset: 2px;
+}
+/* A field turns its own edge, so a close crop never cuts the ring. */
+.sc :is(input, textarea):focus-visible,
+.sc .fr:has(input:focus-visible) {
+	outline-offset: -2px;
+}
+.sc .fr input:focus-visible {
+	outline: none;
+}
+.sc input::placeholder {
+	color: var(--pl-n4);
+	opacity: 1;
+}
+.sc .brand,
+.sc .nb > b {
+	font-size: 25px;
+	font-weight: 850;
+	font-stretch: 118%;
+	letter-spacing: -0.03em;
+}
+.sc .row {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+}
+.sc .lab span {
+	font-weight: 450;
+}
+.sc input[type="radio"] {
+	appearance: none;
+	flex: none;
+	width: 20px;
+	height: 20px;
+	border: 2px solid var(--sc-line);
+	border-radius: 50%;
+}
+.sc input[type="radio"]:checked {
+	background: radial-gradient(var(--sc-chart) 46%, var(--pl-paper) 52%);
+}
+/* A named spot for a leader line, where the part itself is too big to aim at. */
+.sc .spot {
+	position: absolute;
+	width: 2px;
+	height: 2px;
+	pointer-events: none;
+}
+/* A drawn scene keeps its light in both themes: the sky stays lighter than the
+   land. `.pic` picks the tones, `.pic > g` hands them to what is drawn in it. */
+.pic {
+	--pic-light: var(--pl-paper);
+	--pic-dark: var(--pl-ink);
+	--pic-sky: var(--pl-n1);
+	--pic-mid: var(--pl-n2);
+	--pic-warm: var(--pl-at);
+	--pic-glow: var(--pl-am);
+	display: block;
+}
+.dark .pic {
+	--pic-light: var(--pl-ink);
+	--pic-dark: color-mix(in oklab, var(--pl-paper) 45%, black);
+	--pic-sky: var(--pl-n4);
+	--pic-mid: color-mix(in oklab, var(--pl-n4) 62%, var(--pl-n3));
+	--pic-warm: color-mix(in oklab, var(--pl-n4) 55%, var(--pl-a));
+	--pic-glow: color-mix(in oklab, var(--pl-n4) 22%, var(--pl-a));
+}
+.pic > g {
+	--pl-ink: var(--pic-dark);
+	--pl-paper: var(--pic-light);
+	--pl-n1: var(--pic-sky);
+	--pl-n2: var(--pic-mid);
+	--pl-at: var(--pic-warm);
+	--pl-am: var(--pic-glow);
+}

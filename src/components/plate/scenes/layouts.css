@@ -1,0 +1,143 @@
+.sc.sc-lay {
+	width: 1120px;
+	padding: 36px 40px 48px;
+}
+.sc-lay .lh {
+	display: flex;
+	justify-content: space-between;
+	align-items: baseline;
+}
+.sc-lay .lh p {
+	color: var(--pl-n4);
+}
+.sc-lay .lay-mas {
+	margin-top: 44px;
+}
+.sc-lay .lay-h {
+	display: flex;
+	justify-content: space-between;
+	align-items: baseline;
+	margin-top: 28px;
+	margin-bottom: 18px;
+	padding-top: 16px;
+	border-top: 1px solid var(--pl-line-strong);
+}
+.sc-lay .lay-h b {
+	font-size: 16px;
+	font-weight: 700;
+	letter-spacing: -0.005em;
+}
+.sc-lay .lay-h span {
+	font-size: 14px;
+	color: var(--pl-n4);
+}
+.sc-lay .bento {
+	display: grid;
+	grid-template-columns: 2fr 1fr 1fr;
+	grid-template-rows: 164px 164px;
+	gap: 16px;
+}
+.sc-lay .bento > div {
+	border-radius: 12px;
+	overflow: hidden;
+}
+.sc-lay .c1 {
+	grid-row: span 2;
+}
+.sc-lay .c3 {
+	grid-area: 1 / 3 / 3;
+}
+.sc-lay .c2,
+.sc-lay .c4 {
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+	align-items: flex-start;
+	padding: 14px 16px;
+	line-height: 1.3;
+}
+.sc-lay .c2 {
+	background: var(--pl-slab);
+	color: var(--pl-on-slab);
+}
+.sc-lay .c2 b {
+	font-size: 19px;
+	letter-spacing: -0.01em;
+}
+.sc-lay .c4 {
+	background: var(--pl-n1);
+}
+.sc-lay .c4 b {
+	font-size: 46px;
+	font-weight: 800;
+	font-stretch: 86%;
+	letter-spacing: -0.03em;
+	line-height: 1.1;
+}
+.sc-lay .mas {
+	display: grid;
+	grid-template-columns: repeat(4, minmax(0, 1fr));
+	gap: 16px;
+	align-items: start;
+}
+.sc-lay .mas-gap {
+	display: block;
+	height: 16px;
+}
+.sc-lay .mas-card,
+.sc-lay .mas-note {
+	margin: 0;
+	border: 1px solid var(--pl-line);
+	border-radius: 12px;
+}
+.sc-lay .mas-card {
+	overflow: hidden;
+	background: var(--pl-paper);
+}
+.sc-lay .mas-img {
+	overflow: hidden;
+	background: var(--pl-n1);
+}
+.sc-lay .mas-card figcaption {
+	padding: 9px 11px 10px;
+}
+.sc-lay .mas-meta {
+	display: flex;
+	justify-content: space-between;
+	align-items: baseline;
+	gap: 8px;
+}
+.sc-lay .mas-meta b {
+	font-size: 14.5px;
+	font-weight: 650;
+	color: var(--pl-ink);
+}
+.sc-lay .mas-meta span {
+	font-size: 13px;
+	font-weight: 450;
+	color: var(--pl-n4);
+}
+.sc-lay .mas-note-line {
+	margin-top: 3px;
+	font-size: 12.5px;
+	line-height: 1.38;
+	color: var(--pl-n4);
+}
+.sc-lay .mas-note {
+	padding: 18px 16px;
+	background: var(--pl-n1);
+}
+.sc-lay .mas-note blockquote {
+	margin: 0;
+	font-size: 15px;
+	font-weight: 550;
+	line-height: 1.48;
+	letter-spacing: -0.01em;
+	color: var(--pl-ink);
+}
+.sc-lay .mas-note figcaption {
+	margin-top: 12px;
+	font-size: 13px;
+	font-weight: 450;
+	color: var(--pl-n4);
+}

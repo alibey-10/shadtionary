@@ -1,37 +1,44 @@
-A dropdown menu is a **floating action list** that opens from a trigger — a button, icon, or avatar — and presents commands the user can run without leaving the page. Choosing an item typically performs an action and closes the menu.
+A dropdown menu is a list of actions that opens when you click a button, such as the three dots beside an item. Picking one does something right away, such as Rename or Delete.
 
-The pattern is **on-demand commands**: use when related actions should stay out of the way until needed. Unlike a select, a dropdown menu does not commit a form value; it triggers behavior (navigate, edit, delete, share).
+Use it to keep less common actions out of the way. It looks like a [Select](/content/select), but a select stores an answer in a form, while a menu runs a command.
 
 ## Also known as
 
-- **Popup menu**
-- **Kebab menu** — ⋮ icon trigger for row or card actions
-- **Meatball menu** — ⋯ icon trigger for row or card actions
+- **Action menu**
+- **Overflow menu**
+- **Three-dot menu**
+- **Pull-down menu** — the name in Apple's guidelines
+- **Dropdown** — also the everyday name for a [Select](/content/select)
+- **Kebab menu** — when the button is three dots stacked: ⋮
+- **Meatball menu** — when the button is three dots in a row: ⋯
 
 ## Component Anatomy
 
 | Part | Role |
 |------|------|
-| **Root** | State container — open/closed, controlled or uncontrolled |
-| **Trigger** | Control that opens the menu (button, icon button, avatar) |
-| **Content** | Floating panel that holds groups, items, and separators |
-| **Group** | Cluster of related items |
-| **Label** | Optional section heading inside a group |
-| **Item** | A single actionable command |
-| **Shortcut** | Optional keyboard hint shown beside an item |
-| **Separator** | Visual divider between groups or sections |
-| **Sub** | Nested submenu — trigger row plus secondary content panel |
+| **Root** | The button and the menu it opens |
+| **Trigger** | The button you click to open the menu |
+| **Content** | The panel that holds the actions |
+| **Group** | Actions that belong together |
+| **Label** | Small heading above a group of actions |
+| **Item** | One action, such as Rename or Delete |
+| **Shortcut** | Keys that do the same thing, such as ⌘E |
+| **Separator** | Thin line between two groups of actions |
+| **Sub** | A second menu that opens beside an item |
 
 ## Common use cases
 
-Use a dropdown menu when the user needs a **compact set of actions** near a control or content item:
+Use a dropdown menu when you want to **keep a few related actions out of sight** until someone needs them:
 
-- **Account and app chrome** — profile, settings, theme, sign out
-- **Overflow actions** — more options on a toolbar, table row, or card
-- **File and document commands** — share, duplicate, download, rename
-- **Grouped operations** — team invites, export formats, nested “Invite users” flows
-- **Destructive actions** — delete or archive, often marked with a danger style
+- **More actions** — the three dots on a row, a card or a toolbar
+- **Your account** — profile, settings, sign out
+- **Files** — share, copy, download, rename
+- **Exports** — choose a file type and download
 
-Avoid a dropdown menu when the choice is a **form value** that should persist as a field (use a select or radio group), when there are only **one or two primary actions** that deserve always-visible buttons, or when users need to **compare options side by side**. Do not use it for long, search-heavy catalogs — prefer a command palette or combobox. Right-click-only actions belong in a context menu, not a dropdown trigger.
+Avoid a dropdown menu when people choose an answer for a form (use a select), when there are only one or two actions (show the buttons), or when the list is long enough to search (use a combobox). Right-click menus have their own name: context menu.
 
-**Default** menus list plain items with optional shortcuts. **Checkbox** and **radio** item variants let the menu carry toggles or exclusive choices (view density, sort order) without leaving the panel. **Submenus** nest secondary actions; keep nesting shallow so keyboard and touch users can still navigate comfortably.
+**Risky actions** such as Delete go last, below a line, often in red. **Menus inside menus** are hard to use, so keep to one level at most.
+
+## In a prompt
+
+Picking an action runs it right away. Put risky actions such as Delete last, below a line.

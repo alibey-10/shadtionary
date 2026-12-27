@@ -1,0 +1,373 @@
+/*
+ * Comparison pages, on top of entry.css. The pictures are real markup, so the
+ * text around them is styled by class and never by tag.
+ */
+.cmp-head {
+	padding-top: 32px;
+}
+.cmp-head h1 {
+	font-size: clamp(32px, 3.6vw, 52px);
+	line-height: 1.02;
+	font-weight: 780;
+	letter-spacing: -0.03em;
+}
+.cmp-page-head {
+	display: grid;
+	gap: 12px;
+	padding-top: 14px;
+	padding-bottom: 8px;
+}
+.cmp-page-head h1 {
+	font-size: clamp(32px, 3.6vw, 52px);
+	line-height: 1.02;
+	font-weight: 780;
+	letter-spacing: -0.03em;
+	text-wrap: balance;
+	color: var(--pl-ink);
+}
+.cmp-intro {
+	display: grid;
+	gap: 12px;
+	max-width: 68ch;
+	font-size: clamp(16.5px, 1.2vw, 17.5px);
+	line-height: 1.5;
+	font-weight: 430;
+	color: var(--pl-ink-soft);
+	text-wrap: pretty;
+}
+.cmp-vs {
+	font-style: normal;
+	font-weight: 400;
+	color: var(--pl-n4);
+}
+
+/* On the list: one frame, one line between the things that differ. */
+.cmp-frame {
+	display: flex;
+	gap: 2px;
+	height: 290px;
+	border: 1.5px solid var(--pl-line-strong);
+	border-radius: 14px;
+	background: var(--pl-line);
+	overflow: hidden;
+	box-shadow: var(--pl-shadow-sm);
+}
+.cmp-frame .cut {
+	flex: var(--share, 5);
+}
+.cmp-frame .cmp-wide {
+	--share: 2;
+}
+.cmp-frame[data-layout="rows"] {
+	flex-direction: column;
+}
+
+.cmp-all {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(min(100%, 520px), 1fr));
+	gap: 48px 32px;
+	padding-block: 40px 72px;
+}
+.cmp-name {
+	font-size: clamp(22px, 2vw, 28px);
+	line-height: 1.1;
+	font-weight: 750;
+	letter-spacing: -0.02em;
+	color: var(--pl-ink);
+}
+.cmp-all .cmp-name {
+	margin: 16px 0 8px;
+}
+.cmp-all a:hover > .cmp-name {
+	color: var(--pl-a-text);
+}
+.cmp-line {
+	display: block;
+	font-size: 15px;
+	line-height: 1.48;
+	font-weight: 430;
+	color: var(--pl-ink-soft);
+	text-wrap: pretty;
+}
+.cmp-line b {
+	font-weight: 650;
+	color: var(--pl-ink);
+}
+.cmp-inline-aka {
+	font-size: 13.5px;
+	font-weight: 450;
+	color: var(--pl-n4);
+}
+
+/* On its own page: one editorial grid, equal columns, shared baselines. */
+.cmp-section {
+	padding-block: 40px 44px;
+	border-top: 1px solid var(--pl-line);
+}
+.cmp-visual {
+	padding-block: 28px 44px;
+	border-top: 0;
+}
+.cmp-section-title {
+	font-size: clamp(22px, 1.8vw, 26px);
+	line-height: 1.15;
+	font-weight: 750;
+	letter-spacing: -0.02em;
+	margin-bottom: 22px;
+	color: var(--pl-ink);
+}
+.cmp-section-body {
+	display: grid;
+	gap: 18px;
+	align-content: start;
+}
+.cmp-section-body > p,
+.cmp-section-body .ent-list {
+	max-width: 68ch;
+	font-size: 15.5px;
+	line-height: 1.55;
+	font-weight: 430;
+	color: var(--pl-ink-soft);
+	text-wrap: pretty;
+}
+.cmp-names {
+	display: grid;
+	grid-template-columns: repeat(var(--cmp-cols, 2), minmax(0, 1fr));
+	gap: 28px;
+}
+.cmp-names > li {
+	display: grid;
+	grid-row: span 5;
+	grid-template-rows: subgrid;
+	row-gap: 0;
+}
+.cmp-names .cut {
+	height: clamp(210px, 21vw, 270px);
+	border: 1px solid var(--pl-line-strong);
+	border-radius: 12px;
+}
+.cmp-body[data-cols="3"] .cmp-names .cut {
+	height: clamp(190px, 18vw, 240px);
+}
+.cmp-names .cmp-name {
+	margin-top: 16px;
+}
+.cmp-aka-slot {
+	margin-top: 8px;
+	align-self: start;
+}
+.cmp-names .cmp-line {
+	margin-top: 10px;
+}
+.cmp-card-foot {
+	margin-top: 16px;
+	align-self: end;
+}
+
+.ent-table {
+	width: 100%;
+	table-layout: fixed;
+	border-collapse: collapse;
+	border-bottom: 1px solid var(--pl-line);
+}
+.ent-table :is(th, td) {
+	padding: 14px 24px 14px 0;
+	text-align: left;
+	vertical-align: top;
+	text-wrap: pretty;
+}
+.ent-table thead th {
+	padding: 0 24px 12px 0;
+	border-bottom: 1px solid var(--pl-line-strong);
+	font-size: 16px;
+	font-weight: 700;
+	letter-spacing: -0.01em;
+	color: var(--pl-ink);
+}
+.ent-table tbody :is(th, td) {
+	padding: 14px 24px 14px 0;
+}
+.ent-table tbody tr {
+	border-top: 1px solid var(--pl-line);
+}
+.ent-table tbody tr:first-child {
+	border-top: 0;
+}
+.ent-table tbody th {
+	font-size: 14.5px;
+	font-weight: 560;
+	color: var(--pl-n4);
+}
+.ent-table td {
+	font-size: 15px;
+	color: var(--pl-ink-soft);
+}
+.ent-table thead th:first-child,
+.ent-table tbody th {
+	width: 22%;
+}
+.cmp-body[data-cols="3"] .ent-table thead th:first-child,
+.cmp-body[data-cols="3"] .ent-table tbody th {
+	width: 19%;
+}
+
+.cmp-uses {
+	display: grid;
+	grid-template-columns: repeat(var(--cmp-cols, 2), minmax(0, 1fr));
+	gap: 32px 28px;
+}
+.cmp-use-col {
+	display: grid;
+	gap: 12px;
+	align-content: start;
+}
+.cmp-use-title {
+	font-size: 19px;
+	line-height: 1.2;
+	font-weight: 720;
+	letter-spacing: -0.015em;
+	color: var(--pl-ink);
+}
+.cmp-use-col > p {
+	font-size: 15px;
+	line-height: 1.5;
+	color: var(--pl-ink-soft);
+}
+.cmp-use-col > p strong {
+	color: var(--pl-ink);
+	font-weight: 650;
+}
+.cmp-uses .ent-rows > div {
+	grid-template-columns: minmax(0, 1fr);
+	gap: 3px;
+	padding: 13px 0;
+}
+
+@media (min-width: 760px) {
+	.cmp-use-col > p {
+		min-height: 3em;
+	}
+}
+
+@media (max-width: 759px) {
+	.cmp-names,
+	.cmp-uses {
+		grid-template-columns: minmax(0, 1fr);
+		gap: 32px;
+	}
+	.cmp-names > li {
+		grid-row: auto;
+		grid-template-rows: auto;
+	}
+	.cmp-names .cut {
+		height: 210px;
+	}
+	.cmp-section {
+		padding-block: 30px 34px;
+	}
+	.cmp-visual {
+		padding-block: 20px 34px;
+	}
+}
+
+@media (max-width: 699px) {
+	.cmp-head {
+		padding-top: 22px;
+	}
+	.cmp-page-head {
+		padding-top: 10px;
+	}
+	.cmp-all {
+		padding-block: 28px 48px;
+		gap: 36px;
+	}
+	.cmp-frame {
+		height: 220px;
+	}
+	.cmp-frame[data-layout="rows"] {
+		height: 320px;
+	}
+	.cmp-frame .cmp-wide {
+		--share: 3;
+	}
+	/* Three do not fit next to each other. */
+	.cmp-frame:has(> :nth-child(3)) {
+		flex-direction: column;
+		height: 500px;
+	}
+	.ent-table,
+	.ent-table tbody {
+		display: block;
+	}
+	.ent-table thead tr,
+	.ent-table tbody tr {
+		display: grid;
+		grid-template-columns: repeat(var(--ent-cols, 2), minmax(0, 1fr));
+		gap: 2px 16px;
+		padding: 12px 0;
+	}
+	.ent-table thead {
+		display: block;
+	}
+	.ent-table thead tr {
+		border-bottom: 1px solid var(--pl-line-strong);
+	}
+	.ent-table :is(th, td),
+	.ent-table thead th {
+		width: auto;
+		padding: 0;
+		border-bottom: 0;
+	}
+	.ent-table thead th:first-child {
+		display: none;
+	}
+	.ent-table tbody th,
+	.cmp-body[data-cols="3"] .ent-table thead th:first-child,
+	.cmp-body[data-cols="3"] .ent-table tbody th {
+		grid-column: 1 / -1;
+		width: auto;
+		font-size: 14.5px;
+	}
+	.ent-table tbody tr {
+		border-top: 1px solid var(--pl-line);
+	}
+	.ent-table tbody tr:first-child {
+		border-top: 0;
+	}
+}
+
+@media (max-width: 559px) {
+	.cmp-body[data-cols="3"] .ent-table thead {
+		display: none;
+	}
+	.cmp-body[data-cols="3"] .ent-table tbody tr {
+		grid-template-columns: minmax(0, 1fr);
+		gap: 8px;
+	}
+	.cmp-body[data-cols="3"] .ent-table td::before {
+		content: attr(data-name);
+		display: block;
+		font-size: 12.5px;
+		font-weight: 640;
+		color: var(--pl-n4);
+		margin-bottom: 2px;
+	}
+}
+
+/* Pictures are drawn by the script; the text says it all without them. */
+@media (scripting: none) {
+	.cmp-frame,
+	.cmp-names .cut {
+		display: none;
+	}
+}
+@media (forced-colors: active) {
+	.cmp-frame,
+	.cmp-names .cut,
+	.ent-table,
+	.ent-table thead th,
+	.ent-table tbody tr,
+	.cmp-section {
+		border-color: CanvasText;
+	}
+}

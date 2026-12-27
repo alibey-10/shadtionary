@@ -1,36 +1,42 @@
-A carousel is a **fixed viewport** over a sequence of **slides** — images, cards, testimonials, or any repeated content. Users move through the set with previous and next controls, swipe or drag gestures, and optional dot or thumbnail indicators.
+A carousel is a row of pictures or cards that shows one or a few at a time. Arrows, dots or a swipe bring in the next ones.
 
-The pattern is **sequential browsing**: give one item (or a short shelf of items) focus without stacking the full set vertically. How many slides are visible, whether the list loops, and whether autoplay runs are configuration choices — not different components.
+Use it for a small set where one item at a time deserves attention, or to keep a long shelf of cards on one line. Unlike a [Marquee](/content/marquee), it moves when you tell it to. Many people never see the later slides, so put the best first.
 
 ## Also known as
 
-- **Slider**
+- **Image slider**
 - **Slideshow**
-- **Gallery slider**
+- **Image carousel**
+- **Content slider**
+- **Slider** — common on marketing sites, but in forms a [Slider](/content/slider) is the handle you drag to set a value
 - **Rotator**
-- **Content scroller** — marketing and CMS contexts
+- **Gallery slider**
 
 ## Component Anatomy
 
 | Part | Role |
 |------|------|
-| **Root** | Container with carousel semantics; wires keyboard and scroll state |
-| **Content** | Overflow-hidden viewport that holds the sliding track |
-| **Item / Slide** | One unit of content in the sequence |
-| **Previous** | Control to move to the prior slide |
-| **Next** | Control to move to the following slide |
-| **Indicators** | Dots or thumbnails showing position in the set |
-| **Track** (implicit) | The flex row or column inside content that slides |
+| **Root** | The whole carousel, with slides and controls |
+| **Content** | The window you see the slides through |
+| **Item / Slide** | One picture or card |
+| **Previous** | Arrow to the slide before |
+| **Next** | Arrow to the slide after |
+| **Indicators** | Dots that show which slide you are on |
+| **Track** (implicit) | The long row of slides that moves behind the window |
 
 ## Common use cases
 
-Use a carousel for a **small, finite set of related items** when one item, or a few items, should hold focus:
+Use a carousel for a **small set of related items** when one or a few should get attention at a time:
 
-- **Product and image galleries** — browse photos without leaving the product or opening a new page
-- **Related content** — articles, episodes, products, or profiles in a horizontal shelf
-- **Testimonials and case studies** — give each quote room while keeping the section compact
-- **Feature tours** — walk through a short sequence where order matters
+- **Product photos** — several views of one item
+- **Related items** — "You may also like" on a single line
+- **Customer quotes** — one at a time, with room to read
+- **Tours** — a few screens that explain an app
 
-Avoid a carousel when users need to **scan or compare** many items (use a grid or list), when **critical information** lives in later slides (many users never reach them), or when the set is **very small** — two or three items often work better as static cards. Prefer **user-driven** advance; treat **autoplay** as exceptional, pauseable, and off by default for essential content.
+Avoid a carousel when people need to compare the items (use a grid of cards), when the content is important (put it on the page), or when there are only two or three items (show them all). If it moves by itself, it needs a pause button.
 
-**Single-slide** carousels suit large images, stories, or ordered steps. **Multi-slide** carousels suit product and content shelves. Enable **looping** only when the sequence has no meaningful start or end; otherwise disable next on the final slide.
+**Let the next slide peek in** at the edge, so people see there is more. **Looping** back to the start suits photos but confuses people when the slides have an order.
+
+## In a prompt
+
+It moves only with the arrows, the dots or a swipe, and the next slide peeks in at the edge.

@@ -1,0 +1,154 @@
+.index {
+	display: grid;
+	gap: 76px;
+	padding: 68px 28px 104px;
+	border-top: 1px solid var(--pl-line);
+	background: var(--pl-paper);
+}
+.ihead {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: baseline;
+	justify-content: space-between;
+	gap: 4px 24px;
+	margin-bottom: 26px;
+}
+.index > * {
+	min-width: 0;
+}
+.index h2 {
+	font-size: clamp(26px, 2.4vw, 36px);
+	line-height: 1.08;
+	font-weight: 760;
+	color: var(--pl-ink);
+	font-stretch: 92%;
+	letter-spacing: -0.025em;
+}
+.iall {
+	padding: 8px 0;
+	border-radius: 4px;
+	font-size: 15px;
+	font-weight: 600;
+	color: var(--pl-a-text);
+	text-decoration: none;
+	text-underline-offset: 4px;
+}
+.iall:hover {
+	text-decoration: underline;
+	text-decoration-thickness: 1.5px;
+}
+.ipairs {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(min(260px, 100%), 1fr));
+	gap: 14px 36px;
+}
+.ipairs a {
+	display: block;
+	padding: 4px 0;
+	border-radius: 4px;
+}
+.ipairs span {
+	white-space: pre-line;
+}
+.iletters {
+	columns: 4 240px;
+	column-gap: 44px;
+}
+.iletter {
+	display: grid;
+	grid-template-columns: 38px minmax(0, 1fr);
+	padding-bottom: 22px;
+}
+.iletter h3 {
+	padding-top: 5px;
+	font-size: 20px;
+	line-height: 1.1;
+	font-weight: 750;
+	font-stretch: 92%;
+	color: var(--pl-a-text);
+}
+.iletter li {
+	break-inside: avoid;
+}
+.iletter li a {
+	display: block;
+	width: fit-content;
+	padding: 5px 0 9px;
+	border-radius: 4px;
+}
+.index li b {
+	display: block;
+	font-size: 16px;
+	line-height: 1.3;
+	font-weight: 650;
+	letter-spacing: -0.01em;
+	color: var(--pl-ink);
+}
+.index li span {
+	display: block;
+	margin-top: 2px;
+	font-size: 13px;
+	line-height: 1.4;
+	font-weight: 450;
+	color: var(--pl-n4);
+	text-wrap: pretty;
+}
+.index li a:hover b {
+	color: var(--pl-a-text);
+	text-decoration: underline;
+	text-decoration-thickness: 1.5px;
+	text-underline-offset: 4px;
+}
+.peek {
+	position: fixed;
+	top: 0;
+	left: 0;
+	z-index: 30;
+	width: 340px;
+	height: 212px;
+	pointer-events: none;
+}
+/* Both, because a picture inside may make itself visible. */
+.peek:not([data-open]) {
+	visibility: hidden;
+	opacity: 0;
+}
+.peek .cut {
+	height: 212px;
+}
+
+@media (max-width: 859px) {
+	.index {
+		padding: 56px 16px 96px;
+	}
+}
+/* Phones: two columns, other names on one line, so the list stays short. */
+@media (max-width: 599px) {
+	.index {
+		gap: 56px;
+		padding-block: 48px 88px;
+	}
+	.iletters {
+		columns: 2;
+		column-gap: 16px;
+	}
+	.iletter {
+		display: block;
+		padding-bottom: 12px;
+	}
+	.iletter li span {
+		display: block;
+		font-size: 12px;
+		overflow: hidden;
+		text-overflow: ellipsis;
+		white-space: nowrap;
+	}
+	.iletter li a {
+		width: auto;
+		padding: 8px 0;
+	}
+	.iletter li b {
+		font-size: 16px;
+		overflow-wrap: break-word;
+	}
+}

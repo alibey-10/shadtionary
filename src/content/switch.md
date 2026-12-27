@@ -1,29 +1,34 @@
-A switch is a **binary toggle control** that slides between on and off states — a pill-shaped track with a movable thumb that signals an immediate setting change when activated.
+A switch turns one setting on or off, like a light switch. It is a small pill with a round knob that slides to the other side and changes color.
 
-The pattern is **instant state flip**: use when a single yes/no preference should take effect right away without a separate save action. Unlike checkboxes, switches imply immediate application; unlike radio groups, they represent one independent setting, not one choice among several.
+The change happens at once, with no Save button. If people must press Save or Submit first, use a checkbox. If there are several options to choose from, use a [Radio Group](/content/radio-group).
 
 ## Also known as
 
-- **Toggle switch** — common label in mobile and settings interfaces
+- **Toggle switch**
+- **Toggle** — also used for a button that stays pressed
+- **On/off switch**
 
 ## Component Anatomy
 
 | Part | Role |
 |------|------|
-| **Root** | Interactive track — holds state, focus ring, and click/tap target |
-| **Thumb** | Sliding handle — moves along the track to show on or off |
-| **Label** | Setting name — describes what the switch controls beside the track |
+| **Root** | The pill you click; its color shows on or off |
+| **Thumb** | The round knob that slides from side to side |
+| **Label** | Name of the setting |
 
 ## Common use cases
 
-Use a switch when users need to **flip one setting on or off with immediate effect**:
+Use a switch when people **turn one setting on or off and it works right away**:
 
-- **Feature flags** — dark mode, beta features, accessibility options
-- **Notification channels** — enable or mute email, push, or SMS alerts
-- **Privacy and permissions** — location access, camera, microphone, or data sharing
-- **Device or account settings** — Wi-Fi, Bluetooth, two-factor authentication
-- **Inline table or list actions** — activate, publish, or enable a single row
+- **Phone settings** — Wi-Fi, Bluetooth, airplane mode
+- **Notifications** — email or push messages
+- **Appearance** — dark mode
+- **Features** — turn a tool on for your team
 
-Avoid a switch when the change is **not immediate** (use a checkbox with an explicit submit button), when users must pick **one of several options** (use radio buttons or a select), or when they may select **multiple independent items in a list** (use checkboxes). Do not use a switch for irreversible or high-stakes actions without confirmation — pair destructive toggles with a dialog or undo affordance.
+Avoid a switch when the change waits for a Save button (use a checkbox), when there are more than two choices (use a radio group or a toggle group), or when the names on both sides matter, such as monthly and yearly (use a toggle group). If it can delete or publish something, ask first.
 
-**Default-on** switches work for opt-out preferences where the safer baseline is enabled. **Label placement** on the left suits settings lists; label on the right matches compact toolbars. **Size variants** (`sm`, `default`) help dense tables and mobile layouts. Always pair the control with a visible label or `aria-label` so the setting name is clear out of context.
+**The label** should name the setting and not change: "Notifications", not "Notifications are on". **Color alone** is not enough, so the knob must clearly sit on one side.
+
+## In a prompt
+
+It takes effect at once, without a Save button.

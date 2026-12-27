@@ -1,14 +1,15 @@
 import { TanStackDevtools } from "@tanstack/react-devtools";
 import { createRootRoute, HeadContent, Scripts } from "@tanstack/react-router";
 import { TanStackRouterDevtoolsPanel } from "@tanstack/react-router-devtools";
-import cn from "cnfast";
 import { Footer } from "@/components/footer";
 import { Header } from "@/components/header";
 import { NotFound } from "@/components/not-found";
+import { PageFocus } from "@/components/page-focus";
 import { ScrollToTop } from "@/components/scroll-to-top";
-import { ThemeHotkey } from "@/hooks/use-theme";
+import { currentTheme, ThemeKeeper } from "@/hooks/use-theme";
 import { getOriginServerFn } from "@/lib/site";
-import { getThemeServerFn } from "@/lib/theme";
+import { followSystemScript, getThemeServerFn } from "@/lib/theme";
+import archivo from "../fonts/archivo-latin.woff2?url";
 import appCss from "../styles.css?url";
 
 const siteDescription =
@@ -21,7 +22,13 @@ export const Route = createRootRoute({
 		// Social crawlers need absolute URLs, so build them from the origin the
 		// page is served on (localhost, preview deploys, or production).
 		const { origin } = match.context;
-		const pathname = matches.at(-1)?.pathname ?? "/";
+		// Without a trailing slash, so each page has one address.
+		const pathname =
+			(matches.at(-1)?.pathname ?? "/").replace(/\/+$/, "") || "/";
+		const lost = matches.some(
+			(m) => m.status === "notFound" || m.globalNotFound,
+		);
+		const title = lost ? "There is no page here · Shadtionary" : "Shadtionary";
 		const ogImageUrl = `${origin}/og-image.png`;
 
 		return {
@@ -33,16 +40,14 @@ export const Route = createRootRoute({
 					name: "viewport",
 					content: "width=device-width, initial-scale=1",
 				},
-				{
-					title: "Shadtionary",
-				},
+				{ title },
 				{
 					name: "description",
 					content: siteDescription,
 				},
 				{
 					property: "og:title",
-					content: "Shadtionary",
+					content: title,
 				},
 				{
 					property: "og:description",
@@ -59,12 +64,20 @@ export const Route = createRootRoute({
 				{ name: "twitter:card", content: "summary_large_image" },
 				{ name: "twitter:site", content: "@alibey_10" },
 				{ name: "twitter:creator", content: "@alibey_10" },
-				{ name: "twitter:title", content: "Shadtionary" },
-				{ name: "twitter:description", content: siteDescription },
-				{ name: "twitter:image", content: ogImageUrl },
-				{ name: "twitter:image:alt", content: ogImageAlt },
+				// X reads the og: title, description and image, which every page sets.
 			],
 			links: [
+				// One address per page: the home page's "?item=" links are views of it.
+				...(lost ? [] : [{ rel: "canonical", href: `${origin}${pathname}` }]),
+				{ rel: "manifest", href: "/manifest.json" },
+				{ rel: "icon", href: "/favicon.ico" },
+				{
+					rel: "preload",
+					href: archivo,
+					as: "font",
+					type: "font/woff2",
+					crossOrigin: "anonymous",
+				},
 				{
 					rel: "stylesheet",
 					href: appCss,
@@ -80,11 +93,12 @@ export const Route = createRootRoute({
 		};
 	},
 	beforeLoad: async () => {
+		// Once in the browser both are known, so moving between pages never waits.
+		if (typeof window !== "undefined")
+			return { theme: currentTheme(), origin: window.location.origin };
 		const [theme, origin] = await Promise.all([
 			getThemeServerFn(),
-			typeof window === "undefined"
-				? getOriginServerFn()
-				: Promise.resolve(window.location.origin),
+			getOriginServerFn(),
 		]);
 		return { theme, origin };
 	},
@@ -98,18 +112,28 @@ function RootDocument({ children }: { children: React.ReactNode }) {
 	return (
 		<html
 			lang="en"
-			className={cn(theme === "dark" && "dark", "scroll-smooth antialiased")}
+			className={theme === "dark" ? "dark" : undefined}
 			suppressHydrationWarning
 		>
 			<head>
+				{theme === "auto" ? (
+					<script
+						suppressHydrationWarning
+						// biome-ignore lint/security/noDangerouslySetInnerHtml: our own constant
+						dangerouslySetInnerHTML={{ __html: followSystemScript }}
+					/>
+				) : null}
 				<HeadContent />
 			</head>
 			<body className="flex min-h-screen flex-col font-sans antialiased">
-				<ThemeHotkey />
+				<ThemeKeeper />
+				<PageFocus />
 				<Header />
-				<main className="flex flex-1 flex-col">{children}</main>
-				<Footer />
+				<main id="main" className="flex flex-1 flex-col">
+					{children}
+				</main>
 				<ScrollToTop />
+				<Footer />
 				<TanStackDevtools
 					config={{
 						position: "bottom-left",

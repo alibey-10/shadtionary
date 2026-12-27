@@ -1,0 +1,154 @@
+.sc.sc-rep {
+	width: 1148px;
+	padding: 36px 40px 44px;
+}
+.sc-rep .rh {
+	display: flex;
+	justify-content: space-between;
+	align-items: baseline;
+}
+.sc-rep .rh p {
+	color: var(--pl-n4);
+}
+.sc-rep .chs {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: space-between;
+	row-gap: 44px;
+	margin-top: 28px;
+}
+.sc-rep .ch {
+	padding-top: 14px;
+	border-top: 1px solid var(--pl-line-strong);
+}
+.sc-rep .bh {
+	display: flex;
+	justify-content: space-between;
+	align-items: flex-start;
+	height: 28px;
+	margin-bottom: 10px;
+	white-space: nowrap;
+}
+.sc-rep .bh b {
+	font-size: 16px;
+	line-height: 22px;
+	font-weight: 700;
+	letter-spacing: -0.005em;
+}
+.sc-rep .ch svg {
+	display: block;
+	overflow: visible;
+}
+.sc-rep .key {
+	display: flex;
+	align-items: center;
+	gap: 14px;
+	font-size: 14px;
+	line-height: 22px;
+}
+
+.sc-rep .ch > div {
+	position: relative;
+}
+.sc-rep .key.col {
+	position: absolute;
+	left: 212px;
+	top: 62px;
+	flex-direction: column;
+	align-items: flex-start;
+	gap: 8px;
+	font-size: 15px;
+}
+.sc-rep .key span {
+	display: flex;
+	align-items: center;
+	gap: 6px;
+}
+.sc-rep .key i {
+	width: 13px;
+	height: 13px;
+	border-radius: 3px;
+	background: currentColor;
+}
+.sc-rep .key .line {
+	width: 18px;
+	height: 4px;
+	border-radius: 2px;
+}
+.sc-rep .key .dot,
+.sc-rep .key .hollow {
+	border-radius: 50%;
+}
+.sc-rep .key .hollow {
+	border: 3px solid;
+	background: none;
+}
+.sc-rep .key .scale {
+	width: 26px;
+	margin-right: -5px;
+	border-radius: 0;
+}
+.sc-rep .unit {
+	font-size: 14px;
+	line-height: 22px;
+	color: var(--pl-n4);
+}
+.sc-rep text {
+	font-size: 14.5px;
+	fill: var(--pl-ink);
+}
+.sc-rep .ax text {
+	fill: inherit;
+}
+.sc-rep .ax {
+	fill: var(--pl-n4);
+	font-variant-numeric: tabular-nums;
+}
+.sc-rep .vl {
+	font-weight: 700;
+}
+.sc-rep .on-paper {
+	fill: var(--pl-paper);
+}
+.sc-rep .on-a {
+	fill: var(--pl-on-a);
+}
+.sc-rep .soft {
+	fill: var(--pl-n4);
+}
+.sc-rep .halo {
+	paint-order: stroke;
+	stroke: var(--pl-paper);
+	stroke-width: 5px;
+	stroke-linejoin: round;
+}
+.sc-rep .tip rect {
+	fill: var(--pl-slab);
+	stroke: var(--pl-paper);
+	stroke-width: 2;
+}
+.sc-rep .tip text {
+	fill: var(--pl-on-slab);
+	font-weight: 600;
+}
+.sc-rep .total {
+	font-size: 38px;
+	font-weight: 800;
+	font-stretch: 88%;
+	letter-spacing: -0.02em;
+}
+.sc-rep .total .soft {
+	font-size: 16px;
+	font-weight: 450;
+	font-stretch: 100%;
+	letter-spacing: 0;
+}
+.sc-rep .plain {
+	font-weight: 450;
+}
+.sc-rep .big {
+	font-size: 18px;
+}
+.sc-rep .accent {
+	fill: var(--pl-a-text);
+}

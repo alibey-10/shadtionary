@@ -1,31 +1,36 @@
-A time input is a **native time field** that uses the browser's built-in time control (`type="time"`) for choosing a time of day without a custom clock popover. The styled `Input` accepts an `HH:MM` or `HH:MM:SS` string and opens the platform's time picker when focused or clicked.
+A time input is a form field for a time of day that uses the browser's own time picker. It shows slots such as --:-- and a small clock button.
 
-The pattern is **platform-native entry**: use when a compact form field should defer picker UI to the operating system while still constraining input to valid hours and minutes. Unlike a custom time picker, the clock panel is provided by the browser — styling is limited but behavior is familiar on mobile.
+The browser or phone supplies the picker, and shows a 12-hour or 24-hour clock to match the person's settings. If people can only choose certain times, such as free appointments, show those as a list instead.
 
 ## Also known as
 
 - **Time field**
-- **Time picker**
+- **Native time picker**
+- **Time picker** — also used for a clock or list of times that the site has designed
+- **Duration field** — different: it asks how long, not when
 
 ## Component Anatomy
 
 | Part | Role |
 |------|------|
-| **Input** | Native time control — `type="time"`, bordered field that holds the value and picker affordance |
-| **Icon** | Optional clock glyph inside the field — signals time entry at a glance |
-| **Value** | Displayed time segments — browser-rendered text for hours, minutes, and optional seconds |
-| **Picker button** | Native time control on the field edge — opens the OS time picker |
+| **Input** | The whole field, which only accepts real times |
+| **Icon** | Small clock picture that hints at a time |
+| **Value** | The time itself: hours and minutes |
+| **Picker button** | Opens the time picker of your browser or phone |
 
 ## Common use cases
 
-Use a time input when a form needs a **single time of day** with minimal custom UI:
+Use a time input when a form needs **one time of day and nothing special**:
 
-- **Standard form fields** — meeting start, opening hours, reminder time alongside text inputs
-- **Mobile-first flows** — leverage OS-native pickers tuned for touch and locale
-- **Simple constraints** — `min`, `max`, and `step` bound selectable times without custom logic
-- **Keyboard entry** — users can type or arrow through segments where the browser allows
-- **Low maintenance** — no popover state, clock component, or format parsing layer
+- **Meetings** — when it starts
+- **Opening hours** — from and until
+- **Reminders** — when to send it
+- **Alarms and schedules** — when something should run
 
-Avoid a time input when you need **12-hour AM/PM display with custom formatting** (use a segmented time picker), **timezone selection** (pair with a separate control or store UTC in form state), **duration or elapsed-time entry** (use a dedicated duration field), or **pixel-perfect cross-browser consistency** (native pickers vary by platform). Do not store `Date` objects directly on the input `value` — HTML inputs expect strings; convert to and from `Date` in form state (e.g. `toLocaleTimeString` with `hourCycle: "h23"` for controlled values).
+Avoid a time input when only some times are free (show them as a list), when you ask how long something takes (use a number field), or when people are in different time zones (add a field for the zone). It looks a little different on every device, because the browser draws it.
 
-**Icon-enhanced** fields wrap the input in a relative container with left padding (`pl-9`) so a clock icon does not overlap the value. **Stepped** fields set `step` to `60` for minute precision or `1` to include seconds. For combined date and time on one field, use `type="datetime-local"` or pair a [Date Input](/content/date-input) with a time input in the same row.
+**The stored value** always uses 24 hours, such as 17:30, even if the field shows 5:30 PM. **Steps**, such as every 15 minutes, can be set with `step`, but not every picker shows them.
+
+## In a prompt
+
+Use the browser's own time picker instead of building one.

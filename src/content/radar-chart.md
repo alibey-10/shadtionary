@@ -1,34 +1,41 @@
-A radar chart is a **multivariate polar plot** — values plotted on spokes around a shared center, so a profile across several axes reads as a polygon rather than a set of bars.
+A radar chart scores one thing on several points at once, on lines that spread out from the center. Joining the scores draws a shape on a grid that looks like a spider web.
 
-The pattern is **profile across axes**: use when users need to compare several metrics on a shared scale at once. Unlike a bar chart, all axes radiate from one origin so the shape itself is the comparison. Unlike a pie, the values are independent magnitudes, not shares of a whole.
+Use it for the overall shape: a round shape is balanced, a spiky one has strengths and weak spots. Every line needs the same scale. For exact comparisons, use a [Bar Chart](/content/bar-chart).
 
 ## Also known as
 
-- **Spider chart** — the everyday name for the same plot of values on radiating axes
+- **Spider chart**
+- **Web chart**
+- **Star plot**
+- **Radar plot**
+- **Polar chart** — a wider name for any chart drawn around a center
 
 ## Component Anatomy
 
 | Part | Role |
 |------|------|
-| **Chart** (Root) | Plot container — data, series colors, and animation |
-| **Radar** | Polar series — a polygon whose vertices encode values on each spoke |
-| **PolarGrid** | Concentric rings and radial spokes behind the plot |
-| **PolarAngleAxis** | Category labels around the perimeter |
-| **PolarRadiusAxis** | Radial value scale from the center outward |
-| **Tooltip** | Hover readout for the nearest series |
-| **Legend** | Series key overlay — optional, often clickable to isolate a series |
-| **Dot** | Resting and hover vertex markers on a series |
+| **Chart** (Root) | The whole chart |
+| **Radar** | The shape you get by joining the scores |
+| **PolarGrid** | The web of faint lines behind the shape |
+| **PolarAngleAxis** | What is being scored, named around the edge |
+| **PolarRadiusAxis** | The scale, from low in the center to high outside |
+| **Tooltip** | The exact scores when you point at a line |
+| **Legend** | Which shape stands for what |
+| **Dot** | Marks one score at a corner of the shape |
 
 ## Common use cases
 
-Use a radar chart when users need to **read a profile across several axes at once**:
+Use a radar chart when you want to **compare the strengths and weak spots** of a few things:
 
-- **Skills** — competency scores for a person, team, or role
-- **Product scores** — features, plans, or SKUs rated on the same attributes
-- **Player stats** — speed, defense, finishing, and the rest on one sheet
-- **Survey dimensions** — Likert scores for satisfaction, trust, effort, and similar axes
-- **Competitors** — two or more series overlaid on the same spokes
+- **Skills** — what a person or a team is good at
+- **Products** — two phones scored on the same points
+- **Sports** — speed, strength, defense
+- **Reviews** — food, service, price, place
 
-Avoid a radar chart when there are **more than a handful of axes** (the web turns into clutter), when the axes are **not on a comparable scale** (a 0–100 next to a 0–10,000 warps the shape), or when the question is **one ranking or a trend** (use a bar or a line). Do not fill every series when several polygons overlap; the fills hide each other. Do not treat the area of the polygon as a total — radar axes are independent, not parts of a whole.
+Avoid a radar chart when there are more than about eight points (use a bar chart), when the points use different scales (use separate charts), or when there is one score for each thing (use a bar chart). The area of the shape means nothing, because it changes when you reorder the points.
 
-**Default** radars fill the polygon. **Lines-only** drops the fill and keeps the outline, which is the usual choice for several series. **Polygon** PolarGrid follows the spokes; **circle** PolarGrid draws round rings instead. Pair a **Tooltip** and **Legend** on dashboards; add **Dots** at vertices when the exact scores matter; show **PolarRadiusAxis** when users need the numeric scale, not only the shape.
+**Two or three shapes** at most, or they hide each other. **Outlines without a fill** are easier to compare.
+
+## In a prompt
+
+Give every line the same scale, and draw at most three shapes, as outlines.

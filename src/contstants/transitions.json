@@ -32,9 +32,9 @@
 			"category": "fade",
 			"name": "Crossfade",
 			"aka": "Fade, dissolve, cross-dissolve",
-			"desc": "The old view fades out while the new one fades in over it. The default for page changes, and what the View Transitions API does when you add nothing else.",
+			"desc": "The old view fades out while the new one fades in over it. The default for page changes, and a safe choice when nothing else fits.",
 			"how": "View Transitions API (default), opacity",
-			"prompt": "crossfade between routes, 200ms ease-out, using the View Transitions API"
+			"prompt": "Add a crossfade between the pages of this site: the old page fades out while the new one fades in over it, 200ms, ease-out, using the View Transitions API."
 		},
 		{
 			"slug": "fade-through",
@@ -43,7 +43,7 @@
 			"aka": "Sequential fade, fade out then in",
 			"desc": "The old view fades out first, then the new one fades in while scaling up slightly. Use it when the two views aren't related, like switching tabs in a bottom bar.",
 			"how": "opacity + scale, Material motion pattern",
-			"prompt": "fade-through transition: old view fades out, then new view fades in and scales from 92% to 100%"
+			"prompt": "Switch between these views with a fade through: the old view fades out first, then the new one fades in while it scales from 92% to 100%, 300ms in total."
 		},
 		{
 			"slug": "blur-fade",
@@ -52,7 +52,7 @@
 			"aka": "Blur in, defocus transition",
 			"desc": "Views blur as they fade, so the change feels soft, like a camera refocusing. Popular on landing pages and for text that swaps in place.",
 			"how": "opacity + filter: blur()",
-			"prompt": "blur fade transition, outgoing view blurs to 8px and fades, incoming view sharpens from blur as it fades in"
+			"prompt": "Use a blur fade when this content changes: the old content blurs to 8px while it fades out, and the new content sharpens from 8px while it fades in, 300ms."
 		},
 		{
 			"slug": "fade-up",
@@ -61,7 +61,7 @@
 			"aka": "Slide-up fade, fade in up, rise in",
 			"desc": "The new view fades in while rising a short distance into place. The most common entrance on the web, for sections, cards and toasts.",
 			"how": "opacity + translateY",
-			"prompt": "fade up entrance: content fades in while moving up 12px, 300ms ease-out"
+			"prompt": "Make the sections of this page fade up as they scroll into view: each one fades in while it rises 12px into place, once, 300ms, ease-out."
 		},
 		{
 			"slug": "push",
@@ -70,7 +70,7 @@
 			"aka": "Slide, page slide, carousel slide",
 			"desc": "The new view slides in from the side and pushes the old one out. Both move together. Used for carousels, onboarding steps and wizards.",
 			"how": "transform: translateX, View Transitions API",
-			"prompt": "push slide transition, new page slides in from the right and pushes the old page out to the left"
+			"prompt": "Use a push transition between these views: the new one slides in from the right and pushes the old one out to the left, both at the same speed, 300ms. Going back reverses it."
 		},
 		{
 			"slug": "slide-over",
@@ -79,7 +79,7 @@
 			"aka": "Cover, stack navigation, iOS push",
 			"desc": "The new view slides over the old one, which shifts back a little and dims. Reads as moving deeper into a stack, like opening a detail screen on a phone.",
 			"how": "transform + shadow on the incoming view, dim the outgoing view",
-			"prompt": "iOS-style stack navigation: new screen slides over from the right with a shadow, previous screen shifts left 30% and dims"
+			"prompt": "Open the next page like an iPhone app does: it slides over from the right with a shadow, while the page below shifts 30% to the left and dims. Going back reverses it."
 		},
 		{
 			"slug": "uncover",
@@ -88,7 +88,7 @@
 			"aka": "Reveal slide, slide away, pop navigation",
 			"desc": "The old view slides off to the side and reveals the new one already waiting underneath. The reverse of slide over, so it reads as going back.",
 			"how": "transform on the outgoing view only, z-index above the incoming view",
-			"prompt": "uncover transition: the current page slides out to the right with a shadow, revealing the previous page underneath"
+			"prompt": "Use an uncover transition when going back: the current page slides out to the right with a shadow, and the previous page is already in place underneath, 300ms."
 		},
 		{
 			"slug": "shared-axis",
@@ -97,16 +97,16 @@
 			"aka": "Slide and fade, directional fade",
 			"desc": "Both views shift a short distance in the same direction while they fade. Gentler than a full push, and the direction still tells you forward from back.",
 			"how": "translateX + opacity, Material motion pattern",
-			"prompt": "shared axis X transition: outgoing view slides 15% left and fades out, incoming view slides in from 15% right and fades in"
+			"prompt": "Use a shared axis transition between these views: the old one shifts 30px left while it fades out, and the new one shifts in 30px from the right while it fades in. Going back reverses it."
 		},
 		{
 			"slug": "sheet",
 			"category": "slide",
 			"name": "Sheet",
 			"aka": "Modal present, slide up, card stack",
-			"desc": "The new view slides up from the bottom as a card while the page behind shrinks a little and dims. How iOS presents modals, and how many mobile web apps open details.",
+			"desc": "The new view slides up from the bottom as a card while the page behind shrinks a little and dims. How iPhone apps open a pop-up screen, and how many mobile sites show details.",
 			"how": "translateY on the sheet, scale + dim on the page behind",
-			"prompt": "sheet presentation: new view slides up from the bottom with rounded top corners, the page behind scales to 92% and dims"
+			"prompt": "Open this view as a sheet: it slides up from the bottom with rounded top corners, while the page behind it shrinks to 92% and dims. Closing reverses it."
 		},
 		{
 			"slug": "zoom",
@@ -115,34 +115,34 @@
 			"aka": "Scale transition, zoom in, scale and fade",
 			"desc": "The old view grows and fades away while the new one scales up into place. Feels like stepping into the content.",
 			"how": "transform: scale + opacity",
-			"prompt": "zoom transition, old view scales up to 115% and fades out while the new view scales from 85% to 100% and fades in"
+			"prompt": "Use a zoom transition between these views: the old one grows to 115% while it fades out, and the new one grows from 85% to 100% while it fades in, 300ms."
 		},
 		{
 			"slug": "pop",
 			"category": "scale",
 			"name": "Pop",
 			"aka": "Scale in, dialog open, zoom in fade",
-			"desc": "A dialog scales up from slightly smaller while it fades in, and the page behind dims. The standard enter animation for modals and dialogs.",
+			"desc": "A dialog scales up from slightly smaller while it fades in, and the page behind dims. The standard way for pop-ups and dialogs to open.",
 			"how": "scale(0.95) + opacity on the dialog, backdrop fade",
-			"prompt": "dialog pop-in: scales from 95% to 100% and fades in over 150ms, backdrop fades to 50% black"
+			"prompt": "Make this dialog pop in: it scales from 95% to 100% while it fades in, and the page behind it dims with a 50% black layer, 150ms. Closing reverses it."
 		},
 		{
 			"slug": "origin-scale",
 			"category": "scale",
 			"name": "Origin-aware scale",
-			"aka": "Transform origin, grow from trigger, popover open",
+			"aka": "Grow from trigger, popover open, transform origin scale",
 			"desc": "A menu or popover grows out of the button that opened it, instead of from its own center. Small, but it tells you where the panel came from.",
 			"how": "transform-origin set to the trigger side + scale",
-			"prompt": "popover opens with an origin-aware scale from the trigger corner, scale 0.6 to 1 with fade, transform-origin top right"
+			"prompt": "Make this menu grow out of the button that opens it: scale it from 60% to 100% with a fade, and set transform-origin to the corner nearest the button, 150ms."
 		},
 		{
 			"slug": "flip",
 			"category": "scale",
 			"name": "Flip",
-			"aka": "Card flip, 3D flip, rotate Y",
+			"aka": "Card flip, 3D flip",
 			"desc": "The view turns over like a card to show its back. Used for flashcards, pricing toggles and front/back details.",
 			"how": "rotateY + perspective + backface-visibility: hidden",
-			"prompt": "3D card flip on the Y axis with perspective, the back face is hidden until it turns past 90 degrees"
+			"prompt": "Make this card flip over to show its back: turn it 180 degrees around its vertical axis with rotateY and perspective, and hide the side that faces away, 500ms."
 		},
 		{
 			"slug": "cube",
@@ -151,7 +151,7 @@
 			"aka": "3D cube, cube rotate, stories transition",
 			"desc": "The two views are faces of a cube that turns to show the next face. Known from story viewers and image carousels.",
 			"how": "rotateY + translateX with transform-origin on the shared edge, perspective",
-			"prompt": "3D cube transition between slides, the cube rotates left to show the next face, with perspective"
+			"prompt": "Use a 3D cube transition between these slides: the old and the new slide are neighboring sides of a cube that turns to the left, with perspective, 600ms."
 		},
 		{
 			"slug": "circle-reveal",
@@ -160,7 +160,7 @@
 			"aka": "Iris, radial reveal, theme toggle reveal",
 			"desc": "The new view grows out of a circle that starts at one point, often the button that was clicked. The classic dark-mode toggle effect.",
 			"how": "clip-path: circle() + View Transitions API",
-			"prompt": "circular clip-path reveal that expands from the clicked button, using the View Transitions API"
+			"prompt": "Use a circle reveal for this change: the new view spreads in a growing circle from the button that was clicked, using clip-path and the View Transitions API, 500ms."
 		},
 		{
 			"slug": "wipe",
@@ -169,7 +169,7 @@
 			"aka": "Linear wipe, clip reveal, edge wipe",
 			"desc": "A straight edge sweeps across and replaces the old view with the new one. Neither view moves; only the edge does.",
 			"how": "clip-path: inset()",
-			"prompt": "linear wipe transition from left to right using clip-path inset"
+			"prompt": "Use a wipe between these views: a straight edge moves from left to right and replaces the old view with the new one, and neither view moves. Animate clip-path: inset(), 500ms."
 		},
 		{
 			"slug": "soft-wipe",
@@ -178,7 +178,7 @@
 			"aka": "Feathered wipe, gradient wipe, mask wipe",
 			"desc": "Like a wipe, but the edge is a soft gradient, so the new view melts in from one side instead of being cut in.",
 			"how": "mask-image: linear-gradient() with an animated stop",
-			"prompt": "soft gradient mask wipe from left to right, 20% feathered edge, using mask-image"
+			"prompt": "Use a soft wipe between these views: the new one appears from left to right behind a blurred edge about 20% of the width. Animate a mask-image gradient, 600ms."
 		},
 		{
 			"slug": "curtain",
@@ -187,7 +187,7 @@
 			"aka": "Overlay wipe, panel sweep, page cover",
 			"desc": "A solid panel sweeps in to cover the page, the content swaps while it's hidden, then the panel sweeps away. Common on agency and portfolio sites.",
 			"how": "an overlay element with transform, swap content at full cover",
-			"prompt": "curtain page transition: a solid brand-colored panel sweeps in from the left, the page swaps behind it, then the panel exits to the right"
+			"prompt": "Add a curtain transition between the pages of this site: a solid panel in the main color slides in from the left, the page changes while it is covered, then the panel leaves to the right."
 		},
 		{
 			"slug": "column-wipe",
@@ -196,7 +196,7 @@
 			"aka": "Staggered panels, stripe curtain, bar transition",
 			"desc": "Several vertical panels rise one after another to cover the page, the content swaps, then they leave. A favorite on agency and portfolio sites.",
 			"how": "several overlay panels with staggered transform delays",
-			"prompt": "page transition with five vertical panels that rise in a stagger to cover the screen, then exit upward to reveal the new page"
+			"prompt": "Add a column wipe between the pages of this site: five vertical panels rise one after another until they cover the page, the page changes, then they leave through the top."
 		},
 		{
 			"slug": "split",
@@ -205,7 +205,7 @@
 			"aka": "Doors, barn doors, split reveal",
 			"desc": "The old view splits down the middle and both halves slide apart like doors, revealing the new view behind.",
 			"how": "two clipped copies of the outgoing view, translateX in opposite directions",
-			"prompt": "split doors transition: the current page splits vertically down the middle and both halves slide apart to reveal the next page"
+			"prompt": "Use a split transition between these pages: the old page is cut down the middle and its halves slide apart like doors, with the new page already behind them, 600ms."
 		},
 		{
 			"slug": "tile-reveal",
@@ -214,7 +214,7 @@
 			"aka": "Grid transition, pixel transition, mosaic",
 			"desc": "A grid of tiles pops in diagonally to cover the page, then pops away to show the new one. Feels digital and playful.",
 			"how": "a grid of overlay tiles with scale and staggered delays",
-			"prompt": "tile grid page transition: square tiles scale in diagonally from the top left to cover the page, then scale out to reveal the next page"
+			"prompt": "Add a tile reveal between the pages of this site: square tiles grow in diagonally from the top left until they cover the page, the page changes, then the tiles shrink away."
 		},
 		{
 			"slug": "shape-reveal",
@@ -223,7 +223,7 @@
 			"aka": "Mask reveal, logo mask, shape transition",
 			"desc": "The new view shows through a shape that grows until it fills the screen. Any shape works: a diamond, a logo or a letter.",
 			"how": "clip-path: polygon() or mask-image",
-			"prompt": "diamond shape mask reveal that grows from the center until it covers the page"
+			"prompt": "Use a shape reveal for this change: the new view shows through a diamond that grows from the center until it fills the screen. Animate clip-path: polygon(), 600ms."
 		},
 		{
 			"slug": "shared-element",
@@ -232,7 +232,7 @@
 			"aka": "Container transform, hero transition, morph, magic move",
 			"desc": "One element, like a card's image, travels and resizes into its place on the next view, while everything else fades. The eye follows it, so the two views feel connected.",
 			"how": "view-transition-name, Motion layoutId, FLIP",
-			"prompt": "shared element transition: the card thumbnail morphs into the detail page hero image using view-transition-name, other content crossfades"
+			"prompt": "Use a shared element transition: when I open an item, its image moves and grows into its place on the next page while the rest crossfades. Give both images the same view-transition-name."
 		},
 		{
 			"slug": "stagger",
@@ -241,7 +241,7 @@
 			"aka": "Cascade, sequenced entrance, staggered fade-in",
 			"desc": "The new view's parts arrive one after another instead of all at once, each with a small delay. Guides the eye down the page.",
 			"how": "animation-delay per item, Motion staggerChildren",
-			"prompt": "staggered entrance, list items fade in and rise 8px one after another with a 60ms delay between each"
+			"prompt": "Stagger the items in this list as they appear: each one fades in and rises 8px, and starts 60ms after the one before it."
 		},
 		{
 			"slug": "expand",
@@ -250,7 +250,7 @@
 			"aka": "Accordion, collapse, height animation",
 			"desc": "A row grows taller to show more detail, and everything below it moves down to make room. Used for accordions, FAQs and expandable rows.",
 			"how": "height or grid-template-rows: 0fr → 1fr, Motion layout",
-			"prompt": "smooth expand and collapse: the row grows to show its details and the rows below slide down, animate grid-template-rows from 0fr to 1fr"
+			"prompt": "Make this row expand and collapse smoothly: it grows to show its details while everything below moves down. Animate grid-template-rows from 0fr to 1fr, 250ms."
 		},
 		{
 			"slug": "reorder",
@@ -259,7 +259,7 @@
 			"aka": "Layout animation, FLIP, list shuffle",
 			"desc": "When items change order, each one glides to its new spot instead of jumping. Used for sortable lists, filters and drag and drop.",
 			"how": "FLIP technique, Motion layout, view-transition-name per item",
-			"prompt": "animate list reordering with FLIP so each item glides to its new position, 250ms ease-in-out"
+			"prompt": "Animate this list when its order changes: each item glides from its old place to its new one instead of jumping, 250ms, ease-in-out, using the FLIP technique."
 		}
 	]
 }

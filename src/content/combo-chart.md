@@ -1,36 +1,42 @@
-A combo chart is a **layered multi-series plot** — two or more chart types (most often bars and a line) sharing one category axis, so related metrics with different rhythms or scales read on a single canvas.
+A combo chart puts two kinds of chart in one, usually bars with a line on top. It lets you compare two related things, such as sales and the target.
 
-The pattern is **correlated layers on one axis**: use when a volume series and a rate or target series belong in the same story. Unlike a plain bar chart, a second geometry separates the primary count from a trend, average, or goal. Unlike two separate charts, alignment along a shared x-axis lets readers spot divergence at a glance.
+Use it when both things share the same dates or names. The line can have its own scale on the right, but then the place where line and bars cross means nothing, so label both scales clearly.
 
 ## Also known as
 
-- **Composed chart** — Recharts' name for mixing `Bar`, `Line`, and `Area` inside one container
-- **Combination chart** — spreadsheet and BI term for multi-geometry plots
-- **Dual-axis chart** — when a secondary `YAxis` carries a second unit such as a percentage
+- **Combination chart**
+- **Combined chart**
+- **Mixed chart** — the name in Chart.js
+- **Composed chart** — the name in Recharts
+- **Bar and line chart**
+- **Dual-axis chart** — when the line has its own scale on the right
 
 ## Component Anatomy
 
 | Part | Role |
 |------|------|
-| **Chart** (Root) | Plot container — shared dataset, series config, and layout margins |
-| **Bar** | Rectangular base series — usually counts, volume, or actuals |
-| **Line** | Overlaid stroke series — usually rate, target, forecast, or running average |
-| **Grid** | Horizontal split lines aligned to the primary scale |
-| **XAxis** | Shared category or time axis anchoring every layer |
-| **YAxis** | Primary value axis — plus an optional right-hand secondary axis for differing units |
-| **Tooltip** | Synchronized hover readout showing values from every layered series |
-| **Legend** | Series key identifying each geometry and color |
+| **Chart** (Root) | The whole chart |
+| **Bar** | The first thing you measure, such as sales |
+| **Line** | The second thing, such as the target or a rate |
+| **Grid** | Faint lines that help you read the height |
+| **XAxis** | Dates or names that bars and line share |
+| **YAxis** | Numbers up the side; the line can have its own |
+| **Tooltip** | Both values when you point at a spot |
+| **Legend** | What the bars and the line stand for |
 
 ## Common use cases
 
-Use a combo chart when users need to **read two distinct kinds of metrics against the same timeline or categories**:
+Use a combo chart when you want to **compare two related things over the same dates**:
 
-- **Actuals vs target** — monthly revenue bars overlaid with a quota or budget line
-- **Volume and rate** — order count bars paired with a conversion or margin percentage line
-- **Histogram with curve** — binned counts beneath a smoothed density or cumulative line
-- **Forecast and history** — realized bars alongside a projected trend stroke
-- **Pareto breakdown** — descending category bars crossed by a cumulative share curve
+- **Sales and target** — bars for sales, a line for the goal
+- **Orders and rate** — how many visits, and what share bought
+- **Rain and temperature** — the classic weather chart
+- **Past and forecast** — bars for what happened, a line for what may come
 
-Avoid a combo chart when **both series share the same unit and scale** (a grouped bar or multi-line chart is simpler), when **more than two y-axes** are needed (split into stacked panels instead), or when **dual axes are scaled arbitrarily** to exaggerate correlation. Do not layer two filled areas over opaque bars where one hides the other.
+Avoid a combo chart when both things are the same kind of amount, such as this year and last year (use a bar chart with two bars for each month), when you have more than two or three things to show (use two charts), or when there is nothing to connect them (use two charts). Two scales can make unrelated things look related.
 
-**Default** combos pair vertical bars with a crisp line on one left y-axis. **Dual-axis** combos add a right-hand **YAxis** when units differ (such as dollars and percent); color-code each axis label to match its series so readers know which scale applies. Keep the bar series slightly muted so the overlaid **Line** and **Tooltip** crosshair remain easy to trace.
+**The second scale** belongs on the right, and its numbers should have the color of the line. **Calm bars and a strong line** keep the line readable.
+
+## In a prompt
+
+Put the second scale on the right, and label both scales clearly.

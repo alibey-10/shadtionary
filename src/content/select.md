@@ -1,35 +1,43 @@
-A select is a **single-choice list control** that keeps options hidden until the user opens it. A trigger shows the current value (or a placeholder); a floating panel lists the choices so the user can pick one without leaving the form.
+A select is a form field that shows one choice and opens a list of the others when you click it. It has a small down arrow, and most people call it a dropdown.
 
-The pattern is **closed choice from a list**: use when the options are known in advance and only one value is needed. Unlike a native `<select>`, a styled select can group, label, and scroll long option sets while matching the rest of the UI.
+Use it when there are more than about five fixed options and only one can be right. If people would rather type than scroll, use a [Combobox](/content/combobox). If picking an option should do something, use a [Dropdown Menu](/content/dropdown-menu).
 
 ## Also known as
 
 - **Dropdown**
-- **Dropdown select**
+- **Dropdown list**
+- **Select menu**
+- **Select box**
+- **Pop-up button** — the name in Apple's guidelines
+- **Picker** — the name on iPhone and in React Native; also used for dates and colors
+- **Listbox** — the open list on its own, in accessibility terms
 
 ## Component Anatomy
 
 | Part | Role |
 |------|------|
-| **Root** | State container — open/closed and selected value, controlled or uncontrolled |
-| **Trigger** | Button that opens the list and frames the current value |
-| **Value** | Displays the selected label, or a placeholder when empty |
-| **Content** | Floating panel that holds the option list |
-| **Group** | Optional cluster of related items |
-| **Label** | Section heading inside a group |
-| **Item** | A single selectable option |
-| **Separator** | Visual divider between groups or sections |
+| **Root** | The field and its list, together |
+| **Trigger** | The field you click to open the list |
+| **Value** | The choice you made, or a hint when there is none |
+| **Content** | The list that opens |
+| **Group** | Options that belong together |
+| **Label** | Small heading above a group of options |
+| **Item** | One option you can pick |
+| **Separator** | Thin line between two groups |
 
 ## Common use cases
 
-Use a select when the user needs to **pick one value from a known set**:
+Use a select when people **pick one option from a fixed list**:
 
-- **Form fields** — country, status, role, priority, timezone
-- **Filters** — sort order, category, page size
-- **Settings** — theme, language, notification frequency
-- **Grouped options** — fruits by type, cities by region, plans by tier
-- **Long lists** — when scrollable content and section labels keep dozens of options manageable
+- **Forms** — status, role, size
+- **Filters** — sort order, category
+- **Settings** — language, theme, page size
+- **Groups** — cities by region
 
-Avoid a select when there are only **two or three options** that benefit from always being visible (use radio buttons or a toggle group), when users need to **compare options side by side**, when they must **select multiple values** (use a multi-select or checkbox group), or when the list is **search-heavy** and typing to filter is the main interaction (use a combobox or command palette). Do not use a select for navigation or destructive actions — that belongs in a menu.
+Avoid a select when there are only two to four options (use a radio group or a toggle group), when the list is long enough to search (use a combobox), when several answers are fine (use a checkbox group), or when picking runs an action (use a dropdown menu). An option called "Select..." is a hint, not an answer.
 
-**Default** selects show a bordered trigger with a chevron. Prefer the **native select** (`NativeSelect`) when you want browser chrome and minimal JS. Keep option labels short; if users must scan paragraphs of text per option, the pattern has likely outgrown a select.
+**The browser's own version** (`<select>`) is the safest choice on phones, where it opens the picker people know. **The styled version** lets you add icons and groups, but has to be built to work with the keyboard.
+
+## In a prompt
+
+Only one option can be picked. The list must also work with the keyboard.

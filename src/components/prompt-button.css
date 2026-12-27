@@ -1,0 +1,126 @@
+/* Split Copy / Show prompt button and its popover panel. */
+.prompt-split {
+	display: inline-flex;
+	align-items: stretch;
+	border-radius: 10px;
+	background: var(--pl-a);
+	color: var(--pl-on-a);
+	box-shadow: var(--pl-shadow-sm);
+}
+.prompt-split-copy {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	min-height: 40px;
+	padding: 0 14px 0 16px;
+	border-radius: 10px 0 0 10px;
+	font-size: 14.5px;
+	font-weight: 620;
+	color: inherit;
+	white-space: nowrap;
+	transition: background-color 0.15s;
+}
+.prompt-split-copy:hover {
+	background: var(--pl-a-hover);
+}
+.prompt-split-toggle {
+	display: grid;
+	place-items: center;
+	flex: none;
+	width: 38px;
+	min-height: 40px;
+	border-left: 1px solid color-mix(in oklab, var(--pl-on-a) 26%, transparent);
+	border-radius: 0 10px 10px 0;
+	color: inherit;
+	transition: background-color 0.15s;
+}
+.prompt-split-toggle:hover,
+.prompt-split-toggle[aria-expanded="true"] {
+	background: var(--pl-a-hover);
+}
+.prompt-split-toggle svg {
+	transition: transform 0.18s ease;
+}
+.prompt-split[data-open] .prompt-split-toggle svg {
+	transform: rotate(180deg);
+}
+.prompt-split-copy:focus-visible,
+.prompt-split-toggle:focus-visible {
+	outline: 3px solid var(--pl-a);
+	outline-offset: 2px;
+	position: relative;
+	z-index: 1;
+}
+
+.prompt-panel {
+	position: absolute;
+	inset: auto;
+	left: var(--x, 16px);
+	top: var(--y, 0px);
+	width: min(480px, calc(100vw - 32px));
+	margin: 0;
+	padding: 12px 16px 16px;
+	border: 1px solid var(--pl-line-strong);
+	border-radius: 12px;
+	background: var(--pl-paper);
+	color: var(--pl-ink);
+	box-shadow: var(--pl-shadow-md);
+	max-height: 60svh;
+	overflow: auto;
+	scrollbar-width: thin;
+	scrollbar-color: var(--pl-line-strong) transparent;
+}
+.prompt-panel-head {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 12px;
+	padding-bottom: 8px;
+	margin-bottom: 10px;
+	border-bottom: 1px solid var(--pl-line);
+}
+.prompt-panel-label {
+	font-size: 13px;
+	font-weight: 600;
+	color: var(--pl-n4);
+}
+.prompt-panel-copy {
+	padding: 3px 10px;
+	border: 1px solid var(--pl-line-strong);
+	border-radius: 7px;
+	background: var(--pl-paper);
+	color: var(--pl-ink);
+	font-size: 13px;
+	font-weight: 560;
+	transition:
+		background-color 0.15s,
+		border-color 0.15s;
+}
+.prompt-panel-copy:hover {
+	border-color: var(--pl-line-hover);
+	background: var(--pl-n1);
+}
+.prompt-panel-text {
+	font-size: 14.5px;
+	line-height: 1.5;
+	color: var(--pl-ink-soft);
+	white-space: pre-wrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.prompt-split-copy,
+	.prompt-split-toggle,
+	.prompt-split-toggle svg,
+	.prompt-panel-copy {
+		transition: none;
+	}
+}
+@media (forced-colors: active) {
+	.prompt-split,
+	.prompt-panel {
+		border: 1px solid ButtonText;
+	}
+	.prompt-split-toggle {
+		border-left-color: ButtonText;
+	}
+}

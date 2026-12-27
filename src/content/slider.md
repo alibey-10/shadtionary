@@ -1,30 +1,37 @@
-A slider is a **range input control** that lets users pick a numeric value — or span of values — by dragging a thumb along a horizontal or vertical track.
+A slider is a line with a handle you drag to set a number, such as volume or price. With two handles you set a lowest and a highest value.
 
-The pattern is **continuous value selection**: use when users need to explore a range with immediate visual feedback, such as volume, brightness, or price filters. Unlike a text field, the value is constrained to min, max, and step; unlike radio buttons, the choice is granular rather than discrete.
+Use it when a rough value is fine and people like to see the result as they drag. When the exact number matters, add a [Text Field](/content/text-field) beside it.
 
 ## Also known as
 
-- **Range slider** — the label most UI libraries and design systems use for draggable track controls
+- **Range slider** — often the version with two handles
+- **Range input** — the name in HTML
+- **Trackbar** — the name in older Microsoft software
+- **Image slider** — different: a row of pictures; see [Carousel](/content/carousel)
+- **Scrubber** — the slider that moves you through a video or song
 
 ## Component Anatomy
 
 | Part | Role |
 |------|------|
-| **Root** | State container — `min`, `max`, `step`, value array, orientation, and keyboard/drag handlers |
-| **Track** | Full-length rail — the background path the thumb moves along |
-| **Range** | Filled segment — highlights the selected portion from the origin (or between two thumbs) |
-| **Thumb** | Draggable handle — one per value; users drag or focus it to change the selection |
+| **Root** | The whole slider |
+| **Track** | The full line, from lowest to highest |
+| **Range** | The filled part that shows the value you set |
+| **Thumb** | The handle you drag |
 
 ## Common use cases
 
-Use a slider when users need to **set or filter a numeric value along a known range**:
+Use a slider when people set a number and **a rough value is fine**:
 
-- **Media controls** — volume, playback speed, zoom level
-- **Display and accessibility** — brightness, text size, contrast
-- **Filters** — price range, distance radius, rating threshold, year span
-- **Creative tools** — opacity, brush size, blur amount, color channel intensity
-- **Form preferences** — satisfaction score, budget estimate, quantity when exact typing is awkward
+- **Sound and brightness** — louder, softer, brighter, darker
+- **Price filters** — lowest and highest, with two handles
+- **Photo editing** — contrast, blur, size of the brush
+- **Maps** — how far away a result may be
 
-Avoid a slider when values are **few and named** (use radio buttons or a select), when users need **precise entry** of arbitrary numbers (pair with a text field or use stepper buttons), or when the range is **unknown or open-ended** (use a number input). Do not use a slider for **binary on/off** settings — a switch communicates immediate toggle semantics better.
+Avoid a slider when the exact number matters (use a number field), when there are only a few choices (use a radio group or a toggle group), or for on and off (use a switch). Always show the current value as a number.
 
-**Single-thumb** sliders pick one value — `defaultValue={[50]}` with one thumb. **Range sliders** use two thumbs and a value array (`[25, 75]`) for min–max filters. **Vertical** sliders set `orientation="vertical"` for compact panels like audio mixers. Show **current value** beside the track or in a tooltip on drag so screen-reader and sighted users share the same feedback. Wrap in `Field` with `FieldLabel` when the control sits in a labeled form.
+**The arrow keys** should move the handle one step at a time. **A large handle** matters on phones, where a finger hides the value below it.
+
+## In a prompt
+
+Dragging the handle or pressing the arrow keys changes the value. Show the number beside it if the exact value matters.

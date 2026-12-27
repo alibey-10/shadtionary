@@ -2,7 +2,7 @@
 
 ## Status
 
-Accepted — 2026-07-19
+Accepted — 2026-07-19. Amended by ADR-0009 — 2026-12-26: an entry is still created whole, in one pass, but its picture is now part of a Scene. Read "thumbnail" and "anatomy diagram" below as "drawn in a Scene and named in its margin", and see "Adding an entry" in `CONTEXT.md` for the steps.
 
 ## Context
 

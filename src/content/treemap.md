@@ -1,34 +1,39 @@
-A treemap is a **space-filling hierarchical plot** — nested rectangles sized proportionally to value, packing branches and leaves tightly inside one fixed frame so part-to-whole structure and relative weight read together.
+A treemap is a rectangle filled with smaller rectangles, where a bigger one means a bigger share. People use it to see what takes up disk space or a budget.
 
-The pattern is **nested composition by area**: use when you have dozens of items organized in a hierarchy and want the biggest drivers to dominate visually. Unlike a [Pie Chart](/content/pie-chart), a treemap scales cleanly to many leaves and multi-level groups without tiny unreadable wedges. Unlike a [Bar List](/content/bar-list), every rectangle fits inside one rectangular footprint without scrolling.
+It can show dozens of items and the groups they belong to, where a [Pie Chart](/content/pie-chart) gives up after five or six. Sizes are hard to compare exactly, so use it to find the big ones, not to rank close ones.
 
 ## Also known as
 
-- **Treemap chart** — standard component name in charting libraries
-- **Squarified treemap** — layout algorithm that keeps tiles close to squares rather than thin slivers
-- **Hierarchical tile chart** — emphasizes grouped parent containers and leaf tiles
+- **Tree map**
+- **Treemap chart**
+- **Treemap diagram**
+- **Squarified treemap** — the usual way of arranging it, which keeps the boxes close to square
+- **Tree diagram** — different: a drawing of branches, like a family tree
 
 ## Component Anatomy
 
 | Part | Role |
 |------|------|
-| **Chart** (Root) | Layout container — hierarchy tree, tiling algorithm (usually squarified), and color rules |
-| **Group** | Parent container tile framing a category branch and its child items |
-| **Node** (Leaf) | Rectangular tile whose area encodes the item's numeric share |
-| **TileLabel** | Category name and formatted figure fitted inside tiles large enough to hold text |
-| **Breadcrumb** | Optional navigation bar for drilling into a parent group and stepping back out |
-| **Tooltip** | Hover readout revealing full hierarchy path, exact value, and share of total |
+| **Chart** (Root) | The whole rectangle, which stands for the total |
+| **Group** | Rectangles that belong together |
+| **Node** (Leaf) | One item; bigger means a larger share |
+| **TileLabel** | Name and number inside a rectangle |
+| **Breadcrumb** | Path back up after you zoom in on a group |
+| **Tooltip** | The exact value when you point at a rectangle |
 
 ## Common use cases
 
-Use a treemap when users need to **spot the biggest shares inside a multi-level total**:
+Use a treemap when you want to show **what takes up the most of a total with many parts**:
 
-- **Cloud infrastructure spend** — breaking an AWS or GCP bill into compute, storage, and database services
-- **Disk and bundle analysis** — showing which dependencies or folders consume the most bytes
-- **Portfolio or market cap** — grouping stocks by sector and market size in one snapshot
-- **Expense and budget breakdowns** — departments containing teams and cost centers
-- **Catalog revenue share** — product lines subdivided into top SKUs
+- **Disk space** — which folders are the biggest
+- **Money** — a budget by department and team
+- **Stock market** — companies by size, colored by gain or loss
+- **Shops** — sales by category and product
 
-Avoid a treemap when **exact ranking between similar values** is critical (humans judge area less accurately than bar length — use a bar chart), when **negative or zero values** exist (rectangles cannot encode negative area), or when **deep hierarchies** create unreadable pixel-wide leaves. Do not force labels onto tiny rectangles; truncate cleanly or rely on the tooltip.
+Avoid a treemap when the items are nearly the same size (use a bar chart), when there are only a few (use a pie chart or a distribution bar), or when values can be below zero (use a bar chart). Very small boxes cannot hold their name, so show it when people point at them.
 
-**Default** treemaps use a squarified layout with crisp gaps between groups so parent boundaries stay clear. **Zoomable** treemaps pair clicking a **Group** with a **Breadcrumb** trail so users can inspect dense lower levels without cluttering the top view. Assign distinct hues per top-level branch and shade child leaves inside each family.
+**Color** can show the group, or a second number such as growth, but not both. **Zooming in** on a group needs a clear way back.
+
+## In a prompt
+
+The bigger a rectangle, the bigger its share. Use color for the group it belongs to.

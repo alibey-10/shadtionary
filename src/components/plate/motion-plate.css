@@ -1,0 +1,447 @@
+.home .fold:has(> .motion) {
+	height: auto;
+	min-height: max(640px, calc(100svh - var(--header-h)));
+	padding-bottom: 0;
+}
+.motion {
+	/* The widest example that leaves room for the name, the other names and the
+	   copy button below it, and on taller screens for the whole text. */
+	--mw: clamp(
+		580px,
+		calc(max(45svh - 10px, 100svh - var(--header-h) - 500px) * 16 / 9),
+		1080px
+	);
+	position: relative;
+	flex: 1;
+	display: grid;
+	grid-template-columns:
+		minmax(max-content, 1fr) minmax(0, var(--mw))
+		minmax(max-content, 1fr);
+	grid-template-areas:
+		"left mid right"
+		"left mid all";
+	grid-template-rows: auto 1fr;
+	column-gap: clamp(36px, 4vw, 64px);
+	align-items: start;
+	padding: 10px 28px 56px;
+}
+.mmid {
+	grid-area: mid;
+	display: grid;
+	gap: 12px;
+}
+.mcol {
+	display: grid;
+	gap: clamp(20px, 2.8vh, 30px);
+	justify-items: stretch;
+}
+.mcol[data-side="left"] {
+	grid-area: left;
+	justify-items: stretch;
+	text-align: right;
+}
+.mcol[data-side="right"] {
+	grid-area: right;
+	text-align: left;
+}
+.mcol h2 {
+	font-size: 13.5px;
+	line-height: 1.3;
+	font-weight: 740;
+	letter-spacing: -0.01em;
+	color: var(--pl-ink);
+	padding: 0 8px 6px;
+	margin-bottom: 6px;
+	border-bottom: 1px solid var(--pl-line);
+}
+.mname {
+	display: inline-block;
+	padding: 2px 8px;
+	border-radius: 6px;
+	font-size: clamp(14px, 1.65vh, 16px);
+	line-height: 1.45;
+	font-weight: 500;
+	letter-spacing: -0.01em;
+	color: var(--pl-n4);
+	white-space: nowrap;
+}
+.mname:hover {
+	color: var(--pl-ink);
+	background: var(--pl-n1);
+}
+.mname[aria-current] {
+	background: var(--pl-active-bg);
+	color: var(--pl-active-fg);
+	font-weight: 500;
+}
+.mname:focus-visible,
+.mbar button:focus-visible,
+.mtime input:focus-visible,
+.mall a:focus-visible {
+	outline: 3px solid var(--pl-a);
+	outline-offset: 2px;
+}
+
+/* The example and its controls, in one outline */
+.mframe {
+	container: bar / inline-size;
+	border: 1px solid var(--pl-line-strong);
+	border-radius: 14px;
+	overflow: hidden;
+	background: var(--pl-paper);
+	box-shadow: var(--pl-shadow-sm);
+}
+.mframe .mprev {
+	border: 0;
+	border-radius: 0;
+}
+.mbar {
+	display: flex;
+	align-items: center;
+	gap: 4px;
+	padding: 4px;
+	border-top: 1px solid var(--pl-line);
+}
+.mbar button {
+	display: inline-flex;
+	align-items: center;
+	gap: 7px;
+	min-height: 36px;
+	padding: 0 12px;
+	border-radius: 8px;
+	font-size: 14px;
+	font-weight: 550;
+	color: var(--pl-n4);
+	white-space: nowrap;
+}
+.mbar button:first-child {
+	min-width: 92px;
+}
+.mbar button:hover {
+	color: var(--pl-ink);
+	background: var(--pl-n1);
+}
+.mbar button:focus-visible {
+	outline-offset: -3px;
+}
+.mbar button[aria-pressed="true"] {
+	background: var(--pl-active-bg);
+	color: var(--pl-active-fg);
+}
+.mbar .mslow {
+	display: block;
+	margin-left: auto;
+}
+.mtime {
+	flex: 1;
+	min-width: 0;
+	max-width: 420px;
+	margin: 0 auto;
+	padding: 0 8px;
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	font-size: 14px;
+	color: var(--pl-n4);
+}
+.mtime[data-at="before"] span:first-child,
+.mtime[data-at="after"] span:last-child {
+	color: var(--pl-ink);
+	text-decoration: underline;
+	text-decoration-color: var(--pl-a);
+	text-decoration-thickness: 3px;
+	text-underline-offset: 5px;
+}
+.mtime input {
+	--at: 0;
+	flex: 1;
+	min-width: 0;
+	height: 36px;
+	appearance: none;
+	background: none;
+	border-radius: 8px;
+	cursor: grab;
+}
+.mtime input:active {
+	cursor: grabbing;
+}
+.mtime input::-webkit-slider-runnable-track {
+	height: 4px;
+	border-radius: 2px;
+	background:
+		linear-gradient(var(--pl-a), var(--pl-a)) 0 0 / calc(var(--at) * 100%) 100%
+		no-repeat var(--pl-n2);
+}
+.mtime input::-moz-range-track {
+	height: 4px;
+	border-radius: 2px;
+	background:
+		linear-gradient(var(--pl-a), var(--pl-a)) 0 0 / calc(var(--at) * 100%) 100%
+		no-repeat var(--pl-n2);
+}
+.mtime input::-webkit-slider-thumb {
+	appearance: none;
+	width: 18px;
+	height: 18px;
+	margin-top: -7px;
+	border: 2px solid var(--pl-active-border);
+	border-radius: 50%;
+	background: var(--pl-a);
+}
+.mtime input::-moz-range-thumb {
+	box-sizing: border-box;
+	width: 18px;
+	height: 18px;
+	border: 2px solid var(--pl-active-border);
+	border-radius: 50%;
+	background: var(--pl-a);
+}
+
+/* What it is called, and the words to use */
+.mstick {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+}
+.mdetail {
+	background: var(--pl-paper);
+	border: 1px solid var(--pl-line);
+	border-radius: 12px;
+	padding: 14px 18px;
+	display: grid;
+	grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+	gap: 14px 24px;
+	align-items: start;
+	box-shadow: var(--pl-shadow-sm);
+}
+.mdetail-info h2 {
+	font-size: clamp(22px, 2vw, 28px);
+	line-height: 1.1;
+	font-weight: 760;
+	font-stretch: 92%;
+	letter-spacing: -0.02em;
+	color: var(--pl-ink);
+	outline: none;
+	scroll-margin-top: calc(var(--header-h) + 16px);
+}
+.mdetail-info .maka {
+	margin-top: 6px;
+}
+.mdetail-info .mdesc {
+	margin-top: 8px;
+	font-size: 15px;
+	line-height: 1.48;
+	font-weight: 430;
+	color: var(--pl-ink-soft);
+	text-wrap: pretty;
+}
+.mdetail-info .mhow {
+	margin-top: 8px;
+	font-size: 13px;
+	line-height: 1.4;
+	color: var(--pl-n4);
+	text-wrap: pretty;
+}
+.mdetail-prompt {
+	min-width: 0;
+}
+.motion .mdetail .mprompt {
+	border: 0;
+}
+.motion .mdetail .mprompt .pbtn.solid {
+	background: var(--pl-a);
+	color: var(--pl-on-a);
+	border: 1.5px solid transparent;
+	box-shadow: var(--pl-shadow-sm);
+	font-weight: 600;
+}
+.motion .mdetail .mprompt .pbtn.solid:hover {
+	background: var(--pl-a-hover);
+	border-color: transparent;
+	color: var(--pl-on-a);
+}
+.mall {
+	grid-area: all;
+	margin-top: clamp(12px, 2.4vh, 28px);
+}
+.motion .mall .pbtn {
+	background: var(--pl-paper);
+	color: var(--pl-ink);
+	border: 1px solid var(--pl-line-strong);
+	font-weight: 560;
+	box-shadow: var(--pl-shadow-sm);
+}
+.motion .mall .pbtn:hover {
+	border-color: var(--pl-line-hover);
+	background: var(--pl-n1);
+}
+.mhint {
+	margin-top: 10px;
+	font-size: 13.5px;
+	color: var(--pl-n4);
+	visibility: hidden;
+}
+.motion:has(.mname:focus-visible) .mhint {
+	visibility: visible;
+}
+
+.mink {
+	position: absolute;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+	pointer-events: none;
+}
+.mink path {
+	fill: none;
+	stroke: var(--pl-n3);
+	stroke-width: 1.5;
+}
+.mink path.halo {
+	stroke: var(--pl-field);
+	stroke-width: 6;
+}
+.mink circle {
+	fill: var(--pl-a);
+	stroke: var(--pl-field);
+	stroke-width: 2;
+}
+
+/* Example on top, names below. The example stays in view while they scroll. */
+@media (max-width: 959px) {
+	.motion {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 18px 16px;
+		padding: 4px 16px 56px;
+	}
+	.mmid {
+		display: contents;
+	}
+	.mstick,
+	.mdetail,
+	.mall {
+		flex: 0 0 100%;
+	}
+	.mall {
+		margin: 0;
+	}
+	.mstick {
+		z-index: 2;
+		padding-bottom: 10px;
+		background: var(--pl-field);
+	}
+	.mcol,
+	.mcol[data-side="left"] {
+		flex: 1 1 calc(50% - 8px);
+		justify-items: stretch;
+		text-align: left;
+		gap: 22px;
+	}
+	.mcol h2 {
+		padding: 0 0 6px;
+		margin-left: 0;
+		margin-bottom: 6px;
+		border-bottom: 1px solid var(--pl-line);
+	}
+	.mname {
+		padding: 2px 8px;
+		margin-left: -8px;
+		font-size: 16px;
+		line-height: 36px;
+	}
+	.mink,
+	.mhint {
+		display: none;
+	}
+}
+@media (max-width: 959px) and (min-height: 600px) {
+	.mstick {
+		position: sticky;
+		top: var(--header-h);
+		padding-top: 10px;
+		margin-top: -10px;
+	}
+}
+@media (max-width: 599px) {
+	.mdetail {
+		grid-template-columns: 1fr;
+		gap: 14px;
+		padding: 14px;
+	}
+	.mdetail-info h2 {
+		font-size: 24px;
+	}
+	.mwide {
+		position: absolute;
+		width: 1px;
+		height: 1px;
+		overflow: hidden;
+		clip-path: inset(50%);
+	}
+	.mbar button {
+		min-width: 40px;
+		min-height: 40px;
+	}
+	.mtime {
+		padding: 0 2px;
+		gap: 6px;
+	}
+}
+@media (min-width: 960px) and (max-width: 1239px) {
+	.mdetail {
+		grid-template-columns: 1fr;
+	}
+}
+/* The timeline needs the room more than the button labels do. */
+@container bar (max-width: 660px) {
+	.mbar:has(.mtime) button:not(:first-child) .mlabel {
+		position: absolute;
+		width: 1px;
+		height: 1px;
+		overflow: hidden;
+		clip-path: inset(50%);
+	}
+}
+@container bar (max-width: 480px) {
+	.mbar:has(.mtime) .mlabel {
+		position: absolute;
+		width: 1px;
+		height: 1px;
+		overflow: hidden;
+		clip-path: inset(50%);
+	}
+	.mbar:has(.mtime) button:not(.mslow) {
+		min-width: 40px;
+		justify-content: center;
+	}
+}
+
+/* High contrast themes drop backgrounds, and with them what is selected. */
+@media (forced-colors: active) {
+	.mname[aria-current],
+	.mbar button[aria-pressed="true"],
+	.motion .mdetail .mprompt .pbtn.solid {
+		forced-color-adjust: none;
+		background: Highlight;
+		color: HighlightText;
+	}
+	.motion .mdetail .mprompt .pbtn.solid {
+		border-color: Highlight;
+	}
+	.mtime input {
+		forced-color-adjust: none;
+		--pl-a: Highlight;
+		--pl-n2: GrayText;
+		--pl-ink: CanvasText;
+	}
+	.mink path {
+		stroke: CanvasText;
+	}
+	.mink path.halo {
+		stroke: Canvas;
+	}
+	.mink circle {
+		fill: CanvasText;
+		stroke: Canvas;
+	}
+}

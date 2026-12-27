@@ -1,0 +1,69 @@
+/* A live example, drawn 456px wide and scaled to its frame. The scale is the
+   frame's width divided by 456px, as a plain number, so it is right before
+   any script runs. */
+@property --mprev-w {
+	syntax: "<length>";
+	inherits: false;
+	initial-value: 456px;
+}
+.mprev {
+	position: relative;
+	container-type: inline-size;
+	aspect-ratio: 16 / 9;
+	overflow: hidden;
+	border: 1.5px solid var(--pl-line-strong);
+	border-radius: 14px;
+	/* A picture made of colors, also in high contrast themes. */
+	forced-color-adjust: none;
+}
+.mprev > div {
+	--mprev-w: 100cqw;
+	width: 456px;
+	transform: scale(tan(atan2(var(--mprev-w), 456px)));
+	transform-origin: 0 0;
+}
+/* Which of the two views is on, in step with the transition's 3s passes */
+.mnow {
+	position: absolute;
+	right: 8px;
+	bottom: 8px;
+	display: grid;
+	padding: 1px 7px;
+	border-radius: 6px;
+	background: var(--pl-slab);
+	color: var(--pl-on-slab);
+	font-size: 14px;
+	line-height: 20px;
+	text-align: center;
+}
+.mnow span {
+	grid-area: 1 / 1;
+	animation: mnow-before 3s steps(1) infinite alternate both;
+}
+.mnow span + span {
+	animation-name: mnow-after;
+}
+@keyframes mnow-before {
+	50%,
+	100% {
+		opacity: 0;
+	}
+}
+@keyframes mnow-after {
+	0% {
+		opacity: 0;
+	}
+	50%,
+	100% {
+		opacity: 1;
+	}
+}
+
+/* Before the page knows better, and until someone presses play. */
+@media (prefers-reduced-motion: reduce) {
+	.mprev:not([data-paused]) *,
+	.mprev:not([data-paused]) *::before,
+	.mprev:not([data-paused]) *::after {
+		animation-play-state: paused;
+	}
+}

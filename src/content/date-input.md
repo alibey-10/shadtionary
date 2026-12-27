@@ -1,32 +1,36 @@
-A date input is a **native date field** that uses the browser's built-in date control (`type="date"`) for choosing a day without a custom calendar popover. The styled `Input` accepts a `YYYY-MM-DD` string and opens the platform's date picker when focused or clicked.
+A date input is a form field for one date that uses the browser's own date picker. It shows slots such as mm/dd/yyyy and a small calendar button.
 
-The pattern is **platform-native entry**: use when a compact form field should defer picker UI to the operating system while still constraining input to valid dates. Unlike a [Date Picker](/content/date-picker), the calendar panel is provided by the browser — styling is limited but behavior is familiar on mobile.
+The browser or phone supplies the calendar, so it costs little work and feels familiar on a phone, but you cannot style that calendar. If you need date ranges or your own look, use a [Date Picker](/content/date-picker).
 
 ## Also known as
 
 - **Date field**
-- **Datetime-local input** — sibling control that adds time (`type="datetime-local"`)
-- **Date picker** — different pattern: custom calendar popover (this one keeps the picker native)
+- **Native date picker**
+- **Date picker** — different: a [Date Picker](/content/date-picker) opens a calendar the site has designed
+- **Datetime-local input** — the same kind of field for a date and a time together
 
 ## Component Anatomy
 
 | Part | Role |
 |------|------|
-| **Input** | Native date control — `type="date"`, bordered field that holds the value and picker affordance |
-| **Icon** | Optional calendar glyph inside the field — signals date entry at a glance |
-| **Value** | Displayed date segments — browser-rendered text for year, month, and day |
-| **Picker button** | Native calendar control on the field edge — opens the OS date picker |
+| **Input** | The whole field, which only accepts real dates |
+| **Icon** | Small calendar picture that hints at a date |
+| **Value** | The date itself: month, day and year |
+| **Picker button** | Opens the calendar of your browser or phone |
 
 ## Common use cases
 
-Use a date input when a form needs a **single date** with minimal custom UI:
+Use a date input when a form needs **one date and nothing special**:
 
-- **Standard form fields** — birth date, due date, expiration date alongside text inputs
-- **Mobile-first flows** — leverage OS-native pickers tuned for touch and locale
-- **Simple constraints** — `min` and `max` disable out-of-range days without custom logic
-- **Keyboard entry** — users can type or arrow through segments where the browser allows
-- **Low maintenance** — no popover state, calendar component, or format parsing layer
+- **Birthdays** — people know the date and type it
+- **Due and expiry dates** — one day in a longer form
+- **Forms used on phones** — the phone shows the picker people already know
+- **Internal tools** — it works without extra code
 
-Avoid a date input when you need **custom date formatting** in the field (use a date picker with a formatted trigger), **visual disabled ranges** on a month grid (use a [Calendar](/content/calendar) or date picker), **date ranges** with linked start/end highlights, or **pixel-perfect cross-browser consistency** (native pickers vary by platform). Do not store `Date` objects directly on the input `value` — HTML inputs expect strings; convert to and from `Date` in form state (e.g. `toISOString().split("T")[0]` for controlled values).
+Avoid a date input when you need a start and an end date in one go (use a date picker), when some days must be grayed out (use a calendar or a date picker), or when it has to look the same everywhere (use a date picker). The browser decides whether the day or the month comes first, based on the person's settings.
 
-**Icon-enhanced** fields wrap the input in a relative container with left padding (`pl-9`) so a calendar icon does not overlap the value. **Bounded** fields set `min` and `max` for booking windows or age gates. For multi-field date entry (month / day / year selects), see separate select controls instead.
+**The stored value** is always written as year, month, day, such as 2026-05-31, whatever the field shows. **Earliest and latest dates** can be set with `min` and `max`. **In code**, build the value from the local date: `toISOString()` uses UTC and can shift it by a day.
+
+## In a prompt
+
+Use the browser's own date picker instead of building a calendar.

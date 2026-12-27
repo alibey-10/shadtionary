@@ -1,34 +1,38 @@
-A funnel chart is a **sequential drop-off plot** — stacked or horizontal stages that narrow proportionally from entry to completion, showing how much volume survives each step of a linear flow.
+A funnel chart shows how many people are left after each step, such as visit, sign up and buy. Each step is narrower than the last because some people drop out.
 
-The pattern is **stage-by-stage attrition**: use when users need to pinpoint where prospects, requests, or tasks drop out between start and finish. Unlike a standard bar chart, stages are strictly ordered by progression and highlight step-to-step conversion rates. Unlike a [Sankey Diagram](/content/sankey-diagram), a funnel follows one primary path rather than branching across multiple destinations.
+Use it to find the step where you lose the most people. The steps must have a fixed order. When people can take different routes, use a [Sankey Diagram](/content/sankey-diagram).
 
 ## Also known as
 
-- **Conversion funnel** — marketing and product analytics name for signup or checkout journeys
-- **Pipeline chart** — sales CRM view from leads through qualified deals to closed won
-- **Stage funnel** — emphasizes sequential step conversion and drop-off metrics
+- **Conversion funnel**
+- **Sales funnel**
+- **Funnel diagram**
+- **Pipeline chart** — in sales teams, though a pipeline can also be a board of deals
 
 ## Component Anatomy
 
 | Part | Role |
 |------|------|
-| **Chart** (Root) | Plot container — ordered stages, percentage mode, and orientation |
-| **Stage** | Tapered trapezoid or proportional bar encoding surviving volume at one step |
-| **StageLabel** | Step name and absolute count anchored to each segment |
-| **ConversionBadge** | Step-to-step or overall conversion percentage between adjacent stages |
-| **DropOffIndicator** | Callout highlighting how many items or what share exited at a stage |
-| **Tooltip** | Detailed readout showing entry count, step conversion, and cumulative rate |
+| **Chart** (Root) | The whole funnel |
+| **Stage** | One step; the narrower it is, the fewer are left |
+| **StageLabel** | Name of the step and how many reached it |
+| **ConversionBadge** | Share that went on to the next step |
+| **DropOffIndicator** | How many left at this step |
+| **Tooltip** | The exact numbers when you point at a step |
 
 ## Common use cases
 
-Use a funnel chart when users need to **locate the steepest bottleneck in an ordered workflow**:
+Use a funnel chart when you want to find **the step where most people drop out**:
 
-- **Signup and onboarding** — landing visit → pricing view → trial start → paid subscription
-- **E-commerce checkout** — product view → add to cart → shipping → payment → order placed
-- **Sales pipeline** — inbound lead → discovery call → proposal sent → contract signed
-- **Recruiting pipeline** — applications → screen → technical interview → offer → accepted
-- **Activation flows** — install → workspace created → first integration → team invite
+- **Shops** — product, cart, payment, order
+- **New accounts** — visit, sign up, first project
+- **Hiring** — applied, interviewed, offered, hired
+- **Sales** — contact, meeting, offer, deal
 
-Avoid a funnel chart when stages **can happen in any order or loop freely** (use a Sankey diagram or state flow), when counts **increase mid-way** (split into separate entry sources or use a waterfall), or when there are **too many micro-steps** (keep funnels to roughly 3–7 key stages). Do not exaggerate tiny drops by distorting stage widths out of proportion to actual counts.
+Avoid a funnel chart when people can take different routes (use a Sankey diagram), when a later step can be larger than the one before (use a bar chart), or when there are more than about seven steps (keep only the main ones). Say what each percentage refers to: the step before, or the start.
 
-**Default** funnels center tapered trapezoids vertically from widest to narrowest. **Horizontal** or **step-bar** funnels replace slanted trapezoids with flat proportional bars and clear inter-stage **ConversionBadge** arrows, which often makes drop-off percentages easier to read accurately.
+**Plain bars** that get shorter are easier to compare than slanted shapes. **The biggest drop** is worth a label of its own.
+
+## In a prompt
+
+Keep the steps in their fixed order, and point out the biggest drop.
