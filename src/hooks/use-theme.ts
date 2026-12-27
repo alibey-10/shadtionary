@@ -1,3 +1,4 @@
+import { useHotkey } from "@tanstack/react-hotkeys";
 import { useRouteContext } from "@tanstack/react-router";
 import { useEffect, useSyncExternalStore } from "react";
 
@@ -37,30 +38,33 @@ export function useTheme() {
 	return { theme, toggleTheme };
 }
 
-/** On Windows and Linux, Alt+D alone goes to the browser's address bar. */
-export const THEME_KEYS = "Alt+Shift+D";
-const isMac = () => /Mac|iP(hone|ad)/.test(navigator.platform);
+export const THEME_KEYS = "D";
 
 /** Keeps to the system's theme until one is chosen, and listens for the keys. */
 export function ThemeKeeper() {
+	useHotkey(
+		{ key: THEME_KEYS, shift: false, ctrl: false, alt: false, meta: false },
+		(event) => {
+			if (event.repeat || event.isComposing) return;
+			toggleTheme();
+		},
+		{
+			conflictBehavior: "replace",
+			meta: {
+				name: "Toggle theme",
+				description: "Switch between light and dark appearance",
+			},
+		},
+	);
+
 	useEffect(() => {
 		const system = window.matchMedia("(prefers-color-scheme: dark)");
 		const follow = () => {
 			if (!themeWasChosen()) showTheme(system.matches ? "dark" : "light");
 		};
-		const onKeyDown = (event: KeyboardEvent) => {
-			// By its place on the keyboard: on a Mac, Option+D types "∂".
-			if (event.code !== "KeyD" || !event.altKey || event.repeat) return;
-			if (event.ctrlKey || event.metaKey) return;
-			if (!event.shiftKey && !isMac()) return;
-			event.preventDefault();
-			toggleTheme();
-		};
 		system.addEventListener("change", follow);
-		document.addEventListener("keydown", onKeyDown);
 		return () => {
 			system.removeEventListener("change", follow);
-			document.removeEventListener("keydown", onKeyDown);
 		};
 	}, []);
 	return null;
