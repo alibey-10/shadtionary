@@ -3,9 +3,6 @@ import { Home } from "@/components/plate/home";
 import { parseHomeSearch } from "@/components/plate/links";
 import { loadWords } from "@/lib/words.functions";
 
-const description =
-	"The visual dictionary for web UI, covering components, styles, and transitions. Learn the right names so you can steer AI agents with precise vocabulary.";
-
 export const Route = createFileRoute("/")({
 	component: Home,
 	validateSearch: parseHomeSearch,
@@ -30,12 +27,7 @@ export const Route = createFileRoute("/")({
 		const { titleFor } = await import("@/components/plate/title");
 		const title = titleFor(match.search);
 		return {
-			meta: [
-				{ title },
-				{ name: "description", content: description },
-				{ property: "og:title", content: title },
-				{ property: "og:description", content: description },
-			],
+			meta: [{ title }, { property: "og:title", content: title }],
 		};
 	},
 });

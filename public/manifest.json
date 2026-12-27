@@ -1,7 +1,7 @@
 {
   "name": "Shadtionary",
   "short_name": "Shadtionary",
-  "description": "A visual dictionary for web UI.",
+  "description": "The visual dictionary for web UI.",
   "icons": [
     {
       "src": "/favicon.ico",
