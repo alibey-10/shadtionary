@@ -1,5 +1,39 @@
 [
 	{
+		"slug": "full-bleed",
+		"title": "Full-bleed Section",
+		"description": "A full-bleed section is a picture, video or color that runs to both edges of the screen, with no margins at the sides.",
+		"alsoCalled": [
+			"full-width section",
+			"edge-to-edge image",
+			"full-bleed image"
+		],
+		"tags": []
+	},
+	{
+		"slug": "split-layout",
+		"title": "Split Layout",
+		"description": "A split layout is a section cut into two halves side by side, usually words on one side and a picture on the other.",
+		"alsoCalled": [
+			"split screen",
+			"split hero",
+			"two-column layout",
+			"50/50 layout"
+		],
+		"tags": []
+	},
+	{
+		"slug": "zigzag-layout",
+		"title": "Zigzag Layout",
+		"description": "A zigzag layout is a stack of rows with a picture and a text, where the picture changes sides from row to row.",
+		"alsoCalled": [
+			"alternating rows",
+			"alternating layout",
+			"Z-pattern layout"
+		],
+		"tags": []
+	},
+	{
 		"slug": "combo-chart",
 		"title": "Combo Chart",
 		"description": "A combo chart puts two kinds of chart in one, usually bars with a line on top, sometimes with a second (dual) axis for the line.",

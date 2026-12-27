@@ -317,6 +317,14 @@ export const describedAs: Record<
 			"menu under a button",
 			"user menu",
 		],
+		"full-bleed": [
+			"picture from edge to edge",
+			"image that goes to the edges of the screen",
+			"image without margins",
+			"full width image",
+			"photo across the whole page",
+			"section as wide as the screen",
+		],
 		"funnel-chart": [
 			"how many people at each step",
 			"upside down triangle",
@@ -387,6 +395,22 @@ export const describedAs: Record<
 			"logos that move",
 			"text that scrolls by itself",
 			"never ending row",
+		],
+		"split-layout": [
+			"text on one side image on the other",
+			"text on the left and picture on the right",
+			"half text half picture",
+			"page cut in two halves",
+			"login page with a photo beside the form",
+			"picture next to the text",
+			"two halves side by side",
+		],
+		"zigzag-layout": [
+			"image left then image right",
+			"picture and text that swap sides",
+			"text and image taking turns",
+			"rows that alternate",
+			"left right left right",
 		],
 		"masonry-layout": [
 			"pictures that do not line up in rows",
@@ -937,7 +961,7 @@ export const missingWords: MissingWord[] = [
 	{
 		names: ["hero", "hero section", "banner at the top", "big picture on top"],
 		note: "The large opening block of a page is called the hero section.",
-		near: ["site-header", "carousel"],
+		near: ["full-bleed", "split-layout", "site-header", "carousel"],
 	},
 	{
 		names: ["footer", "bottom of the page", "links at the bottom"],

@@ -56,7 +56,10 @@ describe("labelled pages", () => {
 		const layouts = SCENES.find((s) => s.id === "layouts");
 		expect(layouts?.name).toBe("Layouts");
 		expect(layouts && namesOn(layouts)).toEqual([
+			"full-bleed",
+			"zigzag-layout",
 			"bento-grid",
+			"split-layout",
 			"masonry-layout",
 		]);
 		expect(SCENES.find((s) => s.id === "charts")?.name).toBe("Charts 1");

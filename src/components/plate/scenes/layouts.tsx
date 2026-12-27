@@ -120,15 +120,106 @@ const MASONRY: Tile[][] = [
 	],
 ];
 
+/** The rows of the zigzag, which take turns with the side of the picture. */
+const STEPS: { of: PhotoName; title: string; text: string }[] = [
+	{
+		of: "reel",
+		title: "Lay out the line",
+		text: "Walk 60 steps into the wind.",
+	},
+	{ of: "lowTide", title: "Let it climb", text: "Give it line when it pulls." },
+	{
+		of: "closeUp",
+		title: "Check every seam",
+		text: "Small tears grow in strong wind.",
+	},
+];
+
+/** The same words in both sections, so that only the layout differs. */
+function Lesson() {
+	return (
+		<>
+			<b data-s="Title" className="big">
+				Learn to fly in a day
+			</b>
+			<p>Small groups, every Saturday.</p>
+			<button data-s="Action" type="button">
+				Book a lesson
+			</button>
+		</>
+	);
+}
+
 export function Layouts() {
 	return (
 		<div className="sc sc-lay">
 			<div className="lh">
 				<h3>Page layouts</h3>
-				<p>Updraft kite club — structured grids and staggered walls</p>
+				<p>Updraft kite club — sections, grids and staggered walls</p>
 			</div>
 
 			<section className="lay-sec">
+				<div className="lay-h">
+					<b>Full-bleed section</b>
+					<span>The picture runs to both edges, the words do not</span>
+				</div>
+				<div data-p="full-bleed" data-ay=".3" className="bleed lay-edge">
+					<div data-s="Media" className="bleed-pic">
+						<Photo of="clubDay" wide />
+					</div>
+					<div data-s="Container" data-side="left" className="bleed-text">
+						<Lesson />
+					</div>
+					<i data-s="Margin" className="bleed-margin" aria-hidden="true" />
+				</div>
+			</section>
+
+			<section className="lay-sec lay-next">
+				<div className="lay-h">
+					<b>Split layout</b>
+					<span>Words in one half, the picture in the other</span>
+				</div>
+				<div data-p="split-layout" data-ay=".3" className="split lay-edge">
+					<div data-s="Content" className="split-text">
+						<Lesson />
+					</div>
+					<div data-s="Media" className="split-pic">
+						<Photo of="clubDay" />
+					</div>
+				</div>
+			</section>
+
+			<section className="lay-sec lay-next">
+				<div className="lay-h">
+					<b>Zigzag layout</b>
+					<span>The picture changes sides in every row</span>
+				</div>
+				<div data-p="zigzag-layout" data-ay=".12" className="zig">
+					{STEPS.map((step, i) => (
+						<div
+							key={step.title}
+							data-s={["Row", "FlippedRow"][i]}
+							className="zig-row"
+						>
+							<div
+								data-s={i === 2 ? "RowMedia" : undefined}
+								className="zig-pic"
+							>
+								<Photo of={step.of} />
+							</div>
+							<div
+								data-s={i === 2 ? "RowContent" : undefined}
+								className="zig-text"
+							>
+								<b>{step.title}</b>
+								<p>{step.text}</p>
+							</div>
+						</div>
+					))}
+				</div>
+			</section>
+
+			<section className="lay-sec lay-next">
 				<div className="lay-h">
 					<b>Bento grid</b>
 					<span>Sized boxes arranged by importance</span>
@@ -161,7 +252,7 @@ export function Layouts() {
 				</div>
 			</section>
 
-			<section className="lay-sec lay-mas">
+			<section className="lay-sec lay-next">
 				<div className="lay-h">
 					<b>Masonry layout</b>
 					<span>Mixed-height columns packed with even gaps</span>

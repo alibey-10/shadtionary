@@ -10,8 +10,8 @@
 .sc-lay .lh p {
 	color: var(--pl-n4);
 }
-.sc-lay .lay-mas {
-	margin-top: 44px;
+.sc-lay .lay-next {
+	margin-top: 36px;
 }
 .sc-lay .lay-h {
 	display: flex;
@@ -30,6 +30,97 @@
 .sc-lay .lay-h span {
 	font-size: 14px;
 	color: var(--pl-n4);
+}
+/* Out of the page's own margins, to its edges. */
+.sc-lay .lay-edge {
+	margin: 0 -40px;
+	overflow: hidden;
+}
+/* Up close the page's edges are out of sight, so it gets an outline of its
+   own, or nothing would touch the edge. The margin keeps all else in place. */
+:is(.stage[data-open], .cut) .sc-lay .lay-edge {
+	margin-block: -1.5px;
+	border: 1.5px solid var(--sc-line);
+	border-radius: 12px;
+}
+.sc-lay .big {
+	display: block;
+	width: fit-content;
+	font-size: 42px;
+	font-weight: 780;
+	letter-spacing: -0.025em;
+	line-height: 1.08;
+}
+.sc-lay :is(.bleed-text, .split-text, .zig-text) p {
+	margin-top: 8px;
+	font-size: 18px;
+	color: var(--pl-n4);
+}
+.sc-lay :is(.bleed-text, .split-text) button {
+	margin-top: 18px;
+	padding: 10px 20px;
+	border-radius: 9px;
+	background: var(--pl-slab);
+	color: var(--pl-on-slab);
+	font-size: 16px;
+	font-weight: 650;
+}
+.sc-lay .bleed {
+	position: relative;
+}
+.sc-lay .bleed-pic {
+	height: 390px;
+}
+.sc-lay .bleed-text {
+	margin: 0 40px;
+	padding: 24px 0 28px;
+}
+/* The room beside the words that the picture runs across. */
+.sc-lay .bleed-margin {
+	position: absolute;
+	top: 390px;
+	right: 0;
+	bottom: 0;
+	width: 40px;
+}
+.sc-lay .split {
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	height: 410px;
+}
+.sc-lay .split-text {
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+	align-items: flex-start;
+	padding: 0 48px 0 40px;
+}
+.sc-lay .split-pic {
+	min-height: 0;
+}
+.sc-lay .zig {
+	display: grid;
+	gap: 28px;
+}
+.sc-lay .zig-row {
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	gap: 48px;
+	align-items: center;
+}
+.sc-lay .zig-pic {
+	height: 230px;
+	border-radius: 12px;
+	overflow: hidden;
+}
+.sc-lay .zig-row:nth-child(even) .zig-pic {
+	order: 1;
+}
+.sc-lay .zig-text > b {
+	font-size: 28px;
+	font-weight: 750;
+	letter-spacing: -0.02em;
+	line-height: 1.15;
 }
 .sc-lay .bento {
 	display: grid;
