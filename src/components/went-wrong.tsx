@@ -1,5 +1,4 @@
 import type { ErrorComponentProps } from "@tanstack/react-router";
-import { Button } from "@/components/ui/button";
 
 /** In place of a page that could not be loaded or drawn; the header stays. */
 export function WentWrong({ error }: ErrorComponentProps) {
@@ -14,9 +13,13 @@ export function WentWrong({ error }: ErrorComponentProps) {
 			</p>
 			{import.meta.env.DEV ? <code>{error.message}</code> : null}
 			<div className="lost-buttons">
-				<Button type="button" size="lg" onClick={() => location.reload()}>
+				<button
+					type="button"
+					className="pbtn solid"
+					onClick={() => location.reload()}
+				>
 					Reload the page
-				</Button>
+				</button>
 			</div>
 		</div>
 	);

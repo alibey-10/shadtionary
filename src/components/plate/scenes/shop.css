@@ -86,6 +86,16 @@
 .stage[data-open][data-close] .sc-shop .nm {
 	background: linear-gradient(var(--band) 50px, var(--pl-paper) 0);
 }
+/* A header close-up hides the open menu inside it: it fades on the way there. */
+.stage[data-isolating] .sc-shop .hd:not([data-around]) .np {
+	opacity: calc(1 - var(--iso, 0));
+}
+.stage[data-close] .sc-shop .hd:not([data-around]) .nl svg {
+	rotate: 0deg;
+}
+.stage[data-close] .sc-shop .hd:not([data-around]) .nm {
+	visibility: hidden;
+}
 .sc-shop .np[data-shut] {
 	visibility: hidden;
 }

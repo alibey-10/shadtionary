@@ -409,7 +409,13 @@
 		"slug": "checkbox-group",
 		"title": "Checkbox Group",
 		"description": "A checkbox group is a list of small square boxes where you can tick as many as you like, or none.",
-		"alsoCalled": ["checkboxes", "checkbox list", "tick boxes"],
+		"alsoCalled": [
+			"checkboxes",
+			"checkbox list",
+			"tick boxes",
+			"tick box",
+			"check box"
+		],
 		"tags": ["<input type=\"checkbox\" />"]
 	},
 	{

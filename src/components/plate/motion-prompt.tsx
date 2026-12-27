@@ -6,55 +6,65 @@ import "./motion-prompt.css";
 /** What the visitor wants made; styles have a prompt for each. */
 export type PromptUse = "page" | "video";
 
-const USES: { use: PromptUse; label: string }[] = [
-	{ use: "page", label: "For a web page" },
-	{ use: "video", label: "For a video or animation" },
-];
+const USES: PromptUse[] = ["page", "video"];
 
 const promptFor = (item: MotionItem, use: PromptUse) =>
 	(use === "page" && item.pagePrompt) || item.prompt;
 
-/** The words to paste into an AI tool, and for styles which tool they are for. */
+/** Which tool the prompts are for. Radios, so that the arrow keys switch. */
+export function UseSwitch({
+	legend,
+	labels,
+	use,
+	onUse,
+}: {
+	legend: string;
+	labels: Record<PromptUse, string>;
+	use: PromptUse;
+	onUse: (use: PromptUse) => void;
+}) {
+	const name = React.useId();
+	return (
+		<fieldset>
+			<legend className="sr-only">{legend}</legend>
+			{USES.map((u) => (
+				<label key={u}>
+					<input
+						type="radio"
+						name={name}
+						className="sr-only"
+						checked={u === use}
+						onChange={() => onUse(u)}
+					/>
+					{labels[u]}
+				</label>
+			))}
+		</fieldset>
+	);
+}
+
+/** The words to paste into an AI tool. */
 export function MotionPrompt({
 	item,
 	use,
-	onUse,
+	choice,
 	children,
 }: {
 	item: MotionItem;
 	use: PromptUse;
-	onUse: (use: PromptUse) => void;
+	/** A UseSwitch, where the choice is made next to the words. */
+	choice?: React.ReactNode;
 	/** The copy button, if it belongs next to the words. */
 	children?: React.ReactNode;
 }) {
-	const name = React.useId();
 	return (
 		<div className="mprompt">
-			{item.pagePrompt ? (
-				<fieldset>
-					<legend className="sr-only">Prompt for {item.name}</legend>
-					{USES.map((u) => (
-						<label key={u.use}>
-							<input
-								type="radio"
-								name={name}
-								className="sr-only"
-								checked={u.use === use}
-								onChange={() => onUse(u.use)}
-							/>
-							{u.label}
-						</label>
-					))}
-				</fieldset>
-			) : null}
+			{choice}
 			<div className="mwords">
 				{/* Both take up room, so nothing below moves when they are switched. */}
 				{(item.pagePrompt ? USES : USES.slice(0, 1)).map((u) => (
-					<q
-						key={u.use}
-						data-off={item.pagePrompt && u.use !== use ? "" : undefined}
-					>
-						{promptFor(item, u.use)}
+					<q key={u} data-off={item.pagePrompt && u !== use ? "" : undefined}>
+						{promptFor(item, u)}
 					</q>
 				))}
 			</div>

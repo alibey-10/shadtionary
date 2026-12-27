@@ -9,7 +9,6 @@ A **full-bleed section** gives the picture the whole width of the screen, while 
 | **Where the words go** | On the picture, or above or below it | Beside the picture |
 | **Shape of the picture** | Wide | Tall or square |
 | **Watch out for** | Words on a photo that are hard to read | Long texts that make one half taller |
-| **Also called** | Full-width section, edge-to-edge image | Split screen, split hero |
 
 ## Common use cases for Full-bleed Section
 

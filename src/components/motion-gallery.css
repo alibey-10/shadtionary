@@ -12,9 +12,9 @@
 }
 .ghead h1 {
 	grid-column: 1 / -1;
-	font-size: clamp(32px, 3.7vw, 56px);
+	font-size: clamp(32px, 3.6vw, 52px);
 	line-height: 1;
-	font-weight: 760;
+	font-weight: var(--pl-weight-title);
 	font-stretch: 92%;
 	letter-spacing: -0.025em;
 	color: var(--pl-ink);
@@ -22,9 +22,9 @@
 }
 .ghead p {
 	max-width: 62ch;
-	font-size: 17px;
+	font-size: var(--pl-text-xl);
 	line-height: 1.48;
-	font-weight: 430;
+	font-weight: var(--pl-weight-text);
 	color: var(--pl-ink-soft);
 	text-wrap: pretty;
 }
@@ -32,7 +32,7 @@
 	background: var(--pl-paper);
 	color: var(--pl-ink);
 	border: 1.5px solid var(--pl-line-strong);
-	font-weight: 560;
+	font-weight: var(--pl-weight-label);
 	box-shadow: var(--pl-shadow-sm);
 }
 .gal .pbtn:hover {
@@ -44,7 +44,7 @@
 	outline-offset: 2px;
 }
 
-/* Search and playback, always at hand */
+/* Search, the prompt switch and playback, always at hand */
 .gbar {
 	position: sticky;
 	top: var(--header-h);
@@ -66,6 +66,39 @@
 }
 .gbar .gplay {
 	min-width: 112px;
+}
+/* The prompt switch, as tall as the search. */
+.gbar fieldset {
+	display: flex;
+	height: 42px;
+	padding: 3px;
+	border: 1px solid var(--pl-line);
+	border-radius: 11px;
+	background: var(--pl-n1);
+}
+.gbar label {
+	position: relative;
+	display: grid;
+	place-items: center;
+	padding: 0 14px;
+	border-radius: 8px;
+	font-size: var(--pl-text-md);
+	font-weight: var(--pl-weight-label);
+	color: var(--pl-n4);
+	white-space: nowrap;
+	cursor: pointer;
+}
+.gbar label:hover {
+	color: var(--pl-ink);
+}
+.gbar label:has(:checked) {
+	background: var(--pl-paper);
+	color: var(--pl-ink);
+	box-shadow: var(--pl-shadow-sm);
+}
+.gbar label:has(:focus-visible) {
+	outline: 3px solid var(--pl-a);
+	outline-offset: 2px;
 }
 .gfind {
 	flex: 1;
@@ -93,7 +126,7 @@
 	flex: 1;
 	min-width: 0;
 	height: 100%;
-	font-size: 16px;
+	font-size: var(--pl-text-lg);
 	outline: none;
 }
 .gfind input::placeholder {
@@ -101,7 +134,7 @@
 	opacity: 1;
 }
 .gcount {
-	font-size: 15px;
+	font-size: var(--pl-text-md);
 	color: var(--pl-n4);
 	white-space: nowrap;
 	padding-right: 4px;
@@ -131,7 +164,7 @@
 	grid-template-columns: minmax(0, 1fr);
 }
 .ggroup[data-empty] p {
-	font-size: 17px;
+	font-size: var(--pl-text-xl);
 	color: var(--pl-ink);
 }
 .gname {
@@ -140,9 +173,9 @@
 	align-self: start;
 }
 .gname h2 {
-	font-size: 26px;
+	font-size: 24px;
 	line-height: 1.08;
-	font-weight: 760;
+	font-weight: var(--pl-weight-title);
 	font-stretch: 92%;
 	letter-spacing: -0.02em;
 	color: var(--pl-ink);
@@ -150,7 +183,7 @@
 }
 .gname p {
 	margin-top: 8px;
-	font-size: 15px;
+	font-size: var(--pl-text-md);
 	line-height: 1.45;
 	color: var(--pl-n4);
 	text-wrap: pretty;
@@ -167,7 +200,7 @@
 	grid-template-rows: subgrid;
 	row-gap: 0;
 	margin-bottom: 44px;
-	font-size: 14.5px;
+	font-size: var(--pl-text-md);
 	line-height: 1.48;
 	scroll-margin-top: calc(var(--header-h) + 95px);
 }
@@ -203,9 +236,9 @@
 .gcard h3 {
 	grid-row: 2;
 	margin-top: 12px;
-	font-size: 22px;
+	font-size: 20px;
 	line-height: 1.15;
-	font-weight: 740;
+	font-weight: var(--pl-weight-title);
 	letter-spacing: -0.015em;
 	color: var(--pl-ink);
 }
@@ -225,34 +258,36 @@
 }
 .gcard .gaka .syn-chip {
 	padding: 1.5px 7px;
-	font-size: 12px;
+	font-size: var(--pl-text-xs);
 	line-height: 1.35;
 }
 .gcard .gdesc {
 	grid-row: 4;
 	margin-top: 8px;
-	font-size: 14.5px;
+	font-size: var(--pl-text-md);
 	line-height: 1.48;
-	font-weight: 430;
+	font-weight: var(--pl-weight-text);
 	color: var(--pl-ink-soft);
 }
 .gcard .gbuilt {
 	grid-row: 5;
 	margin-top: 6px;
-	font-size: 13px;
+	font-size: var(--pl-text-xs);
 	line-height: 1.4;
 	color: var(--pl-n4);
 }
 .gcard .mprompt {
 	grid-row: 6;
 	margin-top: 14px;
+	gap: 12px;
+	padding: 14px;
 }
 .gcard .mprompt .pbtn {
 	min-height: 36px;
 	margin-top: auto;
 	padding: 4px 14px;
-	font-size: 14px;
-	font-weight: 560;
+	font-size: var(--pl-text-sm);
+	font-weight: var(--pl-weight-label);
 	background: var(--pl-paper);
 	color: var(--pl-ink);
 	border: 1.5px solid var(--pl-line-strong);
@@ -264,7 +299,7 @@
 	color: var(--pl-on-a);
 }
 .gname a {
-	font-weight: 600;
+	font-weight: var(--pl-weight-strong);
 	color: var(--pl-ink);
 	text-decoration: underline;
 	text-decoration-color: var(--pl-a);
@@ -303,6 +338,33 @@
 		padding: 10px 16px;
 	}
 }
+/* No room beside the search: the switch gets a low row of its own, and what is
+   scrolled to has to clear that too. */
+@media (max-width: 759px) {
+	.gbar:has(fieldset) {
+		flex-wrap: wrap;
+		row-gap: 6px;
+		padding-block: 8px;
+	}
+	/* Leaves the search what the two buttons do not need. */
+	.gbar:has(fieldset) .gfind {
+		flex-basis: 0;
+	}
+	.gbar fieldset {
+		order: 1;
+		flex: 0 0 100%;
+		height: 38px;
+	}
+	.gbar label {
+		flex: 1;
+	}
+	.gbar:has(fieldset) ~ .ggroup {
+		scroll-margin-top: calc(var(--header-h) + 105px);
+	}
+	.gbar:has(fieldset) ~ .ggroup .gcard {
+		scroll-margin-top: calc(var(--header-h) + 135px);
+	}
+}
 @media (max-width: 599px) {
 	.gwide {
 		position: absolute;
@@ -321,11 +383,15 @@
 
 /* High contrast themes drop backgrounds, and with them what is selected. */
 @media (forced-colors: active) {
-	.gbar .pbtn[aria-pressed="true"] {
+	.gbar .pbtn[aria-pressed="true"],
+	.gbar label:has(:checked) {
 		forced-color-adjust: none;
 		background: Highlight;
 		border-color: Highlight;
 		color: HighlightText;
+	}
+	.gbar label:has(:focus-visible) {
+		outline-color: Highlight;
 	}
 	.gcard[data-target="true"] {
 		outline-color: Highlight;

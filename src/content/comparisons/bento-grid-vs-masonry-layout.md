@@ -9,7 +9,6 @@ A **bento grid** has boxes in sizes that a designer picked, fitted into one bloc
 | **Bottom edge** | Straight | Uneven |
 | **How many items** | About 5 to 9 | As many as you like, and more can load |
 | **What it holds** | Different things: a photo, a number, a quote | Many of the same thing, such as photos |
-| **Also called** | Bento box, bento layout | Pinterest layout, waterfall layout |
 
 ## Common use cases for Bento Grid
 

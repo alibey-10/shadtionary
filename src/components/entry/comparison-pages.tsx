@@ -1,5 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import * as React from "react";
+import { Arrow } from "@/components/arrow";
 import { Synonyms } from "@/components/synonyms";
 import comparisons from "@/contstants/comparisons.json";
 import { urls } from "@/contstants/urls";
@@ -115,7 +116,8 @@ export function ComparisonPage({
 				<header className="cmp-page-head ent-wrap">
 					<div className="ent-crumb">
 						<Link to="/comparison" className="ent-back">
-							← All comparisons
+							<Arrow flip />
+							All comparisons
 						</Link>
 					</div>
 					<h1>

@@ -140,7 +140,7 @@ export function Gallery() {
 					data-p="breadcrumb"
 					className="crumbs"
 					aria-label="Breadcrumb"
-					data-ax=".03"
+					data-ax="-.04"
 					data-ay=".5"
 				>
 					<ol>

@@ -3,9 +3,7 @@ import * as React from "react";
 
 import { linkTo } from "@/components/plate/links";
 import { SEARCH_INPUT_ID } from "@/components/site-search";
-import { buttonVariants } from "@/components/ui/button";
 import type { Hit } from "@/lib/search";
-import { cn } from "@/lib/utils";
 
 /** "/content/modal-dialog" was probably about "modal dialog". */
 const wordsIn = (pathname: string) => {
@@ -60,15 +58,12 @@ export function NotFound() {
 			<div className="lost-buttons">
 				<button
 					type="button"
-					className={cn(buttonVariants({ size: "lg" }))}
+					className="pbtn solid"
 					onClick={() => document.getElementById(SEARCH_INPUT_ID)?.focus()}
 				>
 					Search the dictionary
 				</button>
-				<Link
-					to="/"
-					className={cn(buttonVariants({ variant: "outline", size: "lg" }))}
-				>
+				<Link to="/" className="pbtn">
 					Go to the home page
 				</Link>
 			</div>

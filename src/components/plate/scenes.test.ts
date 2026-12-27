@@ -52,7 +52,7 @@ describe("labelled pages", () => {
 			expect(unknown, slug).toEqual([]);
 		}
 	});
-	it("includes the Layouts page and numbered chart names", () => {
+	it("includes the Layouts page and chart page names", () => {
 		const layouts = SCENES.find((s) => s.id === "layouts");
 		expect(layouts?.name).toBe("Layouts");
 		expect(layouts && namesOn(layouts)).toEqual([
@@ -62,8 +62,10 @@ describe("labelled pages", () => {
 			"split-layout",
 			"masonry-layout",
 		]);
-		expect(SCENES.find((s) => s.id === "charts")?.name).toBe("Charts 1");
-		expect(SCENES.find((s) => s.id === "more-charts")?.name).toBe("Charts 2");
+		expect(SCENES.find((s) => s.id === "charts")?.name).toBe("Wind charts");
+		expect(SCENES.find((s) => s.id === "more-charts")?.name).toBe(
+			"Season charts",
+		);
 	});
 });
 

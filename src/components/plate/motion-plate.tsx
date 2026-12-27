@@ -20,7 +20,12 @@ import {
 	scrub,
 	usePlayback,
 } from "./motion-preview";
-import { CopyPrompt, MotionPrompt, type PromptUse } from "./motion-prompt";
+import {
+	CopyPrompt,
+	MotionPrompt,
+	type PromptUse,
+	UseSwitch,
+} from "./motion-prompt";
 
 export { firstOf, type MotionKind, MotionPreview };
 
@@ -30,6 +35,11 @@ const REST = 130;
 const REST_AFTER_CLICK = 500;
 /** Browsers cap how often the URL may change, so it follows with a delay. */
 const URL_DELAY = 500;
+
+const USE_LABELS = {
+	page: "For a web page",
+	video: "For a video or animation",
+};
 
 export function MotionPlate({
 	kind,
@@ -266,7 +276,20 @@ export function MotionPlate({
 						{item.how ? <p className="mhow">Built with {item.how}</p> : null}
 					</div>
 					<div className="mdetail-prompt">
-						<MotionPrompt item={item} use={use} onUse={setUse}>
+						<MotionPrompt
+							item={item}
+							use={use}
+							choice={
+								item.pagePrompt ? (
+									<UseSwitch
+										legend={`Prompt for ${item.name}`}
+										labels={USE_LABELS}
+										use={use}
+										onUse={setUse}
+									/>
+								) : null
+							}
+						>
 							<CopyPrompt item={item} use={use} className="pbtn solid" />
 						</MotionPrompt>
 					</div>

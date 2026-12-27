@@ -1,4 +1,5 @@
 import { Link } from "@tanstack/react-router";
+import { Arrow } from "@/components/arrow";
 import { PlateStage } from "@/components/plate/plate-stage";
 import { namesOn, sceneFor } from "@/components/plate/scenes";
 import { PromptButton } from "@/components/prompt-button";
@@ -72,7 +73,8 @@ export function EntryPage({
 								search={{ page: scene.id, at: slug }}
 								className="ent-back"
 							>
-								← Back to {scene.name}
+								<Arrow flip />
+								Back to {scene.name}
 							</Link>
 						</div>
 					) : null}

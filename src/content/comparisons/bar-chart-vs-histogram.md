@@ -9,7 +9,6 @@ A **bar chart** compares separate things, while a **histogram** shows how one se
 | **What a bar means** | The amount for one thing | How many values fall in that range |
 | **Between the bars** | A gap | No gap, because each range starts where the last one ends |
 | **Can you reorder the bars** | Yes, for example biggest first | No, the numbers set the order |
-| **Also called** | Bar graph, column chart | Distribution chart, frequency chart |
 
 ## Common use cases for Bar Chart
 

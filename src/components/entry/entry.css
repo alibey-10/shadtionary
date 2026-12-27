@@ -1,7 +1,7 @@
 /* Entry and comparison pages. Everything here is prefixed `ent-`. */
 .ent {
 	color: var(--pl-ink);
-	font-size: 16px;
+	font-size: var(--pl-text-lg);
 	line-height: 1.5;
 }
 .ent-wrap {
@@ -25,6 +25,7 @@
 	padding-top: 26px;
 }
 .ent-fold .ent-head {
+	width: 100%;
 	display: flex;
 	flex-direction: column;
 	gap: 10px;
@@ -35,7 +36,7 @@
 .ent-id h1 {
 	font-size: clamp(32px, 3.6vw, 52px);
 	line-height: 1.02;
-	font-weight: 780;
+	font-weight: var(--pl-weight-title);
 	letter-spacing: -0.03em;
 	text-wrap: balance;
 	color: var(--pl-ink);
@@ -48,11 +49,12 @@
 .ent-back {
 	display: inline-flex;
 	align-items: center;
+	gap: 6px;
 	margin-inline: -8px;
 	padding: 4px 8px;
 	border-radius: 8px;
-	font-size: 14px;
-	font-weight: 520;
+	font-size: var(--pl-text-sm);
+	font-weight: var(--pl-weight-label);
 	color: var(--pl-n4);
 }
 .ent-back:hover {
@@ -76,19 +78,19 @@
 .ent-aka {
 	display: block;
 	margin-top: 6px;
-	font-size: 13.5px;
+	font-size: var(--pl-text-sm);
 }
 .ent-def {
 	margin-top: 10px;
-	font-size: clamp(16.5px, 1.2vw, 17.5px);
+	font-size: var(--pl-text-xl);
 	line-height: 1.5;
-	font-weight: 430;
+	font-weight: var(--pl-weight-text);
 	max-width: 58ch;
 	color: var(--pl-ink-soft);
 	text-wrap: pretty;
 }
 .ent-def strong {
-	font-weight: 650;
+	font-weight: var(--pl-weight-strong);
 	color: var(--pl-ink);
 }
 .ent-btn {
@@ -101,8 +103,8 @@
 	border-radius: 10px;
 	background: var(--pl-paper);
 	color: var(--pl-ink);
-	font-weight: 560;
-	font-size: 15px;
+	font-weight: var(--pl-weight-label);
+	font-size: var(--pl-text-md);
 	white-space: nowrap;
 	box-shadow: var(--pl-shadow-sm);
 }
@@ -128,7 +130,7 @@
 .ent-title {
 	font-size: clamp(20px, 1.6vw, 24px);
 	line-height: 1.15;
-	font-weight: 740;
+	font-weight: var(--pl-weight-title);
 	letter-spacing: -0.02em;
 	text-wrap: balance;
 	max-width: 11em;
@@ -144,22 +146,22 @@
 .ent-text > p,
 .ent-list {
 	max-width: 68ch;
-	font-size: 15.5px;
+	font-size: var(--pl-text-lg);
 	line-height: 1.55;
-	font-weight: 430;
+	font-weight: var(--pl-weight-text);
 	color: var(--pl-ink-soft);
 	text-wrap: pretty;
 }
 .ent-text .ent-lead {
-	font-size: 17.5px;
+	font-size: var(--pl-text-xl);
 	line-height: 1.5;
-	font-weight: 430;
+	font-weight: var(--pl-weight-text);
 	letter-spacing: 0;
 	max-width: 56ch;
 	color: var(--pl-ink-soft);
 }
 .ent-lead strong {
-	font-weight: 650;
+	font-weight: var(--pl-weight-strong);
 	color: var(--pl-ink);
 }
 .ent-code {
@@ -171,7 +173,7 @@
 }
 .ent-link {
 	font-size: inherit;
-	font-weight: 540;
+	font-weight: var(--pl-weight-label);
 	color: var(--pl-n4);
 	text-decoration: underline;
 	text-decoration-thickness: 1px;
@@ -202,8 +204,8 @@
 	border-bottom: 1px solid var(--pl-line);
 }
 .ent-rows dt {
-	font-size: 15.5px;
-	font-weight: 620;
+	font-size: var(--pl-text-lg);
+	font-weight: var(--pl-weight-strong);
 	color: var(--pl-ink);
 	text-wrap: pretty;
 }
@@ -212,7 +214,7 @@
 }
 .ent-rows dd {
 	max-width: 56ch;
-	font-size: 15.5px;
+	font-size: var(--pl-text-lg);
 	color: var(--pl-ink-soft);
 	text-wrap: pretty;
 }
@@ -234,7 +236,7 @@
 	border-radius: 12px;
 }
 .ent-about {
-	font-size: 15px;
+	font-size: var(--pl-text-md);
 	line-height: 1.4;
 	color: var(--pl-ink-soft);
 }
@@ -265,14 +267,14 @@
 .ent-near-aka {
 	display: block;
 	margin-top: 2px;
-	font-size: 12.5px;
+	font-size: var(--pl-text-xs);
 	color: var(--pl-n4);
 	overflow: hidden;
 	text-overflow: ellipsis;
 	white-space: nowrap;
 }
 .ent-word {
-	font-weight: 600;
+	font-weight: var(--pl-weight-strong);
 }
 .ent a:hover > .ent-about > b,
 .ent a:hover > .ent-word {
@@ -302,21 +304,21 @@
 }
 .ent-aside {
 	display: block;
-	font-size: 13.5px;
-	font-weight: 520;
+	font-size: var(--pl-text-sm);
+	font-weight: var(--pl-weight-label);
 	color: var(--pl-n4);
 }
 .ent-turn .ent-word {
 	font-size: clamp(22px, 2.4vw, 34px);
 	line-height: 1.08;
-	font-weight: 750;
+	font-weight: var(--pl-weight-title);
 	letter-spacing: -0.025em;
 	color: var(--pl-ink);
 }
 .ent-edit {
 	padding-block: 28px 44px;
-	font-size: 14px;
-	font-weight: 520;
+	font-size: var(--pl-text-sm);
+	font-weight: var(--pl-weight-label);
 	color: var(--pl-n4);
 }
 .ent a:focus-visible,

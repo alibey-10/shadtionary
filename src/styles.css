@@ -69,6 +69,16 @@
   --pl-a-hover: #a82c00;
   --pl-line: #dedbd0;
   --pl-line-strong: #c2beb0;
+  /* type: five sizes for text and four weights; headings set their own size */
+  --pl-text-xs: 13px;
+  --pl-text-sm: 14px;
+  --pl-text-md: 15px;
+  --pl-text-lg: 16px;
+  --pl-text-xl: 17px;
+  --pl-weight-text: 450;
+  --pl-weight-label: 560;
+  --pl-weight-strong: 650;
+  --pl-weight-title: 750;
   /* the squared paper around a part seen close up */
   --pl-grid: rgb(23 22 17 / 0.07);
   --pl-grid-tint: rgb(23 22 17 / 0.025);
@@ -90,7 +100,7 @@
   --pl-slab: #4b473c;
   --pl-on-slab: #e4dfd2;
   --pl-a: #cf420c;
-  --pl-on-a: #f2eee5;
+  --pl-on-a: #ffffff;
   --pl-a-text: #ff8a5c;
   --pl-am: #9a4a27;
   --pl-at: #55301f;

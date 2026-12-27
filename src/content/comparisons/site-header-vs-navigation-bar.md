@@ -9,7 +9,6 @@ The **site header** is the whole strip across the top of a page, and the **navig
 | **HTML element** | `<header>` | `<nav>` |
 | **Where it sits** | At the top of every page | Usually inside the site header |
 | **On a phone** | Stays, with the logo and a few buttons | Often folds into a hamburger button |
-| **Also called** | Header, top bar, masthead | Navbar, main menu, top nav |
 
 ## Common use cases for Site Header
 

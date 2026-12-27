@@ -16,12 +16,12 @@
 	padding-bottom: clamp(32px, 4.5svh, 48px);
 }
 
-/* The bar above the drawing: a title, and one row of controls. The title and
-   the switch beside it stand still when the rest changes. */
+/* The bar above the drawing: a title, and one row of controls. The title
+   stands still when the rest changes. */
 .pbar {
-	--title: clamp(28px, 3vw, 44px);
+	--title: clamp(28px, 2.7vw, 40px);
 	--small: 17px;
-	padding: 24px 28px 18px;
+	padding: 26px 28px 14px;
 	display: grid;
 }
 .pbar:has(.entry) {
@@ -38,25 +38,24 @@
 .quiz {
 	grid-template-columns: minmax(0, 1fr) auto;
 }
-/* A long title beside a short switch, over a short line beside long tabs. */
+/* All on the middle line of the drawing below, which has names on both sides. */
 .intro {
-	grid-template-columns: auto minmax(0, 1fr) auto;
-	grid-template-rows: auto minmax(42px, auto);
+	grid-template-columns: minmax(0, 1fr);
+	justify-items: center;
+	gap: 6px;
+	text-align: center;
 }
-.intro h1 {
-	grid-column: 1 / 3;
-}
-.intro .kinds {
-	grid-area: 1 / 3;
+.intro .intro-line {
+	width: min(100%, 660px);
 }
 .intro .pages {
-	grid-column: 2 / 4;
-	justify-self: end;
+	max-width: 100%;
+	margin-top: 12px;
 }
 .pbar h1 {
 	font-size: var(--title);
 	line-height: 1.04;
-	font-weight: 780;
+	font-weight: var(--pl-weight-title);
 	font-stretch: 92%;
 	letter-spacing: -0.025em;
 	color: var(--pl-ink);
@@ -66,9 +65,9 @@
 }
 .intro p,
 .ask p {
-	font-size: 17px;
+	font-size: var(--pl-text-xl);
 	line-height: 1.4;
-	font-weight: 440;
+	font-weight: var(--pl-weight-text);
 	color: var(--pl-n4);
 	text-wrap: pretty;
 }
@@ -87,6 +86,7 @@
 	inset: 0;
 	display: flex;
 	align-items: center;
+	justify-content: center;
 	gap: 10px;
 	min-width: 0;
 	overflow: hidden;
@@ -95,48 +95,15 @@
 }
 .intro-peek-name {
 	flex: none;
-	font-size: 16px;
+	font-size: var(--pl-text-lg);
 	line-height: 1.3;
-	font-weight: 680;
+	font-weight: var(--pl-weight-strong);
 	color: var(--pl-ink);
 }
 .intro-peek .intro-aka {
 	flex-wrap: nowrap;
 	min-width: 0;
 	overflow: hidden;
-}
-.kinds {
-	display: flex;
-	padding: 3px;
-	border: 1px solid var(--pl-line);
-	border-radius: 11px;
-	background: var(--pl-n1);
-}
-.kinds a {
-	padding: 7px 14px;
-	border-radius: 8px;
-	font-weight: 580;
-	font-size: 14.5px;
-	color: var(--pl-n4);
-	white-space: nowrap;
-	transition:
-		background-color 0.15s,
-		color 0.15s;
-}
-.kinds a span {
-	margin-left: 3px;
-	font-weight: 450;
-	font-variant-numeric: tabular-nums;
-	opacity: 0.85;
-}
-.kinds a:hover {
-	color: var(--pl-ink);
-}
-.kinds a[aria-current] {
-	background: var(--pl-paper);
-	color: var(--pl-ink);
-	font-weight: 580;
-	box-shadow: var(--pl-shadow-sm);
 }
 .pages {
 	min-width: 0;
@@ -156,8 +123,8 @@
 .pages nav a {
 	padding: 7px 0 5px;
 	border-bottom: 2px solid transparent;
-	font-weight: 580;
-	font-size: 15px;
+	font-weight: var(--pl-weight-label);
+	font-size: var(--pl-text-md);
 	color: var(--pl-n4);
 	white-space: nowrap;
 	transition:
@@ -171,7 +138,31 @@
 .pages nav a[aria-current] {
 	border-color: var(--pl-a);
 	color: var(--pl-ink);
-	font-weight: 580;
+	font-weight: var(--pl-weight-label);
+}
+/* With room for all of them, one control for the drawing, unlike the site's
+   own links in the header. */
+@media (min-width: 860px) {
+	.pages nav {
+		gap: 2px;
+		padding: 3px;
+		border: 1px solid var(--pl-line);
+		border-radius: 11px;
+		background: var(--pl-n1);
+	}
+	.pages nav a {
+		padding: 6px 13px;
+		border: 1px solid transparent;
+		border-radius: 8px;
+	}
+	.pages nav a:hover {
+		border-color: transparent;
+	}
+	.pages nav a[aria-current] {
+		border-color: transparent;
+		background: var(--pl-paper);
+		box-shadow: var(--pl-shadow-sm);
+	}
 }
 .home :is(a, button):focus-visible,
 .plate :is(a, button):focus-visible {
@@ -189,8 +180,8 @@
 	min-height: 36px;
 	padding: 6px 10px;
 	border-radius: 8px;
-	font-weight: 540;
-	font-size: 14px;
+	font-weight: var(--pl-weight-label);
+	font-size: var(--pl-text-sm);
 	color: var(--pl-n4);
 	white-space: nowrap;
 	text-decoration: none;
@@ -201,44 +192,6 @@
 .textbtn:hover {
 	background: var(--pl-n1);
 	color: var(--pl-ink);
-}
-/* Secondary. */
-.pbtn {
-	display: inline-flex;
-	align-items: center;
-	justify-content: center;
-	gap: 7px;
-	min-height: 40px;
-	padding: 6px 16px;
-	border: 1px solid var(--pl-line-strong);
-	border-radius: 10px;
-	background: var(--pl-paper);
-	color: var(--pl-ink);
-	box-shadow: var(--pl-shadow-sm);
-	font-weight: 560;
-	font-size: 15px;
-	white-space: nowrap;
-	transition:
-		background-color 0.15s,
-		border-color 0.15s,
-		color 0.15s;
-}
-.pbtn:hover {
-	border-color: var(--pl-line-hover);
-	background: var(--pl-n1);
-}
-/* Primary: the one thing to do. */
-.pbtn.solid {
-	border: 1px solid transparent;
-	background: var(--pl-a);
-	color: var(--pl-on-a);
-	box-shadow: var(--pl-shadow-sm);
-	font-weight: 640;
-}
-.pbtn.solid:hover {
-	border-color: transparent;
-	background: var(--pl-a-hover);
-	color: var(--pl-on-a);
 }
 
 /* One word: unified grid with back, actions, info, and pager. */
@@ -263,9 +216,9 @@
 	padding: 4px 10px 4px 6px;
 	margin-left: -6px;
 	border-radius: 8px;
-	font-size: 13.5px;
+	font-size: var(--pl-text-sm);
 	line-height: 1.2;
-	font-weight: 580;
+	font-weight: var(--pl-weight-label);
 	color: var(--pl-ink-soft);
 	white-space: nowrap;
 	transition:
@@ -294,16 +247,16 @@
 .pbar .entry h1 {
 	font-size: clamp(26px, 2.5vw, 36px);
 	line-height: 1.06;
-	font-weight: 780;
+	font-weight: var(--pl-weight-title);
 }
 .entry .def {
 	margin-top: 6px;
 	max-width: 66ch;
 	/* Keeps the drawing steady from word to word on desktop. */
 	min-height: 2.9em;
-	font-size: 15.5px;
+	font-size: var(--pl-text-lg);
 	line-height: 1.45;
-	font-weight: 430;
+	font-weight: var(--pl-weight-text);
 	color: var(--pl-ink-soft);
 	text-wrap: pretty;
 }
@@ -311,9 +264,9 @@
 	display: flex;
 	flex-wrap: wrap;
 	align-items: baseline;
-	gap: 4px 8px;
+	gap: 4px 14px;
 	margin-top: 6px;
-	font-size: 13.5px;
+	font-size: var(--pl-text-sm);
 	line-height: 1.4;
 	color: var(--pl-n4);
 }
@@ -321,13 +274,9 @@
 	font-size: inherit;
 	line-height: inherit;
 }
-.entry-sep {
-	color: var(--pl-n3);
-	user-select: none;
-}
 .entry-compare {
-	font-size: 13.5px;
-	font-weight: 560;
+	font-size: var(--pl-text-sm);
+	font-weight: var(--pl-weight-label);
 	color: var(--pl-a-text);
 	white-space: nowrap;
 	transition: color 0.15s;
@@ -361,9 +310,9 @@
 	min-height: 30px;
 	padding: 3px 8px;
 	border-radius: 7px;
-	font-size: 13.5px;
+	font-size: var(--pl-text-sm);
 	line-height: 1.2;
-	font-weight: 540;
+	font-weight: var(--pl-weight-label);
 	color: var(--pl-n4);
 	white-space: nowrap;
 	transition:
@@ -383,8 +332,8 @@
 	flex: none;
 	min-width: 48px;
 	text-align: center;
-	font-size: 13px;
-	font-weight: 500;
+	font-size: var(--pl-text-xs);
+	font-weight: var(--pl-weight-text);
 	color: var(--pl-n4);
 	font-variant-numeric: tabular-nums;
 }
@@ -402,14 +351,14 @@
 	margin-bottom: 4px;
 }
 .ask .miss {
-	font-weight: 600;
+	font-weight: var(--pl-weight-strong);
 	color: var(--pl-ink);
 }
 .quiz-aka {
 	margin-top: 6px;
 }
 .ask p a {
-	font-weight: 650;
+	font-weight: var(--pl-weight-strong);
 	color: var(--pl-ink);
 	text-decoration: underline;
 	text-underline-offset: 4px;
@@ -422,12 +371,12 @@
 	display: block;
 	font-size: 20px;
 	line-height: 1.2;
-	font-weight: 720;
+	font-weight: var(--pl-weight-title);
 	color: var(--pl-ink);
 }
 .score span {
-	font-size: 14px;
-	font-weight: 500;
+	font-size: var(--pl-text-sm);
+	font-weight: var(--pl-weight-text);
 	color: var(--pl-n4);
 }
 .answers {
@@ -439,14 +388,14 @@
 }
 .answers .pbtn {
 	background: var(--pl-paper);
-	font-weight: 600;
+	font-weight: var(--pl-weight-strong);
 }
 .answers .pbtn:hover {
 	background: var(--pl-n1);
 }
 .answers .pbtn.solid {
 	background: var(--pl-a);
-	font-weight: 640;
+	font-weight: var(--pl-weight-strong);
 }
 .answers .pbtn.solid:hover {
 	background: var(--pl-a-hover);
@@ -653,9 +602,9 @@
 }
 .pl-lb.part {
 	pointer-events: auto;
-	font-size: clamp(14.5px, 1.25cqw, 20px);
+	font-size: clamp(15px, 1.25cqw, 20px);
 	line-height: 1.3;
-	font-weight: 580;
+	font-weight: var(--pl-weight-label);
 	letter-spacing: -0.01em;
 	white-space: nowrap;
 }
@@ -709,11 +658,11 @@
 	border-radius: 5px;
 	background: var(--pl-a);
 	color: var(--pl-on-a);
-	font-weight: 750;
+	font-weight: var(--pl-weight-title);
 }
 .pl-lb.sub {
 	width: clamp(150px, 15cqw, 260px);
-	font-size: clamp(13px, 0.78cqw, 14.5px);
+	font-size: clamp(13px, 0.78cqw, 14px);
 	line-height: 1.38;
 }
 .pl-lb.sub i {
@@ -728,15 +677,15 @@
 }
 .pl-lb.sub b {
 	display: block;
-	font-size: clamp(14.5px, 0.95cqw, 17px);
+	font-size: clamp(15px, 0.95cqw, 17px);
 	line-height: 1.25;
-	font-weight: 700;
+	font-weight: var(--pl-weight-title);
 	color: var(--pl-ink);
 }
 .pl-lb.sub span {
 	display: block;
 	margin-top: 2px;
-	font-size: clamp(13px, 0.78cqw, 14.5px);
+	font-size: clamp(13px, 0.78cqw, 14px);
 	line-height: 1.38;
 	color: var(--pl-n4);
 	text-wrap: pretty;
@@ -749,8 +698,8 @@
 	border-radius: 6px;
 	background: var(--pl-active-bg);
 	color: var(--pl-active-fg);
-	font-weight: 700;
-	font-size: 17px;
+	font-weight: var(--pl-weight-title);
+	font-size: var(--pl-text-xl);
 	white-space: nowrap;
 	pointer-events: none;
 	opacity: 0;
@@ -781,9 +730,9 @@
 	border-radius: 50%;
 	background: var(--pl-active-bg);
 	color: var(--pl-active-fg);
-	font-size: 14px;
+	font-size: var(--pl-text-sm);
 	line-height: 1;
-	font-weight: 750;
+	font-weight: var(--pl-weight-title);
 	font-style: normal;
 }
 .pl-pin {
@@ -845,17 +794,17 @@
 	}
 	.pl-part-name {
 		display: block;
-		font-size: 14.5px;
+		font-size: var(--pl-text-md);
 		line-height: 1.25;
-		font-weight: 650;
+		font-weight: var(--pl-weight-strong);
 		overflow-wrap: anywhere;
 	}
 	.pl-part-aka {
 		display: block;
 		margin-top: 2px;
-		font-size: 12px;
+		font-size: var(--pl-text-xs);
 		line-height: 1.35;
-		font-weight: 450;
+		font-weight: var(--pl-weight-text);
 		color: var(--pl-n4);
 		overflow: hidden;
 		text-overflow: ellipsis;
@@ -891,19 +840,19 @@
 	.pl-lb.sub i {
 		width: 22px;
 		height: 22px;
-		font-size: 12.5px;
+		font-size: var(--pl-text-xs);
 	}
 	.pl-lb.sub i {
 		display: grid;
 		border: 0;
 	}
 	.pl-lb.sub b {
-		font-size: 15px;
+		font-size: var(--pl-text-md);
 		line-height: 22px;
 	}
 	.pl-lb.sub span {
 		margin-top: 0;
-		font-size: 13.5px;
+		font-size: var(--pl-text-sm);
 		line-height: 1.4;
 	}
 }
@@ -918,12 +867,9 @@
 		--small: 16px;
 		padding: 14px 28px 12px;
 	}
-	.kinds a {
-		padding-block: 6px;
-	}
 	.intro p,
 	.ask p {
-		font-size: 16px;
+		font-size: var(--pl-text-lg);
 	}
 	.pbar:has(.entry) {
 		padding: 12px 28px 10px;
@@ -933,21 +879,10 @@
 	}
 	.entry .def {
 		margin-top: 4px;
-		font-size: 15px;
+		font-size: var(--pl-text-md);
 	}
 	.entry-meta {
 		margin-top: 4px;
-	}
-}
-/* The tabs need a row to themselves. */
-@media (max-width: 1259px) {
-	.intro {
-		grid-template-rows: auto auto minmax(42px, auto);
-	}
-	.intro .intro-line,
-	.intro .pages {
-		grid-column: 1 / -1;
-		justify-self: stretch;
 	}
 }
 @media (max-width: 859px) {
@@ -962,27 +897,24 @@
 		--title: clamp(28px, 6vw, 40px);
 		padding: 22px 16px 20px;
 	}
-	.intro > * {
-		grid-area: auto !important;
-	}
 	.intro,
 	.quiz {
 		grid-template-columns: minmax(0, 1fr);
-		grid-template-rows: none;
 		gap: 14px;
 	}
+	.intro {
+		justify-items: stretch;
+		text-align: start;
+	}
 	.intro .intro-line {
+		width: auto;
 		margin-top: -6px;
 	}
-	/* Side by side if they fit, also with larger or wider letters. */
-	.kinds {
-		flex-wrap: wrap;
+	.intro .pages {
+		margin-top: 0;
 	}
-	.kinds a {
-		flex: 1 1 auto;
-		padding: 8px 6px;
-		font-size: 14.5px;
-		text-align: center;
+	.intro-peek {
+		justify-content: flex-start;
 	}
 	/* Runs off the edge, to show that there is more. */
 	.pages nav {
@@ -1010,7 +942,7 @@
 	.entry .def {
 		min-height: 0;
 		max-width: 80ch;
-		font-size: 15px;
+		font-size: var(--pl-text-md);
 	}
 	.entry-actions {
 		justify-self: stretch;
@@ -1088,16 +1020,8 @@
 		flex-direction: column;
 		gap: 3px;
 	}
-	.entry-sep {
-		display: none;
-	}
 	.entry-pager .place {
 		min-width: 0;
-	}
-}
-@media (max-width: 370px) {
-	.kinds a span {
-		display: none;
 	}
 }
 
@@ -1146,10 +1070,8 @@
 	.intro-peek {
 		animation: none;
 	}
-	.kinds a,
 	.pages nav a,
 	.textbtn,
-	.pbtn,
 	.entry-back,
 	.entry-step,
 	.entry-compare {
@@ -1166,7 +1088,6 @@
 	.pl-page {
 		forced-color-adjust: none;
 	}
-	.kinds a[aria-current],
 	.pl-lb.part[data-on] > *,
 	.stage[data-quiz] .pl-lb.part[data-blank][data-on] > * {
 		forced-color-adjust: none;
@@ -1178,9 +1099,6 @@
 	}
 	.pages nav a[aria-current] {
 		border-color: SelectedItem;
-	}
-	.pbtn.solid {
-		border-color: ButtonText;
 	}
 	.pl-mask {
 		fill: Canvas;

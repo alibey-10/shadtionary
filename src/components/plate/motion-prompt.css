@@ -8,7 +8,7 @@
 	border: 1px solid var(--pl-line);
 	border-radius: 10px;
 	background: var(--pl-n1);
-	font-size: 14px;
+	font-size: var(--pl-text-sm);
 	line-height: 1.48;
 }
 .mprompt fieldset {
@@ -20,8 +20,8 @@
 	position: relative;
 	padding: 2px 0 5px;
 	border-radius: 4px;
-	font-size: 13.5px;
-	font-weight: 560;
+	font-size: var(--pl-text-sm);
+	font-weight: var(--pl-weight-label);
 	color: var(--pl-n4);
 	white-space: nowrap;
 	cursor: pointer;
@@ -45,9 +45,9 @@
 }
 .mwords q {
 	grid-area: 1 / 1;
-	font-size: 14px;
+	font-size: var(--pl-text-sm);
 	line-height: 1.48;
-	font-weight: 480;
+	font-weight: var(--pl-weight-text);
 	color: var(--pl-ink-soft);
 	text-wrap: pretty;
 }

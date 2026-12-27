@@ -8,7 +8,7 @@
 .cmp-head h1 {
 	font-size: clamp(32px, 3.6vw, 52px);
 	line-height: 1.02;
-	font-weight: 780;
+	font-weight: var(--pl-weight-title);
 	letter-spacing: -0.03em;
 }
 .cmp-page-head {
@@ -20,7 +20,7 @@
 .cmp-page-head h1 {
 	font-size: clamp(32px, 3.6vw, 52px);
 	line-height: 1.02;
-	font-weight: 780;
+	font-weight: var(--pl-weight-title);
 	letter-spacing: -0.03em;
 	text-wrap: balance;
 	color: var(--pl-ink);
@@ -29,15 +29,15 @@
 	display: grid;
 	gap: 12px;
 	max-width: 68ch;
-	font-size: clamp(16.5px, 1.2vw, 17.5px);
+	font-size: var(--pl-text-xl);
 	line-height: 1.5;
-	font-weight: 430;
+	font-weight: var(--pl-weight-text);
 	color: var(--pl-ink-soft);
 	text-wrap: pretty;
 }
 .cmp-vs {
 	font-style: normal;
-	font-weight: 400;
+	font-weight: var(--pl-weight-text);
 	color: var(--pl-n4);
 }
 
@@ -71,7 +71,7 @@
 .cmp-name {
 	font-size: clamp(22px, 2vw, 28px);
 	line-height: 1.1;
-	font-weight: 750;
+	font-weight: var(--pl-weight-title);
 	letter-spacing: -0.02em;
 	color: var(--pl-ink);
 }
@@ -83,19 +83,19 @@
 }
 .cmp-line {
 	display: block;
-	font-size: 15px;
+	font-size: var(--pl-text-md);
 	line-height: 1.48;
-	font-weight: 430;
+	font-weight: var(--pl-weight-text);
 	color: var(--pl-ink-soft);
 	text-wrap: pretty;
 }
 .cmp-line b {
-	font-weight: 650;
+	font-weight: var(--pl-weight-strong);
 	color: var(--pl-ink);
 }
 .cmp-inline-aka {
-	font-size: 13.5px;
-	font-weight: 450;
+	font-size: var(--pl-text-sm);
+	font-weight: var(--pl-weight-text);
 	color: var(--pl-n4);
 }
 
@@ -111,7 +111,7 @@
 .cmp-section-title {
 	font-size: clamp(22px, 1.8vw, 26px);
 	line-height: 1.15;
-	font-weight: 750;
+	font-weight: var(--pl-weight-title);
 	letter-spacing: -0.02em;
 	margin-bottom: 22px;
 	color: var(--pl-ink);
@@ -124,9 +124,9 @@
 .cmp-section-body > p,
 .cmp-section-body .ent-list {
 	max-width: 68ch;
-	font-size: 15.5px;
+	font-size: var(--pl-text-lg);
 	line-height: 1.55;
-	font-weight: 430;
+	font-weight: var(--pl-weight-text);
 	color: var(--pl-ink-soft);
 	text-wrap: pretty;
 }
@@ -179,8 +179,8 @@
 .ent-table thead th {
 	padding: 0 24px 12px 0;
 	border-bottom: 1px solid var(--pl-line-strong);
-	font-size: 16px;
-	font-weight: 700;
+	font-size: var(--pl-text-lg);
+	font-weight: var(--pl-weight-title);
 	letter-spacing: -0.01em;
 	color: var(--pl-ink);
 }
@@ -194,12 +194,12 @@
 	border-top: 0;
 }
 .ent-table tbody th {
-	font-size: 14.5px;
-	font-weight: 560;
+	font-size: var(--pl-text-md);
+	font-weight: var(--pl-weight-label);
 	color: var(--pl-n4);
 }
 .ent-table td {
-	font-size: 15px;
+	font-size: var(--pl-text-md);
 	color: var(--pl-ink-soft);
 }
 .ent-table thead th:first-child,
@@ -222,20 +222,20 @@
 	align-content: start;
 }
 .cmp-use-title {
-	font-size: 19px;
+	font-size: 18px;
 	line-height: 1.2;
-	font-weight: 720;
+	font-weight: var(--pl-weight-title);
 	letter-spacing: -0.015em;
 	color: var(--pl-ink);
 }
 .cmp-use-col > p {
-	font-size: 15px;
+	font-size: var(--pl-text-md);
 	line-height: 1.5;
 	color: var(--pl-ink-soft);
 }
 .cmp-use-col > p strong {
 	color: var(--pl-ink);
-	font-weight: 650;
+	font-weight: var(--pl-weight-strong);
 }
 .cmp-uses .ent-rows > div {
 	grid-template-columns: minmax(0, 1fr);
@@ -326,7 +326,7 @@
 	.cmp-body[data-cols="3"] .ent-table tbody th {
 		grid-column: 1 / -1;
 		width: auto;
-		font-size: 14.5px;
+		font-size: var(--pl-text-md);
 	}
 	.ent-table tbody tr {
 		border-top: 1px solid var(--pl-line);
@@ -347,8 +347,8 @@
 	.cmp-body[data-cols="3"] .ent-table td::before {
 		content: attr(data-name);
 		display: block;
-		font-size: 12.5px;
-		font-weight: 640;
+		font-size: var(--pl-text-xs);
+		font-weight: var(--pl-weight-strong);
 		color: var(--pl-n4);
 		margin-bottom: 2px;
 	}

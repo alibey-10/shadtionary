@@ -1,10 +1,9 @@
 import { getRouteApi, Link, useRouter } from "@tanstack/react-router";
 import * as React from "react";
+import { Arrow } from "@/components/arrow";
 import { PromptButton } from "@/components/prompt-button";
 import { Synonyms } from "@/components/synonyms";
 import comparisons from "@/contstants/comparisons.json";
-import styles from "@/contstants/styles.json";
-import transitions from "@/contstants/transitions.json";
 import {
 	akaOf,
 	inSentence,
@@ -25,29 +24,21 @@ const route = getRouteApi("/");
 
 const KINDS: {
 	view: HomeSearch["view"];
-	name: string;
-	count: number;
 	title: string;
 	line: string;
 }[] = [
 	{
 		view: undefined,
-		name: "Components",
-		count: sceneOf.size,
 		title: "The visual dictionary for web UI",
 		line: "For when you know what you want, but not what it’s called.",
 	},
 	{
 		view: "styles",
-		name: "Styles",
-		count: styles.styles.length,
 		title: "Visual styles for UI and motion",
 		line: "Select any style to preview it live and copy a prompt for web or video.",
 	},
 	{
 		view: "transitions",
-		name: "Transitions",
-		count: transitions.transitions.length,
 		title: "UI and page transitions by name",
 		line: "Preview each transition live, scrub through it, and copy the prompt.",
 	},
@@ -272,20 +263,6 @@ export function Home() {
 									</div>
 								) : null}
 							</div>
-							<nav className="kinds" aria-label="What to look up">
-								{KINDS.map((k) => (
-									<Link
-										key={k.name}
-										to="/"
-										search={{ view: k.view }}
-										resetScroll={false}
-										activeOptions={EXACT}
-										aria-current={k === kind ? "page" : undefined}
-									>
-										{k.name} <span>{k.count}</span>
-									</Link>
-								))}
-							</nav>
 							{view ? null : (
 								<div className="pages">
 									<nav aria-label="Example pages">
@@ -380,34 +357,23 @@ function WordHeader({
 				{word.aka.length || compare.length ? (
 					<div className="entry-meta">
 						<Synonyms items={word.aka} variant="inline" className="entry-aka" />
-						{word.aka.length && compare.length ? (
-							<span className="entry-sep" aria-hidden="true">
-								·
-							</span>
-						) : null}
-						{compare.map((c, i) => (
-							<React.Fragment key={c.slug}>
-								{i ? (
-									<span className="entry-sep" aria-hidden="true">
-										·
-									</span>
-								) : null}
-								<Link
-									to="/comparison/$slug"
-									params={{ slug: c.slug }}
-									className="entry-compare"
-								>
-									<span className="sr-only">
-										How it differs from{" "}
-										{others(c.entries)
-											.map((slug) => inSentence(titleOf(slug)))
-											.join(" or ")}
-									</span>
-									<span aria-hidden="true">
-										Compare vs {others(c.entries).map(titleOf).join(" or ")} →
-									</span>
-								</Link>
-							</React.Fragment>
+						{compare.map((c) => (
+							<Link
+								key={c.slug}
+								to="/comparison/$slug"
+								params={{ slug: c.slug }}
+								className="entry-compare"
+							>
+								<span className="sr-only">
+									How it differs from{" "}
+									{others(c.entries)
+										.map((slug) => inSentence(titleOf(slug)))
+										.join(" or ")}
+								</span>
+								<span aria-hidden="true">
+									Compare with {others(c.entries).map(titleOf).join(" or ")}
+								</span>
+							</Link>
 						))}
 					</div>
 				) : null}
@@ -443,23 +409,5 @@ function WordHeader({
 				{word.title}, {place}
 			</p>
 		</div>
-	);
-}
-
-function Arrow({ flip = false }: { flip?: boolean }) {
-	return (
-		<svg
-			viewBox="0 0 20 20"
-			width="18"
-			aria-hidden="true"
-			style={flip ? { transform: "scaleX(-1)" } : undefined}
-		>
-			<path
-				d="M3 10h13M11 5l5 5-5 5"
-				fill="none"
-				stroke="currentColor"
-				strokeWidth="2.2"
-			/>
-		</svg>
 	);
 }

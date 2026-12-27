@@ -9,7 +9,6 @@ You can type in a **combobox** to make its list shorter, while a **select** only
 | **Good list length** | Dozens to thousands | About 5 to 15 |
 | **When nothing matches** | It has to say so, such as "No results" | Cannot happen |
 | **Built into the browser** | Partly: `<input list>` with `<datalist>` suggests, but accepts any text | Yes: `<select>` |
-| **Also called** | Autocomplete, typeahead, searchable select | Dropdown, dropdown list, select box |
 
 ## Common use cases for Combobox
 
