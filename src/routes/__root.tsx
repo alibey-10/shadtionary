@@ -13,7 +13,7 @@ import archivo from "../fonts/archivo-latin.woff2?url";
 import appCss from "../styles.css?url";
 
 const siteDescription =
-	"A visual dictionary of UI components. Learn the names of UI elements and their parts, so you can steer AI agents with precise vocabulary.";
+	"Shadtionary helps you name that UI, with live examples of components, styles and transitions, so you can save a lot of back and forth with your AI agents.";
 
 const ogImageAlt = "Shadtionary — The Visual Dictionary for Web UI";
 
