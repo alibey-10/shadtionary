@@ -16,7 +16,7 @@ See a thing, learn what it and its parts are called, and ask a developer or an A
 <br>
 
 <a href="https://shadtionary.com">
-  <img alt="A kite shop page with 16 components named in its margins, among them carousel, breadcrumb, tooltip, toggle group and accordion" src="docs/readme/plate.webp">
+  <img alt="The home page: tabs for eight example pages above a kite shop page with 16 components named in its margins, among them carousel, breadcrumb, tooltip, toggle group and accordion" src="docs/readme/plate.webp">
 </a>
 
 </div>
@@ -28,7 +28,7 @@ Printed visual dictionaries show a whole house and name the gutter, the gable an
 **1. Click it.** The page zooms in and names every part.
 
 <a href="https://shadtionary.com/?item=dialog">
-  <img alt="A dialog up close, with its trigger, title, description, footer, overlay, close button, header and content named and explained" src="docs/readme/dialog.webp">
+  <img alt="The page for Dialog: what it is, its other names and a button that copies the prompt, above a dialog up close with its trigger, title, description, footer, overlay, close button, header and content named and explained" src="docs/readme/dialog.webp">
 </a>
 
 **2. Copy the prompt.** It names the parts and says how they should behave, ready for your AI tool:
