@@ -9,7 +9,6 @@ A **tooltip** is a few words that appear on hover, a **hover card** is a small p
 | **Can you use what is inside** | No | Yes | Only as an extra; it is for reading |
 | **Closes when you** | Move away or press Escape | Click outside or press Escape | Move away |
 | **On a touch screen** | Does not work well | Works | Does not work well |
-| **Also called** | Hint, hover text, info bubble | Flyout, floating panel | Preview card, link preview |
 
 ## Common use cases for Tooltip
 

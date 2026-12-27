@@ -9,7 +9,6 @@ An **alert** is a message inside the page that you can read and ignore, while a 
 | **The page behind** | Looks the same | Goes dark |
 | **Asks for an answer** | No, at most a small button | Often, such as Cancel or Delete |
 | **Opens by itself** | Yes, when something happens | Best only after a click |
-| **Also called** | Banner, callout, notice | Modal, popup, dialog box |
 
 ## Common use cases for Alert
 

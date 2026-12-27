@@ -2,7 +2,7 @@
 
 ## Status
 
-Accepted — 2026-12-26
+Accepted — 2026-12-26, amended 2026-12-27
 
 ## Context
 
@@ -15,7 +15,7 @@ Make the home page a **Plate**, like the labelled house in a printed visual dict
 - **Scenes:** seven pages (shop, dashboard, booking and so on) drawn as real markup. Together they contain every entry, each named in the margin with a line to it.
 - **Zoom:** clicking a part zooms into it and names its own parts, with roles from the article's Part/Role table. Around the part lies faint squared paper, so that it is plain that this is a close look. Every state has its own address.
 - **One drawing for everything:** the entry page is the same Plate locked to one component, and the small pictures on comparison and entry pages are **Cuts** of the same drawing.
-- **Styles and transitions** sit next to components on the home page, as three equal things to look up.
+- **Styles and transitions** sit next to components in the site header, as equal things to look up. The home page had its own tabs for the three; they repeated the header links, so they were removed. `/?view=styles` and `/?view=transitions` still show one at a time, and are reached from `/styles` and `/transitions`. For the same reason the word list under the Plate holds only components and comparisons.
 - **Articles are parsed, not rendered:** `parseEntry` lays out a fixed set of sections, and the tests fail on anything it cannot show. This replaces the Markdown renderer.
 
 ## Consequences

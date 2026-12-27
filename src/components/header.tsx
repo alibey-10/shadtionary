@@ -5,7 +5,7 @@ import {
 	NewTwitterIcon,
 } from "@hugeicons/core-free-icons";
 import { HugeiconsIcon } from "@hugeicons/react";
-import { Link } from "@tanstack/react-router";
+import { Link, useLinkProps, useRouterState } from "@tanstack/react-router";
 import * as React from "react";
 
 import { LogoFull } from "@/components/logo";
@@ -19,6 +19,26 @@ export const siteLinks = [
 	{ to: "/transitions", label: "Transitions" },
 	{ to: "/comparison", label: "Comparisons" },
 ] as const;
+
+type SiteTo = (typeof siteLinks)[number]["to"];
+
+/** Which header link is the current section, if any. */
+export function currentSiteLink(
+	pathname: string,
+	view?: string,
+): SiteTo | undefined {
+	const path = pathname.replace(/\/+$/, "") || "/";
+	if (path === "/styles") return "/styles";
+	if (path === "/transitions") return "/transitions";
+	if (path === "/comparison" || path.startsWith("/comparison/"))
+		return "/comparison";
+	if (path === "/" || path.startsWith("/content/")) {
+		if (path === "/" && view === "styles") return "/styles";
+		if (path === "/" && view === "transitions") return "/transitions";
+		return "/";
+	}
+	return undefined;
+}
 
 export function SocialLinks() {
 	return (
@@ -71,10 +91,76 @@ function HeaderTools() {
 	);
 }
 
+function SiteNav({
+	current,
+	onChoose,
+}: {
+	current: SiteTo | undefined;
+	onChoose?: () => void;
+}) {
+	return (
+		<nav aria-label="Main">
+			{siteLinks.map(({ to, label }) => (
+				<SiteNavLink
+					key={to}
+					to={to}
+					current={current === to}
+					onChoose={onChoose}
+				>
+					{label}
+				</SiteNavLink>
+			))}
+		</nav>
+	);
+}
+
+function SiteNavLink({
+	to,
+	current,
+	onChoose,
+	children,
+}: {
+	to: SiteTo;
+	current: boolean;
+	onChoose?: () => void;
+	children: React.ReactNode;
+}) {
+	// Link writes aria-current from the path, which would mark Components on
+	// /?view=styles. Set it after, from the section rules.
+	const props = useLinkProps({ to });
+	return (
+		<a
+			{...props}
+			href={props.href}
+			aria-current={current ? "page" : undefined}
+			onClick={(event) => {
+				props.onClick?.(event);
+				// Opened in a new tab, this page and its menu stay as they are.
+				if (!(event.metaKey || event.ctrlKey || event.shiftKey)) onChoose?.();
+			}}
+		>
+			{children}
+		</a>
+	);
+}
+
 export function Header() {
 	const [menuOpen, setMenuOpen] = React.useState(false);
 	const menu = React.useRef<HTMLDivElement>(null);
 	const menuButton = React.useRef<HTMLButtonElement>(null);
+	const current = useRouterState({
+		select: ({ location, matches }) =>
+			matches.some((m) => m.status === "notFound" || m.globalNotFound)
+				? undefined
+				: currentSiteLink(
+						location.pathname,
+						location.pathname === "/" &&
+							(location.search.view === "styles" ||
+								location.search.view === "transitions")
+							? location.search.view
+							: undefined,
+					),
+	});
 
 	React.useEffect(() => {
 		if (!menuOpen) return;
@@ -105,6 +191,9 @@ export function Header() {
 				<LogoFull />
 			</Link>
 			<SiteSearch />
+			<div className="sitehead-nav">
+				<SiteNav current={current} />
+			</div>
 			<div className="sitehead-tools">
 				<HeaderTools />
 			</div>
@@ -124,6 +213,7 @@ export function Header() {
 					/>
 				</button>
 				<div id="site-menu" className="sitehead-sheet" hidden={!menuOpen}>
+					<SiteNav current={current} onChoose={() => setMenuOpen(false)} />
 					<div className="sitehead-tools">
 						<HeaderTools />
 					</div>

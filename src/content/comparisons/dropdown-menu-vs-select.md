@@ -8,7 +8,6 @@ A **dropdown menu** does something when you pick an item, while a **select** sto
 | **After you pick** | The action runs and the menu closes | The field shows your choice |
 | **Part of a form** | No | Yes, the answer is sent with the form |
 | **What you click to open it** | A button, three dots or a profile picture | A field that shows the current choice |
-| **Also called** | Action menu, overflow menu, three-dot menu | Dropdown, dropdown list, select box |
 
 ## Common use cases for Dropdown Menu
 

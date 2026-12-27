@@ -36,7 +36,6 @@ type Option = {
 
 const starters: Option[] = [...mixUps];
 const STARTERS_HEADING = "What people say, and what it is called";
-const EXAMPLES = ["text on hover", "pick a date", "swipe between images"];
 
 /** Controls in which a letter or "/" already does something. */
 const USES_LETTERS =
@@ -93,10 +92,6 @@ export function SiteSearch() {
 		type("");
 		setOpen(false);
 		input.current?.blur();
-	};
-	const tryOut = (example: string) => {
-		type(example);
-		input.current?.focus();
 	};
 	const move = (index: number) => {
 		setActive(index);
@@ -264,7 +259,7 @@ export function SiteSearch() {
 							<Summary result={result} query={query} />
 						) : query ? null : (
 							<>
-								{pictured ? null : <Hint onTry={tryOut} />}
+								{pictured ? null : <Hint />}
 								<p className="finder-head">{STARTERS_HEADING}</p>
 							</>
 						)}
@@ -313,7 +308,7 @@ export function SiteSearch() {
 									<SearchPreview kind={current.kind} slug={current.slug} />
 								</React.Suspense>
 							) : (
-								<Hint onTry={tryOut} />
+								<Hint />
 							)}
 						</div>
 					) : null}
@@ -385,22 +380,13 @@ function Summary({ result, query }: { result: SearchResult; query: string }) {
 	) : null;
 }
 
-function Hint({ onTry }: { onTry: (example: string) => void }) {
+function Hint() {
 	return (
 		<div className="finder-hint">
 			<p>
 				<b>Describe what you see</b>
 			</p>
-			<p>You do not need the right word. Try one of these:</p>
-			<ul>
-				{EXAMPLES.map((example) => (
-					<li key={example}>
-						<button type="button" onClick={() => onTry(example)}>
-							{example}
-						</button>
-					</li>
-				))}
-			</ul>
+			<p>You do not need the right word.</p>
 		</div>
 	);
 }

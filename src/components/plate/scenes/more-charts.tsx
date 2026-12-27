@@ -202,7 +202,7 @@ function FunnelChart() {
 	return (
 		<Chart
 			slug="funnel-chart"
-			at={[0.385, 0.356]}
+			at={[-0.01, 0.353]}
 			title="From first visit to first flight"
 			w={SLIM}
 		>

@@ -152,7 +152,7 @@ export const SCENES: Scene[] = [
 	scene(
 		{
 			id: "charts",
-			name: "Charts 1",
+			name: "Wind charts",
 			left: ["bar-chart", "combo-chart", "histogram", "dot-plot"],
 			right: ["line-chart", "waterfall-chart", "scatter-plot", "heatmap"],
 		},
@@ -161,7 +161,7 @@ export const SCENES: Scene[] = [
 	scene(
 		{
 			id: "more-charts",
-			name: "Charts 2",
+			name: "Season charts",
 			left: ["gantt-chart", "funnel-chart", "treemap", "distribution-bar"],
 			right: ["pie-chart", "sankey-diagram", "cohort-grid", "radial-chart"],
 		},

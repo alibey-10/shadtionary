@@ -9,7 +9,6 @@ A **logo cloud** stands still so you can look for a name, while a **marquee** ke
 | **What it holds** | Company logos | Logos, quotes, news or photos |
 | **Easy to find one name** | Yes | No, you may have to wait for it |
 | **Watch out for** | Logos of different sizes that look uneven | People who find motion distracting; let them pause it |
-| **Also called** | Logo wall, logo strip, client logos | Ticker, logo ticker, scrolling banner |
 
 ## Common use cases for Logo Cloud
 

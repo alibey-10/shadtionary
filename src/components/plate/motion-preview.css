@@ -32,7 +32,7 @@
 	border-radius: 6px;
 	background: var(--pl-slab);
 	color: var(--pl-on-slab);
-	font-size: 14px;
+	font-size: var(--pl-text-sm);
 	line-height: 20px;
 	text-align: center;
 }

@@ -10,7 +10,6 @@ A **date input** uses the calendar built into your browser or phone, while a **d
 | **Gray out single days** | No, only an earliest and a latest date | Yes, any day |
 | **Look** | Cannot be styled much | Matches the rest of the site |
 | **Work to build** | Very little: `<input type="date">` | More: a field, a panel and a calendar |
-| **Also called** | Date field, native date picker | Datepicker, calendar picker, date selector |
 
 ## Common use cases for Date Input
 

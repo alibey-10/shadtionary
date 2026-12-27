@@ -14,8 +14,8 @@
 	min-height: 40px;
 	padding: 0 14px 0 16px;
 	border-radius: 10px 0 0 10px;
-	font-size: 14.5px;
-	font-weight: 620;
+	font-size: var(--pl-text-md);
+	font-weight: var(--pl-weight-strong);
 	color: inherit;
 	white-space: nowrap;
 	transition: background-color 0.15s;
@@ -80,8 +80,8 @@
 	border-bottom: 1px solid var(--pl-line);
 }
 .prompt-panel-label {
-	font-size: 13px;
-	font-weight: 600;
+	font-size: var(--pl-text-xs);
+	font-weight: var(--pl-weight-strong);
 	color: var(--pl-n4);
 }
 .prompt-panel-copy {
@@ -90,8 +90,8 @@
 	border-radius: 7px;
 	background: var(--pl-paper);
 	color: var(--pl-ink);
-	font-size: 13px;
-	font-weight: 560;
+	font-size: var(--pl-text-xs);
+	font-weight: var(--pl-weight-label);
 	transition:
 		background-color 0.15s,
 		border-color 0.15s;
@@ -101,7 +101,7 @@
 	background: var(--pl-n1);
 }
 .prompt-panel-text {
-	font-size: 14.5px;
+	font-size: var(--pl-text-md);
 	line-height: 1.5;
 	color: var(--pl-ink-soft);
 	white-space: pre-wrap;

@@ -8,7 +8,6 @@
 | **How many can be on** | Always exactly one | One or several, and sometimes none |
 | **What it belongs to** | The panel right below or beside it | Anything on the screen, such as a list or selected text |
 | **Labels** | Words | Words or icons |
-| **Also called** | Tab strip, tabbed panels | Segmented control, toggle button group |
 
 ## Common use cases for Tabs
 

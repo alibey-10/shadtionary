@@ -9,7 +9,6 @@ A **stepper** is the row of numbered steps that shows how far you are, and a **w
 | **What it answers** | "How far am I?" | "What do I have to do now?" |
 | **Remembers your answers** | No | Yes, until you finish |
 | **Can stand alone** | Yes | Yes, with or without a stepper |
-| **Also called** | Steps, step indicator, progress steps | Multi-step form, setup wizard |
 
 ## Common use cases for Stepper
 

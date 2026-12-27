@@ -9,7 +9,6 @@ A **switch** works the moment you flip it, while a **checkbox** is an answer tha
 | **What it means** | Yes, include this | On or off |
 | **Several together** | Common, as a list to choose from | Fine, but each is its own setting |
 | **Partly on** | Possible: a dash when only some items are ticked | No |
-| **Also called** | Tick box, check box | Toggle, toggle switch |
 
 ## Common use cases for Checkbox Group
 

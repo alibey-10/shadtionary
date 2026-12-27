@@ -7,6 +7,8 @@ Use it when more than one answer can be right and it helps to see every option a
 - **Checkboxes**
 - **Checkbox list**
 - **Tick boxes** — the everyday British name
+- **Tick box**
+- **Check box**
 - **Multi-select checkboxes**
 
 ## Component Anatomy

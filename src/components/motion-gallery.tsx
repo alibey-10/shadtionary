@@ -19,6 +19,7 @@ import {
 	CopyPrompt,
 	MotionPrompt,
 	type PromptUse,
+	UseSwitch,
 } from "@/components/plate/motion-prompt";
 import "@/components/plate/plate.css";
 import { Synonyms } from "@/components/synonyms";
@@ -27,6 +28,8 @@ import "./motion-gallery.css";
 
 /** Examples in the first screenful, rendered on the server as well. */
 const EAGER = 6;
+
+const USE_LABELS = { page: "Web page", video: "Video" };
 
 /** The word list is only needed once someone reaches for the search box. */
 const loadSearch = () => import("@/lib/search");
@@ -89,7 +92,6 @@ export function MotionGallery({
 					paused={paused && solo !== item.slug}
 					rate={rate}
 					use={use}
-					onUse={setUse}
 					onSolo={
 						paused
 							? () => setSolo(solo === item.slug ? null : item.slug)
@@ -141,6 +143,14 @@ export function MotionGallery({
 						</button>
 					) : null}
 				</search>
+				{items.some((item) => item.pagePrompt) ? (
+					<UseSwitch
+						legend="Prompts for"
+						labels={USE_LABELS}
+						use={use}
+						onUse={setUse}
+					/>
+				) : null}
 				<button
 					type="button"
 					className="pbtn gplay"
@@ -231,7 +241,6 @@ function Card({
 	paused,
 	rate,
 	use,
-	onUse,
 	onSolo,
 }: {
 	kind: MotionKind;
@@ -243,7 +252,6 @@ function Card({
 	rate: number;
 	/** Which prompt to show; the same on every card. */
 	use: PromptUse;
-	onUse: (use: PromptUse) => void;
 	/** Plays or pauses just this one; only while everything else is paused. */
 	onSolo?: () => void;
 }) {
@@ -288,7 +296,7 @@ function Card({
 			/>
 			<p className="gdesc">{item.desc}</p>
 			{item.how ? <p className="gbuilt">Built with: {item.how}</p> : null}
-			<MotionPrompt item={item} use={use} onUse={onUse}>
+			<MotionPrompt item={item} use={use}>
 				<CopyPrompt item={item} use={use} className="pbtn" />
 			</MotionPrompt>
 		</li>

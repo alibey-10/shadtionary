@@ -8,7 +8,6 @@ A **drawer** usually comes up from the bottom of a phone and can be swiped away,
 | **Works best on** | Phones | Any screen |
 | **How you close it** | Swipe it down or tap outside | Click the x or click outside |
 | **How to recognize it** | A small grab bar at the top | A tall panel with an x in the corner |
-| **Also called** | Bottom sheet, slide-up panel, tray | Side panel, side sheet, slide-over |
 
 ## Common use cases for Drawer
 

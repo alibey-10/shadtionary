@@ -9,7 +9,6 @@ A **split layout** puts words and a picture side by side once, while a **zigzag 
 | **Size of the picture** | Fills its half to the edge | Smaller, with space around it |
 | **What it says** | One thing | A few things in a row |
 | **On phones** | The two halves stack | Every row stacks, picture first |
-| **Also called** | Split screen, split hero | Alternating rows, alternating layout |
 
 ## Common use cases for Split Layout
 

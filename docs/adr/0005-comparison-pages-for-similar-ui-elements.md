@@ -12,11 +12,11 @@ Several Shadtionary entries describe overlapping UI patterns — drawer and shee
 
 Add a **Comparison** feature with an index and detail pages:
 
-- **`/comparison`** — index of text-only **Comparison cards** (title, description, arrow). Each card links to a detail page. No thumbnails on the index.
+- **`/comparison`** — index of **Comparison cards** with cuts of the compared entries, their title and description. Each card links to a detail page.
 - **`/comparison/$slug`** — detail page rendering a **Comparison body** markdown article.
 - **Metadata** lives in `src/contstants/comparisons.json` — `slug`, `title`, `description`, `entries` (array of Entry slugs being compared). Mirrors the Entry index pattern.
 - **Articles** live at `src/content/comparisons/{slug}.md`.
-- **Article structure:** Overview → Key differences (table) → When to use A → When to use B → Related entries.
+- **Article structure:** a short introduction → Key differences (table) → common use cases for each Entry. The table covers how they differ, their best fit, and important behavior; other names appear with each picture on the page.
 - **Navigation:** a "Comparisons" link in the site header.
 - **First comparison:** `drawer-vs-sheet` only.
 
