@@ -13,7 +13,7 @@ import {
 	toWord,
 	type Word,
 } from "@/lib/words";
-import type { HomeSearch } from "./links";
+import { guessSearch, type HomeSearch } from "./links";
 import { firstOf, MotionPlate } from "./motion-plate";
 import { PlateStage } from "./plate-stage";
 import { canQuiz } from "./quiz";
@@ -35,7 +35,7 @@ const KINDS: {
 		name: "Components",
 		count: sceneOf.size,
 		title: "The visual dictionary for web UI",
-		line: "Click any component to inspect its parts and copy an AI prompt.",
+		line: "For when you know what you want, but not what it’s called.",
 	},
 	{
 		view: "styles",
@@ -87,8 +87,20 @@ export function Home() {
 	const kind = KINDS.find((k) => k.view === view) ?? KINDS[0];
 
 	const [game, setGame] = React.useState<Game | null>(null);
-	const playing = game && !word && !view && game.page === scene.id;
-	if (game && (word || view || !canQuiz(names))) setGame(null);
+	const wantQuiz = Boolean(search.quiz) && !word && !view && canQuiz(names);
+	const playing = game && wantQuiz && game.page === scene.id;
+	if (game && !wantQuiz) setGame(null);
+
+	// The round is drawn at random, so it starts in the browser, not in the HTML.
+	React.useLayoutEffect(() => {
+		if (!wantQuiz) {
+			setGame(null);
+			return;
+		}
+		setGame((current) =>
+			current?.page === scene.id ? current : startGame(scene),
+		);
+	}, [wantQuiz, scene]);
 
 	// The part the mouse is on, whose other names show in place of the line.
 	const [hovered, setHovered] = React.useState<string | null>(null);
@@ -102,12 +114,13 @@ export function Home() {
 
 	const top = React.useRef<HTMLDivElement>(null);
 
-	const guess = React.useRef<HTMLButtonElement>(null);
 	const stopped = React.useRef(false);
 	React.useEffect(() => {
 		if (playing || !stopped.current) return;
 		stopped.current = false;
-		guess.current?.focus({ preventScroll: true });
+		top.current
+			?.querySelector<HTMLElement>('.pages nav a[aria-current="page"]')
+			?.focus({ preventScroll: true });
 	}, [playing]);
 
 	// Have the other pages ready before anyone asks for them.
@@ -228,11 +241,17 @@ export function Home() {
 							scene={scene}
 							onStop={() => {
 								stopped.current = true;
-								setGame(null);
+								navigate({
+									search: pageSearch(scene),
+									resetScroll: false,
+								});
 							}}
 							onScene={(next) => {
 								setGame(startGame(next));
-								navigate({ search: pageSearch(next), resetScroll: false });
+								navigate({
+									search: guessSearch(next === SCENES[0] ? undefined : next.id),
+									resetScroll: false,
+								});
 							}}
 						/>
 					) : (
@@ -279,25 +298,11 @@ export function Home() {
 												activeOptions={EXACT}
 												aria-current={s === scene ? "page" : undefined}
 												onPointerEnter={() => s.load().catch(() => {})}
-												onClick={() => setGame(null)}
 											>
 												{s.name}
 											</Link>
 										))}
 									</nav>
-									{canQuiz(names) ? (
-										<button
-											ref={guess}
-											type="button"
-											className="textbtn"
-											onClick={() => {
-												setGame(startGame(scene));
-												if (lit) unlight();
-											}}
-										>
-											Guess the names
-										</button>
-									) : null}
 								</div>
 							)}
 						</div>
