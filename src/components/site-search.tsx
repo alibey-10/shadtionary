@@ -29,12 +29,13 @@ type Option = {
 	kind: SearchKind;
 	slug: string;
 	title: string;
-	/** What was typed to get here, for the mix-ups shown at the start. */
+	/** What someone might say for it, in the list shown at the start. */
 	typed?: string;
 	hit?: Hit;
 };
 
 const starters: Option[] = [...mixUps];
+const STARTERS_HEADING = "What people say, and what it is called";
 const EXAMPLES = ["text on hover", "pick a date", "swipe between images"];
 
 /** Controls in which a letter or "/" already does something. */
@@ -264,16 +265,14 @@ export function SiteSearch() {
 						) : query ? null : (
 							<>
 								{pictured ? null : <Hint onTry={tryOut} />}
-								<p className="finder-head">Often called something else</p>
+								<p className="finder-head">{STARTERS_HEADING}</p>
 							</>
 						)}
 						{options.length ? (
 							<div
 								id={listId}
 								role="listbox"
-								aria-label={
-									query ? "Words found" : "Often called something else"
-								}
+								aria-label={query ? "Words found" : STARTERS_HEADING}
 							>
 								{options.map((option, index) => (
 									<Link
