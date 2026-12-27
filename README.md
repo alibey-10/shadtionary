@@ -1,48 +1,86 @@
-# Shadtionary
+<div align="center">
 
-A visual dictionary of web UI: components, styles and transitions. See a thing, learn what it and its parts are called, and ask a developer or an AI agent for exactly that.
+<a href="https://shadtionary.com">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/readme/logo-dark.svg">
+    <img alt="Shadtionary" src="docs/readme/logo-light.svg" width="360">
+  </picture>
+</a>
 
-## Project Structure
+### The visual dictionary for web UI
 
+See a thing, learn what it and its parts are called, and ask a developer or an AI agent for exactly that.
+
+**[Open the dictionary](https://shadtionary.com)** &nbsp;·&nbsp; [Styles](https://shadtionary.com/styles) &nbsp;·&nbsp; [Transitions](https://shadtionary.com/transitions) &nbsp;·&nbsp; [Comparisons](https://shadtionary.com/comparison) &nbsp;·&nbsp; [Suggest a word](https://github.com/alibey-10/shadtionary/issues/new)
+
+<br>
+
+<a href="https://shadtionary.com">
+  <img alt="A kite shop page with 16 components named in its margins, among them carousel, breadcrumb, tooltip, toggle group and accordion" src="docs/readme/plate.webp">
+</a>
+
+</div>
+
+## From “that box thing” to its name
+
+Printed visual dictionaries show a whole house and name the gutter, the gable and the eaves. Shadtionary does that for web pages. You find a component where you would meet it, on a real page, without knowing its name first.
+
+**1. Click it.** The page zooms in and names every part.
+
+<a href="https://shadtionary.com/?item=dialog">
+  <img alt="A dialog up close, with its trigger, title, description, footer, overlay, close button, header and content named and explained" src="docs/readme/dialog.webp">
+</a>
+
+**2. Copy the prompt.** It names the parts and says how they should behave, ready for your AI tool:
+
+```text
+Add a dialog to this page: a box that opens on top of the page and waits for you to answer or close it.
+Its parts:
+- Trigger: the button that opens the dialog
+- Overlay: darkens the page behind the dialog
+- Content: the box itself, in the middle of the screen
+- Title: says what the dialog is about
+- Description: explains what will happen
+- Footer: bottom row with the buttons, such as Cancel and Delete
+- Close: small x that closes the dialog
+The page behind goes dark and cannot be used. Escape, the x and a click outside all close it.
 ```
-src/
-├── components/
-│   ├── plate/          # the labelled pages on the home page
-│   │   └── scenes/     # one drawing per page, with every component in it
-│   ├── entry/          # entry and comparison pages
-│   └── ui/             # shadcn components
-├── content/            # one markdown article per component, plus comparisons/
-├── contstants/         # names and descriptions: data, comparisons, styles, transitions
-├── routes/             # TanStack Router routes
-└── lib/                # article parser, prompts, search
-```
 
-`CONTEXT.md` explains the vocabulary, and `docs/adr/` why things are the way they are.
+## What you can look up
 
-## Adding an entry
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <a href="https://shadtionary.com/?q=box+that+pops+up"><img alt="Searching for “box that pops up” finds Dialog first, with a picture of it" src="docs/readme/search.webp"></a>
+      <p><b>63 components, by description</b><br>Press <kbd>/</kbd> and type what you see. Other names work too: “modal” finds Dialog.</p>
+    </td>
+    <td width="50%" valign="top">
+      <a href="https://shadtionary.com/comparison"><img alt="A drawer coming up from the bottom of a phone, next to a sheet sliding in from the side of a browser" src="docs/readme/comparisons.webp"></a>
+      <p><b>12 easily confused sets</b><br>Drawer or sheet? Tooltip, popover or hover card? See them side by side.</p>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <a href="https://shadtionary.com/styles"><img alt="Six styles: Memphis, Neo-brutalism, Pop art comic, Paper cutout, Isometric and Wireframe hologram" src="docs/readme/styles.webp"></a>
+      <p><b>38 visual styles</b><br>Each one moves, with one prompt for a web page and one for a video.</p>
+    </td>
+    <td width="50%" valign="top">
+      <a href="https://shadtionary.com/transitions"><img alt="Six transitions, each caught halfway: Push, Slide over, Sheet, Pop, Origin-aware scale and Cube" src="docs/readme/transitions.webp"></a>
+      <p><b>26 transitions</b><br>Play them, slow them down or drag through them, then copy the prompt.</p>
+    </td>
+  </tr>
+</table>
 
-1. Add it at the top of `src/contstants/data.json`.
-2. Write `src/content/<slug>.md`, with the same sections as the others.
-3. Draw it in a page in `src/components/plate/scenes/`: `data-p="<slug>"` on the component, `data-s="<Part>"` on its parts.
-4. Name it in that page's `left` or `right` list in `scenes/index.ts`.
-5. Run `bun run test`. It fails if a step is missing or a part has no name.
+Think you know them all? Choose **Guess the names** in the footer and fill in the labels yourself.
 
-## Tech Stack
+## Missing a word?
 
-- TanStack Start
-- React 19
-- shadcn/ui
-- Tailwind CSS 4
-- TypeScript
-- Cloudflare Workers
-- Hugeicons
+[Tell us what you saw](https://github.com/alibey-10/shadtionary/issues/new), even if you can only describe it. A screenshot helps.
 
-## Development
+---
 
-```bash
-bun install
-bun dev        # start dev server on port 3000
-bun run test   # checks the code, the articles and the drawings
-bun run build  # production build
-bun run deploy # build and deploy via wrangler
-```
+<div align="center">
+
+Made by [@alibey_10](https://x.com/alibey_10)
+
+</div>

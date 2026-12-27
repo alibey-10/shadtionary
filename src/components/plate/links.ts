@@ -22,10 +22,17 @@ export type HomeSearch = {
 	item?: string;
 	/** A component to point out on its page, with the whole page in view. */
 	at?: string;
+	/** The guessing game is on, for the page named by `page`. */
+	quiz?: true;
 };
 
 const text = (value: unknown) =>
 	typeof value === "string" && value ? value : undefined;
+
+const flag = (value: unknown) =>
+	value === true || value === "true" || value === "" || value === "1"
+		? true
+		: undefined;
 
 export function parseHomeSearch(search: Record<string, unknown>): HomeSearch {
 	const view = search.view;
@@ -35,8 +42,13 @@ export function parseHomeSearch(search: Record<string, unknown>): HomeSearch {
 		page: text(search.page),
 		item: text(search.item),
 		at: text(search.at),
+		quiz: flag(search.quiz),
 	};
 }
+
+/** Starts the guessing game, on `page` if that is not the first. */
+export const guessSearch = (page?: string): HomeSearch =>
+	page ? { page, quiz: true } : { quiz: true };
 
 /** The address of a component, for a plain link; `page` if not its first. */
 export const hrefTo = (slug: string, page?: string) =>

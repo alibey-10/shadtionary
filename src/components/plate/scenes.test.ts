@@ -82,6 +82,11 @@ describe("links", () => {
 		expect(
 			parseHomeSearch({ view: "nope", page: 3, item: ["x"], q: "" }),
 		).toEqual({});
+		expect(parseHomeSearch({ quiz: true, page: "shop" })).toEqual({
+			quiz: true,
+			page: "shop",
+		});
+		expect(parseHomeSearch({ quiz: "nope" })).toEqual({});
 	});
 
 	it("lead to a part, on its page if that is not the first", () => {
