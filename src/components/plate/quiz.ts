@@ -2,10 +2,10 @@
 
 export type Question = { answer: string; options: string[] };
 
-/** Minimum parts a page needs so questions have distinct distractors. */
-export const MIN_QUIZ_PARTS = 6;
+/** A round needs the right name and at least one other to choose from. */
+export const MIN_QUIZ_PARTS = 2;
 export const canQuiz = (names: readonly string[]) =>
-	names.length >= MIN_QUIZ_PARTS;
+	new Set(names).size >= MIN_QUIZ_PARTS;
 
 /** Names to pick from for each part. */
 const CHOICES = 4;

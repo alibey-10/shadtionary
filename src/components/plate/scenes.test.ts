@@ -95,17 +95,23 @@ describe("links", () => {
 describe("makeRound", () => {
 	it("asks about each part once, with one right answer", () => {
 		const quizScenes = SCENES.filter((s) => canQuiz(namesOn(s)));
-		expect(quizScenes.length).toBeGreaterThanOrEqual(7);
+		expect(quizScenes.map((s) => s.id)).toContain("layouts");
+		expect(quizScenes.length).toBe(SCENES.length);
 		for (const scene of quizScenes) {
-			const round = makeRound(namesOn(scene));
+			const names = namesOn(scene);
+			const round = makeRound(names);
 			const answers = round.map((q) => q.answer);
 			expect(new Set(answers).size).toBe(round.length);
-			expect(round.length).toBeGreaterThanOrEqual(4);
+			expect(round.length).toBeGreaterThanOrEqual(1);
 			expect(round.length).toBeLessThanOrEqual(10);
+			if (names.length >= 6) expect(round.length).toBeGreaterThanOrEqual(4);
 			round.forEach((q, i) => {
-				expect(q.options).toHaveLength(4);
-				expect(new Set(q.options).size).toBe(4);
+				expect(new Set(q.options).size).toBe(q.options.length);
 				expect(q.options).toContain(q.answer);
+				expect(q.options.length).toBeGreaterThanOrEqual(2);
+				expect(q.options.length).toBeLessThanOrEqual(4);
+				if (names.length < 6) return;
+				expect(q.options).toHaveLength(4);
 				// At least two more names are still missing on the page.
 				const known = answers.slice(0, i);
 				expect(
