@@ -10,6 +10,8 @@ import "./plate.css";
 const LOOK_FIRST = 650;
 /** A click this soon after opening a part is the second half of a double one. */
 const TWICE = 240;
+/** Between the lines of the grid around an open part, in px. */
+const GRID = 24;
 
 /** A round of the guessing game, as far as the drawing is concerned. */
 export type Quiz = {
@@ -42,7 +44,7 @@ f=(${fitView})(W,e||r.hasAttribute("data-quiz")?v.clientHeight:0,{w:p.offsetWidt
 if(W<860){v.style.height=f.h+"px";v.firstElementChild.style.width=f.w+"px"}else if(!e&&!r.hasAttribute("data-quiz")){r.style.height=f.h+"px"}
 p.style.transform="translate("+f.x+"px,"+f.y+"px) scale("+f.s+")";
 if(b){const q={x:(b.x-a.x)*f.s+f.x,y:(b.y-a.y)*f.s+f.y,w:b.width*f.s,h:b.height*f.s},g=r.querySelector(".pl-ring");
-r.style.setProperty("--k",1);r.style.setProperty("--sub",1);r.style.setProperty("--part",0);r.style.setProperty("--iso",1);r.querySelector(".pl-mask").setAttribute("d",(${holePath})(f.w,f.h+2,q,d,c===null?14:c*f.s));
+r.style.setProperty("--k",1);r.style.setProperty("--sub",1);r.style.setProperty("--part",0);r.style.setProperty("--iso",1);const h=(${holePath})(f.w,f.h+2,q,d,c===null?14:c*f.s);for(const m of r.querySelectorAll(".pl-mask,.pl-grid"))m.setAttribute("d",h);
 if(c!==null)r.setAttribute("data-framed","");
 g.setAttribute("x",q.x-d);g.setAttribute("y",q.y-d);g.setAttribute("width",q.w+d*2);g.setAttribute("height",q.h+d*2);g.setAttribute("rx",14)}
 })()`;
@@ -137,6 +139,7 @@ export function PlateStage({
 	/** Whose code runs: the server's HTML can be placed before React has it. */
 	const [alive, setAlive] = React.useState<Scene>();
 	const serverHtml = useServerHtml();
+	const id = React.useId();
 
 	const root = React.useRef<HTMLDivElement>(null);
 	const camera = React.useRef<PlateCamera>(null);
@@ -402,6 +405,42 @@ export function PlateStage({
 						<path
 							className="pl-mask"
 							fillRule="evenodd"
+							suppressHydrationWarning
+						/>
+						{/* Where the camera comes to rest its lines are on whole pixels, as
+						    they are here: the server's HTML needs no script for that. */}
+						<defs>
+							<pattern
+								id={`${id}grid`}
+								width={GRID}
+								height={GRID}
+								patternUnits="userSpaceOnUse"
+							>
+								<rect width={GRID} height={GRID} />
+								<path d={`M0 .5H${GRID}M.5 0V${GRID}`} />
+							</pattern>
+							<linearGradient id={`${id}ends`} x2="0" y2="1">
+								<stop offset="0" stopColor="#fff" stopOpacity="0" />
+								<stop offset=".16" stopColor="#fff" />
+								<stop offset=".84" stopColor="#fff" />
+								<stop offset="1" stopColor="#fff" stopOpacity="0" />
+							</linearGradient>
+							<mask
+								id={`${id}fade`}
+								width="100%"
+								height="100%"
+								x="0"
+								y="0"
+								maskUnits="userSpaceOnUse"
+							>
+								<rect width="100%" height="100%" fill={`url(#${id}ends)`} />
+							</mask>
+						</defs>
+						<path
+							className="pl-grid"
+							fillRule="evenodd"
+							fill={`url(#${id}grid)`}
+							mask={`url(#${id}fade)`}
 							suppressHydrationWarning
 						/>
 						<path className="pl-mat" fillRule="evenodd" />

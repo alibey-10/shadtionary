@@ -564,6 +564,17 @@
 .stage[data-hot]:not([data-open]) .pl-mask {
 	fill-opacity: max(0.62, var(--k, 0));
 }
+/* Squared paper around an open part shows that this is a close look. It lies on
+   the mask, which has a hole where the part is. */
+.pl-grid {
+	opacity: var(--k, 0);
+}
+.pl-ink pattern rect {
+	fill: var(--pl-grid-tint);
+}
+.pl-ink pattern path {
+	stroke: var(--pl-grid);
+}
 /* On the way there, this fades out what is next to it. */
 .stage[data-close] .pl-mat {
 	visibility: hidden;
@@ -1173,6 +1184,9 @@
 	}
 	.pl-mask {
 		fill: Canvas;
+	}
+	.pl-grid {
+		display: none;
 	}
 	.pl-ring,
 	.pl-ld path {

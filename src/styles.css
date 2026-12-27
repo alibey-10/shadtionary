@@ -69,6 +69,9 @@
   --pl-a-hover: #a82c00;
   --pl-line: #dedbd0;
   --pl-line-strong: #c2beb0;
+  /* the squared paper around a part seen close up */
+  --pl-grid: rgb(23 22 17 / 0.07);
+  --pl-grid-tint: rgb(23 22 17 / 0.025);
   --pl-ink-soft: #3a3830;
   --pl-surface: #ffffff;
   --pl-chip-bg: #eceade;
@@ -98,6 +101,8 @@
   --pl-a-hover: #b83708;
   --pl-line: #2e2c25;
   --pl-line-strong: #4a473d;
+  --pl-grid: rgb(223 217 202 / 0.07);
+  --pl-grid-tint: rgb(223 217 202 / 0.025);
   --pl-ink-soft: #bcb7a8;
   --pl-surface: #1b1a17;
   --pl-chip-bg: #292721;

@@ -112,6 +112,8 @@ export class PlateCamera {
 	/** The part currently masked and isolated (`A` on hop exit, `B` on enter/settled). */
 	private spotlight: string | null = null;
 	private view: View = { x: 0, y: 0, s: 1 };
+	/** Where the view comes to rest on the active spotlight, and how tall it is. */
+	private rest = { ...this.view, h: 0 };
 	private tall = 0;
 	private wide = 0;
 	private zoom = 0;
@@ -757,20 +759,31 @@ export class PlateCamera {
 				this.spotlight && this.spotFrame !== null
 					? mix(14, this.spotFrame * v.s, k)
 					: undefined;
-			this.el(".pl-ink > .pl-mask")?.setAttribute(
-				"d",
+			const hole =
 				holePath(W, H + 2, a, gap, corner) +
-					this.second(rect, v) +
-					(this.spotlight
-						? ""
-						: this.floats(this.targets.get(this.hot ?? ""), v)),
-			);
-			// Covers what is next to the part inside its outline.
-			if (this.spotlight)
+				this.second(rect, v) +
+				(this.spotlight
+					? ""
+					: this.floats(this.targets.get(this.hot ?? ""), v));
+			this.el(".pl-ink > .pl-mask")?.setAttribute("d", hole);
+			this.el(".pl-ink > .pl-grid")?.setAttribute("d", hole);
+			if (this.spotlight) {
+				// Covers what is next to the part inside its outline.
 				this.el(".pl-ink > .pl-mat")?.setAttribute(
 					"d",
 					matPath(a, gap, 6 + this.spotOut * v.s),
 				);
+				// The grid moves with the page, and comes to rest on whole pixels.
+				const { rest } = this;
+				const s = v.s / rest.s;
+				this.el(".pl-ink pattern")?.setAttribute(
+					"patternTransform",
+					`translate(${v.x - rest.x * s} ${v.y - rest.y * s}) scale(${s})`,
+				);
+				// Its ends stay where they are as the stage grows on leaving.
+				if (rest.h)
+					this.el(".pl-ink mask rect")?.setAttribute("height", String(rest.h));
+			}
 			this.outline(this.el(".pl-ink > .pl-ring:not(.also)"), a, gap);
 			if (narrow) this.tag(this.el(".pl-tag:not(.also)"), a);
 		}
@@ -813,6 +826,7 @@ export class PlateCamera {
 		if (this.isScrollable) this.root.style.height = `${h}px`;
 		this.top = this.offset;
 		this.view = { s, x, y };
+		if (this.open) this.rest = { s, x, y, h };
 		this.tall = h;
 		this.wide = w;
 		if (this.narrow) this.box.style.height = `${h}px`;
@@ -979,6 +993,8 @@ export class PlateCamera {
 				this.applySpotlight(slug);
 			if (mode === "close" && ch.k <= 0.001 && this.spotlight !== null)
 				this.applySpotlight(null);
+			// When hopping, the grid is out of sight as it changes to the next part.
+			if (this.open && this.spotlight === slug) this.rest = to;
 			this.zoom = ch.k;
 			this.iso = ch.iso;
 			this.sub = ch.sub;

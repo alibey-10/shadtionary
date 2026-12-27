@@ -1,34 +1,53 @@
-/** Names people often use for something else; shown before they start typing. */
+/**
+ * How people describe a thing when they do not know its name; shown before
+ * they start typing. Keep `typed` vague: a name anyone would recognise, like
+ * "modal", does not need this site.
+ */
 export const mixUps = [
-	{ typed: "modal", kind: "component", slug: "dialog", title: "Dialog" },
-	{ typed: "dropdown", kind: "component", slug: "select", title: "Select" },
-	{ typed: "side panel", kind: "component", slug: "sheet", title: "Sheet" },
 	{
-		typed: "image slider",
+		typed: "that box that pops up",
 		kind: "component",
-		slug: "carousel",
-		title: "Carousel",
+		slug: "dialog",
+		title: "Dialog",
 	},
 	{
-		typed: "on off button",
+		typed: "slides in from the side",
 		kind: "component",
-		slug: "switch",
-		title: "Switch",
+		slug: "sheet",
+		title: "Sheet",
 	},
 	{
-		typed: "segmented control",
+		typed: "buttons stuck together",
 		kind: "component",
 		slug: "toggle-group",
 		title: "Toggle Group",
 	},
 	{
-		typed: "frosted glass",
+		typed: "click it and more text opens",
+		kind: "component",
+		slug: "accordion",
+		title: "Accordion",
+	},
+	{
+		typed: "tiny links saying where I am",
+		kind: "component",
+		slug: "breadcrumb",
+		title: "Breadcrumb",
+	},
+	{
+		typed: "words that never stop moving",
+		kind: "component",
+		slug: "marquee",
+		title: "Marquee",
+	},
+	{
+		typed: "blurry see-through look",
 		kind: "style",
 		slug: "glass",
 		title: "Glassmorphism",
 	},
 	{
-		typed: "magic move",
+		typed: "photo grows into the next page",
 		kind: "transition",
 		slug: "shared-element",
 		title: "Shared element",
