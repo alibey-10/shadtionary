@@ -2,7 +2,7 @@
 
 ## Status
 
-Accepted — 2026-07-27
+Accepted — 2026-07-27. Amended by ADR-0009 — 2026-12-26: the index and the articles show pictures of what they compare, cut out of the Scenes, and articles no longer have "Overview" and "Related entries" sections.
 
 ## Context
 

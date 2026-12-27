@@ -1,39 +1,44 @@
-A drawer is a **sliding panel** that enters from an edge of the screen — bottom, top, left, or right — to present supplementary content or actions without navigating away. It typically dims the page behind it and can be dismissed by swiping, tapping the overlay, or an explicit close control.
+A drawer is a panel that slides in from the edge of the screen, on phones usually up from the bottom. The page behind goes dark, and you swipe or tap to close it.
 
-The pattern is **edge-mounted focus**: use when the user needs more room than a popover but should stay in the current page context. Unlike a centered dialog, a drawer preserves a sense of place by anchoring to a screen edge and often leaving part of the page visible.
+Use it on phones for a short task, a set of filters or a list of choices that should stay close to the thumb. A panel that slides in from the side is usually called a [Sheet](/content/sheet).
 
 ## Also known as
 
-- **Sheet** — often used for the same component on iOS and in design systems
-- **Bottom sheet**
-- **Side sheet**
-- **Slide-over panel**
+- **Bottom sheet** — the name in Material Design
+- **Slide-up panel**
+- **Tray** — the name in Adobe Spectrum
+- **Sheet** — on iPhone, and in many design systems
+- **Navigation drawer** — in Material Design, the menu that slides in from the side
+- **Side drawer** — many libraries use drawer for a side panel, which shadcn/ui calls a [Sheet](/content/sheet)
 
 ## Component Anatomy
 
 | Part | Role |
 |------|------|
-| **Drawer** | Root state container — open/closed, controlled or uncontrolled, swipe direction |
-| **DrawerTrigger** | Control that opens the drawer (button, link, menu item) |
-| **DrawerPortal** | Renders overlay and content outside the DOM hierarchy to avoid clipping |
-| **DrawerOverlay** | Full-screen backdrop — dims page content and signals modality |
-| **DrawerContent** | Sliding panel — anchors to an edge; may include a drag handle on bottom sheets |
-| **DrawerHeader** | Groups title and description at the top of the panel |
-| **DrawerTitle** | Primary heading — names the drawer's purpose |
-| **DrawerDescription** | Supporting text — often muted, explains context or consequences |
-| **DrawerFooter** | Bottom action row — submit, cancel, secondary links |
-| **DrawerClose** | Dismiss control — cancel button or icon that closes the drawer |
+| **Drawer** | The whole drawer, open or closed |
+| **DrawerTrigger** | The button that opens the drawer |
+| **DrawerPortal** | Invisible layer that keeps the drawer above the page |
+| **DrawerOverlay** | Darkens the page behind the drawer |
+| **DrawerContent** | The panel that slides in, often with a small grab bar |
+| **DrawerHeader** | Top part with the title and short text |
+| **DrawerTitle** | Says what the drawer is for |
+| **DrawerDescription** | A line of explanation under the title |
+| **DrawerFooter** | Bottom row with the main buttons |
+| **DrawerClose** | Button that closes the drawer |
 
 ## Common use cases
 
-Use a drawer when the user needs **contextual content or a short workflow** while staying on the current page:
+Use a drawer when people need a **short task or a list of choices** without leaving the page:
 
-- **Mobile-first forms** — edit profile, adjust settings, pick options on small screens
-- **Filters and sorting** — expose facet controls without leaving a list or catalog
-- **Detail panels** — show item metadata, order summary, or map pin details
-- **Secondary navigation** — menu, cart, or notification list that slides over the page
-- **Progressive disclosure** — reveal more options after a primary tap without a full page load
+- **Lists of choices** — share with, sort by, pick a size
+- **Short forms on a phone** — edit a profile, add a note
+- **Filters** — narrow a list without leaving it
+- **Details** — tap a pin on a map and pull up the address
 
-Avoid a drawer when the content is **long or multi-step** (use a dedicated page or wizard), when a **centered confirmation** is clearer (use a dialog or alert dialog), or for **non-blocking hints** (use a toast or inline alert). On desktop, a side drawer can work well for persistent tools; on mobile, prefer bottom sheets with swipe-to-dismiss for thumb reach.
+Avoid a drawer when the task is long (use a page or a wizard), when you only need a yes or no (use a dialog), or on a large screen (use a sheet or a dialog). Do not rely on swiping alone: add a button to close it.
 
-**Bottom drawers** slide up from the foot of the screen — common on mobile for forms and pickers, often with a drag handle. **Side drawers** enter from the left or right — typical for navigation rails and detail panels on tablet and desktop. **Responsive dialog** patterns render a dialog on large viewports and a drawer on small ones for the same flow.
+**The grab bar** at the top tells people they can swipe it. **Stops along the way** let a drawer open halfway first and fill the screen when you pull it up. **A common pair** is a drawer on phones and a dialog on computers for the same task.
+
+## In a prompt
+
+It slides up from the bottom on phones and darkens the page behind. A swipe down, a tap outside or a button closes it.

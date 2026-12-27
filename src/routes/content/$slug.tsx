@@ -1,146 +1,67 @@
-import { LinkSquare01Icon } from "@hugeicons/core-free-icons";
-import { HugeiconsIcon } from "@hugeicons/react";
-import { createFileRoute, Link, notFound } from "@tanstack/react-router";
-import { lazy, Suspense } from "react";
-import { ArticleLoadingSkeleton } from "@/components/article-loading-skeleton";
-import { PreviewChrome } from "@/components/preview-chrome";
-import thumbnails from "@/components/thumbnails";
-import {
-	Breadcrumb,
-	BreadcrumbItem,
-	BreadcrumbLink,
-	BreadcrumbList,
-	BreadcrumbPage,
-	BreadcrumbSeparator,
-} from "@/components/ui/breadcrumb";
-import { Button } from "@/components/ui/button";
+import { createFileRoute, notFound } from "@tanstack/react-router";
+import { EntryPage } from "@/components/entry/entry-page";
 import entries from "@/contstants/data.json";
-import { urls } from "@/contstants/urls";
-import { loadEntryBody } from "@/lib/content.functions";
+import { loadEntry } from "@/lib/content.functions";
+import { titleOf } from "@/lib/words";
 
-const EntryBody = lazy(() =>
-	import("@/components/entry-body").then((module) => ({
-		default: module.EntryBody,
-	})),
-);
+/** Search results show about this many characters of a title. */
+const TITLE_MAX = 72;
 
 export const Route = createFileRoute("/content/$slug")({
-	component: ContentPage,
 	loader: async ({ params }) => {
 		const entry = entries.find((item) => item.slug === params.slug);
-		if (!entry) {
-			throw notFound();
-		}
-		const body = await loadEntryBody({ data: { slug: params.slug } });
-		return {
-			entry,
-			body,
-		};
+		if (!entry) throw notFound();
+		return { entry, ...(await loadEntry({ data: { slug: entry.slug } })) };
 	},
-	head: ({ loaderData }) => {
+	// The text only changes with the site itself.
+	staleTime: Number.POSITIVE_INFINITY,
+	preloadStaleTime: Number.POSITIVE_INFINITY,
+	head: ({ loaderData, match }) => {
 		const entry = loaderData?.entry;
-		if (!entry) {
-			return {};
-		}
-
-		const title = `${entry.title} · Shadtionary`;
+		if (!entry) return {};
+		const { slug, description, alsoCalled } = entry;
+		const url = `${match.context.origin}/content/${slug}`;
+		const name = titleOf(slug);
+		const names = alsoCalled[0] ? `${name} (${alsoCalled[0]})` : name;
+		const title =
+			[
+				`${names}: what it is and what its parts are called · Shadtionary`,
+				`${names}: what it is and its parts · Shadtionary`,
+				`${name}: what it is and what its parts are called · Shadtionary`,
+			].find((t) => t.length <= TITLE_MAX) ??
+			`${name}: what it is and its parts · Shadtionary`;
 
 		return {
 			meta: [
 				{ title },
-				{ name: "description", content: entry.description },
+				{ name: "description", content: description },
 				{ property: "og:title", content: title },
-				{ property: "og:description", content: entry.description },
-				...(entry.alsoCalled.length > 0
-					? [{ name: "keywords", content: entry.alsoCalled.join(", ") }]
-					: []),
+				{ property: "og:description", content: description },
+			],
+			scripts: [
+				{
+					type: "application/ld+json",
+					children: JSON.stringify({
+						"@context": "https://schema.org",
+						"@type": "DefinedTerm",
+						"@id": url,
+						url,
+						name,
+						...(alsoCalled.length ? { alternateName: alsoCalled } : {}),
+						description,
+						inDefinedTermSet: {
+							"@type": "DefinedTermSet",
+							name: "Shadtionary",
+							url: `${match.context.origin}/`,
+						},
+					}).replace(/</g, "\\u003c"),
+				},
 			],
 		};
 	},
+	component: ContentPage,
 });
 
-function EntryHeader({ entry }: { entry: (typeof entries)[number] }) {
-	return (
-		<>
-			<Breadcrumb className="mb-6">
-				<BreadcrumbList>
-					<BreadcrumbItem>
-						<BreadcrumbLink render={<Link to="/" />}>Home</BreadcrumbLink>
-					</BreadcrumbItem>
-					<BreadcrumbSeparator />
-					<BreadcrumbItem>
-						<BreadcrumbPage>{entry.title}</BreadcrumbPage>
-					</BreadcrumbItem>
-				</BreadcrumbList>
-			</Breadcrumb>
-			<div className="mb-6 space-y-2">
-				<h1 className="text-2xl lg:text-3xl font-bold lg:font-extrabold tracking-tight">
-					{entry.title}
-				</h1>
-				{entry.tags.length > 0 ? (
-					<div className="flex flex-wrap items-center gap-2">
-						{entry.tags.map((tag) => (
-							<div key={tag} className="text-sky-500">
-								{tag}
-							</div>
-						))}
-					</div>
-				) : null}
-			</div>
-		</>
-	);
-}
-
 function ContentPage() {
-	const { body, entry } = Route.useLoaderData();
-	const preview = thumbnails[entry.slug as keyof typeof thumbnails];
-
-	return (
-		<div className="mx-auto w-full max-w-6xl px-3 md:px-6 py-12">
-			<section className="lg:grid lg:grid-cols-[6fr_4fr] lg:items-start lg:gap-8">
-				<article className="order-2 lg:order-1">
-					<EntryHeader entry={entry} />
-					{body ? (
-						<Suspense fallback={<ArticleLoadingSkeleton />}>
-							<EntryBody body={body} />
-						</Suspense>
-					) : (
-						<p className="text-sm text-muted-foreground">Content not found</p>
-					)}
-				</article>
-
-				<div className="order-1 mb-4 min-w-0 lg:sticky lg:top-20 lg:order-2 lg:mb-0 lg:self-start lg:pl-6">
-					<h2 className="font-semibold mb-2 text-secondary-foreground text-sm">
-						{`<${entry.title} />`}
-					</h2>
-					<PreviewChrome
-						variant="entry"
-						className="overflow-hidden"
-						contentClassName="py-3 min-h-48 lg:min-h-56"
-					>
-						{preview}
-					</PreviewChrome>
-					<div className="py-4">
-						<Button
-							variant="secondary"
-							className="w-full"
-							nativeButton={false}
-							size="lg"
-							render={(props) => (
-								<a
-									{...props}
-									href={urls.contentEdit(entry.slug)}
-									target="_blank"
-									rel="noopener noreferrer"
-								>
-									Edit on GitHub
-									<HugeiconsIcon icon={LinkSquare01Icon} className="size-4" />
-								</a>
-							)}
-						/>
-					</div>
-				</div>
-			</section>
-		</div>
-	);
+	return <EntryPage {...Route.useLoaderData()} />;
 }

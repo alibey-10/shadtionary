@@ -1,34 +1,37 @@
-A donut chart is a **ring-shaped part-to-whole plot** — a circular chart with a cutout center whose arc segments encode each category's share while keeping the hole open for a headline figure.
+A donut chart is a ring cut into colored parts, where each part shows its share of the whole. The hole in the middle often holds the total.
 
-The pattern is **share of total with a center summary**: use when readers need both the overall magnitude and how a few categories divide it. Unlike a solid [Pie Chart](/content/pie-chart), the hollow ring reduces wedge distortion at the center and creates a natural anchor for a total or KPI label. Unlike a [Radial Chart](/content/radial-chart), segments live end-to-end on one ring and sum to 100%.
+It is a [Pie Chart](/content/pie-chart) with a hole, so the same rules hold: few parts, and together they make 100%. A [Radial Chart](/content/radial-chart) also looks like rings, but each of its rings is a separate value.
 
 ## Also known as
 
-- **Doughnut chart** — alternate spelling used by Chart.js and data visualization texts
-- **Ring chart** — emphasizes the hollow circular band
-- **Share chart** — UX-oriented name when pairing the ring with category percentages
+- **Doughnut chart**
+- **Ring chart**
+- **Donut graph**
 
 ## Component Anatomy
 
 | Part | Role |
 |------|------|
-| **Chart** (Root) | Plot container — dataset, ring radii, color config, and animation |
-| **Pie** | Polar ring series configured with an `innerRadius` greater than zero |
-| **Sector** | Individual arc slice sized by share of the whole |
-| **CenterLabel** | Headline total, unit, or active slice readout placed inside the cutout |
-| **Tooltip** | Hover readout displaying the slice label, value, and percentage |
-| **Legend** | External key listing categories and values cleanly alongside or below the ring |
+| **Chart** (Root) | The whole chart |
+| **Pie** | The full ring |
+| **Sector** | One part of the ring; longer means a bigger share |
+| **CenterLabel** | The total or main number, inside the hole |
+| **Tooltip** | The exact value when you point at a part |
+| **Legend** | Which color stands for what |
 
 ## Common use cases
 
-Use a donut chart when users need to **pair a headline total with a few category shares**:
+Use a donut chart when you want to show **a total and the few parts it is made of**:
 
-- **Revenue mix** — total quarterly revenue in the center surrounded by plan tiers or channels
-- **Cloud or cost allocation** — monthly bill in the hole split by compute, storage, and network
-- **Portfolio allocation** — total balance framed by equities, bonds, and cash
-- **Device or browser share** — total sessions in the ring center with desktop, mobile, and tablet arcs
-- **Ticket status** — open count centered inside slices for triage, in progress, and blocked
+- **Income** — the total in the middle, products around it
+- **Budget** — what goes to rent, food and savings
+- **Devices** — phone, tablet and computer
+- **Tasks** — open, in progress, done
 
-Avoid a donut chart when there are **more than five or six categories** (thin arcs and label collisions hurt readability), when values **do not form one total**, or when **ranking close percentages accurately** matters more than showing a whole (use a [Bar List](/content/bar-list) or bar chart). Do not squeeze long labels inside narrow ring arcs.
+Avoid a donut chart when there are more than five or six parts (use a bar chart), when the parts do not add up to one whole (use a bar chart), or when the parts are nearly the same size (use a bar list). One look should be enough to see the biggest part.
 
-**Default** donuts keep a balanced ring thickness (`50%–70%` inner radius) with subtle padding angles between slices. **Half-donut** variants span 180° for compact header cards. Keep **CenterLabel** typography concise (one primary figure plus a short subtitle) and offload detailed category values to the **Legend** and **Tooltip**.
+**Half a donut** saves height in a small card. **The hole** should hold one number and a word or two, not a paragraph.
+
+## In a prompt
+
+Use a few parts that add up to 100%, and put the total in the hole.

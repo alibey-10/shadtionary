@@ -10,7 +10,10 @@ export type StyleItem = {
 	name: string;
 	aka: string;
 	desc: string;
+	/** For an AI animation or video tool. */
 	prompt: string;
+	/** For restyling a web page. */
+	pagePrompt: string;
 	html: string;
 };
 
@@ -28,10 +31,14 @@ type StyleStageProps = {
  */
 export function StyleStage({ item, rate, paused, className }: StyleStageProps) {
 	const ref = React.useRef<HTMLDivElement>(null);
-	const rateRef = React.useRef(rate);
-	const pausedRef = React.useRef(paused);
-	rateRef.current = rate;
-	pausedRef.current = paused;
+	/** Seconds the canvas has played, kept while it is paused. */
+	const played = React.useRef(0);
+	// React writes the markup again for every new object, which would start all
+	// animations over whenever the speed or the pause changes.
+	const markup = React.useMemo(
+		() => ({ __html: ownIds(item.html) }),
+		[item.html],
+	);
 
 	React.useEffect(() => {
 		const canvas = ref.current?.querySelector<HTMLCanvasElement>("canvas.cv");
@@ -41,27 +48,23 @@ export function StyleStage({ item, rate, paused, className }: StyleStageProps) {
 		const ctx = canvas.getContext("2d");
 		if (!ctx) return;
 
-		let visible = false;
-		let raf = 0;
-		let last = performance.now();
-		let t = 0;
+		DRAW[kind](ctx, played.current);
+		if (paused) return;
 
+		let raf = 0;
+		let last = 0;
 		const frame = (now: number) => {
-			const dt = Math.max(0, Math.min(0.1, (now - last) / 1000));
+			played.current += Math.max(0, Math.min(0.1, (now - last) / 1000)) * rate;
 			last = now;
-			if (!pausedRef.current) t += dt * rateRef.current;
-			DRAW[kind](ctx, t);
-			raf = visible ? requestAnimationFrame(frame) : 0;
+			DRAW[kind](ctx, played.current);
+			raf = requestAnimationFrame(frame);
 		};
 
-		DRAW[kind](ctx, 0);
-
-		const observer = new IntersectionObserver(([entry]) => {
-			visible = entry.isIntersecting;
-			if (visible && !raf) {
-				last = performance.now();
-				raf = requestAnimationFrame(frame);
-			}
+		const observer = new IntersectionObserver((entries) => {
+			cancelAnimationFrame(raf);
+			if (!entries[entries.length - 1].isIntersecting) return;
+			last = performance.now();
+			raf = requestAnimationFrame(frame);
 		});
 		observer.observe(canvas);
 
@@ -69,7 +72,7 @@ export function StyleStage({ item, rate, paused, className }: StyleStageProps) {
 			observer.disconnect();
 			cancelAnimationFrame(raf);
 		};
-	}, []);
+	}, [rate, paused]);
 
 	return (
 		<div
@@ -79,41 +82,40 @@ export function StyleStage({ item, rate, paused, className }: StyleStageProps) {
 			className={cn("sty", `s-${item.slug}`, item.cls, className)}
 			style={{ "--base": `${item.base}s` } as React.CSSProperties}
 			// biome-ignore lint/security/noDangerouslySetInnerHtml: static, authored preview markup
-			dangerouslySetInnerHTML={{ __html: item.html }}
+			dangerouslySetInnerHTML={markup}
 		/>
 	);
 }
+
+/**
+ * Filters and patterns are found by id. A page may use the plain slug as an
+ * anchor (`/styles#duo`), so the ones in here get a prefix.
+ */
+const ownIds = (html: string) => html.replace(/( id="|url\(#)/g, "$1sty-");
 
 type CanvasKind = "dither" | "led";
 
 const BAYER = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5];
 
-let ledText: boolean[][] | null = null;
-
-function getLedText() {
-	if (ledText) return ledText;
-	const o = document.createElement("canvas");
-	const x = o.getContext("2d");
-	if (!x) return [];
-	const text = "SHADTIONARY  *  ";
-	x.font = "bold 11px monospace";
-	const w = Math.ceil(x.measureText(text).width);
-	o.width = w;
-	o.height = 13;
-	x.font = "bold 11px monospace";
-	x.fillStyle = "#fff";
-	x.textBaseline = "top";
-	x.fillText(text, 0, 1);
-	const d = x.getImageData(0, 0, w, 13).data;
-	const lit: boolean[][] = [];
-	for (let c = 0; c < w; c++) {
-		const col: boolean[] = [];
-		for (let r = 0; r < 13; r++) col.push(d[(r * w + c) * 4 + 3] > 110);
-		lit.push(col);
-	}
-	ledText = lit;
-	return lit;
-}
+/** 5x7 letters, one string per row, spelling the sign's message. */
+const LED_FONT: Record<string, string[]> = {
+	S: [".###.", "#...#", "#....", ".###.", "....#", "#...#", ".###."],
+	H: ["#...#", "#...#", "#...#", "#####", "#...#", "#...#", "#...#"],
+	A: [".###.", "#...#", "#...#", "#####", "#...#", "#...#", "#...#"],
+	D: ["####.", "#...#", "#...#", "#...#", "#...#", "#...#", "####."],
+	T: ["#####", "..#..", "..#..", "..#..", "..#..", "..#..", "..#.."],
+	I: ["###", ".#.", ".#.", ".#.", ".#.", ".#.", "###"],
+	O: [".###.", "#...#", "#...#", "#...#", "#...#", "#...#", ".###."],
+	N: ["#...#", "##..#", "#.#.#", "#.#.#", "#..##", "#...#", "#...#"],
+	R: ["####.", "#...#", "#...#", "####.", "#.#..", "#..#.", "#...#"],
+	Y: ["#...#", "#...#", ".#.#.", "..#..", "..#..", "..#..", "..#.."],
+	"*": [".....", "..#..", ".###.", "#####", ".###.", "..#..", "....."],
+};
+const LED_ROWS = Array.from({ length: 7 }, (_, r) =>
+	[..."SHADTIONARY*"]
+		.map((c) => LED_FONT[c][r] + (c === "Y" || c === "*" ? "..." : "."))
+		.join(""),
+);
 
 const DRAW: Record<
 	CanvasKind,
@@ -162,22 +164,23 @@ const DRAW: Record<
 		x.putImageData(img, 0, 0);
 	},
 	led(x, t) {
-		const text = getLedText();
-		const cols = 64;
-		const rows = 13;
-		const cs = 5;
-		const oy = (90 - rows * cs) / 2;
+		const cols = 40;
+		const rows = 22;
+		const cell = 32;
+		if (x.canvas.width !== cols * cell) {
+			x.canvas.width = cols * cell;
+			x.canvas.height = 720;
+		}
 		x.fillStyle = "#120905";
-		x.fillRect(0, 0, 320, 90);
-		const tw = text.length;
-		if (!tw) return;
-		const off = Math.floor(t * 16) % tw;
+		x.fillRect(0, 0, 1280, 720);
+		const off = Math.floor(t * 12);
 		for (let i = 0; i < cols; i++) {
-			const col = text[(i + off) % tw];
 			for (let r = 0; r < rows; r++) {
+				const row = LED_ROWS[r - 7];
+				const on = row?.[(i + off) % row.length] === "#";
 				x.beginPath();
-				x.arc(i * cs + cs / 2, oy + r * cs + cs / 2, col[r] ? 2.1 : 1.6, 0, 7);
-				x.fillStyle = col[r] ? "#ffa23a" : "#3a1c0b";
+				x.arc((i + 0.5) * cell, (r + 0.75) * cell, on ? 13 : 9, 0, 7);
+				x.fillStyle = on ? "#ffa23a" : "#3a1c0b";
 				x.fill();
 			}
 		}

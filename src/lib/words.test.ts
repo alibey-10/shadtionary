@@ -1,0 +1,96 @@
+import { describe, expect, it } from "vitest";
+import entries from "@/contstants/data.json";
+import {
+	clueFor,
+	inSentence,
+	partFor,
+	plainName,
+	promptFor,
+	toWord,
+} from "./words";
+import { wordBodies } from "./words.server";
+
+describe("every component", () => {
+	const words = wordBodies.map(toWord);
+
+	it("has a definition, parts and other names", () => {
+		expect(words).toHaveLength(entries.length);
+		for (const word of words) {
+			expect(word.def, word.slug).not.toBe("");
+			expect(word.def, word.slug).not.toMatch(/[*`\u2014]/);
+			expect(word.parts.length, word.slug).toBeGreaterThan(1);
+			expect(word.aka.length, word.slug).toBeGreaterThan(0);
+		}
+	});
+
+	it("has a clue for the guessing game that does not name it", () => {
+		for (const word of words) {
+			const clue = clueFor(word);
+			expect(clue, word.slug).not.toBe("");
+			expect(clue.toLowerCase(), word.slug).not.toContain(
+				word.title.toLowerCase(),
+			);
+		}
+	});
+
+	it("writes a part's code name in plain words", () => {
+		expect(plainName("InputOTPSlot", "Input OTP")).toBe("Slot");
+		expect(plainName("AvatarGroup", "Avatar Group")).toBe("Avatar group");
+		expect(plainName("DropOffIndicator", "Funnel Chart")).toBe(
+			"Drop-off indicator",
+		);
+		expect(plainName("Content / Panel", "Accordion")).toBe("Content / Panel");
+		for (const { parts, title, slug } of words) {
+			const names = parts.map((part) => plainName(part.name, title));
+			expect(new Set(names).size, slug).toBe(names.length);
+			expect(names.join(), slug).not.toMatch(/[a-z][A-Z]/);
+		}
+	});
+
+	it("has a prompt that is ready to paste", () => {
+		for (const word of words) {
+			const [first = "", second, ...rest] = promptFor(word).split("\n");
+			// What to fill in comes last, where there is something to fill in.
+			if (rest.at(-1)?.endsWith("]")) rest.pop();
+			const ask = rest.pop() ?? "";
+			expect(first, word.slug).toMatch(
+				/^Add (a [^aeiouAEIOU]|an [aeiou]|tabs).* to this page: (a|an|one|it|the) .+\.$/,
+			);
+			expect(second).toBe("Its parts:");
+			expect(rest.length, word.slug).toBeGreaterThanOrEqual(2);
+			expect(rest.length, word.slug).toBeLessThanOrEqual(10);
+			for (const part of rest) {
+				expect(part, word.slug).toMatch(/^- [A-Z].+: \S.+$/);
+				expect(part, word.slug).not.toMatch(
+					/^- (Root|\w*(Portal|Provider|Positioner|Viewport))\b|invisible/i,
+				);
+			}
+			expect(ask, word.slug).toMatch(/^[A-Z].{15,170}\.$/);
+			expect(promptFor(word).length, word.slug).toBeLessThanOrEqual(750);
+			expect(promptFor(word), word.slug).not.toMatch(
+				/\b(often|usually) see|[*`]/,
+			);
+		}
+	});
+});
+
+describe("words", () => {
+	it("fit into a sentence", () => {
+		expect(inSentence("Accordion")).toBe("an accordion");
+		expect(inSentence("Input OTP")).toBe("an input OTP");
+		expect(inSentence("Data Table")).toBe("a data table");
+		expect(inSentence("Gantt Chart")).toBe("a Gantt chart");
+		expect(inSentence("Tabs")).toBe("tabs");
+	});
+
+	it("find a part by its name, or by how it starts", () => {
+		const parts = [
+			{ name: "ListItem", role: "one" },
+			{ name: "List", role: "all" },
+			{ name: "Content / Panel", role: "text" },
+		];
+		expect(partFor(parts, "List")?.role).toBe("all");
+		expect(partFor(parts, "Content")?.role).toBe("text");
+		expect(partFor(parts, "Nope")).toBeUndefined();
+	});
+});

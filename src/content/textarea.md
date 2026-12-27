@@ -1,31 +1,37 @@
-A textarea is a **multi-line text input** for capturing longer free-form values — a resizable control where users type comments, descriptions, messages, or other paragraph-length strings.
+A textarea is a large box for typing more than one line, such as a message or a review. You can often drag its bottom corner to make it bigger.
 
-The pattern is **extended typed entry**: use when a single line is not enough and users need to see and edit several lines at once. Unlike a text field, it grows vertically; unlike a rich-text editor, it stays plain text with predictable line breaks.
+Use it when the answer may run to a few sentences. It holds plain text only: no bold, links or lists. For one short line, use a [Text Field](/content/text-field).
 
 ## Also known as
 
-- **Multi-line text input** — the common form-control name for a labeled box that accepts paragraphs
+- **Text area**
+- **Multi-line text field** — the name in Material UI
+- **Comment box**
+- **Rich text editor** — different: it also does bold, links and lists
 
 ## Component Anatomy
 
 | Part | Role |
 |------|------|
-| **Field** | Wrapper — groups label, control, helper text, and error for one form value |
-| **FieldLabel** | Accessible label — names the field and focuses the textarea via `htmlFor` |
-| **Textarea** | Multi-line control — native `<textarea>` styled for value entry, placeholder, and focus states |
-| **FieldDescription** | Helper text — optional muted guidance below the control |
-| **FieldError** | Validation message — replaces or supplements description when the value is invalid |
+| **Field** | Keeps the label, the box and the messages together |
+| **FieldLabel** | Says what to write; click it to jump into the box |
+| **Textarea** | The large box you type in |
+| **FieldDescription** | A hint below the box, such as the longest length |
+| **FieldError** | Says what is wrong and how to fix it |
 
 ## Common use cases
 
-Use a textarea when a form needs **longer, unconstrained plain text**:
+Use a textarea when the answer may take **more than one line**:
 
-- **Feedback and reviews** — product comments, support messages, survey responses
-- **Descriptions** — bio, project summary, listing details, release notes
-- **Notes and drafts** — internal comments, meeting notes, quick long-form capture
-- **Addresses and instructions** — shipping details, delivery notes, how-to steps
-- **Code or markup snippets** — short JSON, config, or template blocks in monospace styling
+- **Comments and reviews** — a few sentences in people's own words
+- **Support** — describe what went wrong
+- **Descriptions** — a profile, a product or an event
+- **Notes** — for the driver, the kitchen or the team
 
-Avoid a textarea when users need **one short value** (use a text field), pick from **predefined options** (use a select or combobox), or format text with **bold, links, or lists** (use a rich-text editor). Do not use a textarea for **binary toggles** or **numeric-only** entry — the wrong control confuses keyboard and validation behavior.
+Avoid a textarea when one short line is enough (use a text field), when people need bold text or links (use a rich text editor), or when there is a list of answers (use a select). A very small box suggests that you want a very short answer.
 
-**Labeled fields** pair `FieldLabel` with `Textarea` via matching `id` and `htmlFor`. **Character limits** combine `maxLength` with helper text or a live counter so users know remaining space. **Validation** sets `aria-invalid` on the textarea and `data-invalid` on the field so error styling and `FieldError` stay in sync. Set `rows` or `min-h-*` for a sensible default height; `field-sizing-content` lets the control grow with content when appropriate.
+**Growing with the text** saves people from scrolling inside a tiny box. **A limit** needs a count of the characters that are left. **Pasted text** should not be cut off without a warning.
+
+## In a prompt
+
+It grows with the text, and shows how many characters are left if there is a limit.

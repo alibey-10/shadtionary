@@ -1,30 +1,37 @@
-A toggle group is a **segmented row of toggle buttons** that share one container — each item stays visually pressed or unpressed, and the group enforces single-select or multi-select rules across the set.
+A toggle group is a set of buttons joined together where the picked one stays pressed. You use it to switch the view or format text, as with bold and italic.
 
-The pattern is **compact mode switching in a toolbar**: use when several related on/off options should look like one control rather than separate buttons. Unlike tabs, toggle groups change modes or formatting without swapping large content panels; unlike radio groups, items can use icon-only chrome and support multi-select when `type="multiple"`.
+Some groups allow one pick, others several. It changes how something looks or works. To swap one area of content for another, use [Tabs](/content/tabs). For a question in a form, use a [Radio Group](/content/radio-group).
 
 ## Also known as
 
-- **Segmented control** — row of connected options where one or more segments can appear selected
+- **Segmented control** — the name in Apple's guidelines
+- **Segmented button** — the name in Material Design 3, now replaced by the connected button group
+- **Button group** — different: in shadcn/ui, joined buttons that each run an action and do not stay pressed
+- **Toggle button group**
+- **Filter chips** — similar, but each choice is a separate pill
 
 ## Component Anatomy
 
 | Part | Role |
 |------|------|
-| **ToggleGroup** | Root container — selection type (`single` or `multiple`), shared variant and size |
-| **ToggleGroupItem** | Individual toggle — pressed state, focus ring, and click/tap target within the group |
-| **Icon** | Optional glyph — formatting symbol or action mark inside an item |
-| **Label** | Optional text — names the item beside or after its icon |
+| **ToggleGroup** | The whole set of joined buttons |
+| **ToggleGroupItem** | One button; it stays pressed when picked |
+| **Icon** | Small symbol on a button, such as a bold B |
+| **Label** | The word on a button |
 
 ## Common use cases
 
-Use a toggle group when users need to **pick one or more modes from a compact toolbar row**:
+Use a toggle group when people **switch between a few views or settings** and should see them all:
 
-- **Text formatting** — bold, italic, underline, or alignment in rich-text editors
-- **View density** — comfortable, compact, or expanded layouts in data tables
-- **Alignment or layout** — left, center, right, or justify controls in design tools
-- **Filter chips in a bar** — starred, archived, or assigned views on list screens
-- **Media controls** — shuffle, repeat, or caption toggles grouped in a player chrome
+- **Views** — list, grid or map
+- **Periods** — day, week or month on a chart
+- **Text formatting** — bold, italic, underline
+- **Alignment** — left, center, right
 
-Avoid a toggle group when users must pick **one option from a long labeled list** (use radio buttons or a select), when only **one independent on/off setting** exists (use a switch or lone toggle button), or when switching should **replace a large content panel** (use tabs). Do not use icon-only items without `aria-label` — pressed state alone is not enough context for screen readers.
+Avoid a toggle group when there are more than about five options (use a select), when it is a plain on or off (use a switch), or when each option opens other content (use tabs). Buttons with only an icon need a name for screen readers, and a tooltip.
 
-**Single-select** (`type="single"`) behaves like a segmented radio control — one active segment at a time. **Multiple-select** (`type="multiple"`) allows several pressed items, such as bold and italic together. **Outline** variants connect items into one bordered bar; **spacing** props separate chips for bookmark-style filters. **Size variants** (`sm`, `default`, `lg`) match dense toolbars and touch targets.
+**Pick one** works like radio buttons: pressing one releases the other. **Pick several** suits formatting, where text can be bold and italic together.
+
+## In a prompt
+
+Pressing one button releases the other, and the picked one stays pressed.

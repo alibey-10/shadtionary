@@ -1,33 +1,38 @@
-Tabs are a **tabbed interface** that organizes related content into labeled panels, showing one panel at a time. A row of tab triggers sits above or beside the active panel so users can switch views without leaving the page.
+Tabs are a row of labels above one shared area, like dividers in a folder. Click a label and the area below changes, while the rest of the page stays the same.
 
-The pattern is **peer content switching**: use when several related sections share the same screen space and users need to move between them quickly. Whether the list is horizontal or vertical, or uses raised or line-style triggers, is a configuration choice — not a different component.
+Use them when a few parts belong to one topic and people need one at a time. If a click should change how the same content looks, use a [Toggle Group](/content/toggle-group).
 
 ## Also known as
 
-- **Tab list**
+- **Tab strip**
+- **Tabbed panels**
 - **Tabbed interface**
-- **Tab bar**
+- **Tab list**
+- **Tab bar** — on iPhone, the row of icons along the bottom of an app
 
 ## Component Anatomy
 
 | Part | Role |
 |------|------|
-| **Root** | State container — active tab value, controlled or uncontrolled |
-| **List** | Horizontal or vertical row that groups tab triggers |
-| **Trigger** | Selectable tab label — activates its paired panel |
-| **Indicator** | Active-state marker — underline, background, or border on the selected trigger |
-| **Content** | Panel body — visible only when its trigger is active |
+| **Root** | The labels and the area they control |
+| **List** | The row of labels |
+| **Trigger** | One label; click it to show its part |
+| **Indicator** | Line or fill that marks the open tab |
+| **Content** | What belongs to the open tab |
 
 ## Common use cases
 
-Use tabs when users need to **switch between related views** in the same context:
+Use tabs when a few parts belong together but people **need only one at a time**:
 
-- **Settings screens** — profile, security, notifications, billing
-- **Detail views** — overview, activity log, attachments on a record
-- **Filtered content** — all, active, archived lists under one heading
-- **Dashboard sections** — metrics, charts, tables for the same topic
-- **Form grouping** — split a long form into logical sections without full navigation
+- **Settings** — Profile, Security, Billing
+- **Products** — Description, Size guide, Reviews
+- **Records in an app** — Overview, Activity, Files
+- **Code samples** — the same command for npm, pnpm and bun
 
-Avoid tabs when users need to **compare content side by side** (use columns or a split layout), when there are **too many options** (more than roughly five to seven tabs — use a select menu or sidebar nav), or when each section is a **major destination** that deserves its own URL (use routed pages instead). Do not nest tabs inside tabs; flatten the hierarchy or promote inner groups to sub-sections.
+Avoid tabs when people need to see two parts at once (show them side by side), when there are more than about six (use a select or a menu at the side), or when each part is a page of its own (use a navigation bar). Do not put tabs inside tabs.
 
-**Default** tabs use a muted list with a raised active trigger. **Line** tabs underline the active item — lighter chrome for dense toolbars. **Vertical** tabs place the list beside the panel — useful in settings sidebars. Keep tab labels short; if triggers wrap to multiple lines, the set has likely outgrown tabs.
+**Short names** of one or two words keep the row on one line. **At the side** they work well for settings with many parts. **Work that is not saved** should not be lost when someone changes tab.
+
+## In a prompt
+
+Clicking a label changes the area below it, while the rest of the page stays the same.

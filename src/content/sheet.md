@@ -1,39 +1,46 @@
-A sheet is a **slide-out panel** that enters from an edge of the screen — top, right, bottom, or left — to present supplementary content, forms, or actions without navigating away. It dims the page behind it and can be dismissed via the overlay, a close control, or an explicit cancel action.
+A sheet is a panel that slides in from the side of the screen and covers part of the page. Shopping carts, filters and phone menus often open this way.
 
-The pattern is **complementary focus**: use when the user needs more space than a popover but should remain in the current page context. Unlike a centered dialog, a sheet anchors to a screen edge and often leaves part of the underlying layout visible.
+Use it when a task needs more room than a small popup, but people should still feel they are on the same page. A [Dialog](/content/dialog) sits in the middle of the screen; a sheet stays attached to an edge.
 
 ## Also known as
 
-- **Side sheet**
-- **Slide-over panel**
-- **Modal**
-- **Bottom sheet** — same component anchored to the foot of the screen
+- **Side panel**
+- **Side sheet** — the name in Material Design
+- **Slide-over**
+- **Off-canvas panel** — the name in Foundation and Bootstrap (offcanvas)
+- **Side drawer** — the name in many libraries, such as Ant Design and Material UI
+- **Bottom sheet** — the version that comes up from the bottom; see [Drawer](/content/drawer)
+- **Hamburger menu** — the ☰ button often opens its links in a sheet
 
 ## Component Anatomy
 
 | Part | Role |
 |------|------|
-| **Sheet** | Root state container — open/closed, controlled or uncontrolled |
-| **SheetTrigger** | Control that opens the sheet (button, link, menu item) |
-| **SheetPortal** | Renders overlay and content outside the DOM hierarchy to avoid clipping |
-| **SheetOverlay** | Full-screen backdrop — dims page content and signals modality |
-| **SheetContent** | Sliding panel — anchors to an edge via the `side` prop; may include a built-in close button |
-| **SheetHeader** | Groups title and description at the top of the panel |
-| **SheetTitle** | Primary heading — names the sheet's purpose |
-| **SheetDescription** | Supporting text — often muted, explains context or consequences |
-| **SheetFooter** | Bottom action row — submit, cancel, secondary links |
-| **SheetClose** | Dismiss control — icon button in the corner and/or explicit cancel action |
+| **Sheet** | The whole sheet, open or closed |
+| **SheetTrigger** | The button that opens the sheet |
+| **SheetPortal** | Invisible layer that keeps the sheet above the page |
+| **SheetOverlay** | Darkens the page behind the sheet |
+| **SheetContent** | The panel that slides in |
+| **SheetHeader** | Top part with the title and short text |
+| **SheetTitle** | Says what the sheet is for |
+| **SheetDescription** | A line of explanation under the title |
+| **SheetFooter** | Bottom row with the main buttons |
+| **SheetClose** | Small x or button that closes the sheet |
 
 ## Common use cases
 
-Use a sheet when the user needs **contextual content or a short workflow** while staying on the current page:
+Use a sheet when a task needs **some room but not a page of its own**:
 
-- **Settings and configuration** — edit profile, adjust preferences, manage account options
-- **Detail panels** — show item metadata, order summary, or record details beside a list
-- **Filters and sorting** — expose facet controls without leaving a catalog or search results
-- **Short forms** — add an entry, invite a teammate, or update a single record
-- **Secondary navigation** — menu, cart, or notification list that slides over the page
+- **Shopping carts** — check the cart and go on shopping
+- **Details** — an order or a customer, opened from a list
+- **Filters** — narrow the results and watch them change
+- **Settings and short forms** — change something and go back to work
+- **Phone menus** — the links behind a hamburger button
 
-Avoid a sheet when the content is **long or multi-step** (use a dedicated page or wizard), when a **centered confirmation** is clearer (use a dialog or alert dialog), or for **non-blocking hints** (use a toast or inline alert). On mobile, a bottom sheet can work well for thumb reach; on desktop, a right-side sheet is typical for detail panels and settings.
+Avoid a sheet when the task is long (use a page or a wizard), when you only need a yes or no (use a dialog), or for a short notice (use an alert). On a phone, a panel from the bottom is easier to reach: use a drawer.
 
-**Right sheets** slide in from the trailing edge — the default in shadcn/ui, common for settings and detail views on desktop. **Left sheets** enter from the leading edge — typical for navigation menus. **Bottom sheets** anchor to the foot of the screen — popular on mobile for forms and action menus. **Top sheets** drop from the header — useful for announcements or compact toolbars. **Responsive dialog** patterns render a dialog on large viewports and a sheet on small ones for the same flow.
+**From the right** is usual for carts, details and settings. **From the left** is usual for menus. **Closing** should work with the x, the Escape key and a click on the dark page.
+
+## In a prompt
+
+It slides in from the right and darkens the page behind. The x, Escape or a click outside closes it.

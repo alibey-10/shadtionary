@@ -1,8 +1,452 @@
+import { readdirSync, readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import { normalizeQuery, search, searchIndex } from "@/lib/search";
+import { mixUps } from "@/lib/mix-ups";
+import { type SearchKind, search, searchIndex } from "@/lib/search";
+import { describedAs, missingWords, otherNames } from "@/lib/search-words";
 
-const slugs = (query: string, kind: keyof ReturnType<typeof search>) =>
-	search(normalizeQuery(query))[kind].map((item) => item.slug);
+const slugs = (query: string, kind?: SearchKind) =>
+	search(query)
+		.hits.filter(({ item }) => !kind || item.kind === kind)
+		.map(({ item }) => item.slug);
+
+/** What people typed or might type, by what it should lead to. */
+const descriptions: Record<"component" | "style" | "transition", string[][]> = {
+	component: [
+		["popup that asks if you are sure", "dialog"],
+		["confirm delete", "dialog"],
+		["sticky header", "site-header"],
+		["table with sorting", "data-table"],
+		["login form", "text-field"],
+		["password field", "text-field"],
+		["sign up form", "text-field"],
+		["right panel", "sheet"],
+		["image that opens big", "lightbox"],
+		["steps at the top of checkout", "stepper"],
+		["accordion menu", "accordion"],
+		["listbox", "select"],
+		["tab bar", "navigation-bar"],
+		["app bar", "site-header"],
+		["menu bar", "navigation-bar"],
+		["navigation drawer", "drawer"],
+		["disclosure", "accordion"],
+		["roadmap", "gantt-chart"],
+		["audit log", "timeline"],
+		["toggletip", "tooltip"],
+		["alluvial diagram", "sankey-diagram"],
+		["action sheet", "drawer"],
+		["picker", "select"],
+		["bottom navigation", "navigation-bar"],
+		["that panel that slides in from the right", "sheet"],
+		["slide in from right", "sheet"],
+		["slides from the side", "sheet"],
+		["thing that slides out from the side", "sheet"],
+		["cart panel", "sheet"],
+		["screen slides in from the right", "sheet"],
+		["little message when you hover", "tooltip"],
+		["box that appears when you hover over a name", "hover-card"],
+		["logos that scroll", "marquee"],
+		["date chooser", "date-picker"],
+		["on off thing", "switch"],
+		["slider for price", "slider"],
+		["picture slideshow", "carousel"],
+		["click to expand question", "accordion"],
+		["menu with three dots", "dropdown-menu"],
+		["grey text above title with arrows home > shoes", "breadcrumb"],
+		["you are here links", "breadcrumb"],
+		["circle chart", "pie-chart"],
+		["graph with bars", "bar-chart"],
+		["chart with dots", "dot-plot"],
+		["github green squares", "activity-heatmap"],
+		["big text box", "textarea"],
+		["code from sms boxes", "input-otp"],
+		["tabs at the top", "tabs"],
+		["menu at bottom of phone", "navigation-bar"],
+		["side navigation", "sheet"],
+		["profile pictures overlapping", "avatar-group"],
+		["boxes grid like apple", "bento-grid"],
+		["difference between drawer and sheet", "drawer-vs-sheet"],
+		["photo zoom", "lightbox"],
+		["newsletter popup", "dialog"],
+		["gauge", "radial-chart"],
+		["delete confirmation popup", "dialog"],
+		["the thing with arrows to swipe photos", "carousel"],
+		["open image fullscreen", "lightbox"],
+		["text that rolls across the screen like the news", "marquee"],
+		["where do i type my email", "text-field"],
+		["the row of circles with peoples faces", "avatar-group"],
+		["menu that appears when you right click", "context-menu"],
+		["box in the middle that blocks everything else", "dialog"],
+		["a bar that shows how full my storage is", "distribution-bar"],
+		["the little home > products > shoes thing", "breadcrumb"],
+		["calendar that pops up when i click a field", "date-picker"],
+		["choose how loud with a handle", "slider"],
+		["drag a dot along a line to pick a number", "slider"],
+		["buttons to switch between monthly and yearly", "toggle-group"],
+		["six little boxes for the code they text you", "input-otp"],
+		["questions you click to see the answers", "accordion"],
+		["photos arranged like pinterest", "masonry-layout"],
+		["boxes of different sizes like the apple website", "bento-grid"],
+		["company logos trusted by", "logo-cloud"],
+		["list of things that happened with dates", "timeline"],
+		["bars showing tasks over weeks", "gantt-chart"],
+		["donut with a hole showing percentages", "donut-chart"],
+		["triangle that gets smaller with each step", "funnel-chart"],
+		["chart that looks like a spider web", "radar-chart"],
+		["tiny chart next to a number", "sparkline"],
+		["flows splitting into other flows with thick lines", "sankey-diagram"],
+		["colored squares table darker is more", "heatmap"],
+		["rectangles inside a rectangle showing disk space", "treemap"],
+		["how many users come back every week", "cohort-grid"],
+		["chart with bars and a line together", "combo-chart"],
+		["bars going up and down from the last total", "waterfall-chart"],
+		["how often each age group appears", "histogram"],
+		["form split into several screens with next button", "wizard"],
+		["only one answer allowed circles", "radio-group"],
+		["tick more than one answer", "checkbox-group"],
+		["search field that suggests things while i type", "combobox"],
+		["small box with settings that opens under a button", "popover"],
+		["the thing at the top with logo and menu", "site-header"],
+		["menu that slides up from the bottom on my phone", "drawer"],
+		["shopping cart that slides in from the side", "sheet"],
+		["huge menu with lots of columns", "navigation-menu"],
+		["yellow box with a warning in it", "alert"],
+		["box with a photo a title and a button", "card"],
+		["big field to write a long comment", "textarea"],
+		["choose a time like 14:30", "time-input"],
+		["type my birthday", "date-input"],
+		["folder like labels to switch content", "tabs"],
+		["three dots", "dropdown-menu"],
+		["menu when you click your avatar", "dropdown-menu"],
+		["website logo and links on top", "site-header"],
+		["images move automatically", "carousel"],
+		["swiping cards", "carousel"],
+		["hide and show text", "accordion"],
+		["read more button that expands", "accordion"],
+		["expand section", "accordion"],
+		["notification bar at top", "alert"],
+		["success message green", "alert"],
+		["error under the input", "alert"],
+		["popup with yes and no", "dialog"],
+		["close button on a popup window", "dialog"],
+		["black background behind popup", "dialog"],
+		["bubble with an arrow pointing at the button", "popover"],
+		["info icon with text", "tooltip"],
+		["language selector", "select"],
+		["country list", "select"],
+		["choose one from many", "select"],
+		["multiple choice question", "radio-group"],
+		["size buttons S M L", "toggle-group"],
+		["airbnb date picker with two months", "date-picker"],
+		["pick check in and check out", "date-picker"],
+		["pick an hour", "time-input"],
+		["enter phone number", "text-field"],
+		["address form", "text-field"],
+		["message field", "textarea"],
+		["2 factor code", "input-otp"],
+		["list of users with columns", "data-table"],
+		["excel table", "data-table"],
+		["admin table with search", "data-table"],
+		["sidebar menu", "sheet"],
+		["menu on the left side", "sheet"],
+		["mobile menu that slides in", "sheet"],
+		["filters that slide in from the side", "sheet"],
+		["netflix rows", "carousel"],
+		["image grid", "masonry-layout"],
+		["photo gallery", "lightbox"],
+		["row of logos", "logo-cloud"],
+		["stock ticker", "marquee"],
+		["order status steps", "timeline"],
+		["delivery tracking", "timeline"],
+		["progress circle", "radial-chart"],
+		["percent circle", "pie-chart"],
+		["website visitors graph", "bar-chart"],
+		["line graph", "line-chart"],
+		["sales over time", "line-chart"],
+		["budget pie", "pie-chart"],
+		["github contributions", "activity-heatmap"],
+		["map of money flows", "sankey-diagram"],
+		["project plan", "gantt-chart"],
+		["bars side by side", "bar-chart"],
+		["bars standing up", "bar-chart"],
+		["player stats hexagon", "radar-chart"],
+		["zoom into picture", "lightbox"],
+		["tooltip vs popover", "tooltip-vs-popover-vs-hover-card"],
+		["checkbox or toggle", "checkbox-vs-switch"],
+		["what is a dropdown called", "select"],
+		["what is the name of the box that appears on hover", "hover-card"],
+		["whats it called when a page darkens behind a box", "dialog"],
+		["modal", "dialog"],
+		["modl", "dialog"],
+		["dropdwon", "select"],
+		["tabel with sorting", "data-table"],
+		["caroussel", "carousel"],
+		["acordion", "accordion"],
+		["tooltop", "tooltip"],
+		["side bar", "sheet"],
+		["pop-up", "dialog"],
+		["toggle", "switch"],
+		["checkbox", "checkbox-group"],
+		["breadcrumbs", "breadcrumb"],
+		["avatar", "avatar-group"],
+		["input", "text-field"],
+		["form", "text-field"],
+		["grid", "data-table"],
+		["step", "stepper"],
+		["where i pick my shirt size", "select"],
+		["the part of the page with facebook and google logos", "logo-cloud"],
+		["button that turns green when on", "switch"],
+		["grey bubble with help text", "tooltip"],
+		["photo pops out bigger with dark background", "lightbox"],
+		["cards with pictures next to each other you can swipe", "carousel"],
+		["opens a list when i click the arrow", "select"],
+		["popup asking to save changes", "dialog"],
+		["panel with filters on the left", "sheet"],
+		["strip at top that says free shipping", "site-header"],
+		["the thing where you drag the price from low to high", "slider"],
+		["list where only one can be selected", "select"],
+		["boxes where you can check several", "checkbox-group"],
+		["profile card shows when hovering a username", "hover-card"],
+		["address autocomplete", "combobox"],
+		["search with suggestions like google", "combobox"],
+		["pictures that dont line up in rows", "masonry-layout"],
+		["percent of the total as a ring", "donut-chart"],
+		["squares showing which days were busy", "activity-heatmap"],
+		["line that goes up and down over months", "line-chart"],
+		["each bar is split into colors", "distribution-bar"],
+		["two dots joined by a line", "dot-plot"],
+		["bubbles of different sizes chart", "scatter-plot"],
+		["which pages got the most views with bars", "bar-list"],
+		["text that keeps moving sideways", "marquee"],
+		["steps shown as circles with numbers", "stepper"],
+		["ask one question per page", "wizard"],
+		["small path at top saying where i am", "breadcrumb"],
+		["bottom sheet", "drawer"],
+		["modal that slides from the bottom", "drawer"],
+		["button group", "toggle-group"],
+		["field with a calendar icon", "date-picker"],
+		["month with days to click", "calendar"],
+		["sort by price column", "data-table"],
+		["faq dropdown", "accordion"],
+		["collapsible sidebar", "accordion"],
+		[
+			"list of links that opens under a word in the top menu",
+			"navigation-menu",
+		],
+		["box that floats next to what i clicked", "popover"],
+		["i want people to choose yes or no", "dialog"],
+		["overlay asking for email address", "dialog"],
+		["how to show a date range", "date-picker"],
+		["grid where each day is a square", "calendar"],
+		["column that sticks when you scroll", "data-table"],
+		["menu with icons at the bottom of an iphone app", "navigation-bar"],
+		["tiny popup with the name of an icon", "tooltip"],
+		["expandable list of questions", "accordion"],
+		["photos with arrows and dots", "carousel"],
+		["area where i can write feedback", "textarea"],
+		["one line box for a name", "text-field"],
+		["bars for how many people of each age", "histogram"],
+		["graph with two axes", "combo-chart"],
+		["colored slices", "pie-chart"],
+		["chart with the area below the line colored", "area-chart"],
+		["bars that start where the last one ended", "waterfall-chart"],
+		["speed gauge", "radial-chart"],
+		["person icons stacked", "avatar-group"],
+		["type to search a country", "combobox"],
+		["drop down with countries", "select"],
+		["right click on a file", "context-menu"],
+		["history of changes", "timeline"],
+		["setup screens for a new user", "wizard"],
+		["login code from text message", "input-otp"],
+		["panel that covers half the screen from the right", "sheet"],
+	],
+	style: [
+		["apple glass effect", "glass"],
+		["blurry see-through glass look", "glass"],
+		["see through blurry background", "glass"],
+		["80s neon", "synth"],
+		["cartoon 3d", "toon"],
+		["comic look", "pop"],
+		["paper look", "paper"],
+		["old computer look", "term"],
+		["brutalist", "nb"],
+		["words that move", "kin"],
+		["background gradient", "aurora"],
+		["glass morphism", "glass"],
+		["look like old video games", "pixel"],
+		["old vhs tape look", "vhs"],
+		["drawn by hand", "sketch"],
+		["white lines on blue paper", "bp"],
+		["shiny metal letters from 2000", "y2k"],
+		["thick black outlines and bright colors", "nb"],
+		["looks like cut out of paper", "paper"],
+		["green letters on black like hackers", "term"],
+		["glowing sign letters", "neon"],
+		["only two colors photo", "duo"],
+		["torn newspaper look", "collage"],
+		["triangles 3d shapes", "lowpoly"],
+		["blobs that melt together", "goo"],
+		["paint with water", "wc"],
+		["puffy 3d shapes", "clay"],
+		["sunset with grid lines 80s", "synth"],
+		["seen from above at an angle", "iso"],
+		["japanese cartoon look", "cel"],
+		["frosted glass card", "glass"],
+		["transparent blurred card", "glass"],
+		["retro computer", "term"],
+		["minecraft look", "pixel"],
+		["matrix code", "term"],
+		["hand drawn doodles", "sketch"],
+		["minimalist poster", "swiss"],
+		["geometric shapes", "bau"],
+		["80s shapes and squiggles", "memphis"],
+		["newspaper dots", "riso"],
+		["print look with dots", "riso"],
+		["plasticine", "clay"],
+		["architect drawing", "bp"],
+		["film grain", "grain"],
+		["noise on gradient", "grain"],
+		["hologram", "wire"],
+		["stripe website background", "aurora"],
+		["airport departure board", "led"],
+		["lego stop motion", "stop"],
+		["paint splash look", "wc"],
+		["cheap photocopy look", "riso"],
+		["stickers and tape", "collage"],
+		["glowing purple grid", "synth"],
+		["glossy balls", "gloss"],
+		["origami", "paper"],
+		["cassette look", "vhs"],
+		["old green monitor", "term"],
+		["simple flat drawings", "flat"],
+		["drawing with only lines", "line"],
+		["liquid metal", "y2k"],
+		["cartoon with black outlines", "toon"],
+		["bright comic book", "pop"],
+		["neon sign", "neon"],
+		["rainbow blur background", "aurora"],
+		["frosted window", "glass"],
+		["tv static", "vhs"],
+		["typing text effect", "term"],
+	],
+	transition: [
+		["page slides over the other", "slide-over"],
+		["new page slides on top", "slide-over"],
+		["card flips", "flip"],
+		["things appear one by one", "stagger"],
+		["animation when page changes", "crossfade"],
+		["one page pushes the other", "push"],
+		["scroll animation", "fade-up"],
+		["list you can drag", "reorder"],
+		["photo grows into the next page", "shared-element"],
+		["one page fades into another", "crossfade"],
+		["circle grows when switching to dark mode", "circle-reveal"],
+		["cards turning around", "flip"],
+		["page opens like doors", "split"],
+		["box spins to show the next page", "cube"],
+		["stripes cover the page", "column-wipe"],
+		["menu grows out of the button", "origin-scale"],
+		["list moves when i sort it", "reorder"],
+		["elements come in one after another", "stagger"],
+		["text comes into focus", "blur-fade"],
+		["squares cover the page", "tile-reveal"],
+		["page slides left", "push"],
+		["fade between pages", "crossfade"],
+		["fade in from below", "fade-up"],
+		["page curls", "flip"],
+		["app opens from the icon", "shared-element"],
+		["going back animation", "uncover"],
+		["next page comes from the right", "push"],
+		["new screen covers the old one", "slide-over"],
+		["diamond shape opens to the next page", "shape-reveal"],
+		["line sweeps over the page", "wipe"],
+		["slide from the right and push the old one", "push"],
+		["photo expands to fill the screen", "shared-element"],
+		["content floats up when scrolling", "fade-up"],
+		["soft fade with blur", "blur-fade"],
+		["screen turns like a dice", "cube"],
+		["black circle closes", "circle-reveal"],
+		["puzzle pieces cover the page", "tile-reveal"],
+		["popup grows a bit when opening", "pop"],
+		["color curtain across the screen", "curtain"],
+		["page flips like a book", "flip"],
+		["image morphs into another", "shared-element"],
+		["page slides up", "sheet"],
+		["fade to black then next page", "fade-through"],
+		["wipe from left to right", "wipe"],
+		["animation that opens a dropdown", "origin-scale"],
+	],
+};
+const noEntryYet = [
+	["treeview", "tree view"],
+	["tree view", "tree view"],
+	["number stepper", "number input"],
+	["menubar", "menubar"],
+	["word cloud", "word cloud"],
+	["stars rating", "star rating"],
+	["page numbers", "pagination"],
+	["loading circle", "spinner"],
+	["message in the corner", "toast"],
+	["price table", "pricing table"],
+	["soft shadows", "neumorphism"],
+	["message that pops up and disappears", "toast"],
+	["three lines button on mobile", "hamburger menu"],
+	["grey boxes while loading", "skeleton"],
+	["turning circle while waiting", "spinner"],
+	["heart button", "button"],
+	["big picture at the top of the homepage", "hero"],
+	["cookie message", "cookie banner"],
+	["bar that fills up while uploading", "progress bar"],
+	["arrow to go back to the top", "back to top button"],
+	["folders inside folders", "tree view"],
+	["drag cards between columns", "kanban board"],
+	["plus and minus buttons", "number input"],
+	["search", "search bar"],
+	["links at the bottom of the page", "footer"],
+	["bold italic underline buttons", "rich text editor"],
+	["how do you call the menu with three lines", "hamburger menu"],
+	["upload a picture", "file upload"],
+	["drag and drop area", "file upload"],
+	["emoji picker", "emoji picker"],
+	["rate with stars", "star rating"],
+	["load more button", "infinite scroll"],
+	["page 1 2 3 next", "pagination"],
+	["undo message at the bottom", "toast"],
+	["quote from a customer", "testimonials"],
+	["cmd+k menu", "command palette"],
+	["burger menu", "hamburger menu"],
+	["chip", "badge"],
+	["red dot with a number", "badge"],
+	["little number on an icon", "badge"],
+	["page numbers at the bottom", "pagination"],
+	["button", "button"],
+	["menu with file edit view", "menubar"],
+	["map showing where users come from", "map"],
+	["light and dark mode button", "dark mode"],
+	["spining loader", "spinner"],
+	["arrows to change page in a table", "pagination"],
+	["tag you can remove", "badge"],
+	["round plus button in the corner", "floating action button"],
+];
+
+/** Each name from the "Also known as" list of an article, with its note. */
+const articleNames = readdirSync("src/content")
+	.filter((file) => file.endsWith(".md"))
+	.flatMap((file) => {
+		const slug = file.slice(0, -3);
+		const list =
+			readFileSync(`src/content/${file}`, "utf8")
+				.split("## Also known as\n")[1]
+				?.split("\n## ")[0] ?? "";
+		return [...list.matchAll(/^- \*\*(.+?)\*\*(?: \u2014 (.*))?$/gm)].map(
+			([, name, note = ""]) => ({ slug, name, note }),
+		);
+	});
+
+/** Notes that say the name really belongs to something else. */
+const ELSEWHERE =
+	/^(a )?different|^looks similar|in US schools|; see \[|\]\(\/content\/dialog\)/;
+/** Names with an answer of their own, better than the entry that lists them. */
+const EXCEPTIONS = new Set(["Hamburger menu"]);
 
 describe("search", () => {
 	it("indexes every kind", () => {
@@ -15,44 +459,178 @@ describe("search", () => {
 		]);
 	});
 
-	it("ranks an exact title first", () => {
-		expect(slugs("sheet", "component")[0]).toBe("sheet");
-		expect(slugs("Crossfade", "transition")[0]).toBe("crossfade");
+	it("finds every word by its own name", () => {
+		for (const { title, slug } of searchIndex) {
+			expect(slugs(title).slice(0, 2), title).toContain(slug);
+		}
 	});
 
-	it("finds items by alias", () => {
+	it("finds items by another name and says which", () => {
+		expect(search("modal").hits[0]).toMatchObject({
+			item: { slug: "dialog" },
+			via: "modal",
+		});
 		expect(slugs("dissolve", "transition")).toContain("crossfade");
-		expect(slugs("combination chart", "component")[0]).toBe("combo-chart");
+		expect(slugs("combination chart")[0]).toBe("combo-chart");
+	});
+
+	it("does not explain a match on the name itself", () => {
+		expect(search("dialog").hits[0].via).toBeUndefined();
+	});
+
+	it.each([
+		["popup", "dialog"],
+		["that popup thing", "dialog"],
+		["side panel", "sheet"],
+		["tooltip on hover", "tooltip"],
+		["pick a date", "date-picker"],
+		["on off button", "switch"],
+		["on/off", "switch"],
+		["swipe between images", "carousel"],
+		["bread crumbs", "breadcrumb"],
+		["datepicker", "date-picker"],
+		["table", "data-table"],
+		["header", "site-header"],
+		["text on hover", "tooltip"],
+		["three dots menu", "dropdown-menu"],
+		["photo grid like pinterest", "masonry-layout"],
+	])("understands “%s” as %s", (query, slug) => {
+		expect(slugs(query)[0]).toBe(slug);
+	});
+
+	it("offers both readings of an ambiguous word", () => {
+		expect(slugs("dropdown", "component").slice(0, 2).sort()).toEqual([
+			"dropdown-menu",
+			"select",
+		]);
+		expect(slugs("slider").slice(0, 2)).toEqual(["slider", "carousel"]);
+	});
+
+	it.each([
+		["accordian", "accordion"],
+		["carosel", "carousel"],
+		["dialouge", "dialog"],
+		["calender", "calendar"],
+		["toogle", "switch"],
+		["tabel", "data-table"],
+	])("forgives the typo “%s”", (query, slug) => {
+		const { corrected, hits } = search(query);
+		expect(corrected).toBeTruthy();
+		expect(hits[0].item.slug).toBe(slug);
+	});
+
+	it("does not correct words that are spelled right", () => {
+		for (const word of [
+			"modal",
+			"popup",
+			"dial",
+			"caro",
+			"transitions",
+			"listbox",
+			"treeview",
+			"menubar",
+			"searchbar",
+			"bring",
+			"trial",
+		]) {
+			expect(search(word).corrected, word).toBeUndefined();
+		}
+	});
+
+	it("names real words that have no entry, and the nearest ones", () => {
+		expect(search("toast").missing?.names[0]).toBe("toast");
+		expect(slugs("toast")[0]).toBe("alert");
+		expect(search("stars").missing?.names[0]).toBe("star rating");
+		expect(search("loading").missing?.note).toContain("spinner");
+		expect(search("three lines menu").missing?.names[0]).toBe("hamburger menu");
+		expect(search("modal").missing).toBeUndefined();
 	});
 
 	it("matches comparisons through their entries", () => {
 		expect(slugs("drawer", "comparison")).toContain("drawer-vs-sheet");
+		expect(slugs("difference between drawer and sheet")[0]).toBe(
+			"drawer-vs-sheet",
+		);
 	});
 
 	it("lists a whole kind by its name", () => {
-		const transitions = searchIndex.filter((i) => i.kind === "transition");
-		const styles = searchIndex.filter((i) => i.kind === "style");
-		for (const query of ["transition", "Transitions"]) {
-			expect(slugs(query, "transition")).toHaveLength(transitions.length);
+		for (const kind of ["style", "transition", "component"] as const) {
+			const all = searchIndex.filter((i) => i.kind === kind);
+			expect(slugs(kind)).toEqual(all.map((i) => i.slug));
+			expect(slugs(` ${kind}S `)).toHaveLength(all.length);
 		}
-		for (const query of ["style", "styles "]) {
-			expect(slugs(query, "style")).toHaveLength(styles.length);
-		}
-		expect(slugs("transitions", "transition")).toEqual(
-			transitions.map((i) => i.slug),
-		);
 	});
 
 	it("narrows a kind with another word", () => {
 		const fades = slugs("fade transition", "transition");
 		expect(fades).toContain("crossfade");
-		expect(fades.length).toBeLessThan(
-			searchIndex.filter((i) => i.kind === "transition").length,
-		);
+		expect(fades.length).toBeLessThan(15);
 	});
 
-	it("requires every word to match", () => {
-		const all = Object.values(search(normalizeQuery("sheet zzzz"))).flat();
-		expect(all).toHaveLength(0);
+	it("finds nothing for words it does not know", () => {
+		for (const query of ["zzzz", "zzzz qqqq", "??", "", "  "]) {
+			expect(slugs(query), query).toEqual([]);
+		}
+	});
+
+	it("overlooks a word it does not know next to one it does", () => {
+		expect(slugs("sheet zzzz")[0]).toBe("sheet");
+		expect(slugs("floofy popup that asks something")[0]).toBe("dialog");
+	});
+
+	it("only refers to entries that exist", () => {
+		const known = new Set(searchIndex.map((i) => i.slug));
+		const used = [
+			...Object.values(describedAs).flatMap(Object.keys),
+			...Object.keys(otherNames),
+			...missingWords.flatMap((m) => m.near),
+		];
+		expect(used.filter((slug) => !known.has(slug))).toEqual([]);
+	});
+
+	it("says so when nothing comes close", () => {
+		expect(search("modal").unsure).toBe(false);
+		const sure = Object.values(descriptions).flat();
+		const doubted = sure.filter(([query]) => search(query).unsure);
+		expect(doubted.length / sure.length).toBeLessThan(0.05);
+		for (const query of ["yellow star", "pink fluffy thing", "car on a road"])
+			expect(search(query).unsure, query).toBe(true);
+	});
+
+	it("does not call a word missing once it has an entry", () => {
+		const titles = new Set(searchIndex.map((i) => i.title.toLowerCase()));
+		expect(missingWords.filter((m) => titles.has(m.names[0]))).toEqual([]);
+	});
+
+	it("answers the suggested mix-ups with the word shown next to them", () => {
+		for (const { typed, slug } of mixUps) {
+			expect(slugs(typed)[0], typed).toBe(slug);
+		}
+	});
+
+	it("finds an entry by every name in its article", () => {
+		expect(articleNames.length).toBeGreaterThan(250);
+		const lost = articleNames.filter(
+			({ slug, name, note }) =>
+				!ELSEWHERE.test(note) &&
+				!EXCEPTIONS.has(name) &&
+				!slugs(name).slice(0, 3).includes(slug),
+		);
+		expect(lost).toEqual([]);
+	});
+
+	describe.each(
+		Object.entries(descriptions),
+	)("understands descriptions of a %s", (kind, cases) => {
+		it.each(cases)("%s: %s", (query, slug) => {
+			const { hits, missing } = search(query);
+			expect(missing).toBeUndefined();
+			expect(hits[0].item.slug).toBe(slug);
+			if (kind !== "component") expect(hits[0].item.kind).toBe(kind);
+		});
+	});
+
+	it.each(noEntryYet)("says there is no entry for “%s”", (query, name) => {
+		expect(search(query).missing?.names[0]).toBe(name);
 	});
 });

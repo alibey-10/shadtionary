@@ -1,15 +1,9 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { MotionGallery } from "@/components/motion-gallery";
-import previewCss from "@/components/transition-preview/transition-preview.css?url";
-import {
-	type TransitionItem,
-	TransitionStage,
-} from "@/components/transition-preview/transition-stage";
-import data from "@/contstants/transitions.json";
 
 const title = "Transitions · Shadtionary";
 const description =
-	"Live examples of the page and UI transitions used on the web — crossfade, shared element, circle reveal and more — with a prompt phrase ready to paste.";
+	"26 web transitions by name, each with a live example and a prompt to copy: crossfade, shared element, circle reveal and more.";
 
 export const Route = createFileRoute("/transitions")({
 	component: TransitionsIndex,
@@ -20,21 +14,14 @@ export const Route = createFileRoute("/transitions")({
 			{ property: "og:title", content: title },
 			{ property: "og:description", content: description },
 		],
-		links: [{ rel: "stylesheet", href: previewCss }],
 	}),
 });
-
-const transitions = data.transitions as TransitionItem[];
 
 function TransitionsIndex() {
 	return (
 		<MotionGallery
-			title="Transitions"
-			intro={`${transitions.length} transitions used on the web, for moving between pages, views and states. Each preview goes forward to the next view, then back.`}
-			categories={data.categories}
-			items={transitions}
-			noun={{ one: "transition", other: "transitions" }}
-			renderPreview={(item) => <TransitionStage item={item} />}
+			kind="transitions"
+			intro="Ways for one page or view to turn into the next. Each example goes from the view before to the view after, then back again. Copy a prompt to ask an AI tool for one on your own page."
 		/>
 	);
 }

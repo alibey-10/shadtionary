@@ -1,34 +1,38 @@
-A masonry layout is a **dense column pack** of items with unequal heights. New items drop into the shortest column so gaps close — the silhouette looks like a brick or stone wall rather than a strict grid of aligned rows.
+A masonry layout is a set of columns filled with pictures or cards of different heights, with no holes between them. Pinterest made it famous.
 
-The pattern is **gap-filling packing**: use when a collection has naturally varied heights (images, cards, notes) and you want maximum density without empty row cells. Unlike a bento grid, spans are not designed for hierarchy; height drives placement. Unlike a uniform card grid, rows do not stay level.
+Each new item goes into the shortest column, so the tops and bottoms do not line up in rows. Use it for photos and mixed cards. If you want to decide which item is big, use a [Bento Grid](/content/bento-grid).
 
 ## Also known as
 
-- **Waterfall layout** — content flows down columns like a waterfall, packing into the next open space
-- **Pinterest grid** — colloquial name from the image-feed pattern popularized by Pinterest
-- **Brick layout** — items pack like bricks in a wall, filling gaps instead of aligning to rows
+- **Masonry grid**
+- **Pinterest layout**
+- **Waterfall layout**
+- **Staggered grid** — the name on Android and in Flutter
 
 ## Component Anatomy
 
 | Part | Role |
 |------|------|
-| **Masonry** (Root) | Packing container — column count, gap, and overall bounds |
-| **Column** | Vertical lane items stack into; often chosen by shortest running height |
-| **Item** | Individual brick/tile — height varies with media and content |
-| **ItemMedia** | Optional image or media that usually sets the item's height |
-| **ItemContent** | Body below or over media — title chrome, meta, or actions |
-| **Gap** | Spacing between columns and stacked items |
+| **Masonry** (Root) | All the columns together |
+| **Column** | One stack of items, from top to bottom |
+| **Item** | One picture or card, as tall as it needs to be |
+| **ItemMedia** | The picture, which usually sets the height |
+| **ItemContent** | Title or short text that goes with the picture |
+| **Gap** | Even space between items |
 
 ## Common use cases
 
-Use a masonry layout when the user needs to **browse a large set of mixed-height items** without wasting vertical space:
+Use a masonry layout when people **browse many items of different heights**:
 
-- **Image and media galleries** — photos, mood boards, and inspiration feeds (the classic Pinterest pattern)
-- **Mixed content cards** — articles, products, or pins with thumbnails of different aspect ratios
-- **Note or clip collections** — sticky-note boards and scrapbook-style archives
-- **Portfolio mosaics** — work samples where equal card heights would crop or pad awkwardly
-- **Infinite or paginated feeds** — long streams that keep packing as more items load
+- **Photos** — wide and tall pictures without cropping
+- **Ideas and mood boards** — Pinterest is the best-known example
+- **Notes** — short and long ones side by side
+- **Portfolios** — work in many shapes
 
-Avoid a masonry layout when items are **equal peers that must align for comparison** (use a uniform grid), when reading order must be **strict left-to-right then top-to-bottom in rows** (packing can confuse scan order), or when you need **intentional size hierarchy** (use a bento). Do not use it for tabular data or forms — density is not the goal there.
+Avoid a masonry layout when people compare items (use cards of one size), when the order matters (use a list), or when some items should stand out (use a bento grid). The eye has no clear path from one item to the next.
 
-**CSS Grid Lanes / masonry** (native) packs in the browser when supported; **JS libraries** (Masonry.js, Masonic, and similar) remain common fallbacks. **Column-count** CSS can fake a waterfall but changes reading order (top-to-bottom per column). Prefer a consistent gap, shared card chrome, and stable keys when items load or reorder so the pack does not jump under the user's eyes.
+**New browsers** are starting to support this layout in CSS; many sites still use a small script. **CSS columns** can fake it, but then the items run down each column and not across. **Known picture sizes** stop the page from jumping while photos load.
+
+## In a prompt
+
+Each new item goes into the shortest column, and the gaps between items stay even.

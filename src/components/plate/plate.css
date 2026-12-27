@@ -1,0 +1,1198 @@
+.plate,
+.home {
+	color: var(--pl-ink);
+}
+.home .fold {
+	min-height: calc(100svh - var(--header-h));
+	display: flex;
+	flex-direction: column;
+	background: var(--pl-field);
+	padding-bottom: clamp(48px, 6svh, 72px);
+}
+.home .fold:has(> .stage[data-open]),
+.home .fold:has(> .stage[data-quiz]) {
+	height: calc(100svh - var(--header-h));
+	min-height: 620px;
+	padding-bottom: clamp(32px, 4.5svh, 48px);
+}
+
+/* The bar above the drawing: a title, and one row of controls. The title and
+   the switch beside it stand still when the rest changes. */
+.pbar {
+	--title: clamp(28px, 3vw, 44px);
+	--small: 17px;
+	padding: 24px 28px 18px;
+	display: grid;
+}
+.pbar:has(.entry) {
+	padding: 16px 28px 14px;
+}
+.intro,
+.quiz {
+	min-width: 0;
+	display: grid;
+	align-content: start;
+	align-items: center;
+	gap: 8px 32px;
+}
+.quiz {
+	grid-template-columns: minmax(0, 1fr) auto;
+}
+/* A long title beside a short switch, over a short line beside long tabs. */
+.intro {
+	grid-template-columns: auto minmax(0, 1fr) auto;
+	grid-template-rows: auto minmax(42px, auto);
+}
+.intro h1 {
+	grid-column: 1 / 3;
+}
+.intro .kinds {
+	grid-area: 1 / 3;
+}
+.intro .pages {
+	grid-column: 2 / 4;
+	justify-self: end;
+}
+.pbar h1 {
+	font-size: var(--title);
+	line-height: 1.04;
+	font-weight: 780;
+	font-stretch: 92%;
+	letter-spacing: -0.025em;
+	color: var(--pl-ink);
+	text-wrap: balance;
+	outline: none;
+	scroll-margin-top: calc(var(--header-h) + 16px);
+}
+.intro p,
+.ask p {
+	font-size: 17px;
+	line-height: 1.4;
+	font-weight: 440;
+	color: var(--pl-n4);
+	text-wrap: pretty;
+}
+/* The line under the title, or the other names of the part pointed at. The
+   line keeps its room either way, so nothing below it moves. */
+.intro-line {
+	position: relative;
+	min-width: 0;
+	min-height: 1.4em;
+}
+.intro-line[data-peek] > p {
+	visibility: hidden;
+}
+.intro-peek {
+	position: absolute;
+	inset: 0;
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	min-width: 0;
+	overflow: hidden;
+	white-space: nowrap;
+	animation: p-in 0.18s both ease-out;
+}
+.intro-peek-name {
+	flex: none;
+	font-size: 16px;
+	line-height: 1.3;
+	font-weight: 680;
+	color: var(--pl-ink);
+}
+.intro-peek .intro-aka {
+	flex-wrap: nowrap;
+	min-width: 0;
+	overflow: hidden;
+}
+.kinds {
+	display: flex;
+	padding: 3px;
+	border: 1px solid var(--pl-line);
+	border-radius: 11px;
+	background: var(--pl-n1);
+}
+.kinds a {
+	padding: 7px 14px;
+	border-radius: 8px;
+	font-weight: 580;
+	font-size: 14.5px;
+	color: var(--pl-n4);
+	white-space: nowrap;
+	transition:
+		background-color 0.15s,
+		color 0.15s;
+}
+.kinds a span {
+	margin-left: 3px;
+	font-weight: 450;
+	font-variant-numeric: tabular-nums;
+	opacity: 0.85;
+}
+.kinds a:hover {
+	color: var(--pl-ink);
+}
+.kinds a[aria-current] {
+	background: var(--pl-paper);
+	color: var(--pl-ink);
+	font-weight: 580;
+	box-shadow: var(--pl-shadow-sm);
+}
+.pages {
+	min-width: 0;
+	min-height: 42px;
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	gap: 8px 28px;
+}
+.pages nav {
+	min-width: 0;
+	display: flex;
+	gap: 20px;
+	overflow-x: auto;
+	scrollbar-width: none;
+}
+.pages nav a {
+	padding: 7px 0 5px;
+	border-bottom: 2px solid transparent;
+	font-weight: 580;
+	font-size: 15px;
+	color: var(--pl-n4);
+	white-space: nowrap;
+	transition:
+		color 0.15s,
+		border-color 0.15s;
+}
+.pages nav a:hover {
+	color: var(--pl-ink);
+	border-color: var(--pl-line-strong);
+}
+.pages nav a[aria-current] {
+	border-color: var(--pl-a);
+	color: var(--pl-ink);
+	font-weight: 580;
+}
+.home :is(a, button):focus-visible,
+.plate :is(a, button):focus-visible {
+	outline: 3px solid var(--pl-a);
+	outline-offset: 2px;
+}
+.pages nav a:focus-visible {
+	outline-offset: -3px;
+}
+/* Tertiary: quiet until it is pointed at. */
+.textbtn {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	min-height: 36px;
+	padding: 6px 10px;
+	border-radius: 8px;
+	font-weight: 540;
+	font-size: 14px;
+	color: var(--pl-n4);
+	white-space: nowrap;
+	text-decoration: none;
+	transition:
+		background-color 0.15s,
+		color 0.15s;
+}
+.textbtn:hover {
+	background: var(--pl-n1);
+	color: var(--pl-ink);
+}
+/* Secondary. */
+.pbtn {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 7px;
+	min-height: 40px;
+	padding: 6px 16px;
+	border: 1px solid var(--pl-line-strong);
+	border-radius: 10px;
+	background: var(--pl-paper);
+	color: var(--pl-ink);
+	box-shadow: var(--pl-shadow-sm);
+	font-weight: 560;
+	font-size: 15px;
+	white-space: nowrap;
+	transition:
+		background-color 0.15s,
+		border-color 0.15s,
+		color 0.15s;
+}
+.pbtn:hover {
+	border-color: var(--pl-line-hover);
+	background: var(--pl-n1);
+}
+/* Primary: the one thing to do. */
+.pbtn.solid {
+	border: 1px solid transparent;
+	background: var(--pl-a);
+	color: var(--pl-on-a);
+	box-shadow: var(--pl-shadow-sm);
+	font-weight: 640;
+}
+.pbtn.solid:hover {
+	border-color: transparent;
+	background: var(--pl-a-hover);
+	color: var(--pl-on-a);
+}
+
+/* One word: unified grid with back, actions, info, and pager. */
+.entry {
+	min-width: 0;
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) auto;
+	grid-template-areas:
+		"back actions"
+		"info pager";
+	gap: 6px 40px;
+	align-items: start;
+}
+.entry-back {
+	grid-area: back;
+	justify-self: start;
+	align-self: center;
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	min-height: 32px;
+	padding: 4px 10px 4px 6px;
+	margin-left: -6px;
+	border-radius: 8px;
+	font-size: 13.5px;
+	line-height: 1.2;
+	font-weight: 580;
+	color: var(--pl-ink-soft);
+	white-space: nowrap;
+	transition:
+		background-color 0.15s,
+		color 0.15s;
+}
+.entry-back:hover {
+	background: var(--pl-n1);
+	color: var(--pl-ink);
+}
+.entry-back svg,
+.entry-step svg {
+	flex: none;
+	width: 15px;
+}
+.entry-info {
+	grid-area: info;
+	min-width: 0;
+	animation: p-in 0.22s both cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+@keyframes p-in {
+	from {
+		opacity: 0;
+	}
+}
+.pbar .entry h1 {
+	font-size: clamp(26px, 2.5vw, 36px);
+	line-height: 1.06;
+	font-weight: 780;
+}
+.entry .def {
+	margin-top: 6px;
+	max-width: 66ch;
+	/* Keeps the drawing steady from word to word on desktop. */
+	min-height: 2.9em;
+	font-size: 15.5px;
+	line-height: 1.45;
+	font-weight: 430;
+	color: var(--pl-ink-soft);
+	text-wrap: pretty;
+}
+.entry-meta {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: baseline;
+	gap: 4px 8px;
+	margin-top: 6px;
+	font-size: 13.5px;
+	line-height: 1.4;
+	color: var(--pl-n4);
+}
+.entry-aka {
+	font-size: inherit;
+	line-height: inherit;
+}
+.entry-sep {
+	color: var(--pl-n3);
+	user-select: none;
+}
+.entry-compare {
+	font-size: 13.5px;
+	font-weight: 560;
+	color: var(--pl-a-text);
+	white-space: nowrap;
+	transition: color 0.15s;
+}
+.entry-compare:hover {
+	text-decoration: underline;
+	text-underline-offset: 3px;
+}
+.entry-actions {
+	grid-area: actions;
+	justify-self: end;
+	display: flex;
+	align-items: center;
+	gap: 8px;
+}
+.entry-pager {
+	grid-area: pager;
+	justify-self: end;
+	align-self: end;
+	display: flex;
+	align-items: center;
+	gap: 2px;
+	min-width: 0;
+	margin-right: -8px;
+}
+.entry-step {
+	display: inline-flex;
+	align-items: center;
+	gap: 5px;
+	min-width: 0;
+	min-height: 30px;
+	padding: 3px 8px;
+	border-radius: 7px;
+	font-size: 13.5px;
+	line-height: 1.2;
+	font-weight: 540;
+	color: var(--pl-n4);
+	white-space: nowrap;
+	transition:
+		background-color 0.15s,
+		color 0.15s;
+}
+.entry-step:hover {
+	background: var(--pl-n1);
+	color: var(--pl-ink);
+}
+.entry-step-name {
+	max-width: 22ch;
+	overflow: hidden;
+	text-overflow: ellipsis;
+}
+.entry-pager .place {
+	flex: none;
+	min-width: 48px;
+	text-align: center;
+	font-size: 13px;
+	font-weight: 500;
+	color: var(--pl-n4);
+	font-variant-numeric: tabular-nums;
+}
+
+/* The guessing game */
+.quiz {
+	gap: 10px 32px;
+}
+/* A second line of text comes and goes, and must not move the drawing. */
+.ask {
+	align-self: start;
+	min-height: calc(var(--title) + 4px + 2.7 * 18px);
+}
+.ask h1 {
+	margin-bottom: 4px;
+}
+.ask .miss {
+	font-weight: 600;
+	color: var(--pl-ink);
+}
+.quiz-aka {
+	margin-top: 6px;
+}
+.ask p a {
+	font-weight: 650;
+	color: var(--pl-ink);
+	text-decoration: underline;
+	text-underline-offset: 4px;
+}
+.score {
+	text-align: right;
+	font-variant-numeric: tabular-nums;
+}
+.score b {
+	display: block;
+	font-size: 20px;
+	line-height: 1.2;
+	font-weight: 720;
+	color: var(--pl-ink);
+}
+.score span {
+	font-size: 14px;
+	font-weight: 500;
+	color: var(--pl-n4);
+}
+.answers {
+	grid-column: 1;
+	grid-row: 2;
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+}
+.answers .pbtn {
+	background: var(--pl-paper);
+	font-weight: 600;
+}
+.answers .pbtn:hover {
+	background: var(--pl-n1);
+}
+.answers .pbtn.solid {
+	background: var(--pl-a);
+	font-weight: 640;
+}
+.answers .pbtn.solid:hover {
+	background: var(--pl-a-hover);
+}
+.answers .pbtn[aria-disabled] {
+	background: none;
+	border-color: var(--pl-line);
+	box-shadow: none;
+	color: var(--pl-n4);
+	text-decoration: line-through;
+	cursor: default;
+}
+.quiz .stop {
+	grid-column: 2;
+	grid-row: 2;
+	justify-self: end;
+}
+
+/* The drawing. --k goes from 0, the whole page, to 1, one part. */
+.stage {
+	container: stage / inline-size;
+	position: relative;
+	flex: 1;
+	min-height: 0;
+	min-width: 0;
+}
+.stage[data-locked] {
+	height: 100%;
+}
+.stage:not([data-open], [data-quiz], [data-locked]) {
+	flex: none;
+}
+.pl-view,
+.pl-world,
+.pl-catch,
+.pl-ink,
+.pl-lbs {
+	position: absolute;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+}
+.pl-view,
+.pl-world,
+.pl-lbs {
+	overflow: clip;
+}
+.pl-catch[data-over] {
+	cursor: zoom-in;
+}
+.stage[data-open]:not([data-locked]) .pl-catch {
+	cursor: zoom-out;
+}
+.pl-page {
+	position: absolute;
+	top: 0;
+	left: 0;
+	width: max-content;
+	transform-origin: 0 0;
+}
+/* Until it has been placed; see placeEarly. */
+.pl-page:not([style]) {
+	visibility: hidden;
+}
+.stage[data-moving] .pl-page {
+	will-change: transform;
+}
+/* Close up there is only the part itself, on the color that is behind it. */
+.stage[data-close] .pl-page > .sc {
+	border-radius: 0;
+}
+/* Its room goes on past the edge of the page. */
+.stage[data-close] .pl-page {
+	background: var(--far, var(--pl-paper));
+	outline: 100px solid var(--far, var(--pl-paper));
+}
+.stage[data-isolating] [data-away],
+.stage[data-isolating] [data-hide-z] {
+	opacity: calc(1 - var(--iso, 0)) !important;
+	transition: none !important;
+}
+.stage[data-close] [data-around] {
+	border-color: transparent !important;
+	box-shadow: none !important;
+	-webkit-text-fill-color: transparent;
+}
+.stage[data-close] [data-around] > [data-p]:not([data-around], [data-away]) {
+	-webkit-text-fill-color: currentcolor;
+}
+.stage[data-isolating][data-iso-deep] [data-around] {
+	border-color: transparent !important;
+	box-shadow: none !important;
+	-webkit-text-fill-color: transparent;
+}
+.stage[data-isolating][data-iso-deep]
+	[data-around]
+	> [data-p]:not([data-around], [data-away]) {
+	-webkit-text-fill-color: currentcolor;
+}
+.stage[data-close] [data-away],
+.stage[data-close] [data-hide-z] {
+	opacity: 0 !important;
+	visibility: hidden;
+	transition: none !important;
+}
+.pl-page,
+.pl-ink,
+.pl-lbs {
+	pointer-events: none;
+}
+.pl-mask {
+	fill: var(--pl-field);
+	fill-opacity: var(--k, 0);
+}
+.stage[data-hot]:not([data-open]) .pl-mask {
+	fill-opacity: max(0.62, var(--k, 0));
+}
+/* On the way there, this fades out what is next to it. */
+.stage[data-close] .pl-mat {
+	visibility: hidden;
+}
+.pl-mat {
+	fill: var(--near, var(--pl-paper));
+	fill-opacity: var(--k, 0);
+}
+.stage:not([data-ready]) .pl-mat {
+	fill-opacity: 0;
+}
+.pl-ring {
+	fill: none;
+	stroke: var(--pl-line-strong);
+	stroke-width: 1.5;
+	opacity: var(--k, 0);
+}
+/* Its own border is outline enough. */
+.stage[data-framed]:not([data-hot]) .pl-ring,
+.stage[data-framed]:not([data-hot]) .pl-mat {
+	opacity: 0;
+}
+.stage[data-hot] .pl-ring {
+	stroke: var(--pl-a);
+	stroke-width: 3.5;
+	opacity: 1;
+}
+.stage[data-hot] .pl-ring.also {
+	stroke: var(--pl-ink);
+	stroke-width: 2.5;
+}
+.pl-ld path {
+	fill: none;
+	stroke: var(--pl-n3);
+	stroke-width: 1.25;
+}
+.pl-ld path.pl-halo {
+	stroke: var(--pl-paper);
+	stroke-width: 5;
+}
+.pl-ld circle {
+	fill: var(--pl-ink);
+	stroke: var(--pl-paper);
+	stroke-width: 1.5;
+}
+.pl-ld.part,
+.pl-lb.part {
+	opacity: var(--part, calc(1 - var(--k, 0) * 2.6));
+}
+.pl-ld.sub,
+.pl-lb.sub {
+	opacity: var(--sub, calc((var(--k, 0) - 0.72) * 3.6));
+}
+/* Names appear once they are in place. */
+.pl-lbs,
+.pl-lds {
+	transition: opacity 0.2s;
+}
+.stage:not([data-ready]) :is(.pl-lbs, .pl-lds) {
+	opacity: 0;
+}
+.stage[data-hot] .pl-ld.part {
+	opacity: 0.12;
+}
+.stage[data-hot] .pl-ld.part[data-on] {
+	opacity: 1;
+}
+.stage[data-hot] .pl-ld[data-on] path:not(.pl-halo) {
+	stroke: var(--pl-ink);
+	stroke-width: 2.25;
+}
+.pl-lb {
+	position: absolute;
+	top: 0;
+	left: 0;
+}
+.pl-lb.part {
+	pointer-events: auto;
+	font-size: clamp(14.5px, 1.25cqw, 20px);
+	line-height: 1.3;
+	font-weight: 580;
+	letter-spacing: -0.01em;
+	white-space: nowrap;
+}
+.pl-lb.part > * {
+	display: block;
+	padding: 1px 5px;
+	border-radius: 5px;
+}
+.stage[data-open] .pl-lb.part {
+	pointer-events: none;
+}
+.stage[data-hot] .pl-lb.part {
+	opacity: 0.45;
+}
+.stage[data-hot] .pl-lb.part[data-on] {
+	opacity: 1;
+}
+/* These stay longer than a mouse does: keep the other names readable. */
+.stage[data-hot]:is([data-lit], :has(.pl-names a:focus-visible)) {
+	.pl-lb.part:not([data-on]) {
+		opacity: 0.8;
+	}
+	.pl-ld.part:not([data-on]) {
+		opacity: 0.35;
+	}
+}
+.pl-lb.part[data-on] > * {
+	background: var(--pl-active-bg);
+	color: var(--pl-active-fg);
+}
+/* Other names show on the cards below a narrow drawing, not in the margins:
+   there they would change the size the names are placed by. */
+.pl-part-aka {
+	display: none;
+}
+.pl-lb.part[data-on] .pl-part-aka {
+	color: inherit;
+}
+.stage[data-quiz] .pl-lb.part {
+	opacity: 1;
+}
+.stage[data-quiz] .pl-lb.part[data-blank] > * {
+	width: 84px;
+	text-align: center;
+	color: transparent;
+	border-radius: 0;
+	border-bottom: 2px solid var(--pl-n3);
+}
+.stage[data-quiz] .pl-lb.part[data-blank][data-on] > * {
+	border: 0;
+	border-radius: 5px;
+	background: var(--pl-a);
+	color: var(--pl-on-a);
+	font-weight: 750;
+}
+.pl-lb.sub {
+	width: clamp(150px, 15cqw, 260px);
+	font-size: clamp(13px, 0.78cqw, 14.5px);
+	line-height: 1.38;
+}
+.pl-lb.sub i {
+	display: none;
+}
+.pl-lb.sub[data-side="left"] {
+	text-align: right;
+}
+.pl-lb.sub:is([data-side="top"], [data-side="bottom"]) {
+	width: clamp(140px, 15cqw, 260px);
+	text-align: center;
+}
+.pl-lb.sub b {
+	display: block;
+	font-size: clamp(14.5px, 0.95cqw, 17px);
+	line-height: 1.25;
+	font-weight: 700;
+	color: var(--pl-ink);
+}
+.pl-lb.sub span {
+	display: block;
+	margin-top: 2px;
+	font-size: clamp(13px, 0.78cqw, 14.5px);
+	line-height: 1.38;
+	color: var(--pl-n4);
+	text-wrap: pretty;
+}
+.pl-tag {
+	position: absolute;
+	top: 0;
+	left: 0;
+	padding: 5px 11px;
+	border-radius: 6px;
+	background: var(--pl-active-bg);
+	color: var(--pl-active-fg);
+	font-weight: 700;
+	font-size: 17px;
+	white-space: nowrap;
+	pointer-events: none;
+	opacity: 0;
+}
+.pl-tag[data-on] {
+	opacity: 1;
+}
+/* Its name is in the margin, if there is one. */
+@container stage (width >= 860px) {
+	.pl-tag {
+		display: none;
+	}
+}
+.pl-pin {
+	position: absolute;
+	top: 0;
+	left: 0;
+	/* What it lies on may be a button. */
+	pointer-events: none;
+	opacity: var(--sub, calc((var(--k, 0) - 0.72) * 3.6));
+}
+.pl-pin,
+.pl-lb.sub i {
+	width: 24px;
+	height: 24px;
+	place-items: center;
+	border: 2px solid var(--pl-paper);
+	border-radius: 50%;
+	background: var(--pl-active-bg);
+	color: var(--pl-active-fg);
+	font-size: 14px;
+	line-height: 1;
+	font-weight: 750;
+	font-style: normal;
+}
+.pl-pin {
+	display: grid;
+}
+
+/* No room for margins: the names go below the drawing. */
+@container stage (width < 860px) {
+	.pl-view {
+		position: relative;
+		inset: auto;
+		height: 260px;
+		flex: none;
+		overflow: auto hidden;
+	}
+	.pl-lbs {
+		overflow: visible;
+	}
+	/* Overrides what the camera set while there was room. */
+	.stage .pl-lbs,
+	.stage .pl-lb {
+		position: static;
+		height: auto;
+		transform: none !important;
+		visibility: visible !important;
+		opacity: 1;
+	}
+	.stage:not([data-ready]) .pl-lbs {
+		opacity: 1;
+	}
+	.pl-names {
+		padding: 14px 16px 0;
+	}
+	.pl-names ul {
+		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: 8px;
+	}
+	.stage[data-open] .pl-names,
+	.stage:not([data-open]) .pl-subs,
+	.stage[data-quiz] .pl-lb[data-blank] {
+		display: none;
+	}
+	.pl-lb.part {
+		white-space: normal;
+		letter-spacing: 0;
+	}
+	.pl-lb.part > * {
+		height: 100%;
+		padding: 9px 11px;
+		border: 1px solid var(--pl-line-strong);
+		border-radius: 10px;
+		background: var(--pl-paper);
+		box-shadow: var(--pl-shadow-sm);
+		line-height: 1.2;
+	}
+	.pl-lb.part[data-on] > * {
+		border-color: var(--pl-active-border);
+	}
+	.pl-part-name {
+		display: block;
+		font-size: 14.5px;
+		line-height: 1.25;
+		font-weight: 650;
+		overflow-wrap: anywhere;
+	}
+	.pl-part-aka {
+		display: block;
+		margin-top: 2px;
+		font-size: 12px;
+		line-height: 1.35;
+		font-weight: 450;
+		color: var(--pl-n4);
+		overflow: hidden;
+		text-overflow: ellipsis;
+		white-space: nowrap;
+	}
+	.stage .pl-subs {
+		pointer-events: auto;
+		width: auto;
+		margin: 12px 16px 0;
+		padding: 6px 14px;
+		border: 1px solid var(--pl-line);
+		border-radius: 12px;
+		background: var(--pl-paper);
+	}
+	.pl-subs ul {
+		columns: 2 300px;
+		column-gap: 32px;
+	}
+	.stage .pl-lb.sub {
+		width: auto;
+		padding: 10px 0;
+		display: grid;
+		grid-template-columns: 22px 1fr;
+		gap: 12px;
+		border-bottom: 1px solid var(--pl-line);
+		text-align: left;
+		break-inside: avoid;
+	}
+	.stage .pl-lb.sub:last-child {
+		border-bottom: 0;
+	}
+	.pl-pin,
+	.pl-lb.sub i {
+		width: 22px;
+		height: 22px;
+		font-size: 12.5px;
+	}
+	.pl-lb.sub i {
+		display: grid;
+		border: 0;
+	}
+	.pl-lb.sub b {
+		font-size: 15px;
+		line-height: 22px;
+	}
+	.pl-lb.sub span {
+		margin-top: 0;
+		font-size: 13.5px;
+		line-height: 1.4;
+	}
+}
+
+@media (min-width: 860px) and (max-height: 800px) {
+	.home .fold:has(> .stage[data-open]),
+	.home .fold:has(> .stage[data-quiz]) {
+		padding-bottom: 28px;
+	}
+	.pbar {
+		--title: clamp(28px, 2.6vw, 38px);
+		--small: 16px;
+		padding: 14px 28px 12px;
+	}
+	.kinds a {
+		padding-block: 6px;
+	}
+	.intro p,
+	.ask p {
+		font-size: 16px;
+	}
+	.pbar:has(.entry) {
+		padding: 12px 28px 10px;
+	}
+	.entry {
+		gap: 4px 36px;
+	}
+	.entry .def {
+		margin-top: 4px;
+		font-size: 15px;
+	}
+	.entry-meta {
+		margin-top: 4px;
+	}
+}
+/* The tabs need a row to themselves. */
+@media (max-width: 1259px) {
+	.intro {
+		grid-template-rows: auto auto minmax(42px, auto);
+	}
+	.intro .intro-line,
+	.intro .pages {
+		grid-column: 1 / -1;
+		justify-self: stretch;
+	}
+}
+@media (max-width: 859px) {
+	.home .fold,
+	.home .fold:has(> .stage[data-open]),
+	.home .fold:has(> .stage[data-quiz]) {
+		height: auto;
+		min-height: 0;
+		padding-bottom: 56px;
+	}
+	.pbar {
+		--title: clamp(28px, 6vw, 40px);
+		padding: 22px 16px 20px;
+	}
+	.intro > * {
+		grid-area: auto !important;
+	}
+	.intro,
+	.quiz {
+		grid-template-columns: minmax(0, 1fr);
+		grid-template-rows: none;
+		gap: 14px;
+	}
+	.intro .intro-line {
+		margin-top: -6px;
+	}
+	/* Side by side if they fit, also with larger or wider letters. */
+	.kinds {
+		flex-wrap: wrap;
+	}
+	.kinds a {
+		flex: 1 1 auto;
+		padding: 8px 6px;
+		font-size: 14.5px;
+		text-align: center;
+	}
+	/* Runs off the edge, to show that there is more. */
+	.pages nav {
+		margin: 0 -16px;
+		padding: 0 16px;
+	}
+	.pages nav a {
+		padding: 9px 0 6px;
+	}
+	.pbar:has(.entry) {
+		padding: 16px 16px 14px;
+	}
+	.entry {
+		grid-template-columns: minmax(0, 1fr) auto;
+		grid-template-areas:
+			"back pager"
+			"info info"
+			"actions actions";
+		gap: 10px 12px;
+	}
+	.entry-pager {
+		align-self: center;
+		margin-right: 0;
+	}
+	.entry .def {
+		min-height: 0;
+		max-width: 80ch;
+		font-size: 15px;
+	}
+	.entry-actions {
+		justify-self: stretch;
+		flex-wrap: wrap;
+	}
+	.entry-actions .prompt-split {
+		flex: 1 1 auto;
+	}
+	.entry-actions .prompt-split-copy {
+		flex: 1;
+	}
+	.stage {
+		display: flex;
+		flex: none;
+		flex-direction: column;
+	}
+	.ask {
+		min-height: 0;
+	}
+	.score {
+		display: flex;
+		align-items: baseline;
+		gap: 12px;
+		grid-row: 1;
+		text-align: left;
+	}
+	.answers,
+	.quiz .stop {
+		grid-column: 1;
+		grid-row: auto;
+		justify-self: stretch;
+	}
+	.answers {
+		display: grid;
+		grid-template-columns: 1fr 1fr;
+	}
+	.answers .pbtn {
+		min-height: 48px;
+		padding: 6px 8px;
+		white-space: normal;
+		line-height: 1.2;
+	}
+	.answers .solid:first-child {
+		grid-column: 1 / -1;
+	}
+	.quiz .stop {
+		justify-self: start;
+	}
+}
+@media (max-width: 600px) {
+	.pages {
+		flex-wrap: wrap;
+	}
+}
+/* Phones: the bar stays one slim row, with the names only for screen readers. */
+@media (max-width: 520px) {
+	.entry-step-name {
+		position: absolute;
+		width: 1px;
+		height: 1px;
+		padding: 0;
+		margin: -1px;
+		overflow: hidden;
+		clip: rect(0, 0, 0, 0);
+		white-space: nowrap;
+		border: 0;
+	}
+	.entry-step {
+		padding-inline: 6px;
+	}
+	.entry-pager {
+		margin-right: 0;
+	}
+	.entry-meta {
+		flex-direction: column;
+		gap: 3px;
+	}
+	.entry-sep {
+		display: none;
+	}
+	.entry-pager .place {
+		min-width: 0;
+	}
+}
+@media (max-width: 370px) {
+	.kinds a span {
+		display: none;
+	}
+}
+
+/* Without scripts there is nothing to place the names: list them. */
+@media (scripting: none) {
+	.pl-page:not([style]) {
+		visibility: visible;
+	}
+	.stage:not([data-ready]) .pl-names {
+		opacity: 1;
+	}
+	.stage .pl-names,
+	.stage .pl-lb.part {
+		position: static;
+		height: auto;
+	}
+	.stage .pl-names {
+		padding: 16px;
+	}
+	.pl-names ul {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 8px 16px;
+	}
+	.pl-names a {
+		text-decoration: underline;
+	}
+}
+@media (scripting: none) and (min-width: 860px) {
+	.stage {
+		display: flex;
+		flex-direction: column;
+	}
+	.stage .pl-names {
+		order: -1;
+		padding-inline: 28px;
+	}
+	.pl-view {
+		position: relative;
+		flex: 1;
+		min-height: 0;
+	}
+}
+@media (prefers-reduced-motion: reduce) {
+	.entry-info,
+	.intro-peek {
+		animation: none;
+	}
+	.kinds a,
+	.pages nav a,
+	.textbtn,
+	.pbtn,
+	.entry-back,
+	.entry-step,
+	.entry-compare {
+		transition: none;
+	}
+	.pl-lbs,
+	.pl-lds {
+		transition: none;
+	}
+}
+/* With the visitor's own colors: selected things have to stand out in theirs,
+   and the drawing keeps its own, as it would fall apart without them. */
+@media (forced-colors: active) {
+	.pl-page {
+		forced-color-adjust: none;
+	}
+	.kinds a[aria-current],
+	.pl-lb.part[data-on] > *,
+	.stage[data-quiz] .pl-lb.part[data-blank][data-on] > * {
+		forced-color-adjust: none;
+		background: SelectedItem;
+		color: SelectedItemText;
+	}
+	.pages nav a {
+		border-color: Canvas;
+	}
+	.pages nav a[aria-current] {
+		border-color: SelectedItem;
+	}
+	.pbtn.solid {
+		border-color: ButtonText;
+	}
+	.pl-mask {
+		fill: Canvas;
+	}
+	.pl-ring,
+	.pl-ld path {
+		stroke: CanvasText;
+	}
+	.stage[data-hot] .pl-ring:not(.also) {
+		stroke: Highlight;
+	}
+	.pl-ld path.pl-halo {
+		stroke: Canvas;
+	}
+	.pl-ld circle {
+		fill: CanvasText;
+		stroke: Canvas;
+	}
+	.pl-pin,
+	.pl-lb.sub i {
+		forced-color-adjust: none;
+		border-color: Canvas;
+		background: CanvasText;
+		color: Canvas;
+	}
+}

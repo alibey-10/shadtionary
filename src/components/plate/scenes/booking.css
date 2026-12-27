@@ -1,0 +1,549 @@
+/* What lies behind the open sheet: hardly darker while the whole page is on
+   show, as its parts have names too, and as dark as it should be up close. */
+.sc-book {
+	--veil: color-mix(in srgb, var(--pl-n3) 15%, transparent);
+}
+.dark .sc-book {
+	--veil: color-mix(in srgb, black 12%, transparent);
+}
+.stage[data-open] .sc-book {
+	--veil: color-mix(in srgb, var(--pl-ink) 58%, transparent);
+}
+.dark .stage[data-open] .sc-book {
+	--veil: color-mix(in srgb, var(--pl-paper) 68%, transparent);
+}
+.sc-book svg:not(.pic) path,
+.sc-book svg:not(.pic) circle {
+	fill: none;
+	stroke: currentColor;
+	stroke-width: 2.2;
+}
+.sc-book .nb {
+	display: flex;
+	align-items: center;
+	gap: 36px;
+	height: 60px;
+	padding: 0 28px;
+	border-bottom: 2px solid var(--sc-line);
+}
+.sc-book .nb ul {
+	display: flex;
+	height: 58px;
+	font-size: 16px;
+	font-weight: 600;
+}
+.sc-book .nb li {
+	position: relative;
+	display: grid;
+	align-items: center;
+	padding: 0 15px;
+}
+.sc-book .nb .on::after {
+	content: "";
+	position: absolute;
+	inset: auto 15px 0;
+	height: 5px;
+	background: var(--pl-a);
+}
+.sc-book .wz {
+	position: relative;
+	width: 722px;
+	margin: 28px 0 32px 28px;
+	padding: 22px 24px 0;
+	border: 2px solid var(--sc-line);
+	border-radius: 14px;
+	background: var(--pl-paper);
+}
+.sc-book h3 + span {
+	color: var(--pl-n4);
+}
+.sc-book .st {
+	display: flex;
+	margin: 18px 0 20px;
+}
+.sc-book .st li {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	font-size: 16px;
+	font-weight: 550;
+	color: var(--pl-n4);
+}
+.sc-book .st li:not(:last-child) {
+	flex: 1;
+}
+.sc-book .st i {
+	width: 32px;
+	height: 32px;
+	display: grid;
+	place-items: center;
+	border-radius: 50%;
+	border: 2px solid var(--pl-n3);
+	font-style: normal;
+	font-weight: 700;
+}
+.sc-book .st [data-at] {
+	color: var(--pl-ink);
+	font-weight: 700;
+}
+.sc-book .st [data-at="done"] i {
+	border-color: var(--sc-solid);
+	background: var(--sc-solid);
+	color: var(--sc-on-solid);
+}
+.sc-book .st [data-at="now"] i {
+	border-color: var(--pl-a);
+	background: var(--pl-a);
+	color: var(--pl-on-a);
+}
+.sc-book .st em {
+	flex: 1;
+	height: 2px;
+	margin: 0 14px 0 4px;
+	background: var(--pl-n3);
+}
+.sc-book .st [data-at="done"] em {
+	background: var(--sc-chart);
+}
+.sc-book .fm {
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	gap: 20px 24px;
+}
+.sc-book .fm > div {
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+	gap: 18px;
+}
+.sc-book .fm > .wide {
+	grid-column: 1 / -1;
+	display: block;
+}
+.sc-book .fm[data-off] {
+	visibility: hidden;
+}
+.sc-book .fl label,
+.sc-book legend {
+	display: block;
+	width: fit-content;
+	margin-bottom: 6px;
+	font-weight: 650;
+}
+.sc-book .fl > input,
+.sc-book .nat input,
+.sc-book .in,
+.sc-book textarea {
+	display: block;
+	width: 100%;
+	height: 46px;
+	padding: 0 13px;
+	border: 2px solid var(--sc-line);
+	border-radius: 9px;
+	background: var(--pl-paper);
+	font-size: 16px;
+}
+.sc-book small {
+	display: block;
+	width: fit-content;
+	margin-top: 4px;
+	font-size: 14px;
+	color: var(--pl-n4);
+}
+.sc-book .in {
+	display: flex;
+	align-items: center;
+	padding-right: 6px;
+}
+.sc-book .in input {
+	flex: 1;
+	min-width: 0;
+	height: 100%;
+}
+.sc-book .in button {
+	width: 32px;
+	height: 32px;
+	display: grid;
+	place-items: center;
+	border-radius: 6px;
+}
+.sc-book .ls {
+	position: relative;
+	display: block;
+	margin-top: 6px;
+	padding: 5px;
+	border: 2px solid var(--sc-line);
+	border-radius: 10px;
+	background: var(--pl-paper);
+}
+.sc-book .ls[hidden] {
+	visibility: hidden;
+}
+.sc-book .ls > div {
+	height: 114px;
+	overflow-y: auto;
+	scrollbar-width: thin;
+	scrollbar-color: var(--pl-line-strong) transparent;
+}
+.sc-book .ls [role="option"] {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	height: 38px;
+	padding: 0 10px;
+	border-radius: 6px;
+	cursor: pointer;
+}
+.sc-book .ls [data-active] {
+	background: var(--pl-n1);
+}
+.sc-book .ls b {
+	font-weight: 750;
+}
+.sc-book .ls p {
+	position: absolute;
+	inset: 16px;
+	color: var(--pl-n4);
+}
+/* The browser draws the value and opens its own picker; only the icon is ours. */
+.sc-book .nat {
+	position: relative;
+}
+.dark .sc-book .nat input {
+	color-scheme: dark;
+}
+.sc-book .nat input::-webkit-calendar-picker-indicator {
+	display: none;
+}
+.sc-book .nat input::-webkit-datetime-edit-month-field,
+.sc-book .nat input::-webkit-datetime-edit-hour-field {
+	padding: 1px 3px;
+	border-radius: 4px;
+	background: var(--pl-at);
+}
+.sc-book .nat .spot {
+	left: 56px;
+	top: 32px;
+}
+.sc-book .nat button {
+	position: absolute;
+	right: 7px;
+	top: 7px;
+	width: 32px;
+	height: 32px;
+	display: grid;
+	place-items: center;
+	border-radius: 6px;
+}
+.sc-book .ck {
+	width: fit-content;
+	display: flex;
+	gap: 18px;
+	padding-right: 6px;
+}
+.sc-book .ck label {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+}
+.sc-book .ck input {
+	appearance: none;
+	flex: none;
+	display: grid;
+	place-items: center;
+	width: 22px;
+	height: 22px;
+	border: 2px solid var(--sc-line);
+	border-radius: 6px;
+}
+.sc-book .ck input:checked {
+	background: var(--sc-solid);
+}
+.sc-book .ck input:checked::before {
+	content: "";
+	width: 14px;
+	height: 14px;
+	background: var(--sc-on-solid);
+	clip-path: polygon(8% 50%, 22% 36%, 42% 57%, 80% 13%, 94% 27%, 43% 85%);
+}
+.sc-book textarea {
+	height: 70px;
+	min-height: 70px;
+	max-height: 110px;
+	padding: 9px 13px;
+	line-height: 1.4;
+	resize: vertical;
+}
+.sc-book .otp {
+	position: relative;
+	width: fit-content;
+	display: flex;
+	align-items: center;
+	gap: 9px;
+	border-radius: 9px;
+}
+.sc-book .otp div {
+	display: flex;
+}
+.sc-book .otp span {
+	position: relative;
+	width: 45px;
+	height: 50px;
+	display: grid;
+	place-items: center;
+	margin-left: -2px;
+	border: 2px solid var(--sc-line);
+	font-size: 23px;
+	font-weight: 700;
+}
+.sc-book .otp span:first-child {
+	margin-left: 0;
+	border-radius: 9px 0 0 9px;
+}
+.sc-book .otp span:last-child {
+	border-radius: 0 9px 9px 0;
+}
+.sc-book .otp:has(input:focus) [data-on] {
+	z-index: 1;
+	border-color: var(--pl-a);
+	outline: 2px solid var(--pl-a);
+	outline-offset: -4px;
+}
+.sc-book .otp:has(input:focus) [data-on]:empty::after {
+	content: "";
+	width: 2px;
+	height: 24px;
+	background: var(--sc-chart);
+}
+.sc-book .otp .dash {
+	width: 11px;
+	height: 3px;
+	background: var(--sc-chart);
+}
+.sc-book .otp input {
+	position: absolute;
+	inset: 0;
+	z-index: 2;
+	width: 100%;
+	opacity: 0;
+	cursor: text;
+}
+.sc-book .ft {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	margin: 22px -24px 0;
+	padding: 12px 24px;
+	border-top: 2px solid var(--pl-n2);
+}
+.sc-book .ft button {
+	height: 44px;
+	padding: 0 20px;
+	border: 2px solid var(--sc-line);
+	border-radius: 10px;
+	font-weight: 650;
+}
+.sc-book .ft .go {
+	background: var(--sc-solid);
+	color: var(--sc-on-solid);
+}
+.sc-book .ft button:disabled {
+	opacity: 0.4;
+	cursor: default;
+}
+.sc-book .other {
+	position: absolute;
+	inset: 150px 24px auto;
+	font-size: 18px;
+}
+.sc-book .other legend,
+.sc-book .other > output {
+	display: block;
+	margin-bottom: 14px;
+	font-size: 20px;
+	font-weight: 700;
+}
+.sc-book .other label {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	padding: 13px 0;
+	border-top: 2px solid var(--pl-n2);
+}
+.sc-book dl {
+	display: grid;
+	grid-template-columns: auto 1fr;
+	gap: 7px 20px;
+}
+.sc-book dt {
+	color: var(--pl-n4);
+}
+.sc-book dd {
+	text-align: right;
+	font-weight: 600;
+}
+.sc-book .other dl {
+	gap: 14px 40px;
+}
+.sc-book .other dd {
+	text-align: left;
+}
+.sc-book .shw {
+	position: absolute;
+	inset: 0 0 0 auto;
+	width: 300px;
+}
+/* Up close, the part takes in some of the page that it covers. */
+.stage[data-open] .sc-book .shw {
+	width: 520px;
+	border: 2px solid var(--sc-line);
+	border-radius: 14px;
+	overflow: hidden;
+}
+.stage[data-open] .sc-book:has(> .shw:not([inert])) > [data-away] {
+	opacity: 1 !important;
+	-webkit-text-fill-color: currentcolor;
+}
+@container stage (width < 860px) {
+	.stage[data-open] .sc-book .shw {
+		width: 440px;
+	}
+}
+.sc-book .veil {
+	position: absolute;
+	inset: 0 0 0 auto;
+	width: 1116px;
+	background: var(--veil);
+	transition: opacity 0.35s;
+}
+.sc-book .shw > .spot {
+	left: 14px;
+	top: 470px;
+}
+.sc-book .again {
+	position: absolute;
+	right: 320px;
+	top: 9px;
+	height: 40px;
+	padding: 0 16px;
+	border: 2px solid var(--sc-line);
+	border-radius: 10px;
+	background: var(--pl-paper);
+	font-size: 16px;
+	font-weight: 650;
+	white-space: nowrap;
+}
+.sc-book .panel {
+	position: absolute;
+	inset: 0 0 0 auto;
+	width: 300px;
+	padding: 54px 24px 24px 22px;
+	display: flex;
+	flex-direction: column;
+	border-left: 2px solid var(--sc-line);
+	background: var(--pl-paper);
+	transition: translate 0.35s cubic-bezier(0.3, 0.8, 0.3, 1);
+}
+/* It hides once it has left, and shows at once when it comes back. */
+.sc-book .shw[data-shut] .panel {
+	visibility: hidden;
+	translate: 100% 0;
+	transition:
+		translate 0.35s cubic-bezier(0.3, 0.8, 0.3, 1),
+		visibility 0s 0.35s;
+}
+.sc-book .shw[data-shut] .veil {
+	opacity: 0;
+	pointer-events: none;
+}
+.sc-book .panel .x {
+	position: absolute;
+	top: 12px;
+	right: 16px;
+	width: 38px;
+	height: 38px;
+	display: grid;
+	place-items: center;
+	border-radius: 8px;
+}
+.sc-book .panel b {
+	display: block;
+	width: fit-content;
+	font-size: 25px;
+	line-height: 1.2;
+	font-weight: 750;
+	letter-spacing: -0.02em;
+}
+.sc-book .panel p {
+	margin: 6px 0 18px;
+}
+.sc-book .panel > .pic {
+	width: 100%;
+	border-radius: 12px;
+	margin: 44px 0;
+}
+.sc-book .sum {
+	margin-top: auto;
+}
+.sc-book .sum :is(dt, dd):nth-last-child(-n + 2) {
+	margin-top: 10px;
+	font-size: 21px;
+	font-weight: 750;
+	color: var(--pl-ink);
+}
+.sc-book [data-s="SheetFooter"] {
+	margin-top: 22px;
+}
+.sc-book [data-s="SheetFooter"] button {
+	width: 100%;
+	height: 48px;
+	border-radius: 10px;
+	background: var(--pl-a);
+	color: var(--pl-on-a);
+	font-size: 17px;
+	font-weight: 700;
+}
+@media (prefers-reduced-motion: reduce) {
+	.sc-book .shw .panel,
+	.sc-book .veil {
+		transition: none;
+	}
+}
+/* On a phone the page is drawn small: what you tap is larger there, or reaches
+   past its edges. */
+@container stage (width < 860px) {
+	.sc-book .fl > input,
+	.sc-book .nat input,
+	.sc-book .in,
+	.sc-book .ft button,
+	.sc-book .panel [data-s="SheetFooter"] button {
+		height: 54px;
+	}
+	.sc-book .nat button {
+		top: 11px;
+	}
+	.sc-book .ls > div {
+		height: 156px;
+	}
+	.sc-book .ls [role="option"] {
+		height: 52px;
+	}
+	.sc-book .ck label,
+	.sc-book .in button {
+		position: relative;
+	}
+	.sc-book :is(.ck label, .in button, .nat button, .x)::after {
+		content: "";
+		position: absolute;
+		inset: -14px;
+	}
+	.sc-book .ck label::after {
+		inset: -16px -4px;
+	}
+	.sc-book .in button + button::after {
+		inset: -14px -24px -14px 0;
+	}
+	.sc-book .in input + button::after {
+		inset: -14px 0 -14px -24px;
+	}
+}

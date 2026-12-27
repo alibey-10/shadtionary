@@ -1,41 +1,46 @@
-A calendar is a **date grid** that lets users browse months and pick one or more days. It shows weekday headers, numbered day cells, and navigation to move between months — often embedded in a popover or form field rather than standing alone on the page.
+A calendar is a month laid out as a grid of days, so you can pick a date by clicking it. Arrows at the top move to the month before or after.
 
-The pattern is **spatial date selection**: use when the user needs to see days in month context (week alignment, adjacent dates, range length) instead of typing a date string. Unlike a plain text input, a calendar makes invalid dates and disabled ranges visible before selection.
+Use it when it helps to see which weekday a date falls on, which days are free, or how long a stay is. It can stay open on the page, or sit inside a [Date Picker](/content/date-picker) that opens from a field.
 
 ## Also known as
 
-- **Date picker** — when combined with an input trigger
-- **Date calendar**
-- **Month grid**
+- **Month view**
+- **Calendar grid**
 - **Day picker**
-- **Date range picker** — calendar in range mode with start and end highlights
+- **Inline calendar**
+- **Month grid**
+- **Date picker** — when it opens from a field; see [Date Picker](/content/date-picker)
+- **Date range picker** — when you pick a start and an end day
 
 ## Component Anatomy
 
 | Part | Role |
 |------|------|
-| **Calendar** | Root wrapper — forwards DayPicker props (`mode`, `selected`, `onSelect`, `disabled`) |
-| **Months** | Layout container — stacks one or more month panels side by side |
-| **Month** | Single month view — caption, grid, and week rows |
-| **Nav** | Month navigation — previous and next controls |
-| **MonthCaption** | Header row — displays the current month and year |
-| **CaptionLabel** | Month/year label — static text or dropdown trigger |
-| **MonthGrid** | Date table — weekday header row and week rows |
-| **Weekdays** | Column labels — abbreviated day names (Sun–Sat) |
-| **Week** | Day row — seven day cells for one week |
-| **Day** | Date cell — holds selection, today, outside, and range modifier states |
-| **DayButton** | Interactive control — the styled button users click to select a date |
+| **Calendar** | The whole calendar |
+| **Months** | Holds one month, or two side by side |
+| **Month** | One month: its name and all its days |
+| **Nav** | Arrows to the previous and next month |
+| **MonthCaption** | Top line that holds the month and year |
+| **CaptionLabel** | The month and year you are looking at |
+| **MonthGrid** | All the days of the month in rows of seven |
+| **Weekdays** | Short day names above the columns, such as Mon and Tue |
+| **Week** | One row of seven days |
+| **Day** | One square in the grid; it can be today, picked or grayed out |
+| **DayButton** | The day number you click to pick a date |
 
 ## Common use cases
 
-Use a calendar when the user needs to **choose a date or range** with visual month context:
+Use a calendar when people pick a day and it helps to **see the month around it**:
 
-- **Form dates** — birth date, due date, travel check-in (often inside a popover with an input)
-- **Range selection** — hotel stays, report periods, filter by date range
-- **Scheduling** — pick an available day before choosing a time slot
-- **Inline planning** — dashboards or settings where the month view stays visible
-- **Constraints** — disable weekends, past dates, or blackout days before the user commits
+- **Appointments** — see which days are free, then pick a time
+- **Trips** — mark the days of arrival and departure
+- **Date fields** — the month that opens inside a date picker
+- **Planning** — a month that stays open beside a list of events
 
-Avoid a calendar when a **typed date** is faster and familiar (power users, known exact dates), when **precision to the minute** matters (use a datetime picker), or when space is extremely tight (use native `<input type="date">` or a compact dropdown). Do not force calendar-only input for mandatory keyboard workflows — pair it with a text field or ensure full keyboard navigation. For a single day with no month context needed, a simple select (month / day / year) may suffice.
+Avoid a calendar when people know the date by heart, such as a birthday (let them type it), when only a few dates are possible (use a list), or when space is very tight (use a date input). Everything must also work with the keyboard.
 
-**Single-date** mode highlights one day. **Range** mode connects start, middle, and end cells. **Multiple** mode toggles independent days. **Dropdown captions** (`captionLayout`) swap the label for month/year selects when users jump far across time. Compose with **Popover** for the common "click field → pick date" pattern; the calendar is the grid, not the trigger.
+**Single day** marks one square. **Range** marks the first day, the last day and everything between them. **Month and year lists** at the top help when the date can be years away.
+
+## In a prompt
+
+The arrows move to the month before or after, and clicking a day picks it.

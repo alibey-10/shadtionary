@@ -1,98 +1,150 @@
-@import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Manrope:wght@400;500;600;700;800&display=swap');
 @import 'tailwindcss';
-@plugin '@tailwindcss/typography';
-@source "../node_modules/streamdown/dist/*.js";
-@source "../node_modules/@streamdown/code/dist/*.js";
-@import 'streamdown/styles.css';
 @import 'tw-animate-css';
+@import './components/site-chrome.css';
 
+/* The old previews are not on any page, so their classes are not needed. */
+@source not './components/thumbnails';
+@source not './components/evilcharts';
 
 @custom-variant dark (&:is(.dark *));
 
-:root {
-
-  --background: oklch(0.9712 0.0132 102.01);
-  --foreground: oklch(0.141 0.005 285.823);
-  --card: oklch(0.9712 0.0132 102.01);
-  --card-foreground: oklch(0.1938 0.0077 248.21);
-  --popover: oklch(0.9416 0.0148 98.29)
-  --popover-foreground: oklch(0.1938 0.0077 248.21);
-  --primary: var(--color-orange-700);
-  --primary-foreground: oklch(0.9712 0.0132 102.01);
-  --secondary: oklch(0.9416 0.0148 98.29);
-  --secondary-foreground: oklch(0.4048 0.0174 95.31);
-  --muted: oklch(0.9416 0.0148 98.29);
-  --muted-foreground: oklch(0.4048 0.0174 95.31);
-  --accent: oklch(0.9416 0.0148 98.29);
-  --accent-foreground: oklch(0.4048 0.0174 95.31);
-  --destructive: oklch(0.577 0.245 27.325);
-  --destructive-foreground: oklch(0.577 0.245 27.325);
-  --border: oklch(0.82 0.0174 95);
-  --input: oklch(0.9 0.0174 95);
-  --ring: oklch(0.7 0.0174 95);
-  --chart-1: oklch(0.646 0.222 41.116);
-  --chart-2: oklch(0.6 0.118 184.704);
-  --chart-3: oklch(0.398 0.07 227.392);
-  --chart-4: oklch(0.828 0.189 84.429);
-  --chart-5: oklch(0.769 0.188 70.08);
-  --radius: 0.625rem;
-  --sidebar: oklch(0.9416 0.0148 100);
-  --sidebar-foreground: oklch(0.141 0.005 285.823);
-  --sidebar-primary: var(--color-orange-700);
-  --sidebar-primary-foreground: var(--color-white);
-  --sidebar-accent: oklch(0.9416 0.0148 98.29);
-  --sidebar-accent-foreground: oklch(0.21 0.006 285.885);
-  --sidebar-border: oklch(0.82 0.0174 95);
-  --sidebar-ring: oklch(0.7 0.0174 95);
+/* Archivo, with every width and weight in one variable font (src/fonts/OFL.txt). */
+@font-face {
+  font-family: 'Archivo';
+  src: url('./fonts/archivo-latin.woff2') format('woff2');
+  font-weight: 100 900;
+  font-stretch: 62% 125%;
+  font-display: swap;
 }
 
-.dark {  
-  --background: oklch(14% 0 270);
-  --foreground: oklch(0.985 0 0);
-  --card: oklch(0.205 0 0);
-  --card-foreground: oklch(0.985 0 0);
-  --popover: oklch(0.269 0 0);
-  --popover-foreground: oklch(0.985 0 0);
-  --primary: var(--color-orange-800);
-  --primary-foreground: oklch(0.18 0 0);
-  --secondary: oklch(0.269 0 0);
-  --secondary-foreground: oklch(0.985 0 0);
-  --muted: oklch(0.269 0 0);
-  --muted-foreground: oklch(0.708 0 0);
-  --accent: oklch(20% 0 71);
-  --accent-foreground: oklch(0.985 0 0);
-  --destructive: oklch(0.704 0.191 22.216);
-  --destructive-foreground: oklch(62.559% 0.22587 26.142);
-  --border: oklch(100% 0 271.152 / 0.09);
-  --input: oklch(1 0 0 / 15%);
-  --ring: oklch(0.556 0 0);
-  --chart-1: oklch(0.646 0.222 41.116);
-  --chart-2: oklch(0.6 0.118 184.704);
-  --chart-3: oklch(0.769 0.188 70.08);
-  --chart-4: oklch(0.627 0.265 303.9);
-  --chart-5: oklch(0.645 0.246 16.439);
-  --sidebar: oklch(16% 0 270);
-  --sidebar-foreground: oklch(0.985 0 0);
-  --sidebar-primary: oklch(0.488 0.243 264.376);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(21% 0 0);
-  --sidebar-accent-foreground: oklch(0.985 0 0);
-  --sidebar-border: oklch(1 0 0 / 10%);
-  --sidebar-ring: oklch(0.439 0 0);
-  --surface: oklch(0.2 0 0);
-  --surface-foreground: oklch(0.708 0 0);
-  --code: oklch(0.2 0 0);
-  --code-foreground: oklch(0.708 0 0);
-  --code-highlight: oklch(0.27 0 0);
-  --code-number: oklch(0.72 0 0);
-  --selection: oklch(0.922 0 0);
-  --selection-foreground: oklch(15% 0 0);
+/* Arial, sized like Archivo: until that is here, nearly all lines already break
+   where they will, and nothing moves. Bold headings are narrower than bold text. */
+@font-face {
+  font-family: 'Archivo Fallback';
+  src: local('Arial'), local('ArialMT');
+  font-weight: 100 599;
+  size-adjust: 98%;
+  ascent-override: 90%;
+  descent-override: 21.5%;
+}
+@font-face {
+  font-family: 'Archivo Fallback';
+  src: local('Arial Bold'), local('Arial-BoldMT');
+  font-weight: 600 900;
+  font-stretch: 100% 125%;
+  size-adjust: 96%;
+  ascent-override: 91%;
+  descent-override: 22%;
+}
+@font-face {
+  font-family: 'Archivo Fallback';
+  src: local('Arial Bold'), local('Arial-BoldMT');
+  font-weight: 600 900;
+  font-stretch: 62% 99%;
+  size-adjust: 93%;
+  ascent-override: 94%;
+  descent-override: 22.5%;
+}
+
+/* The palette: one accent, one ink, four greys, on warm paper. Everything on
+   the site is drawn with these, so it all follows the theme together. */
+:root {
+  color-scheme: light;
+  --pl-field: #f7f5ec;
+  --pl-paper: #ffffff;
+  --pl-ink: #171611;
+  /* solid dark blocks, and what is written on them */
+  --pl-slab: #171611;
+  --pl-on-slab: #ffffff;
+  /* the accent as a fill, what is written on it, and the accent as text */
+  --pl-a: #ca3500;
+  --pl-on-a: #ffffff;
+  --pl-a-text: #bd3200;
+  --pl-am: #e3875f;
+  --pl-at: #f3cdb9;
+  --pl-n1: #eceade;
+  --pl-n2: #d3d0c1;
+  --pl-n3: #8d8a7b;
+  --pl-n4: #5b594d;
+  --pl-a-hover: #a82c00;
+  --pl-line: #dedbd0;
+  --pl-line-strong: #c2beb0;
+  --pl-ink-soft: #3a3830;
+  --pl-surface: #ffffff;
+  --pl-chip-bg: #eceade;
+  --pl-shadow-sm: 0 1px 2px rgb(23 22 17 / 0.05);
+  --pl-shadow-md: 0 8px 24px rgb(23 22 17 / 0.08), 0 1px 3px rgb(23 22 17 / 0.06);
+  --pl-active-bg: var(--pl-ink);
+  --pl-active-fg: var(--pl-paper);
+  --pl-active-border: var(--pl-ink);
+  --pl-line-hover: var(--pl-ink);
+}
+.dark {
+  color-scheme: dark;
+  --pl-field: #12110e;
+  --pl-paper: #1b1a17;
+  --pl-ink: #dfd9ca;
+  --pl-slab: #4b473c;
+  --pl-on-slab: #e4dfd2;
+  --pl-a: #cf420c;
+  --pl-on-a: #f2eee5;
+  --pl-a-text: #ff8a5c;
+  --pl-am: #9a4a27;
+  --pl-at: #55301f;
+  --pl-n1: #292721;
+  --pl-n2: #423f36;
+  --pl-n3: #757164;
+  --pl-n4: #9b9788;
+  --pl-a-hover: #b83708;
+  --pl-line: #2e2c25;
+  --pl-line-strong: #4a473d;
+  --pl-ink-soft: #bcb7a8;
+  --pl-surface: #1b1a17;
+  --pl-chip-bg: #292721;
+  --pl-shadow-sm: 0 1px 2px rgb(0 0 0 / 0.25);
+  --pl-shadow-md: 0 10px 28px rgb(0 0 0 / 0.45), 0 1px 3px rgb(0 0 0 / 0.3);
+  --pl-active-bg: #36332b;
+  --pl-active-fg: #e5e0d3;
+  --pl-active-border: #5a5547;
+  --pl-line-hover: #7a7566;
+}
+
+/* The shadcn/ui names for the same colors. */
+:root {
+  --background: var(--pl-field);
+  --foreground: var(--pl-ink);
+  --card: var(--pl-paper);
+  --card-foreground: var(--pl-ink);
+  --popover: var(--pl-paper);
+  --popover-foreground: var(--pl-ink);
+  --primary: var(--pl-a);
+  --primary-foreground: var(--pl-on-a);
+  --secondary: var(--pl-n1);
+  --secondary-foreground: var(--pl-ink);
+  --muted: var(--pl-n1);
+  --muted-foreground: var(--pl-n4);
+  --accent: var(--pl-n1);
+  --accent-foreground: var(--pl-ink);
+  --destructive: var(--pl-a-text);
+  --destructive-foreground: var(--pl-a-text);
+  --border: var(--pl-n2);
+  --input: var(--pl-n3);
+  --ring: var(--pl-a-text);
+  --chart-1: var(--pl-a);
+  --chart-2: var(--pl-ink);
+  --chart-3: var(--pl-n3);
+  --chart-4: var(--pl-am);
+  --chart-5: var(--pl-n2);
+  --sidebar: var(--pl-n1);
+  --radius: 0.625rem;
+  /* The site header's height, its bottom line included. */
+  --header-h: 60px;
 }
 
 @theme inline {
   --animate-marquee: marquee 22s linear infinite;
   --animate-marquee-reverse: marquee-reverse 26s linear infinite;
-  --font-sans: 'Manrope', ui-sans-serif, system-ui, sans-serif;
+  --font-sans: 'Archivo', 'Archivo Fallback', ui-sans-serif, system-ui, sans-serif;
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-card: var(--card);
@@ -100,6 +152,8 @@
   --color-popover: var(--popover);
   --color-popover-foreground: var(--popover-foreground);
   --color-primary: var(--primary);
+  /* the accent needs a lighter shade to be readable as text in the dark */
+  --text-color-primary: var(--pl-a-text);
   --color-primary-foreground: var(--primary-foreground);
   --color-secondary: var(--secondary);
   --color-secondary-foreground: var(--secondary-foreground);
@@ -122,13 +176,6 @@
   --radius-lg: var(--radius);
   --radius-xl: calc(var(--radius) + 4px);
   --color-sidebar: var(--sidebar);
-  --color-sidebar-foreground: var(--sidebar-foreground);
-  --color-sidebar-primary: var(--sidebar-primary);
-  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
-  --color-sidebar-accent: var(--sidebar-accent);
-  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
-  --color-sidebar-border: var(--sidebar-border);
-  --color-sidebar-ring: var(--sidebar-ring);
 
   @keyframes marquee {
     from {
@@ -151,7 +198,29 @@
 
 @layer base {
   * {
-    @apply border-border outline-ring/50;
+    @apply border-border;
+  }
+  html {
+    scroll-padding-top: calc(var(--header-h) + 16px);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+  :focus-visible {
+    outline: 3px solid var(--ring);
+    outline-offset: 2px;
+  }
+  ::selection {
+    background: var(--pl-at);
+    color: var(--pl-ink);
+  }
+  /* Set for one frame while the theme changes (see useTheme). */
+  html[data-switching-theme] *,
+  html[data-switching-theme] *::before,
+  html[data-switching-theme] *::after {
+    transition: none !important;
   }
   body {
     background-color: var(--background);

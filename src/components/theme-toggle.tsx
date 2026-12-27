@@ -1,37 +1,22 @@
-import { Button } from "@/components/ui/button";
-import { useTheme } from "@/hooks/use-theme";
+import { THEME_KEYS, useTheme } from "@/hooks/use-theme";
 
 export function ThemeToggle() {
-	const { toggleTheme } = useTheme();
+	const { theme, toggleTheme } = useTheme();
+	const label = theme === "dark" ? "Use light colors" : "Use dark colors";
 
 	return (
-		<Button
-			variant="ghost"
-			size="icon"
+		<button
+			type="button"
+			className="sitehead-icon"
 			onClick={toggleTheme}
-			aria-label="Toggle theme"
+			aria-label={label}
+			aria-keyshortcuts={THEME_KEYS}
+			title={`${label} (${THEME_KEYS})`}
 		>
-			<svg
-				xmlns="http://www.w3.org/2000/svg"
-				width="24"
-				height="24"
-				viewBox="0 0 24 24"
-				fill="none"
-				stroke="currentColor"
-				strokeWidth="1"
-				strokeLinecap="round"
-				strokeLinejoin="round"
-				className="size-4"
-				aria-label="Toggle theme"
-			>
-				<path stroke="none" d="M0 0h24v24H0z" fill="none"></path>
-				<path d="M12 12m-9 0a9 9 0 1 0 18 0a9 9 0 1 0 -18 0"></path>
-				<path d="M12 3l0 18"></path>
-				<path d="M12 9l4.65 -4.65"></path>
-				<path d="M12 14.3l7.37 -7.37"></path>
-				<path d="M12 19.6l8.85 -8.85"></path>
+			<svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+				<circle cx="12" cy="12" r="9" stroke="currentColor" strokeWidth="2" />
+				<path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor" />
 			</svg>
-			<span className="sr-only">Toggle theme</span>
-		</Button>
+		</button>
 	);
 }

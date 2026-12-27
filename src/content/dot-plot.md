@@ -1,36 +1,41 @@
-A dot plot is a **position-based comparison plot** — discrete markers placed along a shared numeric axis per category, encoding value by position rather than filled bar area.
+A dot plot shows values as dots on a line, one line for each item. Two joined dots on a line show a change, such as before and after.
 
-The pattern is **low-ink categorical precision**: use when you want to compare values across categories cleanly — especially when comparing two series side by side or when values sit far from zero. Unlike a [Bar Chart](/content/bar-chart), a dot plot does not require anchoring to zero because length is not encoded by filled rectangles. Unlike a [Scatter Plot](/content/scatter-plot), one axis is categorical rather than continuous.
+It does the job of a [Bar Chart](/content/bar-chart) with less ink, so many rows stay readable. The scale does not have to start at zero, because you read the place of the dot and not a length.
 
 ## Also known as
 
-- **Cleveland dot plot** — named after William Cleveland, who popularized dot position for perceptual accuracy
-- **Dot comparison** — product UI name emphasizing series-to-series gaps per category
-- **Dumbbell chart** — two-series variant joining before/after dots with a connecting bridge line
-- **Strip plot** — distribution variant showing many individual sample dots along a category track
+- **Dot chart**
+- **Cleveland dot plot** — after William Cleveland, who made it popular
+- **Dumbbell chart** — the version with two joined dots per row
+- **Strip plot** — the version with many dots per row, one for each measurement
+- **Line plot** — in US schools, a different chart: X marks stacked over a number line
+- **Dot plot in school math** — different: dots stacked over a number line, one for each measurement, much like a histogram
 
 ## Component Anatomy
 
 | Part | Role |
 |------|------|
-| **Chart** (Root) | Plot container — orientation, scale bounds, and series marker definitions |
-| **Dot** | Positioned circular marker encoding a category's value along the numeric axis |
-| **Track** | Faint full-row guide line aligning each category label to its markers |
-| **Connector** | Highlighted segment spanning between two dots in a dumbbell comparison |
-| **CategoryAxis** | Vertical (or horizontal) labels naming each compared item or group |
-| **ValueAxis** | Shared numeric scale along which dot positions are read |
-| **Tooltip** | Hover readout displaying category values and the gap between compared series |
+| **Chart** (Root) | The whole chart |
+| **Dot** | One value; its place on the line is the number |
+| **Track** | Faint line that leads from the name to the dots |
+| **Connector** | Joins two dots to show the difference |
+| **CategoryAxis** | Names down the side, one for each row |
+| **ValueAxis** | The numbers along the scale |
+| **Tooltip** | The exact values when you point at a row |
 
 ## Common use cases
 
-Use a dot plot when users need to **compare rankings or before-and-after gaps without heavy bar ink**:
+Use a dot plot when you want to **compare many rows, or show a before and after**:
 
-- **Period-over-period shifts** — comparing this week against last week per region with dumbbell connectors
-- **Narrow value ranges** — scores clustered between 82% and 96% where zero-based bars look identical
-- **Dense category comparisons** — scanning 15–30 items cleanly without a wall of solid bars
-- **Target vs actual** — plotting benchmark markers beside observed outcomes on the same track
-- **Distribution batches** — showing individual delivery or latency points across days of the week
+- **Before and after** — two dots joined by a line for each city
+- **Pay** — women and men in the same job
+- **Goal and result** — how far apart they are
+- **Close scores** — values between 80 and 95, where bars would look the same
 
-Avoid a dot plot when readers expect **cumulative stacked totals** (use stacked bars), when **magnitude from zero** is the primary intuitive anchor for non-technical audiences (use a bar chart), or when **dots collide identically** without jitter or aggregation. Do not omit subtle row tracks — without a guide line, matching far-right dots to left-hand labels becomes error-prone.
+Avoid a dot plot when the parts add up to a total (use a stacked bar chart), when you follow many dates (use a line chart), or when both sides are numbers (use a scatter plot). Without the faint lines, it is hard to see which dot belongs to which name.
 
-**Default** Cleveland dot plots sort categories by value so gaps form a readable slope. **Dumbbell** variants pair two colored **Dots** joined by a **Connector** to spotlight change magnitude; **strip** variants stack or jitter multiple observations along each **Track** to reveal density and outliers.
+**Sort the rows** by value, not by name, so the dots form a clear shape. **Two dots** need two clearly different colors, or one filled and one open.
+
+## In a prompt
+
+Give each item its own line, and sort the lines by value.

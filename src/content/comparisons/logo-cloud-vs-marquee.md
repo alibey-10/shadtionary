@@ -1,29 +1,30 @@
-**Logo cloud** and **marquee** both show peer logos as ambient social proof on marketing pages. They differ in motion and scale: a logo cloud is a **static, scannable set**, while a marquee is a **continuous loop** for sets that outgrow a quiet row. Picking one is about whether the list should settle for reading or keep moving so a long roster fits a short band.
+A **logo cloud** stands still so you can look for a name, while a **marquee** keeps moving so a long list fits in one line. Both often show the logos of customers or partners on a home page. A marquee can also carry quotes, news or photos; a logo cloud is only ever logos.
 
 ## Key differences
 
 | | **Logo Cloud** | **Marquee** |
 |---|-----------|----------|
-| **Motion** | Static — logos sit still | Continuously scrolling loop |
-| **Best set size** | Short, curated (roughly 4–12) | Large or open-ended lists |
-| **How you scan** | Full set visible at once | Items enter and leave the viewport |
-| **Typical content** | Client, partner, or integration marks | Logos, quotes, chips, or media |
-| **Also called** | Logo grid, trusted-by, brand showcase | Ticker, infinite scroller, logo ticker |
+| **Does it move** | No | Yes, all the time, in a loop |
+| **How many items fit** | About 4 to 12 | As many as you like |
+| **What it holds** | Company logos | Logos, quotes, news or photos |
+| **Easy to find one name** | Yes | No, you may have to wait for it |
+| **Watch out for** | Logos of different sizes that look uneven | People who find motion distracting; let them pause it |
+| **Also called** | Logo wall, logo strip, client logos | Ticker, logo ticker, scrolling banner |
 
 ## Common use cases for Logo Cloud
 
-A **quiet brand strip** where every mark should be readable without chasing motion:
+A **short, chosen set** that people can take in at once:
 
-- **Landing and pricing heroes** — "Trusted by" rows under the CTA
-- **Integration showcases** — a fixed set of tools the product connects to
-- **Partner or sponsor strips** — conference or agency backers in a grid
-- **Customer proof sections** — logos of companies using the product when the list is short
+- **Below the headline** — a "Trusted by" row with well-known customers
+- **Integrations** — the tools a product works with
+- **Partners and sponsors** — the companies behind an event
+- **Press** — the newspapers and sites that wrote about you
 
 ## Common use cases for Marquee
 
-A **looping band** when the roster is too long for a static cloud:
+A **moving strip** for a list too long to show at once:
 
-- **Long logo and partner rows** — many brands that would overwhelm a grid
-- **Testimonial shelves** — short quotes that keep moving in a compact section
-- **Announcement or news tickers** — lightweight headlines across a header band
-- **Tech or tag clouds** — skills, stack badges, or category chips in a continuous ribbon
+- **Long rows of logos** — dozens of customers in one line
+- **Customer quotes** — short reviews that slide past
+- **News tickers** — headlines or prices across the top or bottom
+- **Tags and topics** — skills, categories or cities as decoration

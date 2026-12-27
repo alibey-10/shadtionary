@@ -1,36 +1,41 @@
-A histogram is a **continuous distribution plot** — adjacent rectangular bins grouped along a numeric scale whose heights encode how many observations fall inside each interval.
+A histogram shows how often values fall in each range, such as how many people are 20 to 29, 30 to 39 and so on. The bars touch because each range starts where the last one ends.
 
-The pattern is **frequency across a range**: use when readers need to judge the spread, central tendency, skew, or tail behavior of a measured variable. Unlike a [Bar Chart](/content/bar-chart), the horizontal axis is a continuous ordered scale rather than discrete categories, so bins touch with minimal or zero gap. Unlike a line chart, the plot reports counts per bucket rather than a value per timestamp.
+Use it to see what is usual, how far the values spread and whether a few are extreme. An average hides all of that. The width of the ranges matters: too wide hides detail, too narrow looks like noise.
 
 ## Also known as
 
-- **Frequency distribution chart** — statistical name emphasizing observation counts per interval
-- **Distribution histogram** — contrasts binned density against summary averages
-- **Latency histogram** — common engineering variant showing request duration buckets with percentile markers
+- **Distribution chart**
+- **Frequency chart**
+- **Frequency distribution**
+- **Bar chart** — looks similar, but compares separate things; see [Bar Chart](/content/bar-chart)
+- **Bell curve** — different: a smooth, even hump; some histograms have this shape
 
 ## Component Anatomy
 
 | Part | Role |
 |------|------|
-| **Chart** (Root) | Plot container — binning strategy, scale type, and series styling |
-| **Bin** | Contiguous vertical bar encoding the count or share of observations in one interval |
-| **ReferenceLine** | Vertical marker highlighting a threshold such as p50, p95, mean, or SLO limit |
-| **Grid** | Horizontal frequency lines behind the bins |
-| **XAxis** | Continuous numeric scale partitioned into equal or logarithmic bin boundaries |
-| **YAxis** | Frequency or probability density axis starting at zero |
-| **Brush** | Optional range selector for dragging across bins to measure a subset |
-| **Tooltip** | Hover readout displaying bin bounds, exact count, and cumulative share |
+| **Chart** (Root) | The whole chart |
+| **Bin** | One range of values; taller means more common |
+| **ReferenceLine** | Marks a key value, such as the average |
+| **Grid** | Faint lines that help you read the height |
+| **XAxis** | The measured values, from low to high |
+| **YAxis** | How many fall in each range |
+| **Brush** | Drag over the bars to select a range |
+| **Tooltip** | The range and count when you point at a bar |
 
 ## Common use cases
 
-Use a histogram when users need to **inspect the shape of a numeric distribution rather than a single average**:
+Use a histogram when you want to see **how values spread out, not only the average**:
 
-- **API latency** — request counts across millisecond buckets with p50, p95, and p99 lines plus an SLO tail
-- **Order values** — how customer basket sizes cluster across price ranges
-- **Session duration** — spotting bimodal splits between bounces and engaged visits
-- **Score distributions** — exam grades, NPS ratings, or model confidence spread
-- **Queue wait times** — identifying long-tail outliers hidden behind a healthy median
+- **Loading times** — most pages are fast, a few are very slow
+- **Ages** — who uses a service
+- **Order values** — what people usually spend
+- **Exam scores** — how the class did
 
-Avoid a histogram when data is **categorical** (use a bar chart with clear gaps between groups), when sample size is **too small to form stable bins** (use a dot plot or strip plot), or when **comparing exact values over time** (use a line chart). Do not hide extreme outliers silently off-axis; group them into an explicit overflow bin such as `500ms+`.
+Avoid a histogram when the bars stand for names, such as countries (use a bar chart), when you have only a handful of values (use a dot plot), or when you follow something over time (use a line chart). Do not hide extreme values: collect them in a last bar, such as "500 and more".
 
-**Default** histograms use uniform linear bins starting from zero frequency. **Log-scale** histograms compress long right tails common in timing and financial data. Pair **ReferenceLine** markers for key percentiles and shade tail **Bins** beyond an error budget; add a **Brush** when users need to sum the share of requests inside any chosen range.
+**One peak** means most values are close together. **Two peaks** often mean two different groups are mixed. **A long tail** on one side pulls the average away from what is usual.
+
+## In a prompt
+
+The bars touch, because each range starts where the last one ends.

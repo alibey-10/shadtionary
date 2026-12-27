@@ -1,39 +1,44 @@
-A context menu is a **floating action list** that opens on right-click (or long-press on touch) over a target region. It shows commands relevant to whatever the pointer hit — a file, a canvas selection, a table row — then closes when an item is chosen or the user dismisses it.
+A context menu is a list of actions that opens where you right-click, or press and hold on a phone. The actions fit the thing you clicked, such as a file or a photo.
 
-The pattern is **pointer-local commands**: use when actions should stay hidden until the user asks for them at a specific spot. Unlike a dropdown menu, there is usually no always-visible trigger button; the hit target itself is the trigger.
+There is no button that shows it exists, so never make it the only way to do something. When you want a visible button, use a [Dropdown Menu](/content/dropdown-menu).
 
 ## Also known as
 
 - **Right-click menu**
 - **Contextual menu**
+- **Shortcut menu** — the name in Microsoft Windows
+- **Long-press menu** — on phones
 
 ## Component Anatomy
 
 | Part | Role |
 |------|------|
-| **Root** | State container — open/closed, controlled or uncontrolled |
-| **Trigger** | Hit target that opens the menu on right-click or long-press |
-| **Portal** | Renders the menu outside the DOM hierarchy to avoid clipping |
-| **Content** | Floating panel that holds groups, items, and separators |
-| **Group** | Cluster of related items |
-| **Label** | Optional section heading inside a group |
-| **Item** | A single actionable command |
-| **Checkbox item** | Toggleable item — checked state shown with an indicator |
-| **Radio group / item** | Exclusive choice within a set of options |
-| **Shortcut** | Optional keyboard hint shown beside an item |
-| **Separator** | Visual divider between groups or sections |
-| **Sub** | Nested submenu — trigger row plus secondary content panel |
+| **Root** | The menu and the area it belongs to |
+| **Trigger** | The thing you right-click, such as a photo or a file |
+| **Portal** | Invisible layer that keeps the menu from being cut off |
+| **Content** | The panel that opens at the pointer |
+| **Group** | Actions that belong together |
+| **Label** | Small heading above a group of actions |
+| **Item** | One action, such as Copy or Rename |
+| **Checkbox item** | A setting you switch on or off, with a check mark |
+| **Radio group / item** | A set of choices where only one can be on |
+| **Shortcut** | Keys that do the same thing, such as ⌘C |
+| **Separator** | Thin line between two groups of actions |
+| **Sub** | A second menu that opens beside an item |
 
 ## Common use cases
 
-Use a context menu when the user needs **actions tied to a specific target** without cluttering the chrome:
+Use a context menu for **actions that belong to the thing under the pointer**:
 
-- **File and media surfaces** — open, rename, download, or delete the item under the pointer
-- **Editors and canvases** — cut, copy, paste, arrange, or transform a selection
-- **Data tables and lists** — row-level actions that would overwhelm every row if always visible
-- **Canvas or map regions** — place, inspect, or filter at the clicked coordinates
-- **Desktop-like web apps** — familiar right-click affordances for power users
+- **Files** — open, rename, download, delete
+- **Text and drawings** — cut, copy, paste, arrange
+- **Table rows** — actions for the row under the pointer
+- **Maps** — add a pin or measure from the spot you clicked
 
-Avoid a context menu when the action is a **primary, discoverable control** (use a button or dropdown), when users are mostly on **touch** and long-press is unreliable or conflicts with scroll, or when the same commands must be **findable without secondary click** (duplicate them in a toolbar or overflow menu). Do not hide the only path to a critical action behind right-click alone.
+Avoid a context menu when the action is important (use a visible button), when most people are on phones (use a dropdown menu), or for links to other pages (use a navigation menu). Everything in it should also be available somewhere people can see.
 
-**Default** menus list plain items with optional shortcuts. **Checkbox** and **radio** item variants carry view toggles or exclusive choices without leaving the panel. **Submenus** nest secondary tools; keep nesting shallow so keyboard and pointer users can still navigate comfortably. Position the panel near the pointer and keep it dismissible with Escape or an outside click.
+**On a web page** it replaces the browser's own right-click menu, so only use it where people expect it, such as in an editor. **Escape** or a click elsewhere should close it.
+
+## In a prompt
+
+It opens at the pointer on a right-click or a long press, and closes with Escape or a click elsewhere.

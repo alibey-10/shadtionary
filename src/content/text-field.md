@@ -1,31 +1,38 @@
-A text field is a **single-line text input** for capturing short, free-form values — a bordered control where users type names, emails, search queries, or other brief strings.
+A text field is a box for typing one short line, such as a name, an email or a search. A label above it says what to fill in.
 
-The pattern is **typed entry**: use when users need to enter or edit a short string with full keyboard control and immediate feedback. Unlike a select, the value is not limited to predefined options; unlike a textarea, it stays on one line for compact forms and toolbars.
+Use it when the answer can be anything short. For more than one line, use a [Textarea](/content/textarea). When people pick from a list, use a [Select](/content/select) or a [Combobox](/content/combobox).
 
 ## Also known as
 
-- **Input field** — the common form-control name for a labeled text entry box
+- **Text input**
+- **Input field**
+- **Text box**
+- **Input**
+- **Form field**
 
 ## Component Anatomy
 
 | Part | Role |
 |------|------|
-| **Field** | Wrapper — groups label, control, helper text, and error for one form value |
-| **FieldLabel** | Accessible label — names the field and focuses the input via `htmlFor` |
-| **Input** | Text control — native `<input>` styled for value entry, placeholder, and focus states |
-| **FieldDescription** | Helper text — optional muted guidance below the control |
-| **FieldError** | Validation message — replaces or supplements description when the value is invalid |
+| **Field** | Keeps the label, the box and the messages together |
+| **FieldLabel** | Says what to type; click it to jump into the box |
+| **Input** | The box you type in |
+| **FieldDescription** | A hint below the box |
+| **FieldError** | Says what is wrong and how to fix it |
 
 ## Common use cases
 
-Use a text field when a form or toolbar needs **short, unconstrained text**:
+Use a text field when the answer is **short and can be anything**:
 
-- **Identity fields** — name, username, company, job title
-- **Contact details** — email, phone, website URL (match `type` to the data)
-- **Search** — query bars, filter inputs, command-palette search
-- **Authentication** — username or password entry alongside submit actions
-- **Inline editing** — rename a file, edit a cell, update a setting value
+- **Your details** — name, company, phone number
+- **Signing in** — email and password
+- **Search** — a word or a phrase
+- **Quick edits** — rename a file or a list
 
-Avoid a text field when users choose from a **fixed list** (use a select or combobox), need **multiple lines** (use a textarea), or toggle a **binary setting** (use a switch or checkbox). Do not use a plain input for **date, time, or file** data without the matching `type` — prefer dedicated date, time, or file inputs so browsers supply the right picker and keyboard.
+Avoid a text field when people pick from a list (use a select or a combobox), when the answer can be long (use a textarea), or for dates (use a date input). Ask only for what you need, because every field is work.
 
-**Labeled fields** pair `FieldLabel` with `Input` via matching `id` and `htmlFor`. **Icon or button add-ons** wrap the input in an `InputGroup` for search, currency, or copy actions. **Validation** sets `aria-invalid` on the input and `data-invalid` on the field so error styling and `FieldError` stay in sync. Pick `type="email"`, `type="password"`, `type="search"`, or `type="url"` when the value shape is known — mobile keyboards and autofill behave better than `type="text"` alone.
+**The label stays above the box**: a hint inside it disappears as soon as you type. **The right type**, such as `email` or `tel`, gives phones the right keyboard. **Error messages** should say how to fix the problem, not only that there is one.
+
+## In a prompt
+
+Keep the label above the box, use the right input type and let error messages say how to fix the problem.

@@ -1,39 +1,44 @@
-A dialog is a **modal surface** that appears above the page to capture focused attention for a task, decision, or message. It dims or blocks the content behind it and returns the user to their prior context when dismissed.
+A dialog is a box that opens on top of the page and waits for you to answer or close it. The page behind goes dark and cannot be used until you do.
 
-The pattern is **interruptive focus**: use when the user must acknowledge, confirm, or complete something before continuing. Unlike inline panels, a dialog pauses the underlying workflow until it is closed.
+Use it when people must decide, confirm or finish something short before they go on. Because it stops everything else, it is too much for a simple notice: use an [Alert](/content/alert) for that.
 
 ## Also known as
 
-- **Modal**
+- **Modal** — strictly, a dialog that blocks the page behind it, as most do
 - **Modal dialog**
-- **Popup** — informal
-- **Lightbox** — often image or media overlays; similar interaction model
+- **Popup** — loose: people also say it for small panels
+- **Dialog box**
+- **Alert dialog** — the version that asks you to confirm, such as "Delete this file?"
+- **Lightbox** — the version for photos and video; see [Lightbox](/content/lightbox)
 
 ## Component Anatomy
 
 | Part | Role |
 |------|------|
-| **Root** | State container — open/closed, controlled or uncontrolled |
-| **Trigger** | Control that opens the dialog (button, link, menu item) |
-| **Portal** | Renders overlay and content outside the DOM hierarchy to avoid clipping |
-| **Overlay** | Full-screen backdrop — dims page content and signals modality |
-| **Content** | Centered panel — title, body, and actions |
-| **Header** | Groups title and description at the top |
-| **Title** | Primary heading — names the dialog's purpose |
-| **Description** | Supporting text — often muted, explains consequences or context |
-| **Footer** | Bottom action row — confirm, cancel, secondary links |
-| **Close** | Dismiss control — icon button in the corner and/or explicit cancel action |
+| **Root** | The whole dialog, open or closed |
+| **Trigger** | The button that opens the dialog |
+| **Portal** | Invisible layer that keeps the dialog above the page |
+| **Overlay** | Darkens the page behind the dialog |
+| **Content** | The box itself, in the middle of the screen |
+| **Header** | Top part with the title and short text |
+| **Title** | Says what the dialog is about |
+| **Description** | Explains what will happen |
+| **Footer** | Bottom row with the buttons, such as Cancel and Delete |
+| **Close** | Small x that closes the dialog |
 
 ## Common use cases
 
-Use a dialog when the user needs a **short, focused interaction** without leaving the current page:
+Use a dialog when people need to **decide or finish something short** before they go on:
 
-- **Confirmations** — delete account, discard unsaved changes, submit irreversible action
-- **Quick forms** — edit a single record, add a note, invite a teammate
-- **Alerts** — error summary, success acknowledgment, permission request
-- **Detail on demand** — expand an item for more context without full navigation
-- **Media preview** — enlarge an image or video in a lightbox-style overlay
+- **Confirming** — "Delete this project?"
+- **Short forms** — invite a person, rename a file
+- **Unsaved changes** — save, discard or go back
+- **Terms and permissions** — something people must accept first
 
-Avoid a dialog when the content is **long or multi-step** (use a dedicated page or wizard), when users need to **reference the page behind** while working (use a side panel or inline expansion), or for **non-blocking information** (use a toast or inline banner). Do not stack dialogs on top of dialogs — combine steps or navigate to a full-page flow instead.
+Avoid a dialog when the task is long or has many steps (use a wizard or a page of its own), when people need to see the page behind it (use a sheet), or for news that can wait (use an alert). Do not open a dialog from inside a dialog.
 
-**Modal dialogs** block interaction with the page until dismissed. **Non-modal dialogs** are rare in web UI; prefer a popover or drawer when background interaction should remain available. Keep copy short; if the body scrolls extensively, the pattern has likely outgrown a dialog.
+**Escape**, the x and a click outside should all close it, unless an answer is really needed. **Buttons** should say what they do: "Delete project" is clearer than "OK". **The keyboard** has to stay inside the dialog while it is open and return to the button that opened it.
+
+## In a prompt
+
+The page behind goes dark and cannot be used. Escape, the x and a click outside all close it.

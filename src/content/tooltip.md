@@ -1,31 +1,39 @@
-A tooltip is a **brief descriptive label** that appears when the user hovers over or focuses a trigger element. It anchors a short text hint to a control — an icon button, truncated label, or inline reference — without blocking the page or demanding a click.
+A tooltip is a tiny label that appears when you rest the mouse on something, or reach it with the keyboard. It often tells you what a button with only an icon does.
 
-The pattern is **supplementary context on demand**: use when a control needs a few words of clarification that would clutter the layout if always visible. Unlike a popover, a tooltip is non-interactive — no links, buttons, or focusable content inside. Unlike a toast, it is tied to a specific trigger and appears only while that trigger is hovered or focused.
+Keep it to a few words, with nothing in it to click. For a preview with a picture, use a [Hover Card](/content/hover-card). For buttons and fields, use a [Popover](/content/popover). Touch screens have no hover, so do not hide anything important in it.
 
 ## Also known as
 
-- **Hint** — short label revealed on hover or keyboard focus
+- **Hint**
+- **Hover text**
+- **Info bubble**
+- **Infotip** — the name in older Microsoft software
+- **Help tag** — the older name on the Mac
+- **Toggletip** — the version that opens on click
 
 ## Component Anatomy
 
 | Part | Role |
 |------|------|
-| **TooltipProvider** | App-level wrapper — sets show and hide delay for descendant tooltips |
-| **Tooltip** (Root) | State container — open/closed, controlled or uncontrolled |
-| **TooltipTrigger** | Element that reveals the tooltip on hover or keyboard focus |
-| **TooltipContent** | Floating label panel — short text anchored to the trigger via a positioner |
-| **Arrow** | Optional pointer inside content — visually connects the label to the trigger |
+| **TooltipProvider** | Invisible; sets how long the tooltips wait to open |
+| **Tooltip** (Root) | The control and its label, together |
+| **TooltipTrigger** | The button or word you rest the mouse on |
+| **TooltipContent** | The small label that appears |
+| **Arrow** | Little point that shows what the label is about |
 
 ## Common use cases
 
-Use a tooltip when the user needs **brief, non-critical clarification** at the point of interaction:
+Use a tooltip when **a few extra words help but are not essential**:
 
-- **Icon-only buttons** — name a toolbar or action button that has no visible text label
-- **Truncated text** — show the full string when a table cell or title is clipped
-- **Abbreviations and jargon** — expand a short code or metric name on hover
-- **Disabled controls** — explain why an action is unavailable without a separate message
-- **Chart and data points** — surface exact values on hover over a bar, dot, or slice
+- **Buttons with only an icon** — "Bold", "Share", "Undo"
+- **Text that is cut off** — the full file name or title
+- **Short column names** — what they stand for
+- **Shortcuts** — the keys that do the same thing
 
-Avoid a tooltip when the content is **essential to completing a task** (use visible copy or an inline alert), when users need to **click or interact** with the revealed content (use a popover or dialog), or on **touch-only flows** where hover does not exist (use a toggletip, inline help, or always-visible label). Do not hide critical warnings or instructions in tooltips — many users never trigger them.
+Avoid a tooltip when people need the text to finish the task (put it on the page), when there is something to click in it (use a popover), or when most people are on phones (show the text). Do not repeat what the button already says.
 
-**Default** tooltips show plain text above or beside the trigger with a short open delay. **Instant** tooltips set `delay={0}` on `TooltipProvider` for dense toolbars. **With arrow** is the common shadcn default — the pointer reinforces which control the label describes. Keep copy to one or two short lines; longer explanations belong in a hover card, popover, or help panel.
+**It must also open with the keyboard**, not only with the mouse. **A short delay** keeps it from flashing up while the mouse passes by. **Grayed-out buttons** often do not show a tooltip, so explain them in the page.
+
+## In a prompt
+
+It opens after a short delay, on hover and with the keyboard. Keep it to a few words.

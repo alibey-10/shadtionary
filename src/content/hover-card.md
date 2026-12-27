@@ -1,29 +1,35 @@
-A hover card is a **rich floating preview** that appears when the user hovers over or focuses a trigger — typically a link, avatar, or handle — to reveal structured content without navigating away.
+A hover card is a small preview that appears when you rest the mouse on a link, a name or a picture. It shows a photo and a few facts, so you can decide whether to click.
 
-The pattern is **preview on hover**: use when sighted users need more context than a tooltip can carry — an avatar, title, description, or metadata — but the full destination is still one click away. Unlike a tooltip, a hover card holds multiple lines and optional media. Unlike a popover, it opens on hover and focus rather than click, and is meant for discovery rather than committed interaction.
+It holds more than a [Tooltip](/content/tooltip), which is only a few words. It opens on hover and is for reading, while a [Popover](/content/popover) opens on click and is for doing something. Touch screens have no hover, so never put anything essential in it.
 
 ## Also known as
 
-- **Link preview** — floating summary of content behind a hyperlink or mention
+- **Preview card** — the name in Base UI
+- **Link preview**
+- **Hover preview**
+- **Profile preview**
 
 ## Component Anatomy
 
 | Part | Role |
 |------|------|
-| **HoverCard** (Root) | State container — open/closed, `openDelay`, `closeDelay`, controlled or uncontrolled |
-| **HoverCardTrigger** | Element that opens the card on hover or keyboard focus — often a link or button via `asChild` |
-| **HoverCardContent** | Floating card panel — positioned with `side`, `align`, and `sideOffset`; renders through a portal |
+| **HoverCard** (Root) | The link and its preview, together |
+| **HoverCardTrigger** | The link or name you rest the mouse on |
+| **HoverCardContent** | The preview that appears next to it |
 
 ## Common use cases
 
-Use a hover card when the user needs a **quick, non-blocking preview** at the point of reference:
+Use a hover card when a **quick look saves people a click**:
 
-- **User and profile mentions** — show avatar, handle, bio, and join date when hovering `@username`
-- **Link previews** — surface page title, description, and thumbnail for an external URL
-- **Product or record summaries** — preview SKU, price, or status from a table link
-- **Team and org references** — reveal member count, role, or location from an inline mention
-- **Media attribution** — preview creator, license, or dimensions from a credit link
+- **People** — photo, name and job when you point at a name
+- **Links** — title and picture of the page behind the link
+- **Products and orders** — price or status without opening them
+- **Places** — a small map and the address
 
-Avoid a hover card when the revealed content **requires interaction** — forms, buttons, or copy actions belong in a popover or dialog. Do not use it for **critical instructions** users must read to proceed, or on **touch-only flows** where hover does not exist — use a tap-to-expand pattern or navigate directly. If the preview is a single short label, a tooltip is lighter; if the user must click to open and work inside the panel, use a popover instead.
+Avoid a hover card when it holds something people must read (put it on the page), when they need to click inside it (use a popover), or when a few words are enough (use a tooltip). It should not hold anything that people cannot also find by clicking the link.
 
-**Default** hover cards open after a short delay (often ~700ms) so accidental pointer passes do not flash content. **Fast** cards lower `openDelay` for dense social or mention UIs. **Wide** cards increase content width for link previews with thumbnails. Keep the panel scannable — a title, one or two supporting lines, and optional metadata; route full detail to the linked destination.
+**A short delay**, about half a second, stops cards from flashing up while the mouse only passes by. **The way to the card** must be safe: it should stay open while the mouse moves onto it.
+
+## In a prompt
+
+It opens after about half a second and stays open while the mouse moves onto it. It is only an extra, so put nothing essential in it.

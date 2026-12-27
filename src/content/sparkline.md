@@ -1,34 +1,39 @@
-A sparkline is an **axis-free micro chart** — a compact line, area, or bar trace rendered inline beside a metric or inside a table cell, so recent trajectory reads in context without full plot chrome.
+A sparkline is a tiny line chart without numbers or scales, placed next to a figure. It shows at a glance whether things are going up or down.
 
-The pattern is **word-sized trend context**: use when a headline number alone hides whether performance is climbing, flat, or spiking. Unlike a full [Line Chart](/content/line-chart) or [Area Chart](/content/area-chart), a sparkline strips axes, gridlines, and legends so multiple metrics scan side by side. Unlike a badge or delta percentage, it reveals volatility and turning points over the window.
+Edward Tufte, who named it, described it as a chart the size of a word. Use it in tables and dashboard cards, where the figure gives the amount and the line gives the direction. For exact values, use a [Line Chart](/content/line-chart).
 
 ## Also known as
 
-- **Inline trend** — highlights placement directly beside KPI numerals or table rows
-- **Mini chart** — common UI kit term for small embedded trend plots
-- **Micro chart** — Tufte-inspired term for data graphics scaled to typography height
+- **Mini chart**
+- **Micro chart**
+- **Spark chart**
+- **Inline chart**
+- **Trend line** — also the straight line drawn through a [Scatter Plot](/content/scatter-plot)
 
 ## Component Anatomy
 
 | Part | Role |
 |------|------|
-| **Chart** (Root) | Compact SVG or canvas wrapper sized to surrounding text or card height |
-| **Series** | Single stroke, shaded area, or tight column strip encoding the sequence |
-| **Baseline** | Optional faint reference line indicating zero, average, or target |
-| **EndDot** | Marker emphasizing the latest or peak observation along the trace |
-| **Tooltip** | Optional lightweight hover readout revealing individual step values |
-| **Label** | Screen-reader summary or adjacent value pairing so meaning never relies on shape alone |
+| **Chart** (Root) | The whole tiny chart |
+| **Series** | The line that shows the ups and downs |
+| **Baseline** | Faint line at zero or at the average |
+| **EndDot** | Marks the latest value |
+| **Tooltip** | The exact value when you point at a spot |
+| **Label** | The figure or text the chart belongs to |
 
 ## Common use cases
 
-Use a sparkline when users need to **pair a current figure with immediate directional context**:
+Use a sparkline when a number on its own does not show **whether it is going up or down**:
 
-- **KPI summary cards** — showing 30-day momentum next to MRR, sign-ups, or error rate
-- **Data table columns** — embedding 7-day traffic or CPU history inside each row
-- **Watchlists and tickers** — compact intraday price curves in finance and crypto UIs
-- **Fleet monitoring** — scanning dozens of servers or queues for sudden spikes at once
-- **Executive digests** — summarizing movement across many metrics in tight vertical space
+- **Dashboards** — a small trend beside each number
+- **Stock lists** — how each price moved today
+- **Tables** — one tiny line in every row
+- **Servers** — which one shows a sudden peak
 
-Avoid a sparkline when users must **read exact values across timestamps** (use a full line or area chart with axes), when **multiple competing series** need comparison on the same scale, or when the **y-range is auto-scaled across cards** that users compare directly without noticing differing scales. Do not clutter a sparkline with tick labels — the moment it needs axes, promote it to a full chart.
+Avoid a sparkline when people need exact values (use a line chart), when several lines must be compared (use a line chart), or when there are only a few points (write the change as a number). Each one usually has its own scale, so two equal shapes can stand for very different amounts.
 
-**Default** sparklines draw a smooth or crisp stroke with an optional translucent fill toward the baseline. **Win-loss** or **bar** sparklines suit discrete daily outcomes. Highlight the final point with an **EndDot** for current state, and always supply an accessible text summary alongside the graphic.
+**A dot at the end** shows where things stand now. **The period** needs a word nearby, such as "last 30 days". **Screen readers** need the trend in words.
+
+## In a prompt
+
+Leave out numbers and scales, put a dot at the latest value and say which period it covers.

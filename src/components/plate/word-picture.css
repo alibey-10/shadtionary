@@ -1,0 +1,16 @@
+.wpic {
+	display: grid;
+	gap: 8px;
+}
+.wpic .cut {
+	height: 210px;
+	border: 1px solid var(--pl-line-strong);
+	border-radius: 12px;
+	background: var(--pl-field);
+}
+.wpic:has(> .cut + .cut) .cut {
+	height: 116px;
+}
+.wpic:has(> .cut + .cut + .cut) .cut {
+	height: 92px;
+}

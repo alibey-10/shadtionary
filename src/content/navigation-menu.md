@@ -1,39 +1,42 @@
-A navigation menu is a **collection of site links** — often with hover or focus flyouts — that helps users move between sections of a product or marketing site. Triggers sit in a horizontal list; opening one reveals a content panel of links, featured destinations, or nested groups.
+A navigation menu is a site menu in which some links open a panel with more links. You see it at the top of big sites, with a small arrow beside each word that opens.
 
-The pattern is **structured site navigation**: use when destinations should stay visible in the chrome and deeper routes need room to breathe in a panel. Unlike a dropdown menu, items primarily navigate rather than run page-local commands; unlike tabs, the menu is about routes, not in-page sections.
+Use it when a site has too many pages for one row of links. It takes you to other pages, while a [Dropdown Menu](/content/dropdown-menu) runs actions on the page you are on.
 
 ## Also known as
 
+- **Mega menu** — when the panel is wide and full of links
+- **Flyout menu**
 - **Nav menu**
-- **Site nav**
-- **Mega menu** — when the panel is wide and content-rich
-- **Navbar** — surrounding chrome that often hosts it
-- **Menubar** — visually persistent menu common in desktop applications that provides quick access to a consistent set of commands
-- **Top nav**
-- **Header menu**
+- **Site menu**
+- **Navbar** — the simple row of links; see [Navigation Bar](/content/navigation-bar)
+- **Menubar** — different: the File, Edit, View row in desktop programs
 
 ## Component Anatomy
 
 | Part | Role |
 |------|------|
-| **Root** | State container — which item is open, shared viewport positioning |
-| **List** | Horizontal row of top-level navigation items |
-| **Item** | One top-level entry — either a plain link or a trigger plus content |
-| **Trigger** | Control that opens a content panel (often with a chevron) |
-| **Content** | Panel body — links, featured cards, or grouped destinations |
-| **Link** | Navigational destination inside the list or a content panel |
-| **Indicator** | Optional visual cue under the active or hovered trigger |
-| **Positioner** | Positions the shared popup (portal, popup shell, and viewport) |
+| **Root** | The whole menu, with its links and panels |
+| **List** | The row of words you see all the time |
+| **Item** | One entry in the row |
+| **Trigger** | A word that opens a panel, often with a small arrow |
+| **Content** | The panel full of links |
+| **Link** | A link to a page, in the row or in the panel |
+| **Indicator** | Small mark that shows which panel is open |
+| **Positioner** | Invisible; puts the panel in the right place |
 
 ## Common use cases
 
-Use a navigation menu when users need **persistent, hierarchical site routes** from a header or marketing chrome:
+Use a navigation menu when a site has **too many pages for one row of links**:
 
-- **Product marketing sites** — Product, Solutions, Resources with rich flyout panels
-- **Documentation hubs** — Guides, API, Examples with grouped link lists
-- **Multi-section apps** — Workspace areas that open secondary destination grids
-- **Simple top links** — Mix flyout triggers with plain list links (Docs, Pricing)
+- **Shops** — every department with its categories
+- **Company sites** — products, solutions and customer stories
+- **Universities and cities** — many pages for many kinds of visitors
+- **Documentation** — guides and examples in groups
 
-Avoid a navigation menu when the choices are **page-local actions** (use a dropdown menu), when you are switching **in-page panels** (use tabs), when the trail is a **path to the current page** (use breadcrumbs), or when space is tight on mobile — collapse to a sheet, drawer, or accordion instead. Do not stuff every site page into one mega panel; keep groups scannable.
+Avoid a navigation menu when all links fit in one row (use a navigation bar), when items run an action (use a dropdown menu), or when people switch parts of one page (use tabs). On phones there is no room for wide panels, so use a sheet or an accordion there.
 
-**Link-only** items sit in the list without a panel. **Trigger + content** items open a shared viewport that morphs between panels as focus moves. Keep flyouts shallow; deep nesting belongs in a sidebar or dedicated index page.
+**Click or hover**: if panels open on hover, they must also open with a click and with the keyboard. **Groups with a heading** make a wide panel quick to scan.
+
+## In a prompt
+
+The panels must open with a click and with the keyboard, not only on hover.

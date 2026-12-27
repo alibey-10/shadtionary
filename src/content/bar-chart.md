@@ -1,34 +1,40 @@
-A bar chart is a **categorical comparison plot** — rectangular bars whose length encodes a value, so discrete groups can be compared from a shared baseline.
+A bar chart compares amounts with bars: the longer the bar, the bigger the number. Each bar stands for one thing, such as a month, a country or a product.
 
-The pattern is **magnitude across categories**: use when users need to compare values across unordered or discrete groups. Unlike a line chart, the series is categorical rather than continuous. Unlike an area chart, each value stands alone as a bar, not a filled mass along an ordered axis.
+It is the easiest chart to read, because people are good at comparing lengths. Always start the bars at zero, or small differences look huge. For change over many dates, a [Line Chart](/content/line-chart) is clearer.
 
 ## Also known as
 
-- **Bar graph** — the everyday name for the same plot of rectangular bars
+- **Bar graph**
+- **Column chart** — the name in Excel when the bars stand up
+- **Horizontal bar chart** — when the bars lie down, which suits long names
+- **Histogram** — looks similar, but shows how numbers spread; see [Histogram](/content/histogram)
 
 ## Component Anatomy
 
 | Part | Role |
 |------|------|
-| **Chart** (Root) | Plot container — data, series colors, and animation |
-| **Bar** | One rectangular series — fill, radius, and optional value labels |
-| **Grid** | Horizontal split lines behind the plot |
-| **XAxis** | Category axis — tick labels along the baseline |
-| **YAxis** | Value axis — tick labels along the magnitude scale |
-| **Tooltip** | Hover readout for the nearest category |
-| **Legend** | Series key overlay — optional, often clickable to isolate a series |
-| **Label** | Optional value text on or above each bar |
+| **Chart** (Root) | The whole chart |
+| **Bar** | One amount; longer means more |
+| **Grid** | Faint lines that help you read the length |
+| **XAxis** | Names along the bottom, one for each bar |
+| **YAxis** | Numbers up the side |
+| **Tooltip** | The exact value when you point at a bar |
+| **Legend** | Which color stands for what |
+| **Label** | The number written on or above a bar |
 
 ## Common use cases
 
-Use a bar chart when users need to **compare values across discrete categories**:
+Use a bar chart when people need to **compare amounts between separate things**:
 
-- **Rankings** — products by revenue, pages by visits, or teams by closed tickets
-- **Channel mix** — traffic, revenue, or conversions split by source
-- **Survey results** — counts or scores for each option
-- **Grouped comparisons** — desktop vs mobile per month, or this period vs last
-- **Composition** — stacked new vs returning, or plan tiers as a share of the total
+- **Ranking** — products by sales
+- **Months** — how each one did
+- **Survey answers** — how many picked each one
+- **Groups** — this year and last year, two bars for each month
 
-Avoid a bar chart when values are **ordered along a continuous axis and the question is trend** (use a line), when users need to **read magnitude as volume over time** (use an area), or when there are **too many categories to label** (use a table, or switch to horizontal bars). Do not start the value axis above zero — a truncated baseline exaggerates differences. Do not connect bars with a line; gaps between bars are what mark the categories as separate.
+Avoid a bar chart when you follow something over many dates (use a line chart), when you show how numbers spread (use a histogram), or when there are dozens of names (use a bar list or a data table). A scale that does not start at zero makes small differences look huge.
 
-**Default** bars stand vertical from a shared baseline (sometimes called a column chart). **Horizontal** bars flip the axes when category labels are long. **Grouped** bars place series side by side in each category; **stacked** bars add series on top of each other so the top edge is the total; **100% stacked** bars normalize each category to a share of the whole. Pair a **Tooltip** and **Legend** on dashboards; add **Labels** when a precise number matters more than comparing lengths.
+**Standing bars** suit months and short names. **Lying bars** suit long names. **Stacked bars** split each bar into parts, and only the lowest part is easy to compare.
+
+## In a prompt
+
+Start the bars at zero.

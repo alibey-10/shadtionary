@@ -1,31 +1,38 @@
-A checkbox group is a **multi-select list control** that presents related binary toggles under one heading. Each option has its own square indicator and label, and users may select none, one, or many choices independently.
+A checkbox group is a list of small square boxes where you can tick as many as you like, or none. Ticking one never unticks another.
 
-The pattern is **explicit multi-opt-in**: use when several yes/no decisions belong together and more than one answer is valid. Unlike radio buttons, selections do not exclude each other; unlike a multi-select dropdown, every option stays visible for side-by-side comparison.
+Use it when more than one answer can be right and it helps to see every option at once. If only one answer is allowed, use a [Radio Group](/content/radio-group), which has round buttons.
 
 ## Also known as
 
-- **Checkbox list** — common label in forms and filter panels
+- **Checkboxes**
+- **Checkbox list**
+- **Tick boxes** — the everyday British name
+- **Multi-select checkboxes**
 
 ## Component Anatomy
 
 | Part | Role |
 |------|------|
-| **FieldSet** | Group container — wraps related checkboxes with shared context |
-| **Legend** | Group heading — names the set for screen readers |
-| **Checkbox** | Individual control — checked, unchecked, or indeterminate state per option |
-| **Indicator** | Visual mark — check or minus icon on the active control |
-| **Label** | Option text — names each choice beside its checkbox |
+| **FieldSet** | The whole group of boxes and labels |
+| **Legend** | The question or heading above the boxes |
+| **Checkbox** | The square you click to tick an option |
+| **Indicator** | The check mark inside a ticked box |
+| **Label** | The name of the option, next to its box |
 
 ## Common use cases
 
-Use a checkbox group when users need to **pick multiple values from a related set**:
+Use a checkbox group when **more than one answer can be right**:
 
-- **Notification preferences** — email, push, SMS channels toggled independently
-- **Filter panels** — categories, tags, amenities, or feature flags
-- **Permissions and access** — grant several roles or capabilities at once
-- **Bulk selection** — table rows with a header checkbox for select-all (indeterminate)
-- **Optional add-ons** — extras, toppings, or plan features that stack
+- **Filters** — several brands, sizes or colors
+- **Notifications** — email, text message, push
+- **Extras** — toppings or add-ons
+- **Permissions** — what a team member may do
+- **Rows in a table** — pick several and act on them together
 
-Avoid a checkbox group when only **one option** may be chosen (use radio buttons or a select), when there is a **single on/off setting** (use one checkbox or a switch), or when the list is **long and search-heavy** (use a multi-select combobox). Do not split one logical consent into many pre-checked boxes — keep legal choices clear and default sensitive options off.
+Avoid a checkbox group when only one answer is allowed (use a radio group), when one setting works right away (use a switch), or when the list is very long (use a combobox that takes several choices). Do not tick boxes in advance for things people should agree to themselves.
 
-**Vertical** groups scan well for settings and forms. **Horizontal** rows suit short option sets with brief labels. A **parent checkbox** with indeterminate state works for select-all when child rows can be partially selected. Pair the group with a fieldset legend or section heading so assistive tech announces the set before each option.
+**Click the label too**: the text should tick the box, not just the small square. **Select all** shows a dash instead of a check mark when only some boxes are ticked.
+
+## In a prompt
+
+Any number of boxes can be ticked, and clicking a label ticks its box too.

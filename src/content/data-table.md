@@ -1,41 +1,44 @@
-A data table is a **tabular data view** that presents structured records in rows and columns so users can scan, compare, sort, filter, and act on information at scale. It is a UI pattern — not a single installable component — built by composing the shadcn `<Table />` primitives with TanStack Table for row models, column state, and interactive behavior.
+A data table is a list of records in rows and columns that you can sort, filter and page through. Click a column heading to sort by it.
 
-The pattern is **structured record browsing**: use when users need to work with many homogeneous items — invoices, users, orders, tasks — and compare values across columns. Unlike `<Table />`, which only supplies styled markup (`TableHeader`, `TableRow`, `TableCell`, and so on), a data table adds **data logic** — column definitions, sorting, filtering, pagination, row selection, and toolbar controls. Reach for `<Table />` alone when the dataset is small and static; reach for a data table when the set is large, dynamic, or needs per-row actions.
+Use it for many items of the same kind, such as orders, users or invoices, when people need to find, compare or act on them. A plain table only shows its rows. In shadcn/ui, a data table is not a single component: you build it from `<Table />` and TanStack Table.
 
 ## Also known as
 
-- **Data grid** — spreadsheet-style table with sorting, filtering, and row interaction
+- **Data grid** — often means a version you can edit like a spreadsheet
+- **Table**
+- **Sortable table**
+- **Grid view**
 
 ## Component Anatomy
 
-A data table layers pattern-specific parts on top of the `<Table />` primitives:
-
-| Part             | Role                                                                                      |
-| ---------------- | ----------------------------------------------------------------------------------------- |
-| **Table**        | Root wrapper from `<Table />` — bordered, scrollable container for the grid               |
-| **TableCaption** | Accessible summary — describes the table's purpose for screen readers                     |
-| **TableHeader**  | Header section — groups the column label row                                              |
-| **TableHead**    | Column header cell — label, sort control, or select-all checkbox                          |
-| **TableBody**    | Data section — renders one row per record                                                 |
-| **TableRow**     | Horizontal record — hover, selection, and click target for a single item                  |
-| **TableCell**    | Data cell — formatted value, badge, link, or row action trigger                           |
-| **TableFooter**  | Footer row — totals, aggregates, or summary values                                        |
-| **ColumnDef**    | TanStack column config — accessor, header renderer, cell formatter, and sort/filter rules |
-| **Toolbar**      | Top controls — search input, filters, and column visibility toggles                       |
-| **Pagination**   | Bottom navigation — page size, previous/next, and row count; sits outside the table grid  |
+| Part | Role |
+|------|------|
+| **Table** | The whole grid of rows and columns |
+| **TableCaption** | A line that says what the table shows |
+| **TableHeader** | The top row with the column names |
+| **TableHead** | One column name; click it to sort |
+| **TableBody** | All the rows of data |
+| **TableRow** | One record, such as one order or one person |
+| **TableCell** | One value, where a row and a column meet |
+| **TableFooter** | Last row, for totals |
+| **ColumnDef** | Setup in code for each column; you do not see it |
+| **Toolbar** | Search, filters and column choices above the table |
+| **Pagination** | Page buttons and row count below the table |
 
 ## Common use cases
 
-Use a data table when users need to **browse and manipulate structured lists**:
+Use a data table when people need to **find, compare and act on many records**:
 
-- **Admin dashboards** - users, roles, permissions, audit logs
-- **Financial records** - invoices, payments, transactions, subscriptions
-- **Inventory and orders** - products, stock levels, fulfillment status
-- **Project management** - tasks, issues, milestones with assignees and due dates
-- **Analytics exports** - campaign metrics, usage reports, event streams
+- **Orders and invoices** — find one, check it, pay it
+- **Users and roles** — who has access to what
+- **Stock** — what is running low
+- **Tasks** — owner, status and due date
+- **Reports** — campaigns or events compared by their numbers
 
-Avoid a data table when there are **only a few items** (a plain `<Table />` or list is clearer), when **visual hierarchy matters more than columns** (use a timeline or feed), or when users need **rich per-item layouts** (use cards). Do not force **wide unstructured content** into cells — link to a detail view or expand a row instead.
+Avoid a data table when there are only a few rows that never change (use a plain table), when pictures matter more than numbers (use cards), or when the order of events is the point (use a timeline). On a phone, wide tables are hard to read: show fewer columns or a list.
 
-`<Table />` **only** — hand-mapped rows for static content: pricing comparisons, invoice line items, simple key-value layouts. No TanStack dependency; you own all markup.
+**Numbers** are easier to compare when they line up on the right. **The heading row** should stay in view while people scroll. **Actions for one row** often sit behind three dots at the end of it.
 
-**Data table** — TanStack Table drives row models with sorting, filtering, pagination, and row selection; toolbar and pagination sit outside the cell grid. **Dense** variants reduce row height for large datasets; **actions** variants add a leading or trailing column with dropdown menus or icon buttons per row.
+## In a prompt
+
+Clicking a column name sorts by it. Line numbers up on the right and keep the heading row in view.

@@ -1,15 +1,9 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { MotionGallery } from "@/components/motion-gallery";
-import previewCss from "@/components/style-preview/style-preview.css?url";
-import {
-	type StyleItem,
-	StyleStage,
-} from "@/components/style-preview/style-stage";
-import data from "@/contstants/styles.json";
 
 const title = "Styles · Shadtionary";
 const description =
-	"Live examples of visual styles for AI animation and video tools — the overall look, with a prompt phrase ready to paste.";
+	"38 visual styles by name, each with a live example and a prompt to copy: glassmorphism, risograph, isometric, neon and more.";
 
 export const Route = createFileRoute("/styles")({
 	component: StylesIndex,
@@ -20,23 +14,14 @@ export const Route = createFileRoute("/styles")({
 			{ property: "og:title", content: title },
 			{ property: "og:description", content: description },
 		],
-		links: [{ rel: "stylesheet", href: previewCss }],
 	}),
 });
-
-const styles = data.styles as StyleItem[];
 
 function StylesIndex() {
 	return (
 		<MotionGallery
-			title="Styles"
-			intro={`${styles.length} visual styles to name when you prompt an AI animation or video tool. Each preview loops, and the phrase underneath is ready to paste.`}
-			categories={data.categories}
-			items={styles}
-			noun={{ one: "style", other: "styles" }}
-			renderPreview={(item, { rate, paused }) => (
-				<StyleStage item={item} rate={rate} paused={paused} />
-			)}
+			kind="styles"
+			intro="The look you have in mind probably has a name. Find it here, then copy a prompt that asks an AI tool for it, for your web page or for a video."
 		/>
 	);
 }

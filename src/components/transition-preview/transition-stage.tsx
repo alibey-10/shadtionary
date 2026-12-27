@@ -1,9 +1,16 @@
 import type * as React from "react";
 
-import type { GalleryItem } from "@/components/motion-gallery";
 import { cn } from "@/lib/utils";
 
-export type TransitionItem = GalleryItem;
+export type TransitionItem = {
+	slug: string;
+	category: string;
+	name: string;
+	aka: string;
+	desc: string;
+	prompt: string;
+	how?: string;
+};
 
 type TransitionStageProps = {
 	item: TransitionItem;

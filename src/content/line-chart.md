@@ -1,35 +1,41 @@
-A line chart is a **connected time-series plot** — points joined by a stroke along an ordered axis, so change over time reads as a path rather than a filled mass.
+A line chart joins points with a line to show how something changes over time. If the line goes up, the number is growing.
 
-The pattern is **trend over a continuous axis**: use when users need to see how one or more series move along an ordered scale (time, sequence, or bins). Unlike an area chart, the stroke encodes direction without implying volume under the curve. Unlike a bar chart, the series is continuous rather than discrete categories.
+Use it for trends, above all with many dates or several lines to compare. The points must have an order; for separate things such as countries, use a [Bar Chart](/content/bar-chart).
 
 ## Also known as
 
-- **Line graph** — the everyday name for the same plot of connected points
+- **Line graph**
+- **Trend chart**
+- **Time series chart**
+- **Line plot** — in US schools this means a different chart: X marks stacked over a number line
 
 ## Component Anatomy
 
 | Part | Role |
 |------|------|
-| **Chart** (Root) | Plot container — data, series colors, and animation |
-| **Line** | One stroke series — curve, width, dash, and optional point markers |
-| **Grid** | Horizontal split lines behind the plot |
-| **XAxis** | Category axis — tick labels along the baseline |
-| **YAxis** | Value axis — tick labels along the magnitude scale |
-| **Tooltip** | Hover readout for the nearest category |
-| **Legend** | Series key overlay — optional, often clickable to isolate a series |
-| **Range selector** | Optional slider under the plot for zooming a window of the series |
-| **Dot** | Resting and hover point markers on a series |
+| **Chart** (Root) | The whole chart |
+| **Line** | One thing you follow over time |
+| **Grid** | Faint lines that help you read the height |
+| **XAxis** | Labels along the bottom, usually dates |
+| **YAxis** | Numbers up the side |
+| **Tooltip** | The exact value when you point at a spot |
+| **Legend** | Which line stands for what |
+| **Range selector** | Slider below the chart to zoom in on a period |
+| **Dot** | Marks one exact point on the line |
 
 ## Common use cases
 
-Use a line chart when users need to **read trend along a continuous axis**:
+Use a line chart when you want to show **how something changes over time**:
 
-- **Markets** — price or index movement across sessions
-- **Product metrics** — visits, conversion rate, or latency compared across channels
-- **Operations** — error rate, queue depth, or response time against a threshold
-- **Sensors** — temperature, load, or battery over a window
-- **Comparisons** — this period vs last, or several series on one scale where overlapping fills would hide each other
+- **Prices** — a stock, gas or rent over the years
+- **Websites** — visitors per day
+- **Weather** — temperature through the week
+- **Comparing** — this year and last year, two lines on one scale
 
-Avoid a line chart when values are **unordered categories** (use bars), when users need to **read magnitude as volume** (use an area), or when the question is a **snapshot mix** at one moment (use a pie or stacked bar). Do not connect points that are not ordered — a line between unordered categories implies a sequence the data does not have.
+Avoid a line chart when the things have no order, such as countries (use a bar chart), when you show shares at one moment (use a pie chart), or when there are only two or three points (say it in a sentence). More than about five lines turn into spaghetti: make one strong and the rest gray.
 
-**Default** lines overlay independent series on a shared scale. Curves range from **linear** and **smooth** to **step** for event-like jumps. Strokes are **solid** or **dashed** (often a forecast tail). Pair a **Tooltip** and **Legend** on dashboards; hide axes entirely for a **sparkline** in a KPI card; add a **range selector** when the series is long enough that users need to zoom a window.
+**The scale** does not have to start at zero, but say so if it does not. **A dashed line** usually means a forecast. **Gaps in the data** should be gaps in the line, not a straight line across.
+
+## In a prompt
+
+Put time along the bottom, and leave a gap where data is missing.

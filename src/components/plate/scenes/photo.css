@@ -1,0 +1,31 @@
+/* A photograph keeps its light in both themes: the sky stays lighter than the
+   land. `.ph` picks the tones, `.ph > g` hands them to everything drawn in it. */
+.ph {
+	--ph-light: var(--pl-paper);
+	--ph-dark: var(--pl-ink);
+	--ph-day: var(--pl-n1);
+	--ph-mid: var(--pl-n2);
+	--ph-deep: var(--pl-n3);
+	--ph-land: var(--pl-n4);
+	--ph-warm: var(--pl-at);
+	--ph-night: var(--pl-slab);
+	display: block;
+	width: 100%;
+	height: 100%;
+}
+.dark .ph {
+	--ph-light: var(--pl-ink);
+	--ph-dark: var(--pl-slab);
+	--ph-day: var(--pl-n4);
+	--ph-mid: color-mix(in oklab, var(--pl-n4) 62%, var(--pl-n3));
+	--ph-deep: var(--pl-n3);
+	--ph-land: color-mix(in oklab, var(--pl-slab) 65%, var(--pl-n3));
+	--ph-warm: color-mix(in oklab, var(--pl-n4) 55%, var(--pl-a));
+	--ph-night: var(--pl-n2);
+}
+.ph > g {
+	--pl-ink: var(--ph-dark);
+	--pl-paper: var(--ph-light);
+	--pl-n2: var(--ph-mid);
+	--pl-at: var(--ph-warm);
+}

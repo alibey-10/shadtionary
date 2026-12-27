@@ -1,0 +1,720 @@
+.sc-shop {
+	--band: var(--pl-slab);
+	--on-band: var(--pl-on-slab);
+}
+.sc-shop .alert {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	height: 40px;
+	padding: 0 28px;
+	background: var(--pl-n1);
+}
+.sc-shop .alert b {
+	font-weight: 700;
+}
+.sc-shop .alert button {
+	margin-left: auto;
+	font-weight: 650;
+	text-decoration: underline;
+	text-underline-offset: 3px;
+}
+.sc-shop .hd {
+	position: relative;
+	z-index: 2;
+	display: flex;
+	align-items: center;
+	gap: 86px;
+	height: 62px;
+	padding: 0 28px;
+	background: var(--band);
+	color: var(--on-band);
+}
+.sc-shop .slot {
+	position: relative;
+	width: 340px;
+	height: 38px;
+}
+/* The open panel hides with the other floating parts; the links stay. */
+.sc-shop .nm {
+	position: absolute;
+	top: 0;
+	left: -12px;
+	width: 452px;
+}
+.sc-shop .nl {
+	visibility: visible;
+	width: fit-content;
+	display: flex;
+	align-items: center;
+	height: 38px;
+	font-weight: 600;
+}
+.sc-shop .nl li:not(:first-child) {
+	padding: 0 14px;
+}
+.sc-shop .nl button {
+	display: flex;
+	align-items: center;
+	gap: 7px;
+	height: 34px;
+	margin-right: 4px;
+	padding: 0 12px;
+	border-radius: 8px;
+	font-weight: 600;
+}
+.sc-shop .nl svg {
+	transition: rotate 0.2s;
+}
+.sc-shop .nl [aria-expanded="true"] svg {
+	rotate: 180deg;
+}
+.sc-shop .np {
+	position: relative;
+	isolation: isolate;
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	gap: 2px;
+	margin-top: 7px;
+	padding: 8px;
+	border: 2px solid var(--sc-line);
+	border-radius: 12px;
+	background: var(--pl-paper);
+	color: var(--pl-ink);
+}
+/* Up close, keep the page behind out of the panel's corners. */
+.stage[data-open][data-close] .sc-shop .nm {
+	background: linear-gradient(var(--band) 50px, var(--pl-paper) 0);
+}
+.sc-shop .np[data-shut] {
+	visibility: hidden;
+}
+.sc-shop .np span {
+	padding: 7px 10px;
+	border-radius: 7px;
+	line-height: 1.3;
+	color: var(--pl-n4);
+}
+.sc-shop .np span:nth-of-type(1),
+.sc-shop .np span:hover {
+	background: var(--pl-n1);
+}
+.sc-shop .np b {
+	display: block;
+	font-weight: 680;
+	color: var(--pl-ink);
+}
+.sc-shop .nt {
+	position: absolute;
+	top: -8px;
+	left: 32px;
+	width: 13px;
+	height: 13px;
+	border: solid var(--sc-line);
+	border-width: 2px 0 0 2px;
+	background: var(--pl-paper);
+	rotate: 45deg;
+}
+.sc-shop .acts {
+	margin-left: auto;
+	display: flex;
+	gap: 12px;
+}
+.sc-shop .find {
+	display: flex;
+	align-items: center;
+	gap: 9px;
+	width: 214px;
+	height: 38px;
+	padding: 0 12px;
+	border-radius: 10px;
+	background: var(--pl-paper);
+	color: var(--pl-ink);
+}
+.sc-shop .find svg {
+	flex: none;
+}
+.sc-shop .find input {
+	width: 100%;
+}
+.sc-shop .bag {
+	height: 38px;
+	padding: 0 16px;
+	border-radius: 10px;
+	border: 2px solid var(--on-band);
+	font-weight: 700;
+}
+.dark .sc-shop .bag {
+	border-color: color-mix(in oklab, var(--on-band) 36%, var(--band));
+}
+.sc-shop .under {
+	height: 60px;
+	padding: 0 28px 0 12px;
+}
+.sc-shop .crumbs {
+	padding: 6px 16px;
+}
+.sc-shop .crumbs ol,
+.sc-shop .crumbs li {
+	display: flex;
+	gap: 9px;
+}
+.sc-shop .crumbs i {
+	color: var(--pl-n3);
+	font-style: normal;
+}
+.sc-shop .lk {
+	text-decoration: underline;
+	text-decoration-color: var(--pl-n3);
+	text-underline-offset: 3px;
+}
+.sc-shop .flew {
+	display: flex;
+	align-items: center;
+	gap: 14px;
+}
+.sc-shop .avs {
+	display: flex;
+	padding-left: 2px;
+}
+.sc-shop .avs > span {
+	width: 38px;
+	height: 38px;
+	display: grid;
+	place-items: center;
+	margin-left: -10px;
+	border: 2px solid var(--pl-paper);
+	border-radius: 50%;
+	overflow: hidden;
+	background: var(--pl-am);
+	color: var(--pl-ink);
+	font-size: 14px;
+	font-weight: 750;
+}
+.sc-shop .avs > :nth-child(2n) {
+	padding-right: 7px;
+}
+.sc-shop .avs > span:first-child {
+	margin-left: 0;
+}
+.sc-shop .avs .alt {
+	background: var(--pl-n2);
+}
+.sc-shop .avs .cnt {
+	background: var(--sc-solid);
+	color: var(--sc-on-solid);
+}
+.sc-shop .avs svg {
+	width: 100%;
+}
+.sc-shop .prod {
+	display: grid;
+	grid-template-columns: 636px 390px;
+	justify-content: space-between;
+	padding: 0 28px;
+}
+.sc-shop .caro {
+	position: relative;
+}
+.sc-shop .frame {
+	overflow: hidden;
+	border-radius: 14px;
+}
+.sc-shop .track {
+	display: flex;
+	transition: transform 0.45s cubic-bezier(0.3, 0.8, 0.3, 1);
+}
+.sc-shop .aloft {
+	transition: transform 0.6s cubic-bezier(0.3, 0.8, 0.3, 1);
+}
+.sc-shop .track > svg {
+	flex: none;
+	width: 100%;
+}
+.sc-shop .ar {
+	position: absolute;
+	top: 194px;
+	width: 42px;
+	height: 42px;
+	display: grid;
+	place-items: center;
+	border: 2px solid var(--sc-line);
+	border-radius: 50%;
+	background: var(--pl-paper);
+}
+.sc-shop .ar.l {
+	left: 14px;
+}
+.sc-shop .ar.r {
+	right: 14px;
+}
+.sc-shop .dots {
+	position: absolute;
+	bottom: 12px;
+	left: 50%;
+	translate: -50%;
+	display: flex;
+	padding: 5px 4px;
+	border-radius: 12px;
+	background: var(--pl-paper);
+	border: 2px solid var(--sc-line);
+}
+.sc-shop .dots button {
+	width: 11px;
+	height: 11px;
+	margin: 0 4px;
+	border: 2px solid var(--sc-line);
+	border-radius: 50%;
+}
+.sc-shop .dots button[aria-current] {
+	background: var(--sc-chart);
+}
+.sc-shop .tabs {
+	margin-top: 24px;
+}
+.sc-shop .tl {
+	display: flex;
+	gap: 30px;
+	border-bottom: 2px solid var(--pl-n2);
+}
+.sc-shop .tl button {
+	position: relative;
+	padding: 5px 0 9px;
+	font-size: 16px;
+	font-weight: 650;
+	color: var(--pl-n4);
+}
+.sc-shop .tl button[aria-selected="true"] {
+	color: var(--pl-ink);
+}
+.sc-shop .tl i {
+	position: absolute;
+	inset: auto 0 -2px;
+	height: 4px;
+	background: var(--pl-a);
+}
+.sc-shop .tabs p {
+	padding-top: 11px;
+	text-wrap: pretty;
+}
+.sc-shop .buy {
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+}
+.sc-shop .buy h3 {
+	font-size: 44px;
+	line-height: 1;
+}
+.sc-shop .opt {
+	display: grid;
+	grid-template-columns: 104px 1fr;
+	align-items: center;
+}
+.sc-shop .lab,
+.sc-shop .radios legend {
+	font-weight: 650;
+}
+.sc-shop .radios {
+	position: relative;
+	width: fit-content;
+	display: flex;
+	gap: 20px;
+	padding: 2px 10px 2px 104px;
+}
+.sc-shop .radios legend {
+	position: absolute;
+	left: 0;
+	top: 2px;
+}
+.sc-shop .radios label {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+}
+.sc-shop .tg {
+	display: flex;
+	border: 2px solid var(--sc-line);
+	border-radius: 10px;
+	overflow: hidden;
+}
+.sc-shop .tg button {
+	flex: auto;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	gap: 5px;
+	height: 36px;
+	padding: 0 6px;
+	font-weight: 600;
+}
+.sc-shop .tg button + button {
+	border-left: 2px solid var(--sc-line);
+}
+.sc-shop .tg button[aria-pressed="true"] {
+	background: var(--sc-solid);
+	color: var(--sc-on-solid);
+}
+.sc-shop .tg button:focus-visible {
+	outline-offset: -5px;
+}
+.sc-shop .sl {
+	position: relative;
+	height: 26px;
+	border-radius: 6px;
+}
+.sc-shop .sl i {
+	position: absolute;
+	top: 10px;
+	left: 0;
+	height: 6px;
+	border-radius: 3px;
+}
+.sc-shop .sl .tr {
+	width: 100%;
+	background: var(--pl-n2);
+}
+.sc-shop .sl .rg {
+	background: var(--sc-solid);
+}
+.dark .sc-shop .sl .rg {
+	background: var(--sc-chart);
+}
+.sc-shop .sl .th {
+	top: 2px;
+	width: 22px;
+	height: 22px;
+	margin-left: -11px;
+	border-radius: 50%;
+	background: var(--pl-paper);
+	border: 3px solid var(--sc-chart);
+}
+.sc-shop .sl input {
+	position: absolute;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+	opacity: 0;
+	cursor: grab;
+}
+.sc-shop .tf .lab {
+	display: block;
+	width: fit-content;
+	margin-bottom: 4px;
+}
+.sc-shop .tf input {
+	width: 100%;
+	height: 40px;
+	padding: 0 12px;
+	border: 2px solid var(--sc-line);
+	border-radius: 9px;
+}
+.sc-shop .tf small {
+	display: block;
+	width: fit-content;
+	margin-top: 4px;
+	font-size: 14px;
+	color: var(--pl-n4);
+}
+.sc-shop .sw {
+	width: fit-content;
+	display: flex;
+	align-items: center;
+	gap: 11px;
+	padding-right: 10px;
+	border-radius: 14px;
+	font-weight: 600;
+}
+.sc-shop .tk {
+	width: 48px;
+	height: 28px;
+	padding: 2px;
+	border: 2px solid var(--sc-line);
+	border-radius: 14px;
+	transition: background 0.2s;
+}
+.sc-shop .tk i {
+	display: block;
+	width: 20px;
+	height: 20px;
+	border-radius: 50%;
+	background: var(--sc-chart);
+	transition: transform 0.2s;
+}
+.sc-shop .sw[aria-checked="true"] .tk {
+	background: var(--sc-solid);
+}
+.sc-shop .sw[aria-checked="true"] i {
+	background: var(--sc-on-solid);
+	transform: translateX(20px);
+}
+.sc-shop .tip {
+	display: flex;
+	align-items: center;
+	gap: 13px;
+}
+.sc-shop .bub {
+	position: relative;
+	padding: 6px 12px;
+	border-radius: 8px;
+	background: var(--sc-solid);
+	color: var(--sc-on-solid);
+	font-weight: 550;
+}
+.sc-shop .bub i {
+	position: absolute;
+	left: -5px;
+	top: 11px;
+	width: 12px;
+	height: 12px;
+	background: var(--sc-solid);
+	rotate: 45deg;
+}
+.sc-shop .q {
+	width: 28px;
+	height: 28px;
+	display: grid;
+	place-items: center;
+	border: 2px solid var(--sc-line);
+	border-radius: 50%;
+	font-weight: 750;
+	line-height: 1;
+}
+.sc-shop .add {
+	height: 48px;
+	border-radius: 10px;
+	background: var(--pl-a);
+	color: var(--pl-on-a);
+	font-weight: 750;
+	font-size: 18px;
+}
+.sc-shop .acc {
+	border-top: 2px solid var(--sc-line);
+}
+.sc-shop .acc > div {
+	border-bottom: 2px solid var(--pl-n2);
+}
+.sc-shop .acc button {
+	width: 100%;
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	height: 36px;
+	padding-right: 4px;
+	font-weight: 650;
+}
+.sc-shop .acc p {
+	padding-bottom: 10px;
+	margin-top: -3px;
+}
+.sc-shop .cards {
+	display: grid;
+	grid-template-columns: repeat(3, 1fr);
+	gap: 20px;
+	padding: 28px;
+}
+.sc-shop .cd {
+	display: flex;
+	height: 108px;
+	border: 2px solid var(--sc-line);
+	border-radius: 12px;
+	overflow: hidden;
+}
+.sc-shop .cd > svg {
+	flex: none;
+	width: 112px;
+	border-right: 2px solid var(--sc-line);
+}
+.sc-shop .cb {
+	flex: 1;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+	padding: 9px 10px 9px 14px;
+}
+.sc-shop .ch {
+	position: relative;
+	line-height: 1.3;
+}
+.sc-shop .ch b {
+	display: block;
+	width: fit-content;
+	font-size: 17px;
+	font-weight: 700;
+}
+.sc-shop .ch span {
+	color: var(--pl-n4);
+}
+.sc-shop .ch button {
+	position: absolute;
+	top: 1px;
+	right: 0;
+}
+.sc-shop .cf {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+}
+.sc-shop .cf b {
+	font-size: 17px;
+	font-weight: 650;
+}
+.sc-shop .cf button {
+	height: 30px;
+	padding: 0 11px;
+	border-radius: 8px;
+	background: var(--sc-solid);
+	color: var(--sc-on-solid);
+	font-size: 14px;
+	font-weight: 650;
+}
+.sc-shop .mq {
+	position: relative;
+	overflow: hidden;
+	height: 50px;
+	background: var(--band);
+	color: var(--on-band);
+}
+/* On the whole page the strip glides to a stop, so nothing there keeps moving.
+   Up close it runs on, next to a button that stops it. */
+.sc-shop .lane {
+	animation: sc-glide 4.5s cubic-bezier(0.2, 0.6, 0.2, 1) both;
+}
+.sc-shop .run {
+	display: flex;
+	width: max-content;
+	animation: sc-run 48s linear infinite paused;
+}
+.stage[data-open]
+	.sc-shop
+	.mq[data-moving]:not([inert], [inert] *)
+	.lane:not(:hover)
+	.run {
+	animation-play-state: running;
+}
+.sc-shop .stop {
+	position: absolute;
+	inset: 0 auto 0 0;
+	display: grid;
+	place-items: center;
+	padding: 0 12px 0 22px;
+	background: var(--band);
+}
+.sc-shop .stop button {
+	position: relative;
+	width: 38px;
+	height: 38px;
+	display: grid;
+	place-items: center;
+	border-radius: 9px;
+	background: var(--on-band);
+	color: var(--band);
+}
+.dark .sc-shop .stop button {
+	background: #35322a;
+	color: var(--sc-on-solid);
+}
+.sc-shop .stop button:focus-visible {
+	outline-offset: -5px;
+}
+.sc-shop .stop path {
+	fill: currentColor;
+}
+.stage[data-open] .sc-shop .mq[data-moving] .play,
+.stage:not([data-open]) .sc-shop .pause,
+.sc-shop .mq:not([data-moving]) .pause {
+	display: none;
+}
+.sc-shop .run > div {
+	display: flex;
+	align-items: center;
+	height: 50px;
+	gap: 16px;
+	padding-right: 16px;
+}
+.sc-shop .run span {
+	padding: 4px 14px;
+	border: 2px solid var(--on-band);
+	border-radius: 9px;
+	font-weight: 650;
+	white-space: nowrap;
+}
+.dark .sc-shop .run span {
+	border-color: color-mix(in oklab, var(--on-band) 36%, var(--band));
+}
+@keyframes sc-glide {
+	to {
+		transform: translateX(-140px);
+	}
+}
+@keyframes sc-run {
+	to {
+		transform: translateX(-50%);
+	}
+}
+@media (prefers-reduced-motion: reduce) {
+	.sc-shop .lane {
+		animation: none;
+	}
+	.sc-shop .aloft,
+	.sc-shop .track,
+	.sc-shop .sw * {
+		transition: none;
+	}
+}
+/* Focus. Words without padding take a line, small controls turn their edge. */
+.sc-shop :is(.tl, .acc) button:focus-visible {
+	outline: none;
+	text-decoration: underline 3px var(--pl-a);
+	text-underline-offset: 4px;
+}
+.sc-shop .nl button:focus-visible,
+.sc-shop .q:focus-visible {
+	outline-offset: -3px;
+}
+.sc-shop .sw:focus-visible {
+	outline: none;
+}
+.sc-shop .sw:focus-visible .tk {
+	outline: 3px solid var(--pl-a);
+	outline-offset: -3px;
+}
+.sc-shop .sl:has(input:focus-visible) .th {
+	border-color: var(--pl-a);
+}
+.sc-shop .cd [data-s="Action"] {
+	border-radius: 7px;
+}
+/* On a phone the page is drawn small: what you tap reaches past its edges. */
+@container stage (width < 860px) {
+	.sc-shop :is(.alert, .nl, .ch) button,
+	.sc-shop .radios label {
+		position: relative;
+	}
+	.sc-shop .ch button {
+		position: absolute;
+	}
+	.sc-shop :is(.alert, .nl, .ch, .dots) button::after,
+	.sc-shop .ar::after,
+	.sc-shop .radios label::after {
+		content: "";
+		position: absolute;
+		inset: -5px;
+	}
+	.sc-shop .alert button::after {
+		inset: -11px -8px;
+	}
+	.sc-shop .dots {
+		padding: 9px 6px;
+		border-radius: 18px;
+	}
+	.sc-shop .dots button {
+		position: relative;
+		width: 14px;
+		height: 14px;
+		margin: 0 17px;
+	}
+	.sc-shop .dots button::after {
+		inset: -19px;
+	}
+}

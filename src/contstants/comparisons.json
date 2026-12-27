@@ -2,25 +2,73 @@
 	{
 		"slug": "dropdown-menu-vs-select",
 		"title": "Dropdown Menu vs Select",
-		"description": "Dropdown Menu: actions and commands.\n Select: choose a form value.",
+		"description": "Dropdown Menu: does something when you pick an item.\n Select: stores the item you picked as an answer.",
 		"entries": ["dropdown-menu", "select"]
 	},
 	{
 		"slug": "drawer-vs-sheet",
 		"title": "Drawer vs Sheet",
-		"description": "Drawer: bottom panel for mobile.\n Sheet: side panel for desktop.",
+		"description": "Drawer: comes up from the bottom, on phones.\n Sheet: slides in from the side, on any screen.",
 		"entries": ["drawer", "sheet"]
 	},
 	{
 		"slug": "logo-cloud-vs-marquee",
 		"title": "Logo Cloud vs Marquee",
-		"description": "Logo Cloud: static, scannable brand strip.\n Marquee: endless looping strip for long sets.",
+		"description": "Logo Cloud: a few logos that stand still.\n Marquee: a long strip that keeps moving.",
 		"entries": ["logo-cloud", "marquee"]
 	},
 	{
 		"slug": "site-header-vs-navigation-bar",
 		"title": "Site Header vs Navigation Bar",
-		"description": "Site Header: the whole top band.\n Navigation Bar: the destination links inside it.",
+		"description": "Site Header: the whole strip across the top.\n Navigation Bar: only the row of links inside it.",
 		"entries": ["site-header", "navigation-bar"]
+	},
+	{
+		"slug": "tooltip-vs-popover-vs-hover-card",
+		"title": "Tooltip vs Popover vs Hover Card",
+		"description": "Tooltip: a few words on hover.\n Popover: a panel you click open and can use.\n Hover Card: a small preview on hover.",
+		"entries": ["tooltip", "popover", "hover-card"]
+	},
+	{
+		"slug": "combobox-vs-select",
+		"title": "Combobox vs Select",
+		"description": "Combobox: type to make the list shorter.\n Select: open the list and pick.",
+		"entries": ["combobox", "select"]
+	},
+	{
+		"slug": "tabs-vs-toggle-group",
+		"title": "Tabs vs Toggle Group",
+		"description": "Tabs: swap one area of content for another.\n Toggle Group: show the same content another way.",
+		"entries": ["tabs", "toggle-group"]
+	},
+	{
+		"slug": "stepper-vs-wizard",
+		"title": "Stepper vs Wizard",
+		"description": "Stepper: the numbered steps that show how far you are.\n Wizard: the whole task, screen by screen.",
+		"entries": ["stepper", "wizard"]
+	},
+	{
+		"slug": "bar-chart-vs-histogram",
+		"title": "Bar Chart vs Histogram",
+		"description": "Bar Chart: compares separate things.\n Histogram: shows how one set of numbers is spread out.",
+		"entries": ["bar-chart", "histogram"]
+	},
+	{
+		"slug": "alert-vs-dialog",
+		"title": "Alert vs Dialog",
+		"description": "Alert: a message in the page you can read and ignore.\n Dialog: a box on top of the page you must answer first.",
+		"entries": ["alert", "dialog"]
+	},
+	{
+		"slug": "date-input-vs-date-picker",
+		"title": "Date Input vs Date Picker",
+		"description": "Date Input: the calendar built into your browser or phone.\n Date Picker: a calendar the site designed itself.",
+		"entries": ["date-input", "date-picker"]
+	},
+	{
+		"slug": "checkbox-vs-switch",
+		"title": "Checkbox vs Switch",
+		"description": "Checkbox Group: counts once you save or send.\n Switch: works the moment you flip it.",
+		"entries": ["checkbox-group", "switch"]
 	}
 ]
