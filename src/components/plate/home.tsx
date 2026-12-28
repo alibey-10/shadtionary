@@ -1,6 +1,7 @@
 import { getRouteApi, Link, useRouter } from "@tanstack/react-router";
 import * as React from "react";
 import { Arrow } from "@/components/arrow";
+import { ExamplesLink } from "@/components/examples-link";
 import { PromptButton } from "@/components/prompt-button";
 import { Synonyms } from "@/components/synonyms";
 import comparisons from "@/contstants/comparisons.json";
@@ -216,14 +217,7 @@ export function Home() {
 			<div ref={top} className="fold">
 				<div className="pbar">
 					{word ? (
-						<WordHeader
-							word={word}
-							page={scene.name}
-							place={`${index + 1} of ${names.length}`}
-							before={beside(-1)}
-							after={beside(1)}
-							onOpen={openPart}
-						/>
+						<WordHeader word={word} />
 					) : playing && game ? (
 						<QuizHeader
 							game={game}
@@ -311,7 +305,9 @@ export function Home() {
 							onUnlit={unlight}
 							quiz={quiz}
 							onHotChange={setHovered}
-						/>
+						>
+							{word ? <WordNames word={word} /> : null}
+						</PlateStage>
 					</>
 				)}
 			</div>
@@ -320,94 +316,59 @@ export function Home() {
 	);
 }
 
-function WordHeader({
-	word,
-	page,
-	place,
-	before,
-	after,
-	onOpen,
-}: {
-	word: Word;
-	/** The name of the page it is on. */
-	page: string;
-	/** Where it is among the parts of the page, e.g. "3 of 16". */
-	place: string;
-	before: string;
-	after: string;
-	onOpen: (slug: string | null) => void;
-}) {
-	const compare = comparisons.filter((c) => c.entries.includes(word.slug));
-	const others = (entries: string[]) =>
-		entries.filter((slug) => slug !== word.slug);
+function WordHeader({ word }: { word: Word }) {
 	return (
 		<div className="entry">
-			<button
-				type="button"
-				className="entry-back"
-				title={`Back to ${page} (Esc)`}
-				onClick={() => onOpen(null)}
-			>
-				<Arrow flip />
-				<span>Back to {page}</span>
-			</button>
 			<div className="entry-info" key={word.slug}>
 				<h1 tabIndex={-1}>{word.title}</h1>
 				<p className="def">{word.def}</p>
-				{word.aka.length || compare.length ? (
-					<div className="entry-meta">
-						<Synonyms items={word.aka} variant="inline" className="entry-aka" />
-						{compare.map((c) => (
-							<Link
-								key={c.slug}
-								to="/comparison/$slug"
-								params={{ slug: c.slug }}
-								className="entry-compare"
-							>
-								<span className="sr-only">
-									How it differs from{" "}
-									{others(c.entries)
-										.map((slug) => inSentence(titleOf(slug)))
-										.join(" or ")}
-								</span>
-								<span aria-hidden="true">
-									Compare with {others(c.entries).map(titleOf).join(" or ")}
-								</span>
-							</Link>
-						))}
-					</div>
-				) : null}
 			</div>
 			<div className="entry-actions">
 				<PromptButton key={word.slug} text={promptFor(word)} />
-				<Link to="/content/$slug" params={{ slug: word.slug }} className="pbtn">
+				<Link
+					to="/content/$slug"
+					params={{ slug: word.slug }}
+					className="textbtn"
+				>
 					Full entry
-				</Link>
-			</div>
-			<nav className="entry-pager" aria-label="Other parts of this page">
-				<button
-					type="button"
-					className="entry-step"
-					onClick={() => onOpen(before)}
-				>
-					<Arrow flip />
-					<span className="sr-only">Previous part: </span>
-					<span className="entry-step-name">{titleOf(before)}</span>
-				</button>
-				<span className="place">{place}</span>
-				<button
-					type="button"
-					className="entry-step"
-					onClick={() => onOpen(after)}
-				>
-					<span className="sr-only">Next part: </span>
-					<span className="entry-step-name">{titleOf(after)}</span>
 					<Arrow />
-				</button>
-			</nav>
+				</Link>
+				<ExamplesLink slug={word.slug} />
+			</div>
 			<p className="sr-only" aria-live="polite">
-				{word.title}, {place}
+				{word.title}
 			</p>
+		</div>
+	);
+}
+
+/** What else it is called, and what it is easily confused with. */
+function WordNames({ word }: { word: Word }) {
+	const compare = comparisons.filter((c) => c.entries.includes(word.slug));
+	const others = (entries: string[]) =>
+		entries.filter((slug) => slug !== word.slug);
+	if (!word.aka.length && !compare.length) return null;
+	return (
+		<div className="entry-names" key={word.slug}>
+			<Synonyms items={word.aka} />
+			{compare.map((c) => (
+				<Link
+					key={c.slug}
+					to="/comparison/$slug"
+					params={{ slug: c.slug }}
+					className="entry-compare"
+				>
+					<span className="sr-only">
+						How it differs from{" "}
+						{others(c.entries)
+							.map((slug) => inSentence(titleOf(slug)))
+							.join(" or ")}
+					</span>
+					<span aria-hidden="true">
+						Compare with {others(c.entries).map(titleOf).join(" or ")}
+					</span>
+				</Link>
+			))}
 		</div>
 	);
 }

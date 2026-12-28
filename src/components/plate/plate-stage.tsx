@@ -90,6 +90,7 @@ export function PlateStage({
 	quiz = null,
 	locked = false,
 	onHotChange,
+	children,
 }: {
 	scene: Scene;
 	/** The part that is zoomed in, if any. */
@@ -110,6 +111,8 @@ export function PlateStage({
 	locked?: boolean;
 	/** The part pointed at on the whole page, or null; not while zoomed in or guessing. */
 	onHotChange?: (slug: string | null) => void;
+	/** Goes right below the drawing. */
+	children?: React.ReactNode;
 }) {
 	// What is on screen runs behind what is asked for: another page has to load
 	// first, and is then shown as a whole before zooming into a part of it.
@@ -489,6 +492,7 @@ export function PlateStage({
 					) : null}
 				</div>
 			</div>
+			{children}
 			{serverHtml ? (
 				<script
 					suppressHydrationWarning

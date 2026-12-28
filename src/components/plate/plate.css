@@ -200,48 +200,15 @@
 	color: var(--pl-ink);
 }
 
-/* One word: unified grid with back, actions, info, and pager. */
+/* One word: what it is and what to do with it on the left, real ones of it in
+   the corner. */
 .entry {
+	position: relative;
 	min-width: 0;
 	display: grid;
-	grid-template-columns: minmax(0, 1fr) auto;
-	grid-template-areas:
-		"back actions"
-		"info pager";
-	gap: 6px 40px;
-	align-items: start;
-}
-.entry-back {
-	grid-area: back;
-	justify-self: start;
-	align-self: center;
-	display: inline-flex;
-	align-items: center;
-	gap: 6px;
-	min-height: 32px;
-	padding: 4px 10px 4px 6px;
-	margin-left: -6px;
-	border-radius: 8px;
-	font-size: var(--pl-text-sm);
-	line-height: 1.2;
-	font-weight: var(--pl-weight-label);
-	color: var(--pl-ink-soft);
-	white-space: nowrap;
-	transition:
-		background-color 0.15s,
-		color 0.15s;
-}
-.entry-back:hover {
-	background: var(--pl-n1);
-	color: var(--pl-ink);
-}
-.entry-back svg,
-.entry-step svg {
-	flex: none;
-	width: 15px;
+	gap: 12px;
 }
 .entry-info {
-	grid-area: info;
 	min-width: 0;
 	animation: p-in 0.22s both cubic-bezier(0.2, 0.8, 0.2, 1);
 }
@@ -257,31 +224,34 @@
 }
 .entry .def {
 	margin-top: 6px;
-	max-width: 66ch;
-	/* Keeps the drawing steady from word to word on desktop. */
-	min-height: 2.9em;
 	font-size: var(--pl-text-lg);
 	line-height: 1.45;
 	font-weight: var(--pl-weight-text);
 	color: var(--pl-ink-soft);
-	text-wrap: pretty;
 }
-.entry-meta {
+.entry-actions {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+}
+.entry-actions .textbtn {
+	min-height: 34px;
+}
+.entry-actions .textbtn svg {
+	flex: none;
+	width: 15px;
+}
+.entry-names {
 	display: flex;
 	flex-wrap: wrap;
-	align-items: baseline;
-	gap: 4px 14px;
-	margin-top: 6px;
-	font-size: var(--pl-text-sm);
-	line-height: 1.4;
-	color: var(--pl-n4);
-}
-.entry-aka {
-	font-size: inherit;
-	line-height: inherit;
+	align-items: center;
+	justify-content: center;
+	gap: 6px 14px;
+	animation: p-in 0.22s both cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 .entry-compare {
 	font-size: var(--pl-text-sm);
+	line-height: 1.4;
 	font-weight: var(--pl-weight-label);
 	color: var(--pl-a-text);
 	white-space: nowrap;
@@ -291,57 +261,40 @@
 	text-decoration: underline;
 	text-underline-offset: 3px;
 }
-.entry-actions {
-	grid-area: actions;
-	justify-self: end;
-	display: flex;
-	align-items: center;
-	gap: 8px;
-}
-.entry-pager {
-	grid-area: pager;
-	justify-self: end;
-	align-self: end;
-	display: flex;
-	align-items: center;
-	gap: 2px;
-	min-width: 0;
-	margin-right: -8px;
-}
-.entry-step {
-	display: inline-flex;
-	align-items: center;
-	gap: 5px;
-	min-width: 0;
-	min-height: 30px;
-	padding: 3px 8px;
-	border-radius: 7px;
-	font-size: var(--pl-text-sm);
-	line-height: 1.2;
-	font-weight: var(--pl-weight-label);
-	color: var(--pl-n4);
-	white-space: nowrap;
-	transition:
-		background-color 0.15s,
-		color 0.15s;
-}
-.entry-step:hover {
-	background: var(--pl-n1);
-	color: var(--pl-ink);
-}
-.entry-step-name {
-	max-width: 22ch;
-	overflow: hidden;
-	text-overflow: ellipsis;
-}
-.entry-pager .place {
-	flex: none;
-	min-width: 48px;
-	text-align: center;
-	font-size: var(--pl-text-xs);
-	font-weight: var(--pl-weight-text);
-	color: var(--pl-n4);
-	font-variant-numeric: tabular-nums;
+@media (min-width: 860px) {
+	/* As tall as the button beside it, which the text below may run under. */
+	.pbar .entry h1 {
+		min-height: 36px;
+	}
+	/* Keeps the drawing steady from word to word. */
+	.entry .def {
+		max-width: 66ch;
+		min-height: 2.9em;
+	}
+	/* The way on comes first here, with its text in line with the text above. */
+	.entry-actions {
+		/* biome-ignore lint/correctness/noUnknownProperty: new; Tab follows what is seen */
+		reading-flow: flex-visual;
+	}
+	.entry-actions .textbtn {
+		order: -1;
+		margin-left: -10px;
+	}
+	.entry .examples-link {
+		position: absolute;
+		top: 0;
+		right: 0;
+	}
+	/* Below the drawing, which fills all of the stage. */
+	.home .fold:has(> .stage[data-open]):has(.entry-names) {
+		padding-bottom: 72px;
+	}
+	.entry-names {
+		position: absolute;
+		top: 100%;
+		inset-inline: 28px;
+		min-height: 44px;
+	}
 }
 
 /* The guessing game */
@@ -816,6 +769,10 @@
 		text-overflow: ellipsis;
 		white-space: nowrap;
 	}
+	.entry-names {
+		justify-content: flex-start;
+		padding: 14px 16px 2px;
+	}
 	.stage .pl-subs {
 		pointer-events: auto;
 		width: auto;
@@ -881,14 +838,11 @@
 		padding: 12px 28px 10px;
 	}
 	.entry {
-		gap: 4px 36px;
+		gap: 10px;
 	}
 	.entry .def {
 		margin-top: 4px;
 		font-size: var(--pl-text-md);
-	}
-	.entry-meta {
-		margin-top: 4px;
 	}
 }
 @media (max-width: 859px) {
@@ -933,26 +887,16 @@
 	.pbar:has(.entry) {
 		padding: 16px 16px 14px;
 	}
-	.entry {
-		grid-template-columns: minmax(0, 1fr) auto;
-		grid-template-areas:
-			"back pager"
-			"info info"
-			"actions actions";
-		gap: 10px 12px;
-	}
-	.entry-pager {
-		align-self: center;
-		margin-right: 0;
-	}
 	.entry .def {
-		min-height: 0;
 		max-width: 80ch;
 		font-size: var(--pl-text-md);
+		text-wrap: pretty;
 	}
 	.entry-actions {
-		justify-self: stretch;
 		flex-wrap: wrap;
+	}
+	.entry-actions .textbtn {
+		min-height: 40px;
 	}
 	.entry-actions .prompt-split {
 		flex: 1 1 auto;
@@ -1003,31 +947,19 @@
 		flex-wrap: wrap;
 	}
 }
-/* Phones: the bar stays one slim row, with the names only for screen readers. */
 @media (max-width: 520px) {
-	.entry-step-name {
-		position: absolute;
-		width: 1px;
-		height: 1px;
-		padding: 0;
-		margin: -1px;
-		overflow: hidden;
-		clip: rect(0, 0, 0, 0);
-		white-space: nowrap;
-		border: 0;
+	.entry-actions .prompt-split {
+		flex-basis: 100%;
 	}
-	.entry-step {
-		padding-inline: 6px;
+	/* It has no edge of its own: line its text up with the page's. */
+	.entry-actions .textbtn {
+		margin-left: -10px;
+		padding-right: 4px;
 	}
-	.entry-pager {
-		margin-right: 0;
-	}
-	.entry-meta {
-		flex-direction: column;
-		gap: 3px;
-	}
-	.entry-pager .place {
-		min-width: 0;
+	.examples-link {
+		flex: 1 1 auto;
+		padding-inline: 12px;
+		font-size: var(--pl-text-sm);
 	}
 }
 
@@ -1073,13 +1005,12 @@
 }
 @media (prefers-reduced-motion: reduce) {
 	.entry-info,
+	.entry-names,
 	.intro-peek {
 		animation: none;
 	}
 	.pages nav a,
 	.textbtn,
-	.entry-back,
-	.entry-step,
 	.entry-compare {
 		transition: none;
 	}

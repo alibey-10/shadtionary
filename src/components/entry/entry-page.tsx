@@ -1,5 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import { Arrow } from "@/components/arrow";
+import { ExamplesLink } from "@/components/examples-link";
 import { PlateStage } from "@/components/plate/plate-stage";
 import { namesOn, sceneFor } from "@/components/plate/scenes";
 import { PromptButton } from "@/components/prompt-button";
@@ -84,9 +85,10 @@ export function EntryPage({
 							<p className="ent-def">
 								<Inline md={article.defMd} />
 							</p>
-							<Synonyms items={word.aka} variant="inline" className="ent-aka" />
+							<Synonyms items={word.aka} className="ent-aka" />
 						</div>
 						<div className="ent-actions">
+							<ExamplesLink slug={slug} />
 							<PromptButton key={slug} text={prompt} />
 						</div>
 					</div>

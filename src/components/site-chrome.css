@@ -785,6 +785,15 @@
 	border-color: var(--pl-line-hover);
 	background: var(--pl-n1);
 }
+/* Next to a title. Under a finger, so on small screens, it stays full size. */
+@media (min-width: 860px) {
+	.pbtn.small {
+		min-height: 34px;
+		padding: 4px 12px;
+		border-radius: 8px;
+		font-size: var(--pl-text-sm);
+	}
+}
 /* Primary: the one thing to do. */
 .pbtn.solid {
 	border: 1px solid transparent;

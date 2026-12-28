@@ -34,6 +34,10 @@ _Avoid_: Repeating the drawn parts below the drawing
 The text behind "Copy as a prompt", built by `promptFor` (`src/lib/words.ts`): "Add a sheet to this page", what it is, its visible parts with their roles, and the behavior from the article's "In a prompt" section.
 _Avoid_: Snippet, code example, parts nobody can see (Root, Portal, Provider)
 
+**Examples link**:
+"See {name} examples", next to the Prompt: real versions of an Entry on Shoogle, in a new tab. `examplesUrl` (`src/lib/examples.ts`) leads to the Entry's category on Shoogle's Explore page, or to a search there if it has none. The keywords are copied from `exploreItems` in the Shoogle repo and must match exactly.
+_Avoid_: "Browse on Shoogle", linking to `/explore` (it drops the keyword)
+
 **Component thumbnail**:
 The old preview of an entry, in `src/components/thumbnails/`, with its charts in `src/components/evilcharts/`. No page uses or may import them, and new entries do not get one.
 _Avoid_: Wiring one into a page
