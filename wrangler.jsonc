@@ -3,5 +3,19 @@
   "name": "shadtionary",
   "compatibility_date": "2025-09-02",
   "compatibility_flags": ["nodejs_compat"],
-  "main": "@tanstack/react-start/server-entry"
+  "main": "@tanstack/react-start/server-entry",
+  // How often the AI search may be used, per minute and Cloudflare location.
+  // The key itself is a secret: see "Run it yourself" in the README.
+  "ratelimits": [
+    {
+      "name": "AI_PER_VISITOR",
+      "namespace_id": "7301",
+      "simple": { "limit": 20, "period": 60 }
+    },
+    {
+      "name": "AI_EVERYONE",
+      "namespace_id": "7302",
+      "simple": { "limit": 100, "period": 60 }
+    }
+  ]
 }

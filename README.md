@@ -52,7 +52,7 @@ The page behind goes dark and cannot be used. Escape, the x and a click outside 
   <tr>
     <td width="50%" valign="top">
       <a href="https://shadtionary.com/?q=box+that+pops+up"><img alt="Searching for “box that pops up” finds Dialog first, with a picture of it" src="docs/readme/search.webp"></a>
-      <p><b>76 components, by description</b><br>Press <kbd>/</kbd> and type what you see. Other names work too: “modal” finds Dialog.</p>
+      <p><b>76 components, by description</b><br>Press <kbd>/</kbd> and type what you see, in any language. Other names work too: “modal” finds Dialog.</p>
     </td>
     <td width="50%" valign="top">
       <a href="https://shadtionary.com/comparison"><img alt="A drawer coming up from the bottom of a phone, next to a sheet sliding in from the side of a browser" src="docs/readme/comparisons.webp"></a>
@@ -76,6 +76,19 @@ Think you know them all? Choose **Guess the names** in the footer and fill in th
 ## Missing a word?
 
 [Tell us what you saw](https://github.com/alibey-10/shadtionary/issues/new), even if you can only describe it. A screenshot helps.
+
+## Run it yourself
+
+You need [Bun](https://bun.sh).
+
+```sh
+bun install
+bun run dev
+```
+
+The search works without any setup. To let AI read the descriptions that the word list is not sure of, copy `.env.example` to `.env` and add an [OpenRouter key](https://openrouter.ai/settings/keys). Give that key a daily spending limit.
+
+On Cloudflare the key is a secret, not a file: `bunx wrangler secret put OPENROUTER_API_KEY`. It stays on the server, `.env` is ignored by git, and `wrangler.jsonc` limits how often each visitor may ask. Descriptions sent to OpenRouter are limited to providers that do not collect them.
 
 ---
 

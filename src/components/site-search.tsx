@@ -9,6 +9,7 @@ import * as React from "react";
 
 import { linkTo } from "@/components/plate/links";
 import { urls } from "@/contstants/urls";
+import { useClosest } from "@/hooks/use-closest";
 import { mixUps } from "@/lib/mix-ups";
 import type { Hit, SearchKind, SearchResult } from "@/lib/search";
 
@@ -16,7 +17,11 @@ export const SEARCH_INPUT_ID = "site-search";
 
 const SearchPreview = React.lazy(() => import("./search-preview"));
 /** The word list is only needed once someone reaches for the search box. */
-const loadSearch = () => import("@/lib/search");
+const loadSearch = () =>
+	Promise.all([import("@/lib/search"), import("@/lib/describe")]).then(
+		([{ search }, { toAsk, withPicks }]) => ({ search, toAsk, withPicks }),
+	);
+type Search = Awaited<ReturnType<typeof loadSearch>>;
 
 const KIND_NAMES: Record<SearchKind, string> = {
 	component: "Component",
@@ -34,6 +39,8 @@ type Option = {
 	hit?: Hit;
 };
 
+const keyOf = ({ kind, slug }: Option) => `${kind}-${slug}`;
+
 const starters: Option[] = [...mixUps];
 const STARTERS_HEADING = "What people say, and what it is called";
 
@@ -47,33 +54,43 @@ export function SiteSearch() {
 		select: ({ location }) =>
 			location.pathname === "/" ? location.search.q : undefined,
 	});
-	const [search, setSearch] = React.useState<
-		((text: string) => SearchResult) | null
-	>(null);
+	const [search, setSearch] = React.useState<Search | null>(null);
 	const [open, setOpen] = React.useState(false);
 	const [text, setText] = React.useState("");
-	const [active, setActive] = React.useState(-1);
+	/** The option someone moved to. */
+	const [chosen, setChosen] = React.useState<string>();
+	/** The query whose list must stay, because someone is choosing from it. */
+	const [kept, setKept] = React.useState<string>();
 	const [pictured, setPictured] = React.useState(false);
 	const root = React.useRef<HTMLDivElement>(null);
 	const input = React.useRef<HTMLInputElement>(null);
-	/** Enter was pressed before the word list had arrived. */
+	/** Enter was pressed before the word list or the AI had an answer. */
 	const goWhenReady = React.useRef(false);
 	const id = React.useId();
 
 	const query = text.trim();
-	const result = query && search ? search(query) : null;
+	const found = query && search ? search.search(query) : null;
+	const { picks, asking } = useClosest(
+		open && search && found && kept !== query ? search.toAsk(query, found) : "",
+	);
+	const result = search && found ? search.withPicks(found, picks) : null;
+	const lacking = Boolean(result?.missing);
 	const options: Option[] = result
 		? result.hits.map((hit) => ({ ...hit.item, hit }))
 		: query
 			? []
 			: starters;
+	const active = Math.max(
+		options.findIndex((option) => keyOf(option) === chosen),
+		query && options.length ? 0 : -1,
+	);
 	const current = options[active];
 	const listId = `${id}list`;
 	const optionId = (index: number) => `${id}option${index}`;
 	const showList = open && options.length > 0;
 
 	const load = () => {
-		void loadSearch().then((module) => setSearch(() => module.search));
+		void loadSearch().then((module) => setSearch(module));
 	};
 	const show = () => {
 		load();
@@ -84,7 +101,8 @@ export function SiteSearch() {
 	const type = (value: string) => {
 		goWhenReady.current = false;
 		setText(value);
-		setActive(value.trim() ? 0 : -1);
+		setChosen(undefined);
+		setKept(undefined);
 		show();
 	};
 	/** Closes the search and empties it. */
@@ -94,7 +112,8 @@ export function SiteSearch() {
 		input.current?.blur();
 	};
 	const move = (index: number) => {
-		setActive(index);
+		setChosen(keyOf(options[index]));
+		if (asking) setKept(query);
 		document
 			.getElementById(optionId(index))
 			?.scrollIntoView({ block: "nearest" });
@@ -110,14 +129,17 @@ export function SiteSearch() {
 	}, []);
 
 	React.useEffect(() => {
-		if (!search || !goWhenReady.current) return;
+		if (!search || asking || !goWhenReady.current) return;
+		// "Not in the dictionary yet" is an answer to read, not a page to open.
+		if (lacking) goWhenReady.current = false;
 		// After this render, because following a link renders at once.
 		const id = setTimeout(() => {
+			if (!goWhenReady.current) return;
 			goWhenReady.current = false;
 			root.current?.querySelector<HTMLElement>("[role=option]")?.click();
 		});
 		return () => clearTimeout(id);
-	}, [search]);
+	}, [search, asking, lacking]);
 
 	// Old links to the home page carry their search in the address.
 	// biome-ignore lint/correctness/useExhaustiveDependencies: only when the address changes
@@ -166,7 +188,7 @@ export function SiteSearch() {
 		} else if (event.key === "Enter") {
 			event.preventDefault();
 			// The option is a link, so let it do what a click would.
-			if (!search) goWhenReady.current = Boolean(query);
+			if (!search || (asking && !chosen)) goWhenReady.current = Boolean(query);
 			else if (open && current)
 				document.getElementById(optionId(active))?.click();
 		} else if (event.key === "Escape") {
@@ -249,14 +271,14 @@ export function SiteSearch() {
 			</form>
 
 			<output className="sr-only">
-				{open && result ? describe(result, query) : ""}
+				{open && result && !asking ? describe(result, query) : ""}
 			</output>
 
 			{open ? (
 				<div className="finder-panel">
 					<div className="finder-found">
 						{result ? (
-							<Summary result={result} query={query} />
+							<Summary result={result} query={query} asking={asking} />
 						) : query ? null : (
 							<>
 								{pictured ? null : <Hint />}
@@ -271,7 +293,7 @@ export function SiteSearch() {
 							>
 								{options.map((option, index) => (
 									<Link
-										key={`${option.kind}-${option.slug}`}
+										key={keyOf(option)}
 										{...linkTo(option)}
 										id={optionId(index)}
 										role="option"
@@ -279,7 +301,9 @@ export function SiteSearch() {
 										tabIndex={-1}
 										className="finder-option"
 										preload={false}
-										onPointerMove={() => index !== active && setActive(index)}
+										onPointerMove={() =>
+											index !== active && setChosen(keyOf(option))
+										}
 										onClick={(event) => {
 											if (!event.metaKey && !event.ctrlKey) leave();
 										}}
@@ -289,7 +313,7 @@ export function SiteSearch() {
 								))}
 							</div>
 						) : null}
-						{result && (result.missing || !options.length) ? (
+						{result && !asking && (result.missing || !options.length) ? (
 							<p className="finder-ask">
 								<a
 									href={`${urls.githubNewIssue}?title=${encodeURIComponent(`Add a word: ${query}`)}`}
@@ -348,8 +372,18 @@ function OptionText({ option }: { option: Option }) {
 }
 
 /** What the search did with the query, when it is not obvious from the list. */
-function Summary({ result, query }: { result: SearchResult; query: string }) {
-	const { corrected, missing, hits, unsure } = result;
+function Summary({
+	result,
+	query,
+	asking,
+}: {
+	result: SearchResult & { picked?: boolean };
+	query: string;
+	asking: boolean;
+}) {
+	const { corrected, missing, hits, unsure, picked } = result;
+	if (asking)
+		return <p className="finder-head">Asking AI for the closest match…</p>;
 	if (missing)
 		return (
 			<div className="finder-note">
@@ -372,6 +406,12 @@ function Summary({ result, query }: { result: SearchResult; query: string }) {
 					images”.
 				</p>
 			</div>
+		);
+	if (picked)
+		return (
+			<p className="finder-head">
+				Closest {hits.length === 1 ? "match" : "matches"}, chosen by AI
+			</p>
 		);
 	if (unsure)
 		return <p className="finder-head">No exact match. These come closest:</p>;

@@ -106,6 +106,10 @@ _Avoid_: Demo, Style preview
 The search box in the header of every page (`src/components/site-search.tsx`), over every Entry, Style, Transition and Comparison at once (`src/lib/search.ts`). It finds things by name, by other names and by description ("box that pops up"), and shows a picture of the highlighted result. Choosing one opens it on the home page, or the comparison page for a Comparison. Links with `?q=` from the old home page still fill it in.
 _Avoid_: Home search, per-page search, command palette
 
+**AI search**:
+What the Site search does with a description the word list is not sure of: a model on OpenRouter chooses up to three of our own words (`src/lib/describe.server.ts`, ADR-0010). It only ever answers with ids we know. Without `OPENROUTER_API_KEY` it is off and the word list answers alone.
+_Avoid_: Chat, assistant, showing text the model wrote
+
 **Home page address**:
 Everything on the home page can be linked to: `?page={scene}` for a Scene, `?item={slug}` for an open component, `?page={scene}&at={slug}` for a whole Scene with one part lit up, and `?view=styles` or `?view=transitions` with `&item={slug}` for a style or transition (`src/components/plate/links.ts`).
 _Avoid_: State that a link cannot restore
