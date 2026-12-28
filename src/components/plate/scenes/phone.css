@@ -1,0 +1,374 @@
+/* Four phones in two heights: what is named on an inner one has a free way out
+   to the margin, above or below its neighbour. */
+.sc.phone {
+	display: grid;
+	grid-template-columns: repeat(4, 1fr);
+	align-items: start;
+	gap: 22px;
+	height: 752px;
+	padding: 32px 30px;
+	background: var(--pl-n1);
+}
+.sc.phone .pnl[data-closed] {
+	display: none;
+}
+.sc.phone .dev {
+	/* The edge is a border and a shadow, so that a close-up can leave it out. */
+	height: 538px;
+	border: 8px solid var(--pl-slab);
+	border-radius: 28px;
+	box-shadow: 0 0 0 1px var(--sc-line);
+	background: var(--pl-paper);
+}
+.sc.phone .low {
+	margin-top: 150px;
+}
+.sc.phone .scr {
+	height: 100%;
+	border-radius: 20px;
+	overflow: hidden;
+	background: var(--pl-paper);
+}
+.sc.phone .top {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	height: 54px;
+	padding: 0 14px 0 18px;
+	border-bottom: 2px solid var(--sc-line);
+	background: var(--pl-paper);
+}
+.sc.phone .top > b {
+	font-size: 19px;
+	letter-spacing: -0.01em;
+}
+.sc.phone .top .brand {
+	font-size: 21px;
+}
+.sc.phone .pic-box {
+	height: 150px;
+	overflow: hidden;
+}
+.sc.phone p {
+	color: var(--pl-n4);
+}
+.sc.phone .lnk {
+	color: var(--pl-a-text);
+	font-weight: 650;
+	text-decoration: underline;
+	text-underline-offset: 3px;
+}
+
+/* Login form */
+.sc.phone .hi {
+	height: 158px;
+	border-bottom: 2px solid var(--sc-line);
+}
+.sc.phone .log {
+	margin: 18px 16px 0;
+}
+.sc.phone .log form {
+	display: flex;
+	flex-direction: column;
+}
+.sc.phone .log h3 {
+	width: fit-content;
+	font-size: 26px;
+}
+.sc.phone .fd {
+	margin-top: 12px;
+}
+.sc.phone .fd label {
+	display: block;
+	width: fit-content;
+	margin-bottom: 4px;
+	font-size: 14px;
+	font-weight: 650;
+}
+.sc.phone .fd input {
+	display: block;
+	width: 100%;
+	height: 42px;
+	padding: 0 11px;
+	border: 2px solid var(--sc-line);
+	border-radius: 9px;
+}
+.sc.phone .fd input[aria-invalid] {
+	border-color: var(--pl-a);
+}
+.sc.phone .pw {
+	position: relative;
+}
+.sc.phone .pw input {
+	padding-right: 62px;
+}
+.sc.phone .pw button {
+	position: absolute;
+	inset: 6px 6px 6px auto;
+	padding: 0 8px;
+	border-radius: 6px;
+	font-size: 14px;
+	font-weight: 650;
+}
+.sc.phone .pw button:hover {
+	background: var(--pl-n1);
+}
+.sc.phone .log form > .lnk {
+	align-self: flex-end;
+	margin-top: 7px;
+	font-size: 14px;
+}
+.sc.phone .log .go {
+	height: 44px;
+	margin-top: 13px;
+	border-radius: 9px;
+	background: var(--pl-a);
+	color: var(--pl-on-a);
+	font-size: 16px;
+	font-weight: 700;
+}
+.sc.phone .nt {
+	display: block;
+	margin-top: 12px;
+	font-size: 14px;
+	text-align: center;
+}
+.sc.phone .nt[role="alert"] {
+	color: var(--pl-a-text);
+	font-weight: 650;
+}
+
+/* Upload: photo, spinner, progress bar */
+.sc.phone .new {
+	height: 236px;
+	margin: 14px 14px 0;
+	border-radius: 12px;
+}
+.sc.phone .cap {
+	padding: 12px 16px 0;
+	line-height: 1.35;
+}
+.sc.phone .spn {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	height: 44px;
+	margin: 18px 14px 0;
+	padding: 0 12px;
+	border: 2px solid var(--pl-n3);
+	border-radius: 11px;
+	font-weight: 550;
+}
+.sc.phone .spn svg {
+	flex: none;
+	fill: none;
+	stroke: var(--sc-chart);
+	stroke-width: 4;
+}
+.sc.phone .spn circle {
+	stroke: var(--pl-n2);
+}
+.sc.phone .arc {
+	stroke-linecap: round;
+	transform-origin: 14px 14px;
+	animation: phone-turn 0.9s linear infinite;
+}
+@keyframes phone-turn {
+	to {
+		transform: rotate(1turn);
+	}
+}
+.sc.phone .prg {
+	margin: 14px 16px 0;
+	font-size: 14px;
+}
+.sc.phone .prg b {
+	font-size: 15px;
+}
+.sc.phone .prg span {
+	font-variant-numeric: tabular-nums;
+}
+.sc.phone .prg .row:last-child {
+	color: var(--pl-n4);
+}
+.sc.phone .trk {
+	height: 12px;
+	margin: 7px 0 6px;
+	border-radius: 6px;
+	overflow: hidden;
+	background: var(--pl-n2);
+}
+.sc.phone .trk i {
+	display: block;
+	height: 100%;
+	border-radius: 6px;
+	background: var(--pl-a);
+}
+
+/* Hamburger menu, open over the page it belongs to */
+.sc.phone .hmb {
+	position: relative;
+	height: 342px;
+	border: 2px solid var(--sc-line);
+	border-radius: 20px;
+	overflow: hidden;
+}
+.sc.phone .mb {
+	display: flex;
+	align-items: center;
+	gap: 7px;
+	height: 36px;
+	padding: 0 10px;
+	border: 2px solid var(--sc-line);
+	border-radius: 9px;
+	font-weight: 650;
+}
+.sc.phone .mb[aria-expanded="true"] {
+	background: var(--sc-solid);
+	color: var(--sc-on-solid);
+}
+.sc.phone .pg {
+	padding: 14px 16px 0;
+}
+.sc.phone .pg .pic-box {
+	height: 200px;
+	margin-bottom: 10px;
+	border-radius: 12px;
+}
+.sc.phone .pg b,
+.sc.phone .day b {
+	font-size: 19px;
+	letter-spacing: -0.01em;
+}
+.sc.phone .pnl {
+	position: absolute;
+	inset: 54px 0 0;
+	display: grid;
+	grid-auto-rows: 1fr;
+	padding: 12px;
+	background: var(--pl-paper);
+}
+.sc.phone .pnl button {
+	padding: 0 14px;
+	border-radius: 10px;
+	font-size: 20px;
+	font-weight: 650;
+	letter-spacing: -0.01em;
+	text-align: left;
+}
+.sc.phone .pnl button:hover {
+	background: var(--pl-n1);
+}
+.sc.phone .pnl [aria-current] {
+	background: var(--pl-at);
+}
+.sc.phone .day {
+	padding: 16px 18px;
+}
+.sc.phone .day p {
+	display: flex;
+	justify-content: space-between;
+	margin-top: 8px;
+	padding-top: 9px;
+	border-top: 2px solid var(--pl-n1);
+}
+.sc.phone .day span {
+	font-weight: 650;
+}
+
+/* Skeleton */
+.sc.phone .hd {
+	display: block;
+	margin: 13px 16px 8px;
+}
+.sc.phone .skl {
+	display: grid;
+	gap: 11px;
+	margin: 0 16px;
+}
+.sc.phone .skl i {
+	display: block;
+	background: var(--pl-n2);
+	animation: phone-fade 1.6s ease-in-out infinite alternate;
+}
+@keyframes phone-fade {
+	to {
+		opacity: 0.55;
+	}
+}
+.sc.phone .skl .blk {
+	height: 74px;
+	border-radius: 11px;
+}
+.sc.phone .rw {
+	display: flex;
+	align-items: center;
+	gap: 11px;
+}
+.sc.phone .rw > span {
+	flex: 1;
+}
+.sc.phone .skl .cir {
+	width: 38px;
+	height: 38px;
+	border-radius: 50%;
+}
+.sc.phone .skl .ln {
+	height: 12px;
+	border-radius: 6px;
+}
+.sc.phone .skl .short {
+	width: 62%;
+	margin-top: 8px;
+}
+
+/* Empty state */
+.sc.phone .emp {
+	display: grid;
+	justify-items: center;
+	align-content: center;
+	gap: 9px;
+	height: 200px;
+	margin: 0 14px;
+	border: 2px dashed var(--pl-n3);
+	border-radius: 14px;
+	line-height: 1.35;
+	text-align: center;
+}
+.sc.phone .emp svg:not(.ph) {
+	fill: none;
+	stroke: var(--sc-chart);
+	stroke-width: 2.4;
+	stroke-linejoin: round;
+}
+.sc.phone .emp b {
+	font-size: 17px;
+}
+.sc.phone .emp p {
+	width: fit-content;
+	max-width: 126px;
+	margin: 0 auto;
+	text-wrap: balance;
+	font-size: 14px;
+}
+.sc.phone .emp button {
+	height: 38px;
+	padding: 0 16px;
+	border-radius: 9px;
+	background: var(--sc-solid);
+	color: var(--sc-on-solid);
+	font-weight: 650;
+}
+.sc.phone .first {
+	width: 92px;
+	height: 58px;
+	border-radius: 8px;
+	overflow: hidden;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.sc.phone .arc,
+	.sc.phone .skl i {
+		animation: none;
+	}
+}

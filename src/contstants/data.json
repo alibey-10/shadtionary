@@ -1,7 +1,163 @@
 [
 	{
+		"slug": "sidebar",
+		"title": "Sidebar",
+		"group": "menus",
+		"description": "A sidebar is a column of links down the side of an app that stays in place while you work.",
+		"alsoCalled": ["side navigation", "side nav", "sidenav", "left menu"],
+		"tags": ["<aside />"]
+	},
+	{
+		"slug": "chat",
+		"title": "Chat",
+		"group": "content",
+		"description": "A chat is a list of messages between people, or with an AI, with a box at the bottom to write the next one.",
+		"alsoCalled": ["chat window", "messaging", "chat bubbles", "conversation"],
+		"tags": []
+	},
+	{
+		"slug": "command-palette",
+		"title": "Command Palette",
+		"group": "menus",
+		"description": "A command palette is a search box that opens over an app with a shortcut, to jump to a page or run a command.",
+		"alsoCalled": ["command menu", "Cmd+K menu", "quick search", "command bar"],
+		"tags": ["<Command />"]
+	},
+	{
+		"slug": "toast",
+		"title": "Toast",
+		"group": "messages",
+		"description": "A toast is a short message that pops up in a corner and goes away by itself.",
+		"alsoCalled": ["snackbar", "toast notification", "notification popup"],
+		"tags": ["<Sonner />"]
+	},
+	{
+		"slug": "badge",
+		"title": "Badge",
+		"group": "messages",
+		"description": "A badge is a small colored label or number that tells you the state of something, or how many are new.",
+		"alsoCalled": ["tag", "chip", "pill", "notification dot"],
+		"tags": ["<Badge />"]
+	},
+	{
+		"slug": "avatar",
+		"title": "Avatar",
+		"group": "content",
+		"description": "An avatar is a small picture, usually round, that stands for one person.",
+		"alsoCalled": ["profile picture", "profile photo", "user icon"],
+		"tags": ["<Avatar />"]
+	},
+	{
+		"slug": "file-upload",
+		"title": "File Upload",
+		"group": "forms",
+		"description": "A file upload is a box where you drop files, or click to choose them from your device.",
+		"alsoCalled": [
+			"dropzone",
+			"file dropzone",
+			"drag and drop upload",
+			"file picker"
+		],
+		"tags": ["<input type=\"file\" />"]
+	},
+	{
+		"slug": "hamburger-menu",
+		"title": "Hamburger Menu",
+		"group": "menus",
+		"description": "A hamburger menu is a button with three lines that opens the site's links, mostly on phones.",
+		"alsoCalled": [
+			"burger menu",
+			"mobile menu",
+			"three-line menu",
+			"menu button"
+		],
+		"tags": []
+	},
+	{
+		"slug": "login-form",
+		"title": "Login Form",
+		"group": "forms",
+		"description": "A login form is a short form where you type your email and password to get into your account.",
+		"alsoCalled": ["sign-in form", "login page", "login screen", "log-in form"],
+		"tags": ["<form />"]
+	},
+	{
+		"slug": "skeleton",
+		"title": "Skeleton",
+		"group": "messages",
+		"description": "A skeleton is a set of gray shapes that stand where the content will be while it loads.",
+		"alsoCalled": [
+			"skeleton screen",
+			"skeleton loader",
+			"loading placeholder",
+			"shimmer",
+			"ghost elements"
+		],
+		"tags": ["<Skeleton />"]
+	},
+	{
+		"slug": "spinner",
+		"title": "Spinner",
+		"group": "messages",
+		"description": "A spinner is a small turning circle that says something is loading.",
+		"alsoCalled": [
+			"loader",
+			"loading spinner",
+			"loading circle",
+			"loading indicator",
+			"throbber"
+		],
+		"tags": ["<Spinner />"]
+	},
+	{
+		"slug": "progress-bar",
+		"title": "Progress Bar",
+		"group": "messages",
+		"description": "A progress bar is a line that fills up to show how much of something is done.",
+		"alsoCalled": ["loading bar", "progress indicator", "percentage bar"],
+		"tags": ["<progress />", "<Progress />"]
+	},
+	{
+		"slug": "empty-state",
+		"title": "Empty State",
+		"group": "messages",
+		"description": "An empty state is what a page shows when there is nothing in it yet, with a hint on how to start.",
+		"alsoCalled": [
+			"blank state",
+			"empty screen",
+			"zero state",
+			"no results screen"
+		],
+		"tags": ["<Empty />"]
+	},
+	{
+		"slug": "search-bar",
+		"title": "Search Bar",
+		"group": "forms",
+		"description": "A search bar is a field with a magnifying glass where you type what you are looking for.",
+		"alsoCalled": ["search box", "search field", "search input"],
+		"tags": ["<input type=\"search\" />"]
+	},
+	{
+		"slug": "star-rating",
+		"title": "Star Rating",
+		"group": "content",
+		"description": "A star rating is a row of stars that shows, or asks, how good people think something is.",
+		"alsoCalled": ["rating", "review stars", "five-star rating"],
+		"tags": []
+	},
+	{
+		"slug": "pagination",
+		"title": "Pagination",
+		"group": "menus",
+		"description": "Pagination is a row of page numbers with next and previous buttons for a long list.",
+		"alsoCalled": ["pager", "page numbers", "page navigation"],
+		"tags": ["<Pagination />"]
+	},
+	{
 		"slug": "hero",
 		"title": "Hero",
+		"group": "sections",
 		"description": "A hero is the large block at the very top of a page that says what the page is about, usually with a headline, a button and a picture.",
 		"alsoCalled": ["hero section", "hero banner", "hero image", "jumbotron"],
 		"tags": []
@@ -9,6 +165,7 @@
 	{
 		"slug": "stats-section",
 		"title": "Stats Section",
+		"group": "sections",
 		"description": "A stats section is a row of a few big numbers, each with a short label, that shows what a company or product has achieved.",
 		"alsoCalled": [
 			"metrics section",
@@ -21,6 +178,7 @@
 	{
 		"slug": "feature-grid",
 		"title": "Feature Grid",
+		"group": "sections",
 		"description": "A feature grid is a block of short texts in even columns, each with a small icon and a title, that lists what a product offers.",
 		"alsoCalled": [
 			"features section",
@@ -33,6 +191,7 @@
 	{
 		"slug": "testimonials",
 		"title": "Testimonials",
+		"group": "sections",
 		"description": "Testimonials are a few quotes from happy customers, shown with their name and often their photo.",
 		"alsoCalled": [
 			"customer quotes",
@@ -45,6 +204,7 @@
 	{
 		"slug": "pricing-table",
 		"title": "Pricing Table",
+		"group": "sections",
 		"description": "A pricing table shows the plans of a product side by side, each with its price, what you get and a button to choose it.",
 		"alsoCalled": [
 			"pricing section",
@@ -57,6 +217,7 @@
 	{
 		"slug": "faq-section",
 		"title": "FAQ Section",
+		"group": "sections",
 		"description": "An FAQ section is a list of common questions with their answers, usually near the end of a page.",
 		"alsoCalled": [
 			"FAQ",
@@ -69,6 +230,7 @@
 	{
 		"slug": "cta-section",
 		"title": "CTA Section",
+		"group": "sections",
 		"description": "A CTA section is a band near the end of a page that asks for one thing, such as signing up or booking a call.",
 		"alsoCalled": [
 			"call-to-action section",
@@ -81,6 +243,7 @@
 	{
 		"slug": "newsletter-signup",
 		"title": "Newsletter Signup",
+		"group": "sections",
 		"description": "A newsletter signup is a short form that asks for your email address, so that a site can send you news.",
 		"alsoCalled": [
 			"newsletter form",
@@ -93,6 +256,7 @@
 	{
 		"slug": "footer",
 		"title": "Footer",
+		"group": "sections",
 		"description": "A footer is the block at the bottom of every page, with links to the rest of the site, contact details and legal pages.",
 		"alsoCalled": ["site footer", "page footer", "fat footer"],
 		"tags": []
@@ -100,6 +264,7 @@
 	{
 		"slug": "button",
 		"title": "Button",
+		"group": "forms",
 		"description": "A button is a small box with a word or two on it that does something when you click it, such as buying, saving or sending.",
 		"alsoCalled": [
 			"primary button",
@@ -113,6 +278,7 @@
 	{
 		"slug": "full-bleed",
 		"title": "Full-bleed Section",
+		"group": "sections",
 		"description": "A full-bleed section is a picture, video or color that runs to both edges of the screen, with no margins at the sides.",
 		"alsoCalled": [
 			"full-width section",
@@ -124,6 +290,7 @@
 	{
 		"slug": "split-layout",
 		"title": "Split Layout",
+		"group": "sections",
 		"description": "A split layout is a section cut into two halves side by side, usually words on one side and a picture on the other.",
 		"alsoCalled": [
 			"split screen",
@@ -136,6 +303,7 @@
 	{
 		"slug": "zigzag-layout",
 		"title": "Zigzag Layout",
+		"group": "sections",
 		"description": "A zigzag layout is a stack of rows with a picture and a text, where the picture changes sides from row to row.",
 		"alsoCalled": [
 			"alternating rows",
@@ -147,6 +315,7 @@
 	{
 		"slug": "combo-chart",
 		"title": "Combo Chart",
+		"group": "charts",
 		"description": "A combo chart puts two kinds of chart in one, usually bars with a line on top, sometimes with a second (dual) axis for the line.",
 		"alsoCalled": [
 			"combination chart",
@@ -160,6 +329,7 @@
 	{
 		"slug": "waterfall-chart",
 		"title": "Waterfall Chart",
+		"group": "charts",
 		"description": "A waterfall chart shows how you get from one total to another, one step at a time.",
 		"alsoCalled": ["bridge chart", "cascade chart", "flying bricks chart"],
 		"tags": []
@@ -167,6 +337,7 @@
 	{
 		"slug": "histogram",
 		"title": "Histogram",
+		"group": "charts",
 		"description": "A histogram shows how often values fall in each range, such as how many people are 20 to 29, 30 to 39 and so on.",
 		"alsoCalled": [
 			"distribution chart",
@@ -178,6 +349,7 @@
 	{
 		"slug": "sparkline",
 		"title": "Sparkline",
+		"group": "charts",
 		"description": "A sparkline is a tiny line chart without numbers or scales, placed next to a figure.",
 		"alsoCalled": ["mini chart", "micro chart", "spark chart", "inline chart"],
 		"tags": []
@@ -185,6 +357,7 @@
 	{
 		"slug": "bar-list",
 		"title": "Bar List",
+		"group": "charts",
 		"description": "A bar list is a ranking where each row has a name, a number and a bar behind or beside it.",
 		"alsoCalled": [
 			"ranked bar list",
@@ -196,6 +369,7 @@
 	{
 		"slug": "distribution-bar",
 		"title": "Distribution Bar",
+		"group": "charts",
 		"description": "A distribution bar is one bar split into colored parts that add up to 100%, such as the bar that shows what fills up your phone storage.",
 		"alsoCalled": [
 			"segmented bar",
@@ -208,6 +382,7 @@
 	{
 		"slug": "donut-chart",
 		"title": "Donut Chart",
+		"group": "charts",
 		"description": "A donut chart is a ring cut into colored parts, where each part shows its share of the whole.",
 		"alsoCalled": ["doughnut chart", "ring chart", "donut graph"],
 		"tags": []
@@ -215,6 +390,7 @@
 	{
 		"slug": "funnel-chart",
 		"title": "Funnel Chart",
+		"group": "charts",
 		"description": "A funnel chart shows how many people are left after each step, such as visit, sign up and buy.",
 		"alsoCalled": ["conversion funnel", "sales funnel", "funnel diagram"],
 		"tags": []
@@ -222,6 +398,7 @@
 	{
 		"slug": "cohort-grid",
 		"title": "Cohort Grid",
+		"group": "charts",
 		"description": "A cohort grid is a table showing how many people from each starting group stay active after week one, week two and beyond. Also called a retention table.",
 		"alsoCalled": [
 			"cohort table",
@@ -234,6 +411,7 @@
 	{
 		"slug": "activity-heatmap",
 		"title": "Activity Heatmap",
+		"group": "charts",
 		"description": "An activity heatmap is a year of small squares, one for each day, with a stronger color on busier days.",
 		"alsoCalled": [
 			"contribution graph",
@@ -246,6 +424,7 @@
 	{
 		"slug": "heatmap",
 		"title": "Heatmap",
+		"group": "charts",
 		"description": "A heatmap is a table where color stands in for numbers: the stronger the color, the higher the value.",
 		"alsoCalled": ["heat map", "heatmap chart", "matrix heatmap"],
 		"tags": []
@@ -253,6 +432,7 @@
 	{
 		"slug": "treemap",
 		"title": "Treemap",
+		"group": "charts",
 		"description": "A treemap is a rectangle filled with smaller rectangles, where a bigger one means a bigger share.",
 		"alsoCalled": ["tree map", "treemap chart", "treemap diagram"],
 		"tags": []
@@ -260,6 +440,7 @@
 	{
 		"slug": "sankey-diagram",
 		"title": "Sankey Diagram",
+		"group": "charts",
 		"description": "A Sankey diagram is a flow diagram that shows how an amount splits up and moves from one place to the next, with thicker bands for bigger amounts.",
 		"alsoCalled": ["Sankey chart", "Sankey graph"],
 		"tags": []
@@ -267,6 +448,7 @@
 	{
 		"slug": "gantt-chart",
 		"title": "Gantt Chart",
+		"group": "charts",
 		"description": "A Gantt chart is a project plan drawn as bars on a calendar, one bar for each task, with milestones and links between tasks.",
 		"alsoCalled": [
 			"Gantt diagram",
@@ -279,6 +461,7 @@
 	{
 		"slug": "dot-plot",
 		"title": "Dot Plot",
+		"group": "charts",
 		"description": "A dot plot marks values with dots along a line for each item. With two dots joined per line, as in before and after, it is a dumbbell chart.",
 		"alsoCalled": ["dot chart", "Cleveland dot plot", "dumbbell chart"],
 		"tags": []
@@ -286,6 +469,7 @@
 	{
 		"slug": "scatter-plot",
 		"title": "Scatter Plot",
+		"group": "charts",
 		"description": "A scatter plot is a field of dots, one for each item, placed by two numbers. When the dots also differ in size, it is a bubble chart.",
 		"alsoCalled": ["scatter chart", "scatter graph", "XY chart", "scattergram"],
 		"tags": []
@@ -293,6 +477,7 @@
 	{
 		"slug": "radial-chart",
 		"title": "Radial Chart",
+		"group": "charts",
 		"description": "A radial chart is a set of rings inside each other, where a longer ring means a bigger number. With one ring it works as a gauge or progress ring.",
 		"alsoCalled": ["radial bar chart", "circular bar chart", "activity rings"],
 		"tags": []
@@ -300,6 +485,7 @@
 	{
 		"slug": "radar-chart",
 		"title": "Radar Chart",
+		"group": "charts",
 		"description": "A radar chart scores one thing on several points at once, on lines that spread out from the center.",
 		"alsoCalled": ["spider chart", "web chart", "star plot"],
 		"tags": []
@@ -307,6 +493,7 @@
 	{
 		"slug": "pie-chart",
 		"title": "Pie Chart",
+		"group": "charts",
 		"description": "A pie chart is a circle cut into slices, where each slice shows its share of the whole.",
 		"alsoCalled": ["pie graph", "circle graph"],
 		"tags": []
@@ -314,6 +501,7 @@
 	{
 		"slug": "bar-chart",
 		"title": "Bar Chart",
+		"group": "charts",
 		"description": "A bar chart compares amounts with bars: the longer the bar, the bigger the number.",
 		"alsoCalled": ["bar graph", "column chart"],
 		"tags": []
@@ -321,6 +509,7 @@
 	{
 		"slug": "line-chart",
 		"title": "Line Chart",
+		"group": "charts",
 		"description": "A line chart joins points with a line to show how something changes over time.",
 		"alsoCalled": ["line graph", "trend chart", "time series chart"],
 		"tags": []
@@ -328,6 +517,7 @@
 	{
 		"slug": "area-chart",
 		"title": "Area Chart",
+		"group": "charts",
 		"description": "An area chart is a line chart with the space under the line filled in.",
 		"alsoCalled": ["area graph", "filled line chart", "mountain chart"],
 		"tags": []
@@ -335,6 +525,7 @@
 	{
 		"slug": "site-header",
 		"title": "Site Header",
+		"group": "menus",
 		"description": "A site header is the strip across the top of every page that holds the logo, the main links and buttons such as Search or Sign in.",
 		"alsoCalled": ["header", "top bar", "global header", "masthead"],
 		"tags": ["<header />"]
@@ -342,6 +533,7 @@
 	{
 		"slug": "navigation-bar",
 		"title": "Navigation Bar",
+		"group": "menus",
 		"description": "A navigation bar is the row of links to the main parts of a site, usually across the top. On phones it often folds into a hamburger menu.",
 		"alsoCalled": ["navbar", "nav bar", "main menu", "top nav"],
 		"tags": ["<nav />"]
@@ -349,6 +541,7 @@
 	{
 		"slug": "logo-cloud",
 		"title": "Logo Cloud",
+		"group": "sections",
 		"description": "A logo cloud is a quiet group of company logos on a page, often under the words \"Trusted by\".",
 		"alsoCalled": [
 			"logo wall",
@@ -361,6 +554,7 @@
 	{
 		"slug": "marquee",
 		"title": "Marquee",
+		"group": "sections",
 		"description": "A marquee is a strip of logos, quotes or words that keeps sliding past on its own and never ends.",
 		"alsoCalled": [
 			"ticker",
@@ -373,6 +567,7 @@
 	{
 		"slug": "masonry-layout",
 		"title": "Masonry Layout",
+		"group": "sections",
 		"description": "A masonry layout is a set of columns filled with pictures or cards of different heights, with no holes between them.",
 		"alsoCalled": [
 			"masonry grid",
@@ -385,6 +580,7 @@
 	{
 		"slug": "bento-grid",
 		"title": "Bento Grid",
+		"group": "sections",
 		"description": "A bento grid is a block of boxes in different sizes that fit together neatly, like a Japanese lunch box.",
 		"alsoCalled": ["bento layout", "bento box", "bento box grid"],
 		"tags": []
@@ -392,6 +588,7 @@
 	{
 		"slug": "avatar-group",
 		"title": "Avatar Group",
+		"group": "content",
 		"description": "An avatar group is a row of small, overlapping profile pictures that shows who is involved.",
 		"alsoCalled": [
 			"avatar stack",
@@ -404,6 +601,7 @@
 	{
 		"slug": "combobox",
 		"title": "Combobox (Autocomplete)",
+		"group": "forms",
 		"description": "A combobox is a text box with a list under it that gets shorter as you type.",
 		"alsoCalled": [
 			"autocomplete",
@@ -416,6 +614,7 @@
 	{
 		"slug": "popover",
 		"title": "Popover",
+		"group": "overlays",
 		"description": "A popover is a small panel that opens next to the button you click and holds things you can use, such as a few settings.",
 		"alsoCalled": ["flyout", "floating panel", "popup panel"],
 		"tags": ["<Popover />"]
@@ -423,6 +622,7 @@
 	{
 		"slug": "hover-card",
 		"title": "Hover Card",
+		"group": "overlays",
 		"description": "A hover card is a small preview that appears when you rest the mouse on a link, a name or a picture.",
 		"alsoCalled": [
 			"preview card",
@@ -435,6 +635,7 @@
 	{
 		"slug": "tooltip",
 		"title": "Tooltip",
+		"group": "overlays",
 		"description": "A tooltip is a tiny label that appears when you rest the mouse on something, or reach it with the keyboard.",
 		"alsoCalled": ["hint", "hover text", "info bubble", "infotip"],
 		"tags": ["<Tooltip />"]
@@ -442,6 +643,7 @@
 	{
 		"slug": "data-table",
 		"title": "Data Table",
+		"group": "content",
 		"description": "A data table is a list of records in rows and columns that you can sort, filter and page through.",
 		"alsoCalled": ["data grid", "table", "sortable table"],
 		"tags": ["<Table />"]
@@ -449,6 +651,7 @@
 	{
 		"slug": "lightbox",
 		"title": "Lightbox",
+		"group": "overlays",
 		"description": "A lightbox shows a photo or video large on top of the darkened page after you click its small version.",
 		"alsoCalled": [
 			"image viewer",
@@ -461,6 +664,7 @@
 	{
 		"slug": "slider",
 		"title": "Slider",
+		"group": "forms",
 		"description": "A slider is a line with a handle you drag to set a number, such as volume or price.",
 		"alsoCalled": ["range slider", "range input", "trackbar"],
 		"tags": ["<input type=\"range\" />", "<Slider />"]
@@ -468,6 +672,7 @@
 	{
 		"slug": "input-otp",
 		"title": "Input OTP",
+		"group": "forms",
 		"description": "An input OTP is a row of small boxes, one for each digit, where you type a code sent to you by text or email. OTP is short for one-time password.",
 		"alsoCalled": [
 			"OTP input",
@@ -480,6 +685,7 @@
 	{
 		"slug": "textarea",
 		"title": "Textarea",
+		"group": "forms",
 		"description": "A textarea is a large box for typing more than one line, such as a message or a review.",
 		"alsoCalled": ["text area", "multi-line text field", "comment box"],
 		"tags": ["<Textarea />"]
@@ -487,6 +693,7 @@
 	{
 		"slug": "text-field",
 		"title": "Text Field",
+		"group": "forms",
 		"description": "A text field is a box for typing one short line, such as a name, an email or a search.",
 		"alsoCalled": ["text input", "input field", "text box", "input"],
 		"tags": ["<input type=\"text\" />"]
@@ -494,6 +701,7 @@
 	{
 		"slug": "toggle-group",
 		"title": "Toggle Group (Segmented Control)",
+		"group": "forms",
 		"description": "A toggle group is a set of buttons joined together where the picked one stays pressed.",
 		"alsoCalled": [
 			"segmented control",
@@ -505,6 +713,7 @@
 	{
 		"slug": "switch",
 		"title": "Switch",
+		"group": "forms",
 		"description": "A switch turns one setting on or off, like a light switch.",
 		"alsoCalled": ["toggle switch", "toggle", "on/off switch"],
 		"tags": ["<button role=\"switch\" />"]
@@ -512,6 +721,7 @@
 	{
 		"slug": "radio-group",
 		"title": "Radio Group",
+		"group": "forms",
 		"description": "A radio group is a list of round buttons where you can pick only one.",
 		"alsoCalled": ["radio buttons", "radio button group", "option buttons"],
 		"tags": ["<input type=\"radio\" />"]
@@ -519,6 +729,7 @@
 	{
 		"slug": "checkbox-group",
 		"title": "Checkbox Group",
+		"group": "forms",
 		"description": "A checkbox group is a list of small square boxes where you can tick as many as you like, or none.",
 		"alsoCalled": [
 			"checkboxes",
@@ -532,6 +743,7 @@
 	{
 		"slug": "wizard",
 		"title": "Wizard",
+		"group": "forms",
 		"description": "A wizard takes you through a long task one screen at a time, with Back and Next buttons.",
 		"alsoCalled": [
 			"multi-step form",
@@ -544,6 +756,7 @@
 	{
 		"slug": "stepper",
 		"title": "Stepper",
+		"group": "menus",
 		"description": "A stepper is a row of numbered steps that shows how far you are in a task, such as a checkout. It is not the plus and minus number stepper.",
 		"alsoCalled": [
 			"steps",
@@ -556,6 +769,7 @@
 	{
 		"slug": "context-menu",
 		"title": "Context Menu",
+		"group": "menus",
 		"description": "A context menu is a list of actions that opens where you right-click, or press and hold on a phone.",
 		"alsoCalled": [
 			"right-click menu",
@@ -569,6 +783,7 @@
 	{
 		"slug": "navigation-menu",
 		"title": "Navigation Menu",
+		"group": "menus",
 		"description": "A navigation menu is a site menu in which some links open a panel with more links, often called a mega menu when the panel is wide.",
 		"alsoCalled": ["mega menu", "flyout menu", "nav menu", "site menu"],
 		"tags": ["<nav />"]
@@ -576,6 +791,7 @@
 	{
 		"slug": "dropdown-menu",
 		"title": "Dropdown Menu",
+		"group": "menus",
 		"description": "A dropdown menu is a list of actions that opens when you click a button, such as the three dots beside an item or your profile picture.",
 		"alsoCalled": [
 			"action menu",
@@ -589,6 +805,7 @@
 	{
 		"slug": "select",
 		"title": "Select",
+		"group": "forms",
 		"description": "A select is a form field that shows one choice and opens a list of the others when you click it. Most people call it a dropdown.",
 		"alsoCalled": ["dropdown", "dropdown list", "select menu", "select box"],
 		"tags": ["<Select />"],
@@ -597,6 +814,7 @@
 	{
 		"slug": "sheet",
 		"title": "Sheet",
+		"group": "overlays",
 		"description": "A sheet is a panel that slides in from the side of the screen and covers part of the page, such as a shopping cart, filters or a hamburger menu.",
 		"alsoCalled": [
 			"side panel",
@@ -609,6 +827,7 @@
 	{
 		"slug": "drawer",
 		"title": "Drawer",
+		"group": "overlays",
 		"description": "A drawer is a panel that slides in from the edge of the screen, on phones usually up from the bottom, and that you can swipe away.",
 		"alsoCalled": ["bottom sheet", "slide-up panel", "tray"],
 		"tags": []
@@ -616,6 +835,7 @@
 	{
 		"slug": "alert",
 		"title": "Alert",
+		"group": "messages",
 		"description": "An alert is a message box that sits in the page and tells you something important, such as an error or a warning. Unlike a toast, it stays put.",
 		"alsoCalled": ["banner", "callout", "notice", "inline message"],
 		"tags": []
@@ -623,6 +843,7 @@
 	{
 		"slug": "timeline",
 		"title": "Timeline",
+		"group": "content",
 		"description": "A timeline is a list of events in the order they happened, joined by a line.",
 		"alsoCalled": [
 			"activity feed",
@@ -635,6 +856,7 @@
 	{
 		"slug": "time-input",
 		"title": "Time Input",
+		"group": "forms",
 		"description": "A time input is a form field for a time of day that uses the browser's own time picker.",
 		"alsoCalled": ["time field", "native time picker"],
 		"tags": ["<input type=\"time\" />"]
@@ -642,6 +864,7 @@
 	{
 		"slug": "date-input",
 		"title": "Date Input",
+		"group": "forms",
 		"description": "A date input is a form field for one date that uses the browser's own date picker.",
 		"alsoCalled": ["date field", "native date picker"],
 		"tags": ["<input type=\"date\" />"]
@@ -649,6 +872,7 @@
 	{
 		"slug": "date-picker",
 		"title": "Date Picker",
+		"group": "forms",
 		"description": "A date picker is a field that opens a small calendar when you click it, so you can choose a day or a date range instead of typing it.",
 		"alsoCalled": [
 			"datepicker",
@@ -661,6 +885,7 @@
 	{
 		"slug": "calendar",
 		"title": "Calendar",
+		"group": "forms",
 		"description": "A calendar is a month laid out as a grid of days, so you can pick a date by clicking it.",
 		"alsoCalled": [
 			"month view",
@@ -673,6 +898,7 @@
 	{
 		"slug": "tabs",
 		"title": "Tabs",
+		"group": "menus",
 		"description": "Tabs are a row of labels above one shared area, like dividers in a folder.",
 		"alsoCalled": [
 			"tab strip",
@@ -685,6 +911,7 @@
 	{
 		"slug": "carousel",
 		"title": "Carousel",
+		"group": "content",
 		"description": "A carousel is a row of pictures or cards that shows one or a few at a time.",
 		"alsoCalled": [
 			"image slider",
@@ -697,6 +924,7 @@
 	{
 		"slug": "accordion",
 		"title": "Accordion",
+		"group": "content",
 		"description": "An accordion is a stack of headings that open and close to show or hide the text under each one, like the questions in an FAQ.",
 		"alsoCalled": [
 			"expandable sections",
@@ -709,6 +937,7 @@
 	{
 		"slug": "breadcrumb",
 		"title": "Breadcrumb",
+		"group": "menus",
 		"description": "A breadcrumb is a small row of links that shows where you are in a site, such as Home / Shoes / Boots.",
 		"alsoCalled": [
 			"breadcrumbs",
@@ -721,6 +950,7 @@
 	{
 		"slug": "card",
 		"title": "Card",
+		"group": "content",
 		"description": "A card is a box that keeps everything about one thing together: a picture, a title, a short text and a button.",
 		"alsoCalled": ["tile", "panel", "content card"],
 		"tags": []
@@ -728,6 +958,7 @@
 	{
 		"slug": "dialog",
 		"title": "Dialog",
+		"group": "overlays",
 		"description": "A dialog is a box that opens on top of the page and waits for you to answer or close it.",
 		"alsoCalled": ["modal", "modal dialog", "popup", "dialog box"],
 		"tags": ["<dialog />"]

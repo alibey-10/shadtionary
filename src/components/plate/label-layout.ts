@@ -392,6 +392,36 @@ export function pinSpot(
 	);
 }
 
+/**
+ * Where to put a numbered pin on a component of the whole page. That drawing is
+ * too small to read, so a pin may cover something, but it has to be plain which
+ * component it is on: in a corner of a large one, on an end of a flat one.
+ */
+export function pagePinSpot(
+	{ x, y, w, h }: Rect,
+	taken: Point[],
+	bounds: Rect,
+	radius = 11,
+): Point {
+	const xs = w < 60 ? [0, 1] : h < 40 ? [0, 1, 0.5] : [];
+	const o = radius + 3;
+	const spots: Point[] = xs.length
+		? xs.map((f) => ({ x: x + w * f, y: y + h / 2 }))
+		: [o, w - o, w / 2].flatMap((dx) =>
+				[o, h - o, h / 2].map((dy) => ({ x: x + dx, y: y + dy })),
+			);
+	const inside = spots.map((p) => ({
+		x: Math.max(bounds.x + radius, Math.min(bounds.x + bounds.w - radius, p.x)),
+		y: Math.max(bounds.y + radius, Math.min(bounds.y + bounds.h - radius, p.y)),
+	}));
+	const room = (p: Point) =>
+		Math.min(
+			radius * 2 + 1,
+			...taken.map((t) => Math.hypot(t.x - p.x, t.y - p.y)),
+		);
+	return inside.reduce((a, b) => (room(b) > room(a) ? b : a));
+}
+
 type Row = { at: number; size: number; x: number; y: number };
 
 const cross = (a: Point, b: Point, c: Point, d: Point) => {

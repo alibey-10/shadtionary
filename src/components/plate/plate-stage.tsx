@@ -470,11 +470,26 @@ export function PlateStage({
 						<rect className="pl-ring" suppressHydrationWarning />
 						{wrong ? <rect className="pl-ring also" /> : null}
 					</svg>
+					{narrow && !quiz && !open
+						? names.map((l, i) => (
+								<span
+									key={`${scene.id}${l.key}`}
+									className="pl-pin part"
+									data-kind="part"
+									data-key={l.key}
+									data-on={l.key === hot ? "" : undefined}
+									aria-hidden="true"
+								>
+									{i + 1}
+								</span>
+							))
+						: null}
 					{narrow
 						? subs?.list.map((l, i) => (
 								<span
 									key={`${subs.of}${l.key}`}
 									className="pl-pin"
+									data-kind="sub"
 									data-key={l.key}
 									aria-hidden="true"
 								>
@@ -508,7 +523,7 @@ export function PlateStage({
 					aria-hidden={quiz ? true : undefined}
 				>
 					<ul>
-						{names.map((l) => (
+						{names.map((l, i) => (
 							<li
 								key={`${scene.id}${l.key}`}
 								className="pl-lb part"
@@ -538,6 +553,9 @@ export function PlateStage({
 											onOpen(l.key);
 										}}
 									>
+										<i className="pl-part-no" aria-hidden="true">
+											{i + 1}
+										</i>
 										<span className="pl-part-name">{titleOf(l.key)}</span>
 										{akaOf(l.key).length ? (
 											<span className="pl-part-aka">

@@ -88,5 +88,23 @@
 		"title": "Full-bleed Section vs Split Layout",
 		"description": "Full-bleed Section: the picture takes the whole width.\n Split Layout: the picture takes one half, the words the other.",
 		"entries": ["full-bleed", "split-layout"]
+	},
+	{
+		"slug": "sidebar-vs-sheet",
+		"title": "Sidebar vs Sheet",
+		"description": "Sidebar: a column of links that stays in place.\n Sheet: a panel that slides over the page from an edge.",
+		"entries": ["sidebar", "sheet"]
+	},
+	{
+		"slug": "alert-vs-toast",
+		"title": "Alert vs Toast",
+		"description": "Alert: a message that stays in the page.\n Toast: a short message that appears and goes away.",
+		"entries": ["alert", "toast"]
+	},
+	{
+		"slug": "spinner-vs-skeleton-vs-progress-bar",
+		"title": "Spinner vs Skeleton vs Progress Bar",
+		"description": "Spinner: a turning circle that says something is loading.\n Skeleton: gray shapes that stand in for content.\n Progress Bar: a line that fills to show how much is done.",
+		"entries": ["spinner", "skeleton", "progress-bar"]
 	}
 ]

@@ -7,11 +7,13 @@ import { HugeiconsIcon } from "@hugeicons/react";
 import { Link, useRouterState } from "@tanstack/react-router";
 import * as React from "react";
 
+import { CopyButton } from "@/components/copy-button";
 import { linkTo } from "@/components/plate/links";
 import { urls } from "@/contstants/urls";
 import { useClosest } from "@/hooks/use-closest";
 import { mixUps } from "@/lib/mix-ups";
 import type { Hit, SearchKind, SearchResult } from "@/lib/search";
+import { promptForMissing } from "@/lib/words";
 
 export const SEARCH_INPUT_ID = "site-search";
 
@@ -311,6 +313,16 @@ export function SiteSearch() {
 										<OptionText option={option} />
 									</Link>
 								))}
+							</div>
+						) : null}
+						{result?.missing && !asking && !result.missing.idea ? (
+							<div className="finder-prompt">
+								<CopyButton
+									text={promptForMissing(result.missing)}
+									className="pbtn small"
+								>
+									Copy a prompt for it
+								</CopyButton>
 							</div>
 						) : null}
 						{result && !asking && (result.missing || !options.length) ? (

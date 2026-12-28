@@ -1,0 +1,639 @@
+.sc.app {
+	display: grid;
+	grid-template-columns: 240px 1fr;
+	height: 812px;
+}
+.app svg:not(.pic, .ph, .mark) path {
+	fill: none;
+	stroke: currentColor;
+	stroke-width: 2;
+	stroke-linecap: round;
+	stroke-linejoin: round;
+}
+.app svg {
+	flex: none;
+}
+.app .dim {
+	color: var(--pl-n4);
+}
+.app [data-closed] {
+	display: none;
+}
+.app .hid,
+.app .dz input {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	overflow: hidden;
+	clip-path: inset(50%);
+	white-space: nowrap;
+}
+/* A small square button with only an icon. */
+.app .sq {
+	position: relative;
+	flex: none;
+	display: grid;
+	place-items: center;
+	width: 32px;
+	height: 32px;
+	border-radius: 8px;
+}
+.app .sq:hover {
+	background: var(--pl-n1);
+}
+.app .gl {
+	display: block;
+	font-size: 14px;
+	font-weight: 600;
+	color: var(--pl-n4);
+}
+.app kbd {
+	font: inherit;
+	color: var(--pl-n4);
+}
+
+/* The page beside it */
+.app .main {
+	display: grid;
+	grid-template-columns: 284px 520px;
+	grid-template-rows: 44px 304px 388px;
+	gap: 16px 28px;
+	padding: 14px 23px 0;
+}
+.app .top {
+	display: contents;
+}
+.app .top > b {
+	align-self: center;
+	font-size: 18px;
+	font-weight: 700;
+}
+.app .day p {
+	margin-top: 8px;
+	font-size: 17px;
+}
+.app .day ul {
+	margin-top: 18px;
+}
+.app .day li {
+	display: flex;
+	align-items: center;
+	gap: 11px;
+	height: 52px;
+	border-top: 1px solid var(--pl-line-strong);
+}
+.app .day {
+	padding-top: 10px;
+}
+
+/* Search bar */
+.app .se {
+	height: 44px;
+	border: 2px solid var(--sc-line);
+	border-radius: 10px;
+	background: var(--pl-paper);
+}
+.app .se form {
+	display: flex;
+	align-items: center;
+	height: 100%;
+	padding: 0 5px 0 13px;
+}
+.app .se [data-s="Icon"] {
+	flex: none;
+	display: grid;
+}
+.app .se input {
+	flex: 1;
+	min-width: 0;
+	height: 100%;
+	margin: 0 6px 0 4px;
+	padding: 0 7px;
+	border-radius: 6px;
+	font-size: 16px;
+	appearance: none;
+}
+.app .se input::-webkit-search-cancel-button {
+	display: none;
+}
+.app .se .sm {
+	height: 32px;
+	margin-left: 6px;
+	padding: 0 14px;
+	border-radius: 7px;
+	background: var(--sc-solid);
+	color: var(--sc-on-solid);
+	font-weight: 650;
+}
+
+/* Command palette, floating over the photo */
+.app .shot {
+	position: relative;
+}
+.app .shot > .ph {
+	border-radius: 12px;
+}
+.app .cp {
+	position: absolute;
+	inset: 10px 20px 10px 118px;
+	border: 2px solid var(--sc-line);
+	border-radius: 12px;
+	background: var(--pl-paper);
+	overflow: hidden;
+}
+.app .ci {
+	display: flex;
+	align-items: center;
+	gap: 11px;
+	height: 46px;
+	padding: 0 15px;
+	border-bottom: 1px solid var(--pl-line-strong);
+}
+.app .ci input {
+	flex: 1;
+	min-width: 0;
+	height: 100%;
+	font-size: 16px;
+}
+/* The whole row is the field, inside a box that would cut a ring. */
+.sc.app .ci:has(input:focus-visible) {
+	outline: none;
+	box-shadow: inset 0 -2px var(--pl-a);
+}
+.app .cl {
+	padding: 7px 7px 0;
+}
+.app .cl .gl {
+	height: 25px;
+	padding: 4px 9px 0;
+	font-size: 13.5px;
+}
+.app .cl [role="option"] {
+	display: flex;
+	align-items: center;
+	gap: 11px;
+	height: 34px;
+	padding: 0 9px;
+	border-radius: 7px;
+	font-weight: 550;
+	cursor: pointer;
+}
+.app .cl [aria-selected="true"] {
+	background: var(--pl-n1);
+}
+.app .cl kbd {
+	margin-left: auto;
+	font-weight: 450;
+}
+.app .no {
+	display: block;
+	padding: 52px 0;
+	text-align: center;
+	color: var(--pl-n4);
+}
+.app .shut:not([data-closed]) {
+	display: grid;
+	place-content: center;
+	justify-items: center;
+	gap: 12px;
+	height: 100%;
+}
+.app .shut button {
+	padding: 7px 14px;
+	border: 2px solid var(--sc-line);
+	border-radius: 9px;
+	font-weight: 650;
+}
+.app .shut kbd {
+	margin-left: 6px;
+	font-weight: 450;
+}
+
+/* File upload */
+.app .fu {
+	align-self: start;
+	max-height: 372px;
+	display: flex;
+	flex-direction: column;
+	gap: 12px;
+}
+.app .dz {
+	position: relative;
+	flex: none;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	padding: 42px 16px 34px;
+	border: 2px dashed var(--pl-n3);
+	border-radius: 12px;
+}
+.app .dz[data-over] {
+	border-color: var(--pl-a);
+	background: var(--pl-n1);
+}
+.app .dz b {
+	margin-top: 10px;
+	font-size: 17px;
+	font-weight: 700;
+}
+.app .dz label {
+	margin: 14px 0 16px;
+	padding: 8px 18px;
+	border: 2px solid var(--sc-line);
+	border-radius: 9px;
+	font-weight: 650;
+	cursor: pointer;
+}
+.app .dz label:hover {
+	background: var(--pl-n1);
+}
+.app .dz label:has(:focus-visible) {
+	outline: 3px solid var(--pl-a);
+	outline-offset: 2px;
+}
+.app .dz .dim {
+	font-size: 14px;
+}
+.app .fu ul {
+	min-height: 0;
+	overflow-y: auto;
+}
+.app .fu li {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	height: 46px;
+	padding: 0 5px 0 12px;
+	border: 1.5px solid var(--pl-line-strong);
+	border-radius: 9px;
+}
+.app .fu li + li {
+	margin-top: 8px;
+}
+.app .fu li span {
+	flex: 1;
+	min-width: 0;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+.app .fu .sq:focus-visible {
+	outline-offset: -3px;
+}
+.app .fu .none {
+	padding: 12px 0;
+	text-align: center;
+}
+
+/* Chat, with the toast in the corner below */
+.app .talk {
+	display: flex;
+	flex-direction: column;
+	gap: 22px;
+}
+.app .ch {
+	display: flex;
+	flex-direction: column;
+	height: 300px;
+	border: 2px solid var(--sc-line);
+	border-radius: 12px;
+	overflow: hidden;
+}
+.app .ch .hd {
+	flex: none;
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	height: 42px;
+	padding: 0 16px;
+	border-bottom: 1px solid var(--pl-line-strong);
+}
+.app .ch .hd b {
+	font-size: 16px;
+}
+.app .log {
+	flex: 1;
+	min-height: 0;
+	padding: 10px 16px;
+	overflow-y: auto;
+}
+.app .log:focus-visible {
+	outline: 3px solid var(--pl-a);
+	outline-offset: -3px;
+}
+.app .msg {
+	display: flex;
+	align-items: flex-end;
+	gap: 10px;
+}
+.app .msg + .msg {
+	margin-top: 8px;
+}
+.app .msg b {
+	display: block;
+	margin-left: 2px;
+	font-size: 13.5px;
+	line-height: 18px;
+	font-weight: 650;
+}
+.app .msg p {
+	width: fit-content;
+	max-width: 330px;
+	padding: 6px 13px;
+	border-radius: 14px 14px 14px 4px;
+	background: var(--pl-n1);
+	overflow-wrap: anywhere;
+}
+.app .msg.mine {
+	justify-content: flex-end;
+}
+.app .msg.mine p {
+	border-radius: 14px 14px 4px;
+	background: var(--sc-solid);
+	color: var(--sc-on-solid);
+}
+.app .wr {
+	flex: none;
+	display: flex;
+	align-items: center;
+	gap: 9px;
+	height: 56px;
+	padding: 0 10px;
+	border-top: 1px solid var(--pl-line-strong);
+}
+.app .wr input {
+	flex: 1;
+	min-width: 0;
+	height: 38px;
+	padding: 0 12px;
+	border: 1.5px solid var(--pl-n3);
+	border-radius: 9px;
+}
+.app .wr button {
+	position: relative;
+	flex: none;
+	display: grid;
+	place-items: center;
+	width: 38px;
+	height: 38px;
+	border-radius: 9px;
+	background: var(--pl-a);
+	color: var(--pl-on-a);
+}
+.app .wr button:focus-visible {
+	outline-color: var(--sc-line);
+}
+
+/* Toast */
+.app .ts {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	height: 58px;
+}
+.app .ts .tr {
+	padding: 7px 14px;
+	border: 2px solid var(--sc-line);
+	border-radius: 9px;
+	font-weight: 650;
+}
+.app .toast {
+	display: flex;
+	align-items: center;
+	gap: 11px;
+	width: 368px;
+	height: 100%;
+	padding: 0 9px 0 14px;
+	border: 2px solid var(--sc-line);
+	border-radius: 12px;
+	background: var(--pl-paper);
+	transition:
+		opacity 0.2s,
+		translate 0.2s ease-out,
+		visibility 0.2s;
+}
+.app .toast[data-gone] {
+	opacity: 0;
+	translate: 0 10px;
+	visibility: hidden;
+}
+.app .toast .ok {
+	flex: none;
+	display: grid;
+	place-items: center;
+	width: 24px;
+	height: 24px;
+	border-radius: 50%;
+	background: var(--sc-solid);
+	color: var(--sc-on-solid);
+}
+.app .toast div {
+	flex: 1;
+	font-size: 14px;
+	line-height: 1.35;
+}
+.app .toast div > * {
+	display: block;
+	width: fit-content;
+}
+.app .toast b {
+	font-size: 15px;
+}
+.app .toast div span {
+	color: var(--pl-n4);
+}
+.app .toast [data-s="Action"] {
+	padding: 4px 10px;
+	border: 2px solid var(--sc-line);
+	border-radius: 7px;
+	font-weight: 650;
+}
+
+/* Sidebar */
+.app .sb {
+	display: flex;
+	flex-direction: column;
+	width: 240px;
+	height: 100%;
+	padding: 17px 14px 15px;
+	/* Three sides are out of sight next to the edge of the page itself, and
+	   only show close up, where that is gone. */
+	border: 1.5px solid var(--pl-paper);
+	border-right-color: var(--sc-line);
+	background: var(--pl-paper);
+	font-size: 16px;
+	overflow: hidden;
+	transition: width 0.22s ease-out;
+}
+.stage[data-open] .app .sb {
+	border-color: var(--sc-line);
+}
+.app .sb .hd {
+	display: flex;
+	align-items: center;
+	gap: 9px;
+	height: 40px;
+	padding-left: 9px;
+}
+.app .sb .hd .sq {
+	margin-left: auto;
+}
+.app .sb nav {
+	flex: 1;
+}
+.app .sb .gl {
+	margin: 24px 0 6px 10px;
+	height: 20px;
+}
+.app .sb li {
+	position: relative;
+	margin-top: 3px;
+}
+.app .sb li button {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	width: 100%;
+	height: 44px;
+	padding: 0 10px;
+	border-radius: 9px;
+	font-weight: 550;
+	white-space: nowrap;
+}
+.app .sb li button:hover {
+	background: var(--pl-n1);
+}
+.app .sb li button[aria-current] {
+	background: var(--sc-solid);
+	color: var(--sc-on-solid);
+	font-weight: 650;
+}
+.app .sb button:focus-visible {
+	outline-offset: -3px;
+}
+.app .mb {
+	position: absolute;
+	right: 9px;
+	top: 9px;
+	pointer-events: none;
+}
+.app .bdg {
+	display: flex;
+	align-items: center;
+	gap: 5px;
+	height: 26px;
+	padding: 0 10px 0 9px;
+	border-radius: 13px;
+	background: var(--pl-a);
+	color: var(--pl-on-a);
+	font-size: 14px;
+	font-weight: 600;
+	line-height: 1;
+}
+.app .bdg i {
+	width: 7px;
+	height: 7px;
+	border-radius: 50%;
+	background: currentColor;
+}
+.app .bdg b {
+	font-weight: 750;
+}
+.app .sb .ft {
+	display: flex;
+	align-items: center;
+	gap: 11px;
+	font-size: 14px;
+	line-height: 1.35;
+	color: var(--pl-n4);
+	white-space: nowrap;
+}
+.app .sb .ft b {
+	font-size: 15px;
+	color: var(--pl-ink);
+}
+.app .av {
+	position: relative;
+	flex: none;
+	display: grid;
+	place-items: center;
+	width: 34px;
+	height: 34px;
+	border-radius: 50%;
+	background: var(--pl-at);
+	font-size: 14px;
+	font-weight: 700;
+}
+.app .av.me {
+	width: 48px;
+	height: 48px;
+}
+.app .av .im {
+	width: 100%;
+	height: 100%;
+	border-radius: 50%;
+	overflow: hidden;
+}
+.app .av i {
+	position: absolute;
+	right: 0;
+	bottom: 0;
+	width: 13px;
+	height: 13px;
+	border: 2.5px solid var(--pl-paper);
+	border-radius: 50%;
+	background: var(--pl-ink);
+}
+/* Made narrow, only the icons stay. Their names are still read out. */
+.app .sb[data-narrow] {
+	width: 76px;
+}
+.app .sb[data-narrow] .hd {
+	padding-left: 0;
+	justify-content: center;
+}
+.app .sb[data-narrow] .hd > svg {
+	display: none;
+}
+.app .sb[data-narrow] .hd .sq {
+	margin: 0;
+}
+.app .sb[data-narrow] .tx {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	margin: 0;
+	overflow: hidden;
+	clip-path: inset(50%);
+}
+.app .sb[data-narrow] ul {
+	margin-top: 24px;
+}
+.app .sb[data-narrow] li button {
+	justify-content: center;
+	padding: 0;
+}
+.app .sb[data-narrow] .mb {
+	right: 1px;
+	top: -3px;
+}
+.app .sb[data-narrow] .bdg {
+	height: 20px;
+	padding: 0 7px;
+}
+.app .sb[data-narrow] .bdg > :is(i, span) {
+	display: none;
+}
+@media (prefers-reduced-motion: reduce) {
+	.app :is(.sb, .toast) {
+		transition: none;
+	}
+}
+/* On a phone these are drawn small: let a finger miss them by a little. */
+@media (width < 860px), (pointer: coarse) {
+	.app :is(.sq, .wr button)::after {
+		content: "";
+		position: absolute;
+		inset: -7px;
+	}
+}

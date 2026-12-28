@@ -1,11 +1,13 @@
 import { describe, expect, it } from "vitest";
 import entries from "@/contstants/data.json";
+import { missingWords } from "@/lib/search-words";
 import {
 	clueFor,
 	inSentence,
 	partFor,
 	plainName,
 	promptFor,
+	promptForMissing,
 	toWord,
 } from "./words";
 import { wordBodies } from "./words.server";
@@ -113,4 +115,14 @@ describe("words", () => {
 		expect(partFor(parts, "Content")?.role).toBe("text");
 		expect(partFor(parts, "Nope")).toBeUndefined();
 	});
+});
+
+it("words without an entry have a prompt too, unless they are only an idea", () => {
+	for (const missing of missingWords.filter((word) => !word.idea)) {
+		const [first, ...rest] = promptForMissing(missing).split("\n");
+		expect(first).toMatch(
+			/^Add (?!a .*s to this page).+ to this (page|site)\.$/,
+		);
+		expect(rest.at(-1)).toContain("accessible");
+	}
 });

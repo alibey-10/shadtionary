@@ -2,12 +2,9 @@ import styles from "@/contstants/styles.json";
 import transitions from "@/contstants/transitions.json";
 import { componentTitle, descriptionOf, titleOf } from "@/lib/words";
 import type { HomeSearch } from "./links";
-import { SCENES, sceneFor, sceneOf } from "./scenes";
+import { pageName, SCENES, sceneFor, sceneOf } from "./scenes";
 
 const HOME = "Web UI Visual Dictionary: Components & Styles · Shadtionary";
-
-const pageOf = (name: string) =>
-	name.toLowerCase().endsWith(" page") ? name : `${name} page`;
 
 const itemIn = <T extends { slug: string }>(list: T[], slug?: string) =>
 	list.find((it) => it.slug === slug);
@@ -17,7 +14,7 @@ export function titleFor({ view, page, item, at, quiz }: HomeSearch) {
 	const named = (title: string) => `${title} · Shadtionary`;
 	if (quiz && !view && !item) {
 		const scene = SCENES.find((s) => s.id === page) ?? SCENES[0];
-		return named(`Guess the names on the ${pageOf(scene.name)}`);
+		return named(`Guess the names on the ${pageName(scene)}`);
 	}
 	if (view === "styles") {
 		const name = itemIn(styles.styles, item)?.name;
@@ -29,9 +26,9 @@ export function titleFor({ view, page, item, at, quiz }: HomeSearch) {
 	}
 	if (item && sceneOf.has(item)) return componentTitle(item);
 	const lit = at ? sceneFor(at, page) : undefined;
-	if (at && lit) return named(`${titleOf(at)} on the ${pageOf(lit.name)}`);
+	if (at && lit) return named(`${titleOf(at)} on the ${pageName(lit)}`);
 	const scene = SCENES.find((s) => s.id === page);
-	return scene ? named(`${pageOf(scene.name)} with every part named`) : HOME;
+	return scene ? named(`${pageName(scene)} with every part named`) : HOME;
 }
 
 /** Brief meta description for a selected component, style or transition view. */

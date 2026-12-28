@@ -195,7 +195,8 @@ const READABLE = 0.7;
  * comes from CSS. Decorative: always put the name next to it.
  *
  * A component is always shown whole. One that would be a mere line that way,
- * such as a site header in a small frame, is shown in place on its page.
+ * such as a site header or a sidebar in a small frame, is shown in place on its
+ * page.
  */
 export function Cut({
 	slug,
@@ -269,8 +270,10 @@ export function Cut({
 			picture = owner ? cut(owner, slug, part, asked) : null;
 			if (owner && picture && !part && !asked) {
 				const { w, h } = picture.target;
-				const s = box.clientWidth / w;
-				page = s < 0.6 && s * h < box.clientHeight / 5;
+				const { clientWidth: W, clientHeight: H } = box;
+				page =
+					(W / w < 0.6 && (W / w) * h < H / 5) ||
+					(H / h < 0.6 && (H / h) * w < W / 5);
 				if (page) picture = cut(owner, slug, part, page);
 			}
 			box.dataset.of = part

@@ -1,4 +1,5 @@
 import entries from "@/contstants/data.json";
+import type { MissingWord } from "@/lib/search-words";
 
 export type Part = { name: string; role: string };
 /** What the pages need to know about every Entry, parsed on the server. */
@@ -153,8 +154,10 @@ const KEYBOARD = new Set([
 	"calendar",
 	"card",
 	"carousel",
+	"chat",
 	"checkbox-group",
 	"combobox",
+	"command-palette",
 	"context-menu",
 	"data-table",
 	"date-picker",
@@ -162,21 +165,29 @@ const KEYBOARD = new Set([
 	"drawer",
 	"dropdown-menu",
 	"faq-section",
+	"file-upload",
+	"hamburger-menu",
 	"hover-card",
 	"input-otp",
 	"lightbox",
+	"login-form",
 	"navigation-bar",
 	"navigation-menu",
+	"pagination",
 	"popover",
 	"pricing-table",
 	"radio-group",
+	"search-bar",
 	"select",
 	"sheet",
+	"sidebar",
 	"site-header",
 	"slider",
+	"star-rating",
 	"stepper",
 	"switch",
 	"tabs",
+	"toast",
 	"toggle-group",
 	"tooltip",
 	"wizard",
@@ -197,6 +208,24 @@ function blankFor(slug: string) {
 	if (CHARTS.test(slug)) return "Show this data: [which data]";
 	return undefined;
 }
+
+/**
+ * A shorter request for a thing that has a name but no entry yet: its note says
+ * what it is.
+ */
+export const promptForMissing = ({
+	names,
+	note,
+	add,
+}: Pick<MissingWord, "names" | "note" | "add">) =>
+	[
+		add ?? `Add ${inSentence(names[0])} to this page.`,
+		// "It is called a color picker." tells an AI tool nothing.
+		/^It is called/.test(note) ? "" : note,
+		"Make it accessible and fully usable with the keyboard.",
+	]
+		.filter(Boolean)
+		.join("\n");
 
 /**
  * A request for the component that is ready to paste into an AI tool: what it

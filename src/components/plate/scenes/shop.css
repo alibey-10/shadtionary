@@ -145,6 +145,7 @@
 	flex: none;
 }
 .sc-shop .find input {
+	appearance: none;
 	width: 100%;
 }
 .sc-shop .bag {
@@ -280,6 +281,51 @@
 	line-height: 1.45;
 	color: var(--pl-n4);
 	text-wrap: pretty;
+}
+.sc-shop .rate {
+	display: flex;
+	align-items: center;
+	gap: 9px;
+	width: fit-content;
+	margin-top: 12px;
+}
+.sc-shop .rate span {
+	color: var(--pl-n4);
+}
+.sc-shop .strs {
+	display: flex;
+	gap: 3px;
+}
+.sc-shop .strs label {
+	position: relative;
+	display: grid;
+	border-radius: 4px;
+	cursor: pointer;
+}
+.sc-shop .strs :is(svg, input) {
+	grid-area: 1 / 1;
+}
+.sc-shop .strs input {
+	appearance: none;
+	width: 100%;
+	height: 100%;
+	margin: 0;
+	border: 0;
+	opacity: 0;
+	cursor: pointer;
+}
+.sc-shop .strs svg {
+	fill: var(--pl-n2);
+	pointer-events: none;
+}
+/* The orange star lies on the grey one, cut off where the score ends. */
+.sc-shop .strs svg:last-child {
+	fill: var(--pl-a);
+	clip-path: inset(0 calc(100% - var(--fill)) 0 0);
+}
+.sc-shop .strs label:has(:focus-visible) {
+	outline: 3px solid var(--pl-a);
+	outline-offset: 2px;
 }
 .sc-shop .opt {
 	display: grid;

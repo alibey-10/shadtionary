@@ -1,6 +1,7 @@
 import { type ComponentType, lazy } from "react";
 // The styles are not lazy: the server renders a page before its script arrives.
 import "./scenes.css";
+import "./app.css";
 import "./booking.css";
 import "./charts.css";
 import "./dashboard.css";
@@ -8,12 +9,15 @@ import "./gallery.css";
 import "./landing.css";
 import "./layouts.css";
 import "./overlays.css";
+import "./phone.css";
 import "./photo.css";
 import "./shop.css";
 
 export type Scene = {
 	id: string;
 	name: string;
+	/** Not a page from a real site, but one kind of component side by side. */
+	family?: true;
 	/**
 	 * Entry slugs named in each margin, from top to bottom, which is also the
 	 * order for the Tab key. The scene marks them with `data-p`.
@@ -28,7 +32,7 @@ export type Scene = {
 };
 
 function scene(
-	it: Pick<Scene, "id" | "name" | "left" | "right">,
+	it: Pick<Scene, "id" | "name" | "family" | "left" | "right">,
 	get: () => Promise<ComponentType>,
 ): Scene {
 	let loading: Promise<ComponentType> | undefined;
@@ -70,6 +74,8 @@ export const SCENES: Scene[] = [
 			],
 			right: [
 				"site-header",
+				"search-bar",
+				"star-rating",
 				"radio-group",
 				"toggle-group",
 				"button",
@@ -125,8 +131,26 @@ export const SCENES: Scene[] = [
 	),
 	scene(
 		{
+			id: "app",
+			name: "App",
+			left: ["sidebar", "badge", "file-upload", "avatar"],
+			right: ["search-bar", "command-palette", "chat", "toast"],
+		},
+		() => import("./app").then((m) => m.App),
+	),
+	scene(
+		{
+			id: "phone",
+			name: "Phone app",
+			left: ["login-form", "spinner", "progress-bar"],
+			right: ["hamburger-menu", "skeleton", "empty-state"],
+		},
+		() => import("./phone").then((m) => m.Phone),
+	),
+	scene(
+		{
 			id: "booking",
-			name: "Booking",
+			name: "Booking form",
 			left: [
 				"navigation-bar",
 				"wizard",
@@ -147,7 +171,7 @@ export const SCENES: Scene[] = [
 			id: "gallery",
 			name: "Gallery",
 			left: ["navigation-bar", "breadcrumb", "toggle-group", "card"],
-			right: ["avatar-group", "slider", "select", "logo-cloud"],
+			right: ["avatar-group", "slider", "select", "pagination", "logo-cloud"],
 		},
 		() => import("./gallery").then((m) => m.Gallery),
 	),
@@ -155,6 +179,7 @@ export const SCENES: Scene[] = [
 		{
 			id: "layouts",
 			name: "Layouts",
+			family: true,
 			left: ["full-bleed", "zigzag-layout", "bento-grid"],
 			right: ["split-layout", "masonry-layout"],
 		},
@@ -164,6 +189,7 @@ export const SCENES: Scene[] = [
 		{
 			id: "overlays",
 			name: "Overlays",
+			family: true,
 			left: ["dialog", "lightbox", "hover-card"],
 			right: ["sheet", "context-menu", "tooltip", "drawer", "popover"],
 		},
@@ -173,6 +199,7 @@ export const SCENES: Scene[] = [
 		{
 			id: "charts",
 			name: "Wind charts",
+			family: true,
 			left: ["bar-chart", "combo-chart", "histogram", "dot-plot"],
 			right: ["line-chart", "waterfall-chart", "scatter-plot", "heatmap"],
 		},
@@ -182,6 +209,7 @@ export const SCENES: Scene[] = [
 		{
 			id: "more-charts",
 			name: "Season charts",
+			family: true,
 			left: ["gantt-chart", "funnel-chart", "treemap", "distribution-bar"],
 			right: ["pie-chart", "sankey-diagram", "cohort-grid", "radial-chart"],
 		},
@@ -195,10 +223,16 @@ export const sceneOf = new Map<string, string>([
 	["sheet", "overlays"],
 	// The landing page shows it too, but this drawing came first.
 	["logo-cloud", "gallery"],
+	// With its clear and search buttons, which the one in the shop does not have.
+	["search-bar", "app"],
 ]);
 for (const { id, left, right } of SCENES)
 	for (const slug of [...left, ...right])
 		if (!sceneOf.has(slug)) sceneOf.set(slug, id);
+
+/** "Shop page", but not "Landing page page". */
+export const pageName = ({ name }: Scene) =>
+	/ page$/.test(name) ? name : `${name} page`;
 
 /** Every name on a labelled page, left margin first. */
 export const namesOn = (scene: Scene) => [...scene.left, ...scene.right];
