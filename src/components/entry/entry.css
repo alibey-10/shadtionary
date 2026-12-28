@@ -74,11 +74,25 @@
 	display: flex;
 	justify-content: flex-end;
 	align-items: center;
+	gap: 8px;
+}
+/* Too narrow for both beside the text: one above the other, main one first. */
+@media (min-width: 860px) and (max-width: 1179px) {
+	.ent-actions {
+		flex-direction: column;
+		align-items: stretch;
+		/* biome-ignore lint/correctness/noUnknownProperty: new; Tab follows what is seen */
+		reading-flow: flex-visual;
+	}
+	.ent-actions .prompt-split {
+		order: -1;
+	}
+	.ent-actions .prompt-split-copy {
+		flex: 1;
+	}
 }
 .ent-aka {
-	display: block;
-	margin-top: 6px;
-	font-size: var(--pl-text-sm);
+	margin-top: 12px;
 }
 .ent-def {
 	margin-top: 10px;
@@ -348,7 +362,14 @@
 		grid-template-columns: minmax(0, 1fr);
 	}
 	.ent-actions {
+		flex-wrap: wrap;
 		justify-content: flex-start;
+		/* biome-ignore lint/correctness/noUnknownProperty: new; Tab follows what is seen */
+		reading-flow: flex-visual;
+	}
+	/* From left to right here, so the main one comes first. */
+	.ent-actions .prompt-split {
+		order: -1;
 	}
 	.ent-near {
 		grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -359,7 +380,8 @@
 	}
 }
 @media (max-width: 599px) {
-	.ent-actions .prompt-split {
+	.ent-actions .prompt-split,
+	.ent-actions .examples-link {
 		width: 100%;
 	}
 	.ent-actions .prompt-split-copy {

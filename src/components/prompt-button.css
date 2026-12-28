@@ -51,6 +51,22 @@
 	position: relative;
 	z-index: 1;
 }
+@media (min-width: 860px) {
+	.prompt-split {
+		border-radius: 8px;
+	}
+	.prompt-split-copy {
+		min-height: 34px;
+		padding: 0 11px 0 13px;
+		border-radius: 8px 0 0 8px;
+		font-size: var(--pl-text-sm);
+	}
+	.prompt-split-toggle {
+		width: 32px;
+		min-height: 34px;
+		border-radius: 0 8px 8px 0;
+	}
+}
 
 .prompt-panel {
 	position: absolute;
