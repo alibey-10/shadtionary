@@ -54,7 +54,7 @@
 	border-radius: 14px;
 	background: var(--pl-paper);
 }
-.sc-book h3 + span {
+.sc-book .sc-h3 + span {
 	color: var(--pl-n4);
 }
 .sc-book .st {

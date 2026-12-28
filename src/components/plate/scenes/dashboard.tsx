@@ -585,7 +585,7 @@ export function Dashboard() {
 	return (
 		<div className="sc sc-dash">
 			<div className="top">
-				<h3>Flight log</h3>
+				<div className="sc-h3">Flight log</div>
 				<span>Hello Maya. Good wind on Thursday.</span>
 			</div>
 			<div className="cols">

@@ -1,9 +1,8 @@
 import * as React from "react";
 import { akaOf, type Part, partFor, plainName, titleOf } from "@/lib/words";
 import { fitView, frameOf, holePath, type Label, PAD } from "./label-layout";
-import { hrefTo } from "./links";
 import { PlateCamera, reducedMotion } from "./plate-camera";
-import { type Scene, sceneOf } from "./scenes";
+import type { Scene } from "./scenes";
 import "./plate.css";
 
 /** How long a page is shown before zooming into a part of it, in ms. */
@@ -398,6 +397,7 @@ export function PlateStage({
 						key={scene.id}
 						className="pl-page"
 						inert={!open}
+						data-nosnippet=""
 						suppressHydrationWarning
 					>
 						<React.Suspense>
@@ -525,10 +525,7 @@ export function PlateStage({
 									<span>{blank(l.key) ? "?" : titleOf(l.key)}</span>
 								) : (
 									<a
-										href={hrefTo(
-											l.key,
-											sceneOf.get(l.key) === scene.id ? undefined : scene.id,
-										)}
+										href={`/content/${l.key}`}
 										onFocus={(e) =>
 											e.currentTarget.matches(":focus-visible") &&
 											pointAt(l.key)

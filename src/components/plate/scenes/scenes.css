@@ -19,7 +19,7 @@
 	--sc-line: #545044;
 	--sc-chart: #9c9788;
 }
-.sc h3 {
+.sc .sc-h3 {
 	font-size: 30px;
 	font-weight: 750;
 	letter-spacing: -0.02em;

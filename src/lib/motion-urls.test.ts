@@ -1,0 +1,100 @@
+import { describe, expect, it } from "vitest";
+import stylesData from "@/contstants/styles.json";
+import transitionsData from "@/contstants/transitions.json";
+import {
+	motionPageDescription,
+	motionPageTitle,
+	motionPath,
+	motionUrlSlug,
+	resolveMotionItem,
+} from "./motion-urls";
+
+describe("motion-urls", () => {
+	it("produces unique descriptive slugs for all 38 styles", () => {
+		expect(stylesData.styles).toHaveLength(38);
+		const slugs = stylesData.styles.map((item) =>
+			motionUrlSlug("styles", item),
+		);
+		expect(new Set(slugs).size).toBe(38);
+
+		expect(
+			motionUrlSlug("styles", { slug: "glass", name: "Glassmorphism" }),
+		).toBe("glassmorphism");
+		expect(motionUrlSlug("styles", { slug: "nb", name: "Neo-brutalism" })).toBe(
+			"neo-brutalism",
+		);
+		expect(
+			motionUrlSlug("styles", { slug: "bau", name: "Bauhaus geometric" }),
+		).toBe("bauhaus-geometric");
+		expect(motionPath("styles", { slug: "glass", name: "Glassmorphism" })).toBe(
+			"/styles/glassmorphism",
+		);
+	});
+
+	it("produces unique slugs for all 26 transitions", () => {
+		expect(transitionsData.transitions).toHaveLength(26);
+		const slugs = transitionsData.transitions.map((item) =>
+			motionUrlSlug("transitions", item),
+		);
+		expect(new Set(slugs).size).toBe(26);
+		expect(
+			motionPath("transitions", { slug: "crossfade", name: "Crossfade" }),
+		).toBe("/transitions/crossfade");
+	});
+
+	it("resolves canonical slugs without redirecting and legacy slugs with redirect", () => {
+		const canonicalStyle = resolveMotionItem("styles", "glassmorphism");
+		expect(canonicalStyle).not.toBeNull();
+		expect(canonicalStyle?.item.slug).toBe("glass");
+		expect(canonicalStyle?.canonicalSlug).toBe("glassmorphism");
+		expect(canonicalStyle?.needsRedirect).toBe(false);
+
+		for (const [legacy, expected] of [
+			["glass", "glassmorphism"],
+			["nb", "neo-brutalism"],
+			["bau", "bauhaus-geometric"],
+			["Glassmorphism", "glassmorphism"],
+		] as const) {
+			const resolved = resolveMotionItem("styles", legacy);
+			expect(resolved).not.toBeNull();
+			expect(resolved?.canonicalSlug).toBe(expected);
+			expect(resolved?.needsRedirect).toBe(true);
+		}
+
+		const canonicalTransition = resolveMotionItem("transitions", "crossfade");
+		expect(canonicalTransition?.needsRedirect).toBe(false);
+		expect(canonicalTransition?.canonicalSlug).toBe("crossfade");
+
+		const casedTransition = resolveMotionItem("transitions", "Circle Reveal");
+		expect(casedTransition?.needsRedirect).toBe(true);
+		expect(casedTransition?.canonicalSlug).toBe("circle-reveal");
+	});
+
+	it("returns null for unknown slugs", () => {
+		expect(resolveMotionItem("styles", "does-not-exist")).toBeNull();
+		expect(resolveMotionItem("transitions", "does-not-exist")).toBeNull();
+		expect(resolveMotionItem("styles", "---")).toBeNull();
+	});
+
+	it("keeps every motionPageTitle at most 60 characters", () => {
+		for (const item of stylesData.styles) {
+			const title = motionPageTitle("styles", item);
+			expect(title.length, `${item.slug}: "${title}"`).toBeLessThanOrEqual(60);
+		}
+		for (const item of transitionsData.transitions) {
+			const title = motionPageTitle("transitions", item);
+			expect(title.length, `${item.slug}: "${title}"`).toBeLessThanOrEqual(60);
+		}
+	});
+
+	it("keeps every motionPageDescription at most 160 characters", () => {
+		for (const item of stylesData.styles) {
+			const desc = motionPageDescription("styles", item);
+			expect(desc.length, `${item.slug}: "${desc}"`).toBeLessThanOrEqual(160);
+		}
+		for (const item of transitionsData.transitions) {
+			const desc = motionPageDescription("transitions", item);
+			expect(desc.length, `${item.slug}: "${desc}"`).toBeLessThanOrEqual(160);
+		}
+	});
+});

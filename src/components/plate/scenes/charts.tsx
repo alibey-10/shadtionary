@@ -782,7 +782,7 @@ export function Charts() {
 	return (
 		<div className="sc sc-rep">
 			<div className="rh">
-				<h3>Wind report 2026</h3>
+				<div className="sc-h3">Wind report 2026</div>
 				<p>Updraft kite club, 754 flights from four spots</p>
 			</div>
 			<div className="chs">

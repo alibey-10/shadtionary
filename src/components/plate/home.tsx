@@ -14,12 +14,20 @@ import {
 	type Word,
 } from "@/lib/words";
 import { guessSearch, type HomeSearch } from "./links";
-import { firstOf, MotionPlate } from "./motion-plate";
 import { PlateStage } from "./plate-stage";
 import { canQuiz } from "./quiz";
 import { type Game, QuizHeader, quizFor, startGame } from "./quiz-header";
 import { namesOn, SCENES, type Scene, sceneFor, sceneOf } from "./scenes";
 import { WordIndex } from "./word-index";
+
+const MotionPlate = React.lazy(() =>
+	import("./motion-plate").then((m) => ({ default: m.MotionPlate })),
+);
+
+const FIRST_MOTION = {
+	styles: "iso",
+	transitions: "shared-element",
+} as const;
 
 const route = getRouteApi("/");
 
@@ -280,18 +288,20 @@ export function Home() {
 					)}
 				</div>
 				{view ? (
-					<MotionPlate
-						key={view}
-						kind={view}
-						slug={search.item ?? firstOf(view)}
-						onPick={(item) =>
-							navigate({
-								search: { view, item },
-								replace: true,
-								resetScroll: false,
-							})
-						}
-					/>
+					<React.Suspense fallback={null}>
+						<MotionPlate
+							key={view}
+							kind={view}
+							slug={search.item ?? FIRST_MOTION[view]}
+							onPick={(item) =>
+								navigate({
+									search: { view, item },
+									replace: true,
+									resetScroll: false,
+								})
+							}
+						/>
+					</React.Suspense>
 				) : (
 					<>
 						<h2 className="sr-only">{scene.name} page</h2>

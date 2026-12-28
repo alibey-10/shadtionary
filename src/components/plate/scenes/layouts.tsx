@@ -154,7 +154,7 @@ export function Layouts() {
 	return (
 		<div className="sc sc-lay">
 			<div className="lh">
-				<h3>Page layouts</h3>
+				<div className="sc-h3">Page layouts</div>
 				<p>Updraft kite club — sections, grids and staggered walls</p>
 			</div>
 

@@ -265,7 +265,7 @@ export function Landing() {
 	});
 	return (
 		<div className="sc sc-land" ref={ref}>
-			<header data-p="site-header" className="hd">
+			<div data-p="site-header" className="hd">
 				<b data-s="Brand" className="brand">
 					Updraft
 				</b>
@@ -280,15 +280,15 @@ export function Landing() {
 						Book a lesson
 					</button>
 				</div>
-			</header>
+			</div>
 
 			<section data-p="hero" data-ay=".3" className="hero">
 				<p data-s="Eyebrow" data-side="left" className="eyebrow">
 					Kite school on the north beach
 				</p>
-				<h3 data-s="Headline" data-side="right">
+				<div className="sc-h3" data-s="Headline" data-side="right">
 					Learn to fly in a day
-				</h3>
+				</div>
 				<p data-s="Subheadline" data-side="left" className="lead">
 					Come on a Saturday with nothing but a jacket. By lunch you are holding
 					the line.
@@ -358,11 +358,11 @@ export function Landing() {
 			</div>
 
 			<section data-p="stats-section" className="stats band">
-				<h3 data-s="Heading">
+				<div className="sc-h3" data-s="Heading">
 					Fifteen summers
 					<br />
 					on one beach
-				</h3>
+				</div>
 				{STATS.map(([value, text], i) => (
 					<div key={value} data-s={i === 2 ? "Stat" : undefined}>
 						<b data-s={i === 0 ? "Value" : undefined} data-side="top">
@@ -376,7 +376,9 @@ export function Landing() {
 			</section>
 
 			<section data-p="feature-grid" data-ay=".42" className="block">
-				<h3 data-s="Heading">You bring the jacket, we bring the rest</h3>
+				<div className="sc-h3" data-s="Heading">
+					You bring the jacket, we bring the rest
+				</div>
 				<div className="feats">
 					{FEATURES.map(({ title, text, icon }, i) => (
 						<div key={title} data-s={i === 5 ? "Feature" : undefined}>
@@ -404,9 +406,9 @@ export function Landing() {
 			<Marquee />
 
 			<section data-p="testimonials" data-ay=".6" className="block">
-				<h3 data-s="Heading" data-side="left">
+				<div className="sc-h3" data-s="Heading" data-side="left">
 					People come back with sand in their shoes
-				</h3>
+				</div>
 				<div className="quotes">
 					{QUOTES.map(({ quote, name, role, face }, i) => (
 						<figure
@@ -447,7 +449,9 @@ export function Landing() {
 
 			<section data-p="pricing-table" data-ay=".5" className="prices band">
 				<div className="prices-top">
-					<h3 data-s="Heading">Pay for the wind you use</h3>
+					<div className="sc-h3" data-s="Heading">
+						Pay for the wind you use
+					</div>
 					<fieldset data-s="BillingToggle" className="bill">
 						<legend className="sr-only">How to pay</legend>
 						{["Monthly", "Yearly"].map((name, i) => (
@@ -517,11 +521,11 @@ export function Landing() {
 
 			<section data-p="faq-section" data-ay=".12" className="faq">
 				<div>
-					<h3 data-s="Heading">
+					<div className="sc-h3" data-s="Heading">
 						Before
 						<br />
 						you ask
-					</h3>
+					</div>
 					<p data-s="ContactLink">
 						Something else? <u>Write to us</u>
 					</p>
@@ -566,7 +570,9 @@ export function Landing() {
 
 			<section data-p="cta-section" className="cta band">
 				<div>
-					<h3 data-s="Headline">The wind is good this Saturday</h3>
+					<div className="sc-h3" data-s="Headline">
+						The wind is good this Saturday
+					</div>
 					<p data-s="SupportingText">Four places left in the morning group.</p>
 				</div>
 				<div className="cta-do">
@@ -614,7 +620,7 @@ export function Landing() {
 				</div>
 			</form>
 
-			<footer data-p="footer" className="foot band">
+			<div data-p="footer" className="foot band">
 				<div className="foot-top">
 					<div>
 						<b data-s="Brand" className="brand">
@@ -664,7 +670,7 @@ export function Landing() {
 					<span>Privacy</span>
 					<span>Terms</span>
 				</div>
-			</footer>
+			</div>
 		</div>
 	);
 }

@@ -270,7 +270,7 @@
 	flex-direction: column;
 	justify-content: space-between;
 }
-.sc-shop .buy h3 {
+.sc-shop .buy .sc-h3 {
 	font-size: 44px;
 	line-height: 1;
 }

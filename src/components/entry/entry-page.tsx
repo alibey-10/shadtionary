@@ -34,6 +34,11 @@ function neighboursOf(slug: string) {
 	return [...all.slice(at + 1), ...all.slice(0, Math.max(0, at))].slice(0, 6);
 }
 
+const moreFromLabel = (name: string) =>
+	name.toLowerCase().endsWith(" page")
+		? `More from the ${name}`
+		: `More from the ${name} page`;
+
 export function EntryPage({
 	entry,
 	article,
@@ -143,7 +148,7 @@ export function EntryPage({
 				) : null}
 
 				{near.length ? (
-					<Section title={`More from the ${scene?.name} page`}>
+					<Section title={scene ? moreFromLabel(scene.name) : "More"}>
 						<ul className="ent-near">
 							{near.map((s) => {
 								const aka = akaOf(s).slice(0, 2);

@@ -2,7 +2,8 @@ import { createFileRoute, notFound } from "@tanstack/react-router";
 import { EntryPage } from "@/components/entry/entry-page";
 import entries from "@/contstants/data.json";
 import { loadEntry } from "@/lib/content.functions";
-import { componentTitle, titleOf } from "@/lib/words";
+import { canonicalOrigin } from "@/lib/seo-middleware";
+import { componentTitle, metaDescriptionOf, titleOf } from "@/lib/words";
 
 export const Route = createFileRoute("/content/$slug")({
 	loader: async ({ params }) => {
@@ -17,16 +18,18 @@ export const Route = createFileRoute("/content/$slug")({
 		const entry = loaderData?.entry;
 		if (!entry) return {};
 		const { slug, description, alsoCalled } = entry;
-		const url = `${match.context.origin}/content/${slug}`;
+		const origin = canonicalOrigin(match.context.origin);
+		const url = `${origin}/content/${slug}`;
 		const name = titleOf(slug);
 		const title = componentTitle(slug);
+		const metaDescription = metaDescriptionOf(slug) ?? description;
 
 		return {
 			meta: [
 				{ title },
-				{ name: "description", content: description },
+				{ name: "description", content: metaDescription },
 				{ property: "og:title", content: title },
-				{ property: "og:description", content: description },
+				{ property: "og:description", content: metaDescription },
 			],
 			scripts: [
 				{
@@ -42,8 +45,35 @@ export const Route = createFileRoute("/content/$slug")({
 						inDefinedTermSet: {
 							"@type": "DefinedTermSet",
 							name: "Shadtionary",
-							url: `${match.context.origin}/`,
+							url: `${origin}/`,
 						},
+					}).replace(/</g, "\\u003c"),
+				},
+				{
+					type: "application/ld+json",
+					children: JSON.stringify({
+						"@context": "https://schema.org",
+						"@type": "BreadcrumbList",
+						itemListElement: [
+							{
+								"@type": "ListItem",
+								position: 1,
+								name: "Home",
+								item: `${origin}/`,
+							},
+							{
+								"@type": "ListItem",
+								position: 2,
+								name: "Components",
+								item: `${origin}/`,
+							},
+							{
+								"@type": "ListItem",
+								position: 3,
+								name,
+								item: url,
+							},
+						],
 					}).replace(/</g, "\\u003c"),
 				},
 			],

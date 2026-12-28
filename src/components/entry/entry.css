@@ -346,6 +346,9 @@
 	.ent-wrap {
 		padding-inline: 16px;
 	}
+	.ent-back {
+		min-height: 40px;
+	}
 	.ent-fold {
 		display: block;
 		height: auto;

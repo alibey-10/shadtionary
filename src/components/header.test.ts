@@ -12,9 +12,11 @@ describe("currentSiteLink", () => {
 		expect(currentSiteLink("/", "transitions")).toBe("/transitions");
 	});
 
-	it("marks the listing pages and a comparison", () => {
+	it("marks the listing pages, motion details, and a comparison", () => {
 		expect(currentSiteLink("/styles")).toBe("/styles");
+		expect(currentSiteLink("/styles/glassmorphism")).toBe("/styles");
 		expect(currentSiteLink("/transitions")).toBe("/transitions");
+		expect(currentSiteLink("/transitions/crossfade")).toBe("/transitions");
 		expect(currentSiteLink("/comparison")).toBe("/comparison");
 		expect(currentSiteLink("/comparison/dialog-vs-alert")).toBe("/comparison");
 	});

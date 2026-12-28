@@ -16,11 +16,49 @@ const entryBySlug = new Map(entries.map((entry) => [entry.slug, entry]));
 export const titleOf = (slug: string) =>
 	entryBySlug.get(slug)?.title.replace(/ \(.+\)$/, "") ?? slug;
 
-export const componentTitle = (slug: string) =>
-	`${titleOf(slug)} Component - Shadtionary`;
+const LAYOUT_OR_SECTION =
+	/-(layout|grid|section|signup|header|cloud)$|^(full-bleed|hero|footer|testimonials|marquee|pricing-table)$/;
+const pick = (candidates: string[]) =>
+	candidates.find((c) => c.length <= 60) ?? candidates[candidates.length - 1];
+
+export function componentTitle(slug: string) {
+	const raw = entryBySlug.get(slug)?.title ?? slug;
+	const clean = titleOf(slug);
+	if (raw !== clean) {
+		return pick([
+			`${raw} UI: Parts & Uses · Shadtionary`,
+			`${raw} UI · Shadtionary`,
+		]);
+	}
+	if (CHARTS.test(slug) || LAYOUT_OR_SECTION.test(slug)) {
+		const base = /Section$/.test(clean) ? clean : `${clean} UI`;
+		return pick([
+			`${base}: Anatomy & When to Use · Shadtionary`,
+			`${base}: Parts & Examples · Shadtionary`,
+			`${base} · Shadtionary`,
+		]);
+	}
+	return pick([
+		`${clean} UI Component: Parts & Uses · Shadtionary`,
+		`${clean} UI Component: Examples · Shadtionary`,
+		`${clean} UI Component · Shadtionary`,
+	]);
+}
 
 export const descriptionOf = (slug: string) =>
 	entryBySlug.get(slug)?.description;
+
+export function metaDescriptionOf(slug: string): string | undefined {
+	const desc = descriptionOf(slug);
+	if (!desc) return undefined;
+	if (desc.length <= 96) {
+		return `${desc} See its labeled parts, when to use it, and copy an AI prompt.`;
+	}
+	if (desc.length <= 108) {
+		return `${desc} See its labeled parts, examples, and AI prompt.`;
+	}
+	return desc;
+}
 
 export const akaOf = (slug: string): string[] =>
 	entryBySlug.get(slug)?.alsoCalled ?? [];

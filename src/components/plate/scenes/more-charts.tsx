@@ -773,7 +773,7 @@ export function MoreCharts() {
 	return (
 		<div className="sc sc-rep">
 			<div className="rh">
-				<h3>Season plan 2027</h3>
+				<div className="sc-h3">Season plan 2027</div>
 				<p>Updraft kite club, spring board meeting</p>
 			</div>
 			<div className="chs">
