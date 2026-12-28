@@ -35,7 +35,7 @@ The text behind "Copy as a prompt", built by `promptFor` (`src/lib/words.ts`): "
 _Avoid_: Snippet, code example, parts nobody can see (Root, Portal, Provider)
 
 **Examples link**:
-"See {name} examples", next to the Prompt: real versions of an Entry on Shoogle, in a new tab. `examplesUrl` (`src/lib/examples.ts`) leads to the Entry's category on Shoogle's Explore page, or to a search there if it has none. The keywords are copied from `exploreItems` in the Shoogle repo and must match exactly.
+"See {name} examples", a ghost button next to the Prompt: real versions of an Entry on Shoogle, in a new tab. `examplesUrl` (`src/lib/examples.ts`) leads to the Entry's category on Shoogle's Explore page, or to a search there if it has none. The keywords are copied from `exploreItems` in the Shoogle repo and must match exactly.
 _Avoid_: "Browse on Shoogle", linking to `/explore` (it drops the keyword)
 
 **Component thumbnail**:

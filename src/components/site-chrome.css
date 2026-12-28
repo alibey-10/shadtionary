@@ -785,6 +785,18 @@
 	border-color: var(--pl-line-hover);
 	background: var(--pl-n1);
 }
+/* Quietest of the three: no edge until it is pointed at. */
+.pbtn.ghost {
+	border-color: transparent;
+	background: transparent;
+	box-shadow: none;
+	color: var(--pl-n4);
+}
+.pbtn.ghost:hover {
+	border-color: transparent;
+	background: var(--pl-n1);
+	color: var(--pl-ink);
+}
 /* Next to a title. Under a finger, so on small screens, it stays full size. */
 @media (min-width: 860px) {
 	.pbtn.small {
@@ -880,6 +892,9 @@
 		border-color: SelectedItem;
 	}
 	.pbtn.solid {
+		border-color: ButtonText;
+	}
+	.pbtn.ghost {
 		border-color: ButtonText;
 	}
 }

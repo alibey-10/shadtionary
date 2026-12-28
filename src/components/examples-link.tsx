@@ -9,7 +9,7 @@ export function ExamplesLink({ slug }: { slug: string }) {
 	return (
 		<a
 			href={examplesUrl(slug)}
-			className="pbtn small examples-link"
+			className="pbtn small ghost examples-link"
 			target="_blank"
 			rel="noopener noreferrer"
 			title="Opens Shoogle in a new tab"

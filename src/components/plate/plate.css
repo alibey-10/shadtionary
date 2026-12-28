@@ -200,7 +200,7 @@
 	color: var(--pl-ink);
 }
 
-/* One word: what it is and what to do with it on the left, real ones of it in
+/* One word: what it is and what to do with it on the left, the full entry in
    the corner. */
 .entry {
 	position: relative;
@@ -234,10 +234,7 @@
 	align-items: center;
 	gap: 8px;
 }
-.entry-actions .textbtn {
-	min-height: 34px;
-}
-.entry-actions .textbtn svg {
+.entry-actions .full-entry svg {
 	flex: none;
 	width: 15px;
 }
@@ -271,16 +268,16 @@
 		max-width: 66ch;
 		min-height: 2.9em;
 	}
-	/* The way on comes first here, with its text in line with the text above. */
+	/* Real examples come first here, with their text in line with the text above. */
 	.entry-actions {
 		/* biome-ignore lint/correctness/noUnknownProperty: new; Tab follows what is seen */
 		reading-flow: flex-visual;
 	}
-	.entry-actions .textbtn {
+	.entry-actions .examples-link {
 		order: -1;
-		margin-left: -10px;
+		margin-left: -12px;
 	}
-	.entry .examples-link {
+	.entry .full-entry {
 		position: absolute;
 		top: 0;
 		right: 0;
@@ -895,7 +892,7 @@
 	.entry-actions {
 		flex-wrap: wrap;
 	}
-	.entry-actions .textbtn {
+	.entry-actions .full-entry {
 		min-height: 40px;
 	}
 	.entry-actions .prompt-split {
@@ -952,12 +949,11 @@
 		flex-basis: 100%;
 	}
 	/* It has no edge of its own: line its text up with the page's. */
-	.entry-actions .textbtn {
-		margin-left: -10px;
+	.entry-actions .examples-link {
+		margin-left: -12px;
 		padding-right: 4px;
 	}
-	.examples-link {
-		flex: 1 1 auto;
+	.full-entry {
 		padding-inline: 12px;
 		font-size: var(--pl-text-sm);
 	}

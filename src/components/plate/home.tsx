@@ -325,15 +325,15 @@ function WordHeader({ word }: { word: Word }) {
 			</div>
 			<div className="entry-actions">
 				<PromptButton key={word.slug} text={promptFor(word)} />
+				<ExamplesLink slug={word.slug} />
 				<Link
 					to="/content/$slug"
 					params={{ slug: word.slug }}
-					className="textbtn"
+					className="pbtn small full-entry"
 				>
 					Full entry
 					<Arrow />
 				</Link>
-				<ExamplesLink slug={word.slug} />
 			</div>
 			<p className="sr-only" aria-live="polite">
 				{word.title}
