@@ -28,8 +28,9 @@ export function currentSiteLink(
 	view?: string,
 ): SiteTo | undefined {
 	const path = pathname.replace(/\/+$/, "") || "/";
-	if (path === "/styles") return "/styles";
-	if (path === "/transitions") return "/transitions";
+	if (path === "/styles" || path.startsWith("/styles/")) return "/styles";
+	if (path === "/transitions" || path.startsWith("/transitions/"))
+		return "/transitions";
 	if (path === "/comparison" || path.startsWith("/comparison/"))
 		return "/comparison";
 	if (path === "/" || path.startsWith("/content/")) {

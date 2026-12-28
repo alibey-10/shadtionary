@@ -101,4 +101,7 @@ it("links names once, never the entry's own, never inside links or code", () => 
 		"a [card](/content/card), a card, `tabs`, multi-select",
 	);
 	expect(linkNames("an alert dialog", "sheet")).toBe("an alert dialog");
+	expect(linkNames("use a checkbox or checkboxes", "switch")).toBe(
+		"use a [checkbox](/content/checkbox-group) or checkboxes",
+	);
 });

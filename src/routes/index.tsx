@@ -1,6 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { Home } from "@/components/plate/home";
 import { parseHomeSearch } from "@/components/plate/links";
+import { canonicalOrigin } from "@/lib/seo-middleware";
 import { loadWords } from "@/lib/words.functions";
 
 export const Route = createFileRoute("/")({
@@ -27,12 +28,18 @@ export const Route = createFileRoute("/")({
 		const { descriptionFor, titleFor } = await import(
 			"@/components/plate/title"
 		);
+		const { view, item, q, quiz } = match.search;
 		const title = titleFor(match.search);
 		const description = descriptionFor(match.search);
+		const noindex = Boolean(q || quiz);
+		const isHome = !view && !item && !q && !quiz;
+		const origin = canonicalOrigin(match.context.origin);
+
 		return {
 			meta: [
 				{ title },
 				{ property: "og:title", content: title },
+				...(noindex ? [{ name: "robots", content: "noindex, follow" }] : []),
 				...(description
 					? [
 							{ name: "description", content: description },
@@ -40,6 +47,34 @@ export const Route = createFileRoute("/")({
 						]
 					: []),
 			],
+			scripts: isHome
+				? [
+						{
+							type: "application/ld+json",
+							children: JSON.stringify({
+								"@context": "https://schema.org",
+								"@graph": [
+									{
+										"@type": "WebSite",
+										"@id": `${origin}/#website`,
+										name: "Shadtionary",
+										url: `${origin}/`,
+										description:
+											"Shadtionary helps you name that UI, with live examples of components, styles and transitions, so you can save a lot of back and forth with your AI agents.",
+									},
+									{
+										"@type": "DefinedTermSet",
+										"@id": `${origin}/#terms`,
+										name: "Shadtionary",
+										url: `${origin}/`,
+										description:
+											"A visual dictionary of web UI components, visual styles, and transitions with labeled anatomy and copyable AI prompts.",
+									},
+								],
+							}).replace(/</g, "\\u003c"),
+						},
+					]
+				: [],
 		};
 	},
 });

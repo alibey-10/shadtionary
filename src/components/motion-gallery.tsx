@@ -23,6 +23,7 @@ import {
 } from "@/components/plate/motion-prompt";
 import "@/components/plate/plate.css";
 import { Synonyms } from "@/components/synonyms";
+import { motionUrlSlug } from "@/lib/motion-urls";
 import { splitAka } from "@/lib/words";
 import "./motion-gallery.css";
 
@@ -106,7 +107,9 @@ export function MotionGallery({
 		<div className="plate gal">
 			<header className="ghead">
 				<h1>
-					{items.length} {kind}, side by side
+					{kind === "styles"
+						? `${items.length} visual styles for UI and motion`
+						: `${items.length} web UI transitions, side by side`}
 				</h1>
 				<p>{intro}</p>
 				<Link to="/" search={{ view: kind }} className="pbtn">
@@ -284,7 +287,10 @@ function Card({
 				) : null}
 			</div>
 			<h3>
-				<Link to="/" search={{ view: kind, item: item.slug }}>
+				<Link
+					to={kind === "styles" ? "/styles/$slug" : "/transitions/$slug"}
+					params={{ slug: motionUrlSlug(kind, item) }}
+				>
 					{item.name}
 				</Link>
 			</h3>

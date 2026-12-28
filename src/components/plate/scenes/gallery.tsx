@@ -106,7 +106,7 @@ export function Gallery() {
 
 	return (
 		<div className="sc sc-gal">
-			<nav data-p="navigation-bar" className="nb">
+			<div data-p="navigation-bar" className="nb">
 				<b>Updraft</b>
 				<div data-s="NavList" className="links">
 					<span data-s="NavItem">Shop</span>
@@ -135,13 +135,12 @@ export function Gallery() {
 						+9
 					</span>
 				</div>
-			</nav>
+			</div>
 			<div className="gbody">
 				<div className="row">
-					<nav
+					<div
 						data-p="breadcrumb"
 						className="crumbs"
-						aria-label="Breadcrumb"
 						data-ax="-.04"
 						data-ay=".5"
 					>
@@ -164,7 +163,7 @@ export function Gallery() {
 								</b>
 							</li>
 						</ol>
-					</nav>
+					</div>
 					<div className="zoom">
 						Zoom
 						<div data-p="slider" className="sl">
@@ -295,7 +294,7 @@ export function Gallery() {
 					{CARDS.map((card, i) => {
 						const isSaved = saved.has(card.title);
 						return (
-							<article
+							<div
 								key={card.title}
 								className="gcard"
 								data-p={i === 0 ? "card" : undefined}
@@ -316,12 +315,13 @@ export function Gallery() {
 										data-side={i === 0 ? "top" : undefined}
 									>
 										<div className="gcard-text">
-											<h4
+											<div
+												className="sc-h4"
 												data-s={i === 0 ? "Title" : undefined}
 												data-side={i === 0 ? "top" : undefined}
 											>
 												{card.title}
-											</h4>
+											</div>
 											<p
 												data-s={i === 0 ? "Description" : undefined}
 												data-side={i === 0 ? "bottom" : undefined}
@@ -367,7 +367,7 @@ export function Gallery() {
 										<span>{card.likes} likes</span>
 									</div>
 								</div>
-							</article>
+							</div>
 						);
 					})}
 				</div>

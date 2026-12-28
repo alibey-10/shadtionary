@@ -222,7 +222,7 @@
 	{
 		"slug": "cohort-grid",
 		"title": "Cohort Grid",
-		"description": "A cohort grid is a table that shows how many people from each starting group are still around after one week, two weeks and so on. Also known as a retention table.",
+		"description": "A cohort grid is a table showing how many people from each starting group stay active after week one, week two and beyond. Also called a retention table.",
 		"alsoCalled": [
 			"cohort table",
 			"cohort chart",

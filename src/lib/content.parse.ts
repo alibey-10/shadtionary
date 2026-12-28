@@ -136,6 +136,7 @@ const linkable = entries
 	.concat([
 		{ slug: "radio-group", name: "radio button" },
 		{ slug: "checkbox-group", name: "checkboxes" },
+		{ slug: "checkbox-group", name: "checkbox" },
 		{ slug: "bento-grid", name: "bento" },
 		{ slug: "waterfall-chart", name: "waterfall" },
 	])

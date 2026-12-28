@@ -7,6 +7,7 @@ import { NotFound } from "@/components/not-found";
 import { PageFocus } from "@/components/page-focus";
 import { ScrollToTop } from "@/components/scroll-to-top";
 import { currentTheme, ThemeKeeper } from "@/hooks/use-theme";
+import { canonicalOrigin, canonicalPathFor } from "@/lib/seo-middleware";
 import { getOriginServerFn } from "@/lib/site";
 import { followSystemScript, getThemeServerFn } from "@/lib/theme";
 import archivo from "../fonts/archivo-latin.woff2?url";
@@ -21,10 +22,12 @@ export const Route = createRootRoute({
 	head: ({ match, matches }) => {
 		// Social crawlers need absolute URLs, so build them from the origin the
 		// page is served on (localhost, preview deploys, or production).
-		const { origin } = match.context;
-		// Without a trailing slash, so each page has one address.
-		const pathname =
-			(matches.at(-1)?.pathname ?? "/").replace(/\/+$/, "") || "/";
+		const origin = canonicalOrigin(match.context.origin);
+		const active = matches.at(-1);
+		const canonicalPath = canonicalPathFor(
+			active?.pathname ?? "/",
+			active?.search as Record<string, unknown> | undefined,
+		);
 		const lost = matches.some(
 			(m) => m.status === "notFound" || m.globalNotFound,
 		);
@@ -54,7 +57,9 @@ export const Route = createRootRoute({
 					content: siteDescription,
 				},
 				{ property: "og:type", content: "website" },
-				{ property: "og:url", content: `${origin}${pathname}` },
+				...(lost
+					? []
+					: [{ property: "og:url", content: `${origin}${canonicalPath}` }]),
 				{ property: "og:site_name", content: "Shadtionary" },
 				{ property: "og:image", content: ogImageUrl },
 				{ property: "og:image:width", content: "1200" },
@@ -67,10 +72,13 @@ export const Route = createRootRoute({
 				// X reads the og: title, description and image, which every page sets.
 			],
 			links: [
-				// One address per page: the home page's "?item=" links are views of it.
-				...(lost ? [] : [{ rel: "canonical", href: `${origin}${pathname}` }]),
+				// One address per page: parameterized home views point to their own route.
+				...(lost
+					? []
+					: [{ rel: "canonical", href: `${origin}${canonicalPath}` }]),
 				{ rel: "manifest", href: "/manifest.json" },
 				{ rel: "icon", href: "/favicon.ico" },
+				{ rel: "apple-touch-icon", href: "/logo192.png" },
 				{
 					rel: "preload",
 					href: archivo,
@@ -95,7 +103,10 @@ export const Route = createRootRoute({
 	beforeLoad: async () => {
 		// Once in the browser both are known, so moving between pages never waits.
 		if (typeof window !== "undefined")
-			return { theme: currentTheme(), origin: window.location.origin };
+			return {
+				theme: currentTheme(),
+				origin: canonicalOrigin(window.location.origin),
+			};
 		const [theme, origin] = await Promise.all([
 			getThemeServerFn(),
 			getOriginServerFn(),

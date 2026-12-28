@@ -169,17 +169,17 @@ export function Shop() {
 					Track an order
 				</button>
 			</div>
-			<header data-p="site-header" data-ay=".22" className="hd">
+			<div data-p="site-header" data-ay=".22" className="hd">
 				<b data-s="Brand" className="brand">
 					Updraft
 				</b>
 				<div data-s="Navbar" className="slot">
-					<nav
+					{/* biome-ignore lint/a11y/noStaticElementInteractions: Escape shuts the menu from the trigger button */}
+					<div
 						data-p="navigation-menu"
 						data-z="2"
 						data-ay=".31"
 						className="nm"
-						aria-label="Shop"
 						onKeyDown={(e) => menu && escapeTo(e, menuButton.current)}
 					>
 						<ul data-s="List" className="nl">
@@ -225,7 +225,7 @@ export function Shop() {
 								</span>
 							))}
 						</div>
-					</nav>
+					</div>
 				</div>
 				<div data-s="Actions" className="acts">
 					<label className="fr find">
@@ -243,9 +243,9 @@ export function Shop() {
 						Bag, 2
 					</button>
 				</div>
-			</header>
+			</div>
 			<div className="row under">
-				<nav data-p="breadcrumb" className="crumbs" aria-label="Breadcrumb">
+				<div data-p="breadcrumb" className="crumbs">
 					<ol>
 						<li>
 							<span data-s="Link" className="lk">
@@ -265,7 +265,7 @@ export function Shop() {
 							</b>
 						</li>
 					</ol>
-				</nav>
+				</div>
 			</div>
 			<div className="prod">
 				<div>
@@ -365,7 +365,7 @@ export function Shop() {
 				</div>
 				<div className="buy">
 					<div>
-						<h3>Kestrel</h3>
+						<div className="sc-h3">Kestrel</div>
 						<p>
 							A steady kite for beaches and hills. Good for a first flight, and
 							still fun after a hundred.
@@ -493,7 +493,7 @@ export function Shop() {
 			</div>
 			<div className="cards">
 				{CARDS.map((c, i) => (
-					<article
+					<div
 						key={c.name}
 						className="cd"
 						data-p={i === 0 ? "card" : undefined}
@@ -591,7 +591,7 @@ export function Shop() {
 								<button type="button">Add to bag</button>
 							</div>
 						</div>
-					</article>
+					</div>
 				))}
 			</div>
 		</div>

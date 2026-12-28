@@ -1,25 +1,24 @@
 import { getRouteApi, Link, useRouter } from "@tanstack/react-router";
 import * as React from "react";
 import { Arrow } from "@/components/arrow";
-import { ExamplesLink } from "@/components/examples-link";
-import { PromptButton } from "@/components/prompt-button";
 import { Synonyms } from "@/components/synonyms";
-import comparisons from "@/contstants/comparisons.json";
-import {
-	akaOf,
-	inSentence,
-	promptFor,
-	titleOf,
-	toWord,
-	type Word,
-} from "@/lib/words";
+import { akaOf, titleOf, toWord } from "@/lib/words";
 import { guessSearch, type HomeSearch } from "./links";
-import { firstOf, MotionPlate } from "./motion-plate";
 import { PlateStage } from "./plate-stage";
 import { canQuiz } from "./quiz";
 import { type Game, QuizHeader, quizFor, startGame } from "./quiz-header";
 import { namesOn, SCENES, type Scene, sceneFor, sceneOf } from "./scenes";
+import { WordHeader, WordNames } from "./word-header";
 import { WordIndex } from "./word-index";
+
+const MotionPlate = React.lazy(() =>
+	import("./motion-plate").then((m) => ({ default: m.MotionPlate })),
+);
+
+const FIRST_MOTION = {
+	styles: "iso",
+	transitions: "shared-element",
+} as const;
 
 const route = getRouteApi("/");
 
@@ -217,7 +216,21 @@ export function Home() {
 			<div ref={top} className="fold">
 				<div className="pbar">
 					{word ? (
-						<WordHeader word={word} />
+						<WordHeader
+							word={word}
+							live
+							focusableTitle
+							corner={
+								<Link
+									to="/content/$slug"
+									params={{ slug: word.slug }}
+									className="pbtn small full-entry"
+								>
+									Full entry
+									<Arrow />
+								</Link>
+							}
+						/>
 					) : playing && game ? (
 						<QuizHeader
 							game={game}
@@ -280,18 +293,20 @@ export function Home() {
 					)}
 				</div>
 				{view ? (
-					<MotionPlate
-						key={view}
-						kind={view}
-						slug={search.item ?? firstOf(view)}
-						onPick={(item) =>
-							navigate({
-								search: { view, item },
-								replace: true,
-								resetScroll: false,
-							})
-						}
-					/>
+					<React.Suspense fallback={null}>
+						<MotionPlate
+							key={view}
+							kind={view}
+							slug={search.item ?? FIRST_MOTION[view]}
+							onPick={(item) =>
+								navigate({
+									search: { view, item },
+									replace: true,
+									resetScroll: false,
+								})
+							}
+						/>
+					</React.Suspense>
 				) : (
 					<>
 						<h2 className="sr-only">{scene.name} page</h2>
@@ -312,65 +327,6 @@ export function Home() {
 				)}
 			</div>
 			<WordIndex />
-		</div>
-	);
-}
-
-function WordHeader({ word }: { word: Word }) {
-	return (
-		<div className="entry">
-			<div className="entry-info" key={word.slug}>
-				<h1 tabIndex={-1}>{word.title}</h1>
-				<p className="def">{word.def}</p>
-			</div>
-			<div className="entry-actions">
-				<div className="entry-tools">
-					<PromptButton key={word.slug} text={promptFor(word)} />
-					<ExamplesLink slug={word.slug} />
-				</div>
-				<Link
-					to="/content/$slug"
-					params={{ slug: word.slug }}
-					className="pbtn small full-entry"
-				>
-					Full entry
-					<Arrow />
-				</Link>
-			</div>
-			<p className="sr-only" aria-live="polite">
-				{word.title}
-			</p>
-		</div>
-	);
-}
-
-/** What else it is called, and what it is easily confused with. */
-function WordNames({ word }: { word: Word }) {
-	const compare = comparisons.filter((c) => c.entries.includes(word.slug));
-	const others = (entries: string[]) =>
-		entries.filter((slug) => slug !== word.slug);
-	if (!word.aka.length && !compare.length) return null;
-	return (
-		<div className="entry-names" key={word.slug}>
-			<Synonyms items={word.aka} />
-			{compare.map((c) => (
-				<Link
-					key={c.slug}
-					to="/comparison/$slug"
-					params={{ slug: c.slug }}
-					className="entry-compare"
-				>
-					<span className="sr-only">
-						How it differs from{" "}
-						{others(c.entries)
-							.map((slug) => inSentence(titleOf(slug)))
-							.join(" or ")}
-					</span>
-					<span aria-hidden="true">
-						Compare with {others(c.entries).map(titleOf).join(" or ")}
-					</span>
-				</Link>
-			))}
 		</div>
 	);
 }

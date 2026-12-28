@@ -205,7 +205,7 @@ export function Booking() {
 		<div className="sc sc-book">
 			<div className="nb">
 				<b>Updraft</b>
-				<nav data-p="navigation-bar" data-ay=".2" aria-label="Main">
+				<div data-p="navigation-bar" data-ay=".2">
 					<ul data-s="NavList" data-ay=".7">
 						<li>Shop</li>
 						<li data-s="NavItem" className="on">
@@ -215,11 +215,11 @@ export function Booking() {
 						<li>Meet-ups</li>
 						<li>Help</li>
 					</ul>
-				</nav>
+				</div>
 			</div>
 			<div data-p="wizard" className="wz">
 				<div data-s="Header" data-side="left" className="row">
-					<h3>Book a flying lesson</h3>
+					<div className="sc-h3">Book a flying lesson</div>
 					<span>{step > 2 ? "Booked" : `Step ${step + 1} of 3`}</span>
 				</div>
 				<ol data-p="stepper" data-s="Stepper" className="st">

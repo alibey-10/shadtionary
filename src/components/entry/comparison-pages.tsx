@@ -40,7 +40,7 @@ export function ComparisonIndex() {
 	return (
 		<CutSource className="ent" slugs={comparisons.flatMap((c) => c.entries)}>
 			<header className="ent-head ent-wrap cmp-head">
-				<h1>Easily confused</h1>
+				<h1>UI component comparisons</h1>
 				<p className="ent-def">
 					These look alike but do different jobs. See them side by side, then
 					ask for the one you mean.
