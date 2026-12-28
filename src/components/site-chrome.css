@@ -354,6 +354,9 @@
 	line-height: 1.4;
 	text-wrap: pretty;
 }
+.finder-prompt {
+	padding: 4px 12px;
+}
 .finder-ask {
 	padding: 10px 12px 8px;
 	font-size: var(--pl-text-md);

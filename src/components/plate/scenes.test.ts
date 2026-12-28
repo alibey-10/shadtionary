@@ -8,7 +8,8 @@ import { partFor } from "@/lib/words";
 import { wordBodies } from "@/lib/words.server";
 import { hrefTo, parseHomeSearch } from "./links";
 import { canQuiz, makeRound } from "./quiz";
-import { namesOn, SCENES, sceneFor, sceneOf } from "./scenes";
+import { namesOn, pageName, SCENES, sceneFor, sceneOf } from "./scenes";
+import { titleFor } from "./title";
 
 const slugs = entries.map((entry) => entry.slug);
 
@@ -52,7 +53,7 @@ describe("labelled pages", () => {
 			expect(unknown, slug).toEqual([]);
 		}
 	});
-	it("includes the Layouts page and chart page names", () => {
+	it("tells real pages from kinds of components", () => {
 		const layouts = SCENES.find((s) => s.id === "layouts");
 		expect(layouts?.name).toBe("Layouts");
 		expect(layouts && namesOn(layouts)).toEqual([
@@ -62,10 +63,23 @@ describe("labelled pages", () => {
 			"split-layout",
 			"masonry-layout",
 		]);
-		expect(SCENES.find((s) => s.id === "charts")?.name).toBe("Wind charts");
-		expect(SCENES.find((s) => s.id === "more-charts")?.name).toBe(
+		const families = SCENES.filter((s) => s.family);
+		expect(families.map((s) => s.name)).toEqual([
+			"Layouts",
+			"Overlays",
+			"Wind charts",
 			"Season charts",
+		]);
+		// They stand together at the end, behind one line.
+		expect(SCENES.slice(-families.length)).toEqual(families);
+	});
+
+	it("are called a page once", () => {
+		expect(SCENES.map(pageName).filter((n) => /page page/.test(n))).toEqual([]);
+		expect(titleFor({ page: "landing" })).toBe(
+			"Landing page with every part named · Shadtionary",
 		);
+		expect(titleFor({ page: "app" })).toContain("App page with");
 	});
 });
 

@@ -50,27 +50,34 @@
 .ipairs span {
 	white-space: pre-line;
 }
-.iletters {
-	columns: 4 240px;
-	column-gap: 44px;
-}
-.iletter {
+.ikinds {
 	display: grid;
-	grid-template-columns: 38px minmax(0, 1fr);
-	padding-bottom: 22px;
+	gap: 36px;
 }
-.iletter h3 {
+.ikind {
+	display: grid;
+	grid-template-columns: 240px minmax(0, 1fr);
+	gap: 14px 44px;
+	padding-top: 22px;
+	border-top: 1px solid var(--pl-line);
+}
+.ikind h3 {
 	padding-top: 5px;
 	font-size: 20px;
-	line-height: 1.1;
+	line-height: 1.2;
 	font-weight: var(--pl-weight-title);
 	font-stretch: 92%;
 	color: var(--pl-a-text);
+	text-wrap: balance;
 }
-.iletter li {
+.ikind ul {
+	columns: 3 220px;
+	column-gap: 44px;
+}
+.ikind li {
 	break-inside: avoid;
 }
-.iletter li a {
+.ikind li a {
 	display: block;
 	width: fit-content;
 	padding: 5px 0 9px;
@@ -121,6 +128,9 @@
 	.index {
 		padding: 56px 16px 96px;
 	}
+	.ikind {
+		grid-template-columns: minmax(0, 1fr);
+	}
 }
 /* Phones: two columns, other names on one line, so the list stays short. */
 @media (max-width: 599px) {
@@ -128,26 +138,28 @@
 		gap: 56px;
 		padding-block: 48px 88px;
 	}
-	.iletters {
+	.ikinds {
+		gap: 26px;
+	}
+	.ikind {
+		padding-top: 16px;
+	}
+	.ikind ul {
 		columns: 2;
 		column-gap: 16px;
 	}
-	.iletter {
-		display: block;
-		padding-bottom: 12px;
-	}
-	.iletter li span {
+	.ikind li span {
 		display: block;
 		font-size: var(--pl-text-xs);
 		overflow: hidden;
 		text-overflow: ellipsis;
 		white-space: nowrap;
 	}
-	.iletter li a {
+	.ikind li a {
 		width: auto;
 		padding: 8px 0;
 	}
-	.iletter li b {
+	.ikind li b {
 		font-size: var(--pl-text-lg);
 		overflow-wrap: break-word;
 	}

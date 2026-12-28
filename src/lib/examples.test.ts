@@ -17,8 +17,8 @@ describe("examplesUrl", () => {
 		expect(params("full-bleed")).toMatchObject({ q: "hero image" });
 	});
 
-	it("knows 50 of the entries on Explore", () => {
+	it("knows 58 of the entries on Explore", () => {
 		const there = entries.filter((e) => params(e.slug).tab === "explore");
-		expect(there).toHaveLength(50);
+		expect(there).toHaveLength(58);
 	});
 });

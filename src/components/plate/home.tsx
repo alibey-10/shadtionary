@@ -7,7 +7,14 @@ import { guessSearch, type HomeSearch } from "./links";
 import { PlateStage } from "./plate-stage";
 import { canQuiz } from "./quiz";
 import { type Game, QuizHeader, quizFor, startGame } from "./quiz-header";
-import { namesOn, SCENES, type Scene, sceneFor, sceneOf } from "./scenes";
+import {
+	namesOn,
+	pageName,
+	SCENES,
+	type Scene,
+	sceneFor,
+	sceneOf,
+} from "./scenes";
 import { WordHeader, WordNames } from "./word-header";
 import { WordIndex } from "./word-index";
 
@@ -220,6 +227,8 @@ export function Home() {
 							word={word}
 							live
 							focusableTitle
+							back={`Back to ${scene.name}`}
+							onBack={() => openPart(null)}
 							corner={
 								<Link
 									to="/content/$slug"
@@ -273,9 +282,13 @@ export function Home() {
 							{view ? null : (
 								<div className="pages">
 									<nav aria-label="Example pages">
-										{SCENES.map((s) => (
+										{SCENES.map((s, i) => (
 											<Link
 												key={s.id}
+												// Sets the kinds of components apart from the real pages.
+												data-first={
+													s.family && !SCENES[i - 1]?.family ? "" : undefined
+												}
 												to="/"
 												search={pageSearch(s)}
 												resetScroll={false}
@@ -309,7 +322,7 @@ export function Home() {
 					</React.Suspense>
 				) : (
 					<>
-						<h2 className="sr-only">{scene.name} page</h2>
+						<h2 className="sr-only">{pageName(scene)}</h2>
 						<PlateStage
 							scene={scene}
 							open={slug}

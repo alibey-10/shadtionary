@@ -165,10 +165,24 @@
 	}
 }
 /* Just wide enough for all of them, if they stand closer together. */
-@media (min-width: 860px) and (max-width: 959px) {
+@media (min-width: 860px) and (max-width: 1179px) {
 	.pages nav a {
-		padding-inline: 8px;
+		padding-inline: clamp(3.5px, 2.2vw - 15.5px, 10px);
+		font-size: clamp(13px, 1.42vw, 15px);
 	}
+}
+/* The rest are kinds of components, not pages from a real site. */
+.pages nav a[data-first] {
+	position: relative;
+	margin-left: 21px;
+}
+.pages nav a[data-first]::before {
+	content: "";
+	position: absolute;
+	inset-block: 8px;
+	left: -12px;
+	width: 1px;
+	background: var(--pl-line-strong);
 }
 .home :is(a, button):focus-visible,
 .plate :is(a, button):focus-visible {
@@ -207,6 +221,19 @@
 	min-width: 0;
 	display: grid;
 	gap: 12px;
+}
+/* Lines its text up with the title below. */
+.entry-back {
+	grid-column: 1 / -1;
+	justify-self: start;
+	min-height: 30px;
+	margin: -4px 0 0 -10px;
+	padding-block: 3px;
+}
+.entry-back svg {
+	flex: none;
+	width: 14px;
+	rotate: 180deg;
 }
 .entry-info {
 	min-width: 0;
@@ -275,14 +302,14 @@
 	   title even when the title is smaller. The line below may still run under it. */
 	.entry {
 		grid-template-columns: minmax(0, 1fr) auto;
-		grid-template-rows: auto auto auto;
+		grid-template-rows: auto auto auto auto;
 		column-gap: 16px;
 		row-gap: 0;
 		align-items: start;
 	}
 	.entry-info {
 		grid-column: 1 / -1;
-		grid-row: 1 / span 2;
+		grid-row: 2 / span 2;
 		display: grid;
 		grid-template-columns: subgrid;
 		grid-template-rows: subgrid;
@@ -308,7 +335,7 @@
 	.entry-tools {
 		display: flex;
 		grid-column: 1 / -1;
-		grid-row: 3;
+		grid-row: 4;
 		margin-top: 12px;
 		/* biome-ignore lint/correctness/noUnknownProperty: new; Tab follows what is seen */
 		reading-flow: flex-visual;
@@ -321,7 +348,7 @@
 		position: relative;
 		z-index: 1;
 		grid-column: 2;
-		grid-row: 1;
+		grid-row: 2;
 		align-self: center;
 		justify-self: end;
 	}
@@ -706,6 +733,9 @@
 .pl-tag[data-on] {
 	opacity: 1;
 }
+.pl-part-no {
+	display: none;
+}
 /* Its name is in the margin, if there is one. */
 @container stage (width >= 860px) {
 	.pl-tag {
@@ -720,7 +750,15 @@
 	pointer-events: none;
 	opacity: var(--sub, calc((var(--k, 0) - 0.72) * 3.6));
 }
+.pl-pin.part {
+	opacity: var(--part, 1);
+}
+.stage[data-hot] .pl-pin.part:not([data-on]),
+.stage:not([data-ready]) .pl-pin.part {
+	opacity: 0;
+}
 .pl-pin,
+.pl-part-no,
 .pl-lb.sub i {
 	width: 24px;
 	height: 24px;
@@ -791,6 +829,17 @@
 	.pl-lb.part[data-on] > * {
 		border-color: var(--pl-active-border);
 	}
+	.pl-lb.part a {
+		position: relative;
+		padding-left: 38px;
+	}
+	/* The same number is on the drawing. */
+	.pl-part-no {
+		position: absolute;
+		top: 9px;
+		left: 9px;
+		display: grid;
+	}
 	.pl-part-name {
 		display: block;
 		font-size: var(--pl-text-md);
@@ -840,14 +889,18 @@
 		border-bottom: 0;
 	}
 	.pl-pin,
+	.pl-part-no,
 	.pl-lb.sub i {
 		width: 22px;
 		height: 22px;
 		font-size: var(--pl-text-xs);
 	}
+	.pl-part-no,
+	.pl-lb.sub i {
+		border: 0;
+	}
 	.pl-lb.sub i {
 		display: grid;
-		border: 0;
 	}
 	.pl-lb.sub b {
 		font-size: var(--pl-text-md);
@@ -1097,6 +1150,7 @@
 		stroke: Canvas;
 	}
 	.pl-pin,
+	.pl-part-no,
 	.pl-lb.sub i {
 		forced-color-adjust: none;
 		border-color: Canvas;

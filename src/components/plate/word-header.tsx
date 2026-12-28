@@ -1,5 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import type * as React from "react";
+import { Arrow } from "@/components/arrow";
 import { ExamplesLink } from "@/components/examples-link";
 import { PromptButton } from "@/components/prompt-button";
 import { Synonyms } from "@/components/synonyms";
@@ -12,15 +13,25 @@ export function WordHeader({
 	corner,
 	live = false,
 	focusableTitle = false,
+	back,
+	onBack,
 }: {
 	word: Word;
 	def?: React.ReactNode;
 	corner?: React.ReactNode;
 	live?: boolean;
 	focusableTitle?: boolean;
+	back?: string;
+	onBack?: () => void;
 }) {
 	return (
 		<div className="entry">
+			{back && onBack ? (
+				<button type="button" className="textbtn entry-back" onClick={onBack}>
+					<Arrow />
+					{back}
+				</button>
+			) : null}
 			<div className="entry-info" key={word.slug}>
 				<h1 tabIndex={focusableTitle ? -1 : undefined}>{word.title}</h1>
 				<p className="def">{def}</p>

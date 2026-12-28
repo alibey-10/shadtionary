@@ -130,6 +130,61 @@ function Slides({ color, size }: { color: number; size: number }) {
 	));
 }
 
+const AVERAGE = 4.6;
+const STAR =
+	"M10 1.5l2.6 5.5 6 .8-4.4 4.2 1.1 6L10 15.1 4.7 18l1.1-6L1.4 7.8l6-.8Z";
+
+/** The average, until someone picks a star to give their own. */
+function Rating({
+	mine,
+	setMine,
+}: {
+	mine: number;
+	setMine: (stars: number) => void;
+}) {
+	const id = React.useId();
+	const shown = mine || AVERAGE;
+	return (
+		<fieldset data-p="star-rating" data-ax="1.02" className="rate">
+			<legend className="sr-only">Rate the Kestrel</legend>
+			<div data-s="Stars" data-side="top" className="strs">
+				{[1, 2, 3, 4, 5].map((n) => (
+					<label
+						key={n}
+						data-s={n === 1 ? "Star" : n === 5 ? "Part-filled star" : undefined}
+						data-side="bottom"
+						style={
+							{
+								"--fill": `${Math.round(Math.max(0, Math.min(1, shown - n + 1)) * 100)}%`,
+							} as React.CSSProperties
+						}
+					>
+						<input
+							type="radio"
+							name={`${id}stars`}
+							aria-label={`${n} out of 5 stars`}
+							checked={mine === n}
+							onChange={() => setMine(n)}
+						/>
+						<svg viewBox="0 0 20 20" width="22" aria-hidden="true">
+							<path d={STAR} />
+						</svg>
+						<svg viewBox="0 0 20 20" width="22" aria-hidden="true">
+							<path d={STAR} />
+						</svg>
+					</label>
+				))}
+			</div>
+			<b data-s="Score" data-side="top">
+				{shown}
+			</b>
+			<span data-s="Count" data-side="right">
+				{mine ? "Your rating" : "128 reviews"}
+			</span>
+		</fieldset>
+	);
+}
+
 export function Shop() {
 	const id = React.useId();
 	const [menu, setMenu] = React.useState(true);
@@ -139,10 +194,12 @@ export function Shop() {
 	const [tab, setTab] = React.useState(0);
 	const [open, setOpen] = React.useState(0);
 	const [saved, setSaved] = React.useState([false, false, true]);
+	const [mine, setMine] = React.useState(0);
 	const menuButton = React.useRef<HTMLButtonElement>(null);
 	const ref = useOnVisit(() => {
 		setMenu(true);
 		setOpen(0);
+		setMine(0);
 	});
 	return (
 		<div className="sc sc-shop" ref={ref}>
@@ -228,8 +285,18 @@ export function Shop() {
 					</div>
 				</div>
 				<div data-s="Actions" className="acts">
-					<label className="fr find">
-						<svg viewBox="0 0 20 20" width="18" aria-hidden="true">
+					<label
+						data-p="search-bar"
+						data-ax=".96"
+						data-ay="1.16"
+						className="fr find"
+					>
+						<svg
+							data-s="Icon"
+							viewBox="0 0 20 20"
+							width="18"
+							aria-hidden="true"
+						>
 							<path
 								d="M13 13l5 5M15 8.5a6.5 6.5 0 1 1-13 0a6.5 6.5 0 0 1 13 0Z"
 								fill="none"
@@ -237,7 +304,12 @@ export function Shop() {
 								strokeWidth="2"
 							/>
 						</svg>
-						<input aria-label="Search kites" placeholder="Search kites" />
+						<input
+							data-s="Input"
+							type="search"
+							aria-label="Search kites"
+							placeholder="Search kites"
+						/>
 					</label>
 					<button type="button" className="bag">
 						Bag, 2
@@ -366,6 +438,7 @@ export function Shop() {
 				<div className="buy">
 					<div>
 						<div className="sc-h3">Kestrel</div>
+						<Rating mine={mine} setMine={setMine} />
 						<p>
 							A steady kite for beaches and hills. Good for a first flight, and
 							still fun after a hundred.

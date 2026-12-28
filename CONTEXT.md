@@ -11,11 +11,11 @@ _Avoid_: npm, pnpm, yarn. For one-off CLIs (e.g. shadcn), use `bunx --bun <pkg>@
 ## Language
 
 **Plate**:
-The labelled drawing the site is built around, after the labelled house in a printed visual dictionary: a real page with every part named in its margins. Opening a part zooms in and names that part's own parts. Rendered by `PlateStage` (`src/components/plate/plate-stage.tsx`) on the home page, and `locked` to one component on an entry page (ADR-0009).
+The labelled drawing the site is built around, after the labelled house in a printed visual dictionary: a real page with every part named in its margins. Opening a part zooms in and names that part's own parts. On a phone there are no margins, so numbers in the drawing match a numbered list of names below it. Rendered by `PlateStage` (`src/components/plate/plate-stage.tsx`) on the home page, and `locked` to one component on an entry page (ADR-0009).
 _Avoid_: Hero, screenshot, live demo
 
 **Scene**:
-One page drawn for the Plate, such as Shop or Dashboard: a React component 1120px wide in `src/components/plate/scenes/`, listed in `SCENES` in that folder's `index.ts` with the entries named in its left and right margin. In the interface a Scene is called a page.
+One page drawn for the Plate, such as Shop or Dashboard: a React component 1120px wide in `src/components/plate/scenes/`, listed in `SCENES` in that folder's `index.ts` with the entries named in its left and right margin. A Scene with `family` shows variants of one thing, such as Overlays or Wind charts, and not a page you would meet; its tab stands after a divider. In the interface a Scene is called a page.
 _Avoid_: Mockup, template, slide
 
 **Scene marks**:
@@ -51,7 +51,7 @@ A dictionary article for one UI component or block, identified by a unique `slug
 _Avoid_: Page, post, component doc
 
 **Entry index**:
-The metadata of an Entry — `slug`, `title`, `description`, `alsoCalled`, `tags` — stored in `src/contstants/data.json` and used by the search, the word list and the head of the entry page. The array is ordered newest-first: a new Entry index goes at the top.
+The metadata of an Entry — `slug`, `title`, `description`, `alsoCalled`, `tags`, `group` — stored in `src/contstants/data.json` and used by the search, the word list and the head of the entry page. `group` is what the component is for (`src/lib/groups.ts`), and the word list under the Plate is sorted by it. The array is ordered newest-first: a new Entry index goes at the top.
 _Avoid_: Frontmatter, manifest row, alphabetical ordering
 
 **Entry body**:
@@ -124,7 +124,7 @@ _Avoid_: State that a link cannot restore
 
 ## Adding an entry
 
-1. Add its **Entry index** at the top of `src/contstants/data.json`.
+1. Add its **Entry index** at the top of `src/contstants/data.json`, with the `group` where people would look for it.
 2. Write `src/content/{slug}.md` in the **Entry article structure**.
 3. Draw it into the **Scene** where people would meet it, with `data-p` on the component and `data-s` on each visible part.
 4. Name it in the `left` or `right` margin of that Scene in `src/components/plate/scenes/index.ts`, where it comes from top to bottom.

@@ -82,7 +82,106 @@ const Face = ({ hair }: { hair: string }) => (
 	</svg>
 );
 
+const PAGES = 8;
+
+/** Which page numbers to show: the first, the last and those around this one. */
+function pagesAround(page: number) {
+	const from = Math.max(1, Math.min(page - 1, PAGES - 3));
+	const near = [0, 1, 2].map((n) => from + n);
+	return [
+		...(from > 1 ? [1] : []),
+		...(from > 2 ? ["before" as const] : []),
+		...near,
+		...(from + 3 < PAGES ? ["after" as const] : []),
+		PAGES,
+	];
+}
+
+function Pages({
+	page,
+	setPage,
+}: {
+	page: number;
+	setPage: (page: number) => void;
+}) {
+	const shown = pagesAround(page);
+	const other = shown.find((n) => typeof n === "number" && n !== page);
+	const arrow = (d: string) => (
+		<svg viewBox="0 0 10 16" width="9" aria-hidden="true">
+			<path d={d} fill="none" stroke="currentColor" strokeWidth="2.2" />
+		</svg>
+	);
+	return (
+		<nav
+			data-p="pagination"
+			data-ax="1.01"
+			data-ay=".5"
+			className="pgs"
+			aria-label="Pages of photos"
+		>
+			{/* Never `disabled`, which would take the focus away on the last page. */}
+			<button
+				data-s="PaginationPrevious"
+				data-side="bottom"
+				type="button"
+				aria-disabled={page === 1}
+				onClick={() => setPage(Math.max(1, page - 1))}
+			>
+				{arrow("M8 1.5L2 8l6 6.5")}
+				Previous
+			</button>
+			{shown.map((n) =>
+				typeof n === "number" ? (
+					<button
+						key={n}
+						data-s={
+							n === page
+								? "Current page"
+								: n === other
+									? "PaginationLink"
+									: undefined
+						}
+						data-side="top"
+						type="button"
+						className="pg"
+						aria-label={`Page ${n}`}
+						aria-current={n === page ? "page" : undefined}
+						onClick={() => setPage(n)}
+					>
+						{n}
+					</button>
+				) : (
+					<span
+						key={n}
+						data-s={
+							n === "after" || !shown.includes("after")
+								? "PaginationEllipsis"
+								: undefined
+						}
+						data-side="bottom"
+						className="pg"
+						aria-hidden="true"
+					>
+						…
+					</span>
+				),
+			)}
+			<button
+				data-s="PaginationNext"
+				data-side="bottom"
+				type="button"
+				aria-disabled={page === PAGES}
+				onClick={() => setPage(Math.min(PAGES, page + 1))}
+			>
+				Next
+				{arrow("M2 1.5L8 8l-6 6.5")}
+			</button>
+		</nav>
+	);
+}
+
 export function Gallery() {
+	const [page, setPage] = React.useState(1);
 	const [view, setView] = React.useState(1);
 	const [sort, setSort] = React.useState("Newest first");
 	const [zoom, setZoom] = React.useState(30);
@@ -92,6 +191,7 @@ export function Gallery() {
 			setView(1);
 			setSort("Newest first");
 			setSaved(new Set());
+			setPage(1);
 		},
 	});
 
@@ -291,7 +391,9 @@ export function Gallery() {
 					data-view={view === 0 ? "rows" : "grid"}
 					style={{ "--zoom": 1 + zoom / 100 } as React.CSSProperties}
 				>
-					{CARDS.map((card, i) => {
+					{CARDS.map((_, i) => {
+						// Every page starts with another of the six drawings.
+						const card = CARDS[(i + page - 1) % CARDS.length];
 						const isSaved = saved.has(card.title);
 						return (
 							<div
@@ -370,6 +472,12 @@ export function Gallery() {
 							</div>
 						);
 					})}
+				</div>
+				<div className="gpages">
+					<span>
+						{page * 6 - 5} to {page * 6} of {PAGES * 6} photos
+					</span>
+					<Pages page={page} setPage={setPage} />
 				</div>
 				<div data-p="logo-cloud" className="logos" data-ax="1.009" data-ay=".5">
 					<span data-s="Heading">Prints and prizes from</span>

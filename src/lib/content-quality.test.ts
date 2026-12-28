@@ -6,6 +6,7 @@ import entries from "@/contstants/data.json";
 import styles from "@/contstants/styles.json";
 import transitions from "@/contstants/transitions.json";
 import { parseEntry } from "@/lib/content.parse";
+import { groups } from "@/lib/groups";
 
 const contentDir = join(process.cwd(), "src/content");
 const scenesDir = join(process.cwd(), "src/components/plate/scenes");
@@ -39,6 +40,12 @@ const brokenLinks = (md: string) =>
 it("every entry has an article and every article an entry", () => {
 	expect(slugsIn(".")).toEqual([...entrySlugs].sort());
 	expect(new Set(entrySlugs).size).toBe(entrySlugs.length);
+});
+
+it("every entry is in a group of the word list, and no group is empty", () => {
+	expect([...new Set(entries.map((entry) => entry.group))].sort()).toEqual(
+		groups.map((group) => group.id).sort(),
+	);
 });
 
 describe.each(entries)("$slug", (entry) => {

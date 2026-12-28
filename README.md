@@ -16,7 +16,7 @@ See a thing, learn what it and its parts are called, and ask a developer or an A
 <br>
 
 <a href="https://shadtionary.com">
-  <img alt="The home page: tabs for eight example pages above a kite shop page with 16 components named in its margins, among them carousel, breadcrumb, tooltip, toggle group and accordion" src="docs/readme/plate.webp">
+  <img alt="The home page: tabs for eleven example pages above a kite shop page with 13 components named in its margins, among them carousel, breadcrumb, search bar, star rating and accordion" src="docs/readme/plate.webp">
 </a>
 
 </div>
@@ -53,11 +53,11 @@ Make it accessible and fully usable with the keyboard.
   <tr>
     <td width="50%" valign="top">
       <a href="https://shadtionary.com/?q=box+that+pops+up"><img alt="Searching for “box that pops up” finds Dialog first, with a picture of it" src="docs/readme/search.webp"></a>
-      <p><b>76 components, by description</b><br>Press <kbd>/</kbd> and type what you see, in any language. Other names work too: “modal” finds Dialog.</p>
+      <p><b>92 components, by description</b><br>Press <kbd>/</kbd> and type what you see, in any language. Other names work too: “modal” finds Dialog.</p>
     </td>
     <td width="50%" valign="top">
       <a href="https://shadtionary.com/comparison"><img alt="A drawer coming up from the bottom of a phone, next to a sheet sliding in from the side of a browser" src="docs/readme/comparisons.webp"></a>
-      <p><b>15 easily confused sets</b><br>Drawer or sheet? Tooltip, popover or hover card? See them side by side.</p>
+      <p><b>18 easily confused sets</b><br>Drawer or sheet? Tooltip, popover or hover card? See them side by side.</p>
     </td>
   </tr>
   <tr>

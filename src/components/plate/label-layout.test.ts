@@ -6,6 +6,7 @@ import {
 	holePath,
 	landing,
 	overlaps,
+	pagePinSpot,
 	partAt,
 	pinSpot,
 	type Rect,
@@ -225,6 +226,25 @@ describe("pinSpot", () => {
 		const next = rect(60, 60, 60, 30);
 		const p = pinSpot(rect(120, 60, 60, 30), [], [next], [], bounds);
 		expect(overlaps(next, rect(p.x - 12, p.y - 12, 24, 24))).toBe(false);
+	});
+});
+
+describe("pagePinSpot", () => {
+	const bounds = rect(0, 0, 360, 400);
+
+	it("stays on its own component", () => {
+		const carousel = rect(20, 60, 200, 140);
+		const p = pagePinSpot(carousel, [{ x: 34, y: 74 }], bounds);
+		expect(p.x).toBeGreaterThan(20);
+		expect(p.x).toBeLessThan(220);
+		expect(p.y).toBeGreaterThan(60);
+		expect(p.y).toBeLessThan(200);
+	});
+
+	it("goes to the other end of a flat one if a pin is in the way", () => {
+		const header = rect(8, 30, 340, 20);
+		expect(pagePinSpot(header, [], bounds)).toEqual({ x: 11, y: 40 });
+		expect(pagePinSpot(header, [{ x: 11, y: 22 }], bounds).x).toBe(348);
 	});
 });
 

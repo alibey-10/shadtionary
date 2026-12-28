@@ -1,5 +1,6 @@
 import { Link, useNavigate } from "@tanstack/react-router";
 import * as React from "react";
+import { groups } from "@/lib/groups";
 import { type SearchItem, searchIndex } from "@/lib/search";
 import { linkTo } from "./links";
 import { WordPicture } from "./word-picture";
@@ -9,12 +10,14 @@ const components = searchIndex
 	.filter((item) => item.kind === "component")
 	.sort((a, b) => a.title.localeCompare(b.title));
 
-/** The components by their first letter. */
-const letters = new Map<string, SearchItem[]>();
-for (const item of components) {
-	const letter = item.title[0].toUpperCase();
-	letters.set(letter, [...(letters.get(letter) ?? []), item]);
-}
+/** The components by what they are for, as a name is what people do not know. */
+const byGroup = groups.map(({ id, name }) => ({
+	id,
+	name,
+	items: components.filter(
+		(item) => item.kind === "component" && item.entry.group === id,
+	),
+}));
 
 const comparisons = searchIndex.filter((item) => item.kind === "comparison");
 
@@ -40,10 +43,10 @@ export function WordIndex() {
 				<div className="ihead">
 					<h2>{components.length} components</h2>
 				</div>
-				<div className="iletters" onPointerLeave={close}>
-					{[...letters].map(([letter, items]) => (
-						<div key={letter} className="iletter">
-							<h3>{letter}</h3>
+				<div className="ikinds" onPointerLeave={close}>
+					{byGroup.map(({ id, name, items }) => (
+						<div key={id} className="ikind">
+							<h3>{name}</h3>
 							<ul>
 								{items.map((item) => (
 									<li key={item.slug}>
@@ -112,9 +115,6 @@ export function WordIndex() {
 	);
 }
 
-/** How far the names are indented to make room for their letter. */
-const LETTER = 38;
-
 /** A picture of a word, beside its name so the neighboring names stay visible. */
 function Peek({
 	item,
@@ -141,7 +141,7 @@ function Peek({
 		const left =
 			right + width + gap <= document.documentElement.clientWidth
 				? right
-				: Math.max(gap, at.left - LETTER - gap - width);
+				: Math.max(gap, at.left - gap - width);
 		const header = document.querySelector("header")?.offsetHeight ?? 0;
 		const top = Math.min(
 			Math.max(header + gap, y + line / 2 - height / 2),

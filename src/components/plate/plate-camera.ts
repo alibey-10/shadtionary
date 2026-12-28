@@ -21,6 +21,7 @@ import {
 	overlaps,
 	PAD,
 	type Point,
+	pagePinSpot,
 	partAt,
 	pinSpot,
 	type Rect,
@@ -501,19 +502,24 @@ export class PlateCamera {
 
 		if (narrow) {
 			const taken: Point[] = [];
-			const all = [
-				...[...this.subs.values()].map((s) => s.rect),
-				...this.clear,
-			].map(screen);
-			for (const node of root.querySelectorAll<HTMLElement>(".pl-pin")) {
+			const kind: Kind = this.open ? "sub" : "part";
+			const from = this.open ? this.subs : this.targets;
+			const all = [...[...from.values()].map((s) => s.rect), ...this.clear].map(
+				screen,
+			);
+			for (const node of root.querySelectorAll<HTMLElement>(
+				`.pl-pin[data-kind="${kind}"]`,
+			)) {
 				const key = node.dataset.key as string;
-				const found = this.subs.get(key);
+				const found = from.get(key);
 				node.style.visibility = found ? "" : "hidden";
 				if (!found) continue;
 				const r = screen(found.rect);
 				const others = all.filter((o) => !around(o, r));
 				const bounds = { x: 2, y: 2, w: W - 4, h: H - 4 };
-				const p = pinSpot(r, texts, others, taken, bounds);
+				const p = this.open
+					? pinSpot(r, texts, others, taken, bounds)
+					: pagePinSpot(r, taken, bounds);
 				taken.push(p);
 				this.pins.push({ node, key, at: back(p, r) });
 			}
