@@ -11,6 +11,24 @@ const config = defineConfig({
 	optimizeDeps: {
 		include: ["streamdown"],
 	},
+	environments: {
+		ssr: {
+			optimizeDeps: {
+				// Vite finds these by scanning the source. If the scan fails, such as
+				// on conflict markers during a rebase, it finds them while a page
+				// renders and swaps React halfway: "Cannot read properties of null
+				// (reading 'useContext')". Named here, they are ready from the start.
+				include: [
+					"@hugeicons/core-free-icons",
+					"@hugeicons/react",
+					"@tanstack/react-devtools",
+					"@tanstack/react-hotkeys",
+					"cnfast",
+					"zod",
+				],
+			},
+		},
+	},
 	plugins: [
 		devtools(),
 		cloudflare({ viteEnvironment: { name: "ssr" } }),
