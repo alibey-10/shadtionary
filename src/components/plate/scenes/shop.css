@@ -178,45 +178,6 @@
 	text-decoration-color: var(--pl-n3);
 	text-underline-offset: 3px;
 }
-.sc-shop .flew {
-	display: flex;
-	align-items: center;
-	gap: 14px;
-}
-.sc-shop .avs {
-	display: flex;
-	padding-left: 2px;
-}
-.sc-shop .avs > span {
-	width: 38px;
-	height: 38px;
-	display: grid;
-	place-items: center;
-	margin-left: -10px;
-	border: 2px solid var(--pl-paper);
-	border-radius: 50%;
-	overflow: hidden;
-	background: var(--pl-am);
-	color: var(--pl-ink);
-	font-size: 14px;
-	font-weight: 750;
-}
-.sc-shop .avs > :nth-child(2n) {
-	padding-right: 7px;
-}
-.sc-shop .avs > span:first-child {
-	margin-left: 0;
-}
-.sc-shop .avs .alt {
-	background: var(--pl-n2);
-}
-.sc-shop .avs .cnt {
-	background: var(--sc-solid);
-	color: var(--sc-on-solid);
-}
-.sc-shop .avs svg {
-	width: 100%;
-}
 .sc-shop .prod {
 	display: grid;
 	grid-template-columns: 636px 390px;
@@ -233,9 +194,6 @@
 .sc-shop .track {
 	display: flex;
 	transition: transform 0.45s cubic-bezier(0.3, 0.8, 0.3, 1);
-}
-.sc-shop .aloft {
-	transition: transform 0.6s cubic-bezier(0.3, 0.8, 0.3, 1);
 }
 .sc-shop .track > svg {
 	flex: none;
@@ -316,6 +274,13 @@
 	font-size: 44px;
 	line-height: 1;
 }
+.sc-shop .buy > div > p {
+	margin-top: 12px;
+	font-size: 17px;
+	line-height: 1.45;
+	color: var(--pl-n4);
+	text-wrap: pretty;
+}
 .sc-shop .opt {
 	display: grid;
 	grid-template-columns: 104px 1fr;
@@ -367,128 +332,6 @@
 }
 .sc-shop .tg button:focus-visible {
 	outline-offset: -5px;
-}
-.sc-shop .sl {
-	position: relative;
-	height: 26px;
-	border-radius: 6px;
-}
-.sc-shop .sl i {
-	position: absolute;
-	top: 10px;
-	left: 0;
-	height: 6px;
-	border-radius: 3px;
-}
-.sc-shop .sl .tr {
-	width: 100%;
-	background: var(--pl-n2);
-}
-.sc-shop .sl .rg {
-	background: var(--sc-solid);
-}
-.dark .sc-shop .sl .rg {
-	background: var(--sc-chart);
-}
-.sc-shop .sl .th {
-	top: 2px;
-	width: 22px;
-	height: 22px;
-	margin-left: -11px;
-	border-radius: 50%;
-	background: var(--pl-paper);
-	border: 3px solid var(--sc-chart);
-}
-.sc-shop .sl input {
-	position: absolute;
-	inset: 0;
-	width: 100%;
-	height: 100%;
-	opacity: 0;
-	cursor: grab;
-}
-.sc-shop .tf .lab {
-	display: block;
-	width: fit-content;
-	margin-bottom: 4px;
-}
-.sc-shop .tf input {
-	width: 100%;
-	height: 40px;
-	padding: 0 12px;
-	border: 2px solid var(--sc-line);
-	border-radius: 9px;
-}
-.sc-shop .tf small {
-	display: block;
-	width: fit-content;
-	margin-top: 4px;
-	font-size: 14px;
-	color: var(--pl-n4);
-}
-.sc-shop .sw {
-	width: fit-content;
-	display: flex;
-	align-items: center;
-	gap: 11px;
-	padding-right: 10px;
-	border-radius: 14px;
-	font-weight: 600;
-}
-.sc-shop .tk {
-	width: 48px;
-	height: 28px;
-	padding: 2px;
-	border: 2px solid var(--sc-line);
-	border-radius: 14px;
-	transition: background 0.2s;
-}
-.sc-shop .tk i {
-	display: block;
-	width: 20px;
-	height: 20px;
-	border-radius: 50%;
-	background: var(--sc-chart);
-	transition: transform 0.2s;
-}
-.sc-shop .sw[aria-checked="true"] .tk {
-	background: var(--sc-solid);
-}
-.sc-shop .sw[aria-checked="true"] i {
-	background: var(--sc-on-solid);
-	transform: translateX(20px);
-}
-.sc-shop .tip {
-	display: flex;
-	align-items: center;
-	gap: 13px;
-}
-.sc-shop .bub {
-	position: relative;
-	padding: 6px 12px;
-	border-radius: 8px;
-	background: var(--sc-solid);
-	color: var(--sc-on-solid);
-	font-weight: 550;
-}
-.sc-shop .bub i {
-	position: absolute;
-	left: -5px;
-	top: 11px;
-	width: 12px;
-	height: 12px;
-	background: var(--sc-solid);
-	rotate: 45deg;
-}
-.sc-shop .q {
-	width: 28px;
-	height: 28px;
-	display: grid;
-	place-items: center;
-	border: 2px solid var(--sc-line);
-	border-radius: 50%;
-	font-weight: 750;
-	line-height: 1;
 }
 .sc-shop .add {
 	height: 48px;
@@ -582,97 +425,8 @@
 	font-size: 14px;
 	font-weight: 650;
 }
-.sc-shop .mq {
-	position: relative;
-	overflow: hidden;
-	height: 50px;
-	background: var(--band);
-	color: var(--on-band);
-}
-/* On the whole page the strip glides to a stop, so nothing there keeps moving.
-   Up close it runs on, next to a button that stops it. */
-.sc-shop .lane {
-	animation: sc-glide 4.5s cubic-bezier(0.2, 0.6, 0.2, 1) both;
-}
-.sc-shop .run {
-	display: flex;
-	width: max-content;
-	animation: sc-run 48s linear infinite paused;
-}
-.stage[data-open]
-	.sc-shop
-	.mq[data-moving]:not([inert], [inert] *)
-	.lane:not(:hover)
-	.run {
-	animation-play-state: running;
-}
-.sc-shop .stop {
-	position: absolute;
-	inset: 0 auto 0 0;
-	display: grid;
-	place-items: center;
-	padding: 0 12px 0 22px;
-	background: var(--band);
-}
-.sc-shop .stop button {
-	position: relative;
-	width: 38px;
-	height: 38px;
-	display: grid;
-	place-items: center;
-	border-radius: 9px;
-	background: var(--on-band);
-	color: var(--band);
-}
-.dark .sc-shop .stop button {
-	background: #35322a;
-	color: var(--sc-on-solid);
-}
-.sc-shop .stop button:focus-visible {
-	outline-offset: -5px;
-}
-.sc-shop .stop path {
-	fill: currentColor;
-}
-.stage[data-open] .sc-shop .mq[data-moving] .play,
-.stage:not([data-open]) .sc-shop .pause,
-.sc-shop .mq:not([data-moving]) .pause {
-	display: none;
-}
-.sc-shop .run > div {
-	display: flex;
-	align-items: center;
-	height: 50px;
-	gap: 16px;
-	padding-right: 16px;
-}
-.sc-shop .run span {
-	padding: 4px 14px;
-	border: 2px solid var(--on-band);
-	border-radius: 9px;
-	font-weight: 650;
-	white-space: nowrap;
-}
-.dark .sc-shop .run span {
-	border-color: color-mix(in oklab, var(--on-band) 36%, var(--band));
-}
-@keyframes sc-glide {
-	to {
-		transform: translateX(-140px);
-	}
-}
-@keyframes sc-run {
-	to {
-		transform: translateX(-50%);
-	}
-}
 @media (prefers-reduced-motion: reduce) {
-	.sc-shop .lane {
-		animation: none;
-	}
-	.sc-shop .aloft,
-	.sc-shop .track,
-	.sc-shop .sw * {
+	.sc-shop .track {
 		transition: none;
 	}
 }
@@ -682,19 +436,8 @@
 	text-decoration: underline 3px var(--pl-a);
 	text-underline-offset: 4px;
 }
-.sc-shop .nl button:focus-visible,
-.sc-shop .q:focus-visible {
+.sc-shop .nl button:focus-visible {
 	outline-offset: -3px;
-}
-.sc-shop .sw:focus-visible {
-	outline: none;
-}
-.sc-shop .sw:focus-visible .tk {
-	outline: 3px solid var(--pl-a);
-	outline-offset: -3px;
-}
-.sc-shop .sl:has(input:focus-visible) .th {
-	border-color: var(--pl-a);
 }
 .sc-shop .cd [data-s="Action"] {
 	border-radius: 7px;

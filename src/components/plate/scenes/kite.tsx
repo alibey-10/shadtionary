@@ -15,13 +15,10 @@ export function Kite({
 	color = 0,
 	tail = 60,
 	size = 1,
-	name = "",
 }: {
 	color?: number;
 	tail?: number;
 	size?: number;
-	/** Written on the sail, a few letters at most. */
-	name?: string;
 }) {
 	const { a, b, c } = KITE_COLORS[color];
 	const bows = Math.round(2 + tail / 16);
@@ -56,18 +53,6 @@ export function Kite({
 				strokeWidth="2.5"
 				strokeLinejoin="round"
 			/>
-			{name ? (
-				<text
-					x="-7"
-					y="-6"
-					textAnchor="end"
-					fontSize={name.length > 5 ? 9.5 : 13}
-					fontWeight="800"
-					fill="var(--pl-ink)"
-				>
-					{name}
-				</text>
-			) : null}
 		</g>
 	);
 }

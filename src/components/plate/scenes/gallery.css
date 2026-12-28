@@ -283,3 +283,57 @@
 	font-size: 18px;
 	font-stretch: 110%;
 }
+.sc-gal .sl {
+	position: relative;
+	height: 26px;
+	border-radius: 6px;
+}
+.sc-gal .sl i {
+	position: absolute;
+	top: 10px;
+	left: 0;
+	height: 6px;
+	border-radius: 3px;
+}
+.sc-gal .sl .tr {
+	width: 100%;
+	background: var(--pl-n2);
+}
+.sc-gal .sl .rg {
+	background: var(--sc-solid);
+}
+.dark .sc-gal .sl .rg {
+	background: var(--sc-chart);
+}
+.sc-gal .sl .th {
+	top: 2px;
+	width: 22px;
+	height: 22px;
+	margin-left: -11px;
+	border-radius: 50%;
+	background: var(--pl-paper);
+	border: 3px solid var(--sc-chart);
+}
+.sc-gal .sl input {
+	position: absolute;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+	opacity: 0;
+	cursor: grab;
+}
+.sc-gal .sl:has(input:focus-visible) .th {
+	border-color: var(--pl-a);
+}
+.sc-gal .zoom {
+	display: flex;
+	align-items: center;
+	gap: 14px;
+	font-weight: 600;
+}
+.sc-gal .sl {
+	width: 184px;
+}
+.sc-gal .gcard-media .ph {
+	scale: var(--zoom);
+}

@@ -192,6 +192,7 @@ export function Booking() {
 	const [spot, setSpot] = React.useState("Castle hill");
 	const [day, setDay] = React.useState("2027-06-12");
 	const [time, setTime] = React.useState("10:30");
+	const [text, setText] = React.useState(true);
 	const [bring, setBring] = React.useState([true, false, true]);
 	const [code, setCode] = React.useState("4072");
 	const [sheet, setSheet, sheetRef] = usePanel({ reset: () => setStep(1) });
@@ -414,6 +415,20 @@ export function Booking() {
 							Injuries, nerves, favorite kite.
 						</small>
 					</div>
+					<button
+						data-p="switch"
+						data-ax="-.02"
+						type="button"
+						role="switch"
+						aria-checked={text}
+						className="sw"
+						onClick={() => setText(!text)}
+					>
+						<span data-s="Root" className="tk">
+							<i data-s="Thumb" data-side="top" />
+						</span>
+						<span data-s="Label">Text me if the wind drops</span>
+					</button>
 				</div>
 				{step === 0 ? (
 					<fieldset

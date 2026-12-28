@@ -164,6 +164,12 @@
 		box-shadow: var(--pl-shadow-sm);
 	}
 }
+/* Just wide enough for all of them, if they stand closer together. */
+@media (min-width: 860px) and (max-width: 959px) {
+	.pages nav a {
+		padding-inline: 8px;
+	}
+}
 .home :is(a, button):focus-visible,
 .plate :is(a, button):focus-visible {
 	outline: 3px solid var(--pl-a);

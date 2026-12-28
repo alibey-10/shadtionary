@@ -1,5 +1,103 @@
 [
 	{
+		"slug": "hero",
+		"title": "Hero",
+		"description": "A hero is the large block at the very top of a page that says what the page is about, usually with a headline, a button and a picture.",
+		"alsoCalled": ["hero section", "hero banner", "hero image", "jumbotron"],
+		"tags": []
+	},
+	{
+		"slug": "stats-section",
+		"title": "Stats Section",
+		"description": "A stats section is a row of a few big numbers, each with a short label, that shows what a company or product has achieved.",
+		"alsoCalled": [
+			"metrics section",
+			"stats band",
+			"key figures",
+			"stat cards"
+		],
+		"tags": []
+	},
+	{
+		"slug": "feature-grid",
+		"title": "Feature Grid",
+		"description": "A feature grid is a block of short texts in even columns, each with a small icon and a title, that lists what a product offers.",
+		"alsoCalled": [
+			"features section",
+			"benefits section",
+			"icon grid",
+			"feature list"
+		],
+		"tags": []
+	},
+	{
+		"slug": "testimonials",
+		"title": "Testimonials",
+		"description": "Testimonials are a few quotes from happy customers, shown with their name and often their photo.",
+		"alsoCalled": [
+			"customer quotes",
+			"customer reviews",
+			"reviews section",
+			"wall of love"
+		],
+		"tags": []
+	},
+	{
+		"slug": "pricing-table",
+		"title": "Pricing Table",
+		"description": "A pricing table shows the plans of a product side by side, each with its price, what you get and a button to choose it.",
+		"alsoCalled": [
+			"pricing section",
+			"pricing plans",
+			"pricing cards",
+			"pricing tiers"
+		],
+		"tags": []
+	},
+	{
+		"slug": "faq-section",
+		"title": "FAQ Section",
+		"description": "An FAQ section is a list of common questions with their answers, usually near the end of a page.",
+		"alsoCalled": [
+			"FAQ",
+			"frequently asked questions",
+			"Q&A section",
+			"questions and answers"
+		],
+		"tags": []
+	},
+	{
+		"slug": "cta-section",
+		"title": "CTA Section",
+		"description": "A CTA section is a band near the end of a page that asks for one thing, such as signing up or booking a call.",
+		"alsoCalled": [
+			"call-to-action section",
+			"CTA banner",
+			"CTA block",
+			"final CTA"
+		],
+		"tags": []
+	},
+	{
+		"slug": "newsletter-signup",
+		"title": "Newsletter Signup",
+		"description": "A newsletter signup is a short form that asks for your email address, so that a site can send you news.",
+		"alsoCalled": [
+			"newsletter form",
+			"email signup",
+			"subscribe form",
+			"email capture"
+		],
+		"tags": []
+	},
+	{
+		"slug": "footer",
+		"title": "Footer",
+		"description": "A footer is the block at the bottom of every page, with links to the rest of the site, contact details and legal pages.",
+		"alsoCalled": ["site footer", "page footer", "fat footer"],
+		"tags": []
+	},
+	{
 		"slug": "button",
 		"title": "Button",
 		"description": "A button is a small box with a word or two on it that does something when you click it, such as buying, saving or sending.",
