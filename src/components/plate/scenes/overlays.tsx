@@ -437,6 +437,28 @@ function PopoverPart() {
 	);
 }
 
+function TooltipPart() {
+	const id = React.useId();
+	return (
+		<div data-p="tooltip" className="tip">
+			<button
+				data-s="TooltipTrigger"
+				type="button"
+				className="q"
+				aria-label="Save photo"
+				aria-describedby={id}
+			>
+				<Icon d="M5 3h10v14l-5-3.6L5 17Z" />
+			</button>
+			<span data-s="TooltipContent" id={id} role="tooltip" className="bub">
+				Save photo
+				<i data-s="Arrow" data-side="bottom" data-ax=".16" data-ay=".84" />
+			</span>
+			<Pointer hand />
+		</div>
+	);
+}
+
 function ContextMenuPart() {
 	const [place, setPlace] = React.useState(true);
 	const [open, setOpen, root] = usePanel({ reset: () => setPlace(true) });
@@ -511,7 +533,7 @@ function DrawerPart() {
 			data-p="drawer"
 			className="phone"
 			data-ax=".92"
-			data-ay=".485"
+			data-ay=".565"
 		>
 			<div className="scr">
 				<div className="under" inert={open}>
@@ -594,6 +616,7 @@ export function Overlays() {
 				<DrawerPart />
 				<div className="col">
 					<ContextMenuPart />
+					<TooltipPart />
 					<PopoverPart />
 				</div>
 			</div>

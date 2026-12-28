@@ -5,6 +5,7 @@ import "./booking.css";
 import "./charts.css";
 import "./dashboard.css";
 import "./gallery.css";
+import "./landing.css";
 import "./layouts.css";
 import "./overlays.css";
 import "./photo.css";
@@ -66,22 +67,39 @@ export const SCENES: Scene[] = [
 				"carousel",
 				"tabs",
 				"card",
-				"marquee",
 			],
 			right: [
 				"site-header",
-				"avatar-group",
-				"tooltip",
 				"radio-group",
 				"toggle-group",
-				"slider",
-				"text-field",
-				"switch",
 				"button",
 				"accordion",
 			],
 		},
 		() => import("./shop").then((m) => m.Shop),
+	),
+	scene(
+		{
+			id: "landing",
+			name: "Landing page",
+			left: [
+				"hero",
+				"stats-section",
+				"testimonials",
+				"pricing-table",
+				"newsletter-signup",
+			],
+			right: [
+				"site-header",
+				"logo-cloud",
+				"feature-grid",
+				"marquee",
+				"faq-section",
+				"cta-section",
+				"footer",
+			],
+		},
+		() => import("./landing").then((m) => m.Landing),
 	),
 	scene(
 		{
@@ -118,6 +136,7 @@ export const SCENES: Scene[] = [
 				"time-input",
 				"checkbox-group",
 				"textarea",
+				"switch",
 			],
 			right: ["sheet", "combobox", "input-otp"],
 		},
@@ -128,7 +147,7 @@ export const SCENES: Scene[] = [
 			id: "gallery",
 			name: "Gallery",
 			left: ["navigation-bar", "breadcrumb", "toggle-group", "card"],
-			right: ["avatar-group", "select", "logo-cloud"],
+			right: ["avatar-group", "slider", "select", "logo-cloud"],
 		},
 		() => import("./gallery").then((m) => m.Gallery),
 	),
@@ -146,7 +165,7 @@ export const SCENES: Scene[] = [
 			id: "overlays",
 			name: "Overlays",
 			left: ["dialog", "lightbox", "hover-card"],
-			right: ["sheet", "context-menu", "drawer", "popover"],
+			right: ["sheet", "context-menu", "tooltip", "drawer", "popover"],
 		},
 		() => import("./overlays").then((m) => m.Overlays),
 	),
@@ -174,6 +193,8 @@ export const SCENES: Scene[] = [
 export const sceneOf = new Map<string, string>([
 	// Next to Drawer, the thing it is mixed up with.
 	["sheet", "overlays"],
+	// The landing page shows it too, but this drawing came first.
+	["logo-cloud", "gallery"],
 ]);
 for (const { id, left, right } of SCENES)
 	for (const slug of [...left, ...right])

@@ -85,6 +85,7 @@ const Face = ({ hair }: { hair: string }) => (
 export function Gallery() {
 	const [view, setView] = React.useState(1);
 	const [sort, setSort] = React.useState("Newest first");
+	const [zoom, setZoom] = React.useState(30);
 	const [saved, setSaved] = React.useState<Set<string>>(() => new Set());
 	const [open, setOpen, select] = usePanel({
 		reset: () => {
@@ -136,33 +137,50 @@ export function Gallery() {
 				</div>
 			</nav>
 			<div className="gbody">
-				<nav
-					data-p="breadcrumb"
-					className="crumbs"
-					aria-label="Breadcrumb"
-					data-ax="-.04"
-					data-ay=".5"
-				>
-					<ol>
-						<li>
-							<span data-s="Link" data-side="top" className="lk">
-								Home
-							</span>
-							<i data-s="Separator" data-side="bottom" aria-hidden="true">
-								/
-							</i>
-						</li>
-						<li>
-							<span className="lk">Club</span>
-							<i aria-hidden="true">/</i>
-						</li>
-						<li>
-							<b data-s="Page" data-side="top" aria-current="page">
-								Gallery
-							</b>
-						</li>
-					</ol>
-				</nav>
+				<div className="row">
+					<nav
+						data-p="breadcrumb"
+						className="crumbs"
+						aria-label="Breadcrumb"
+						data-ax="-.04"
+						data-ay=".5"
+					>
+						<ol>
+							<li>
+								<span data-s="Link" data-side="top" className="lk">
+									Home
+								</span>
+								<i data-s="Separator" data-side="bottom" aria-hidden="true">
+									/
+								</i>
+							</li>
+							<li>
+								<span className="lk">Club</span>
+								<i aria-hidden="true">/</i>
+							</li>
+							<li>
+								<b data-s="Page" data-side="top" aria-current="page">
+									Gallery
+								</b>
+							</li>
+						</ol>
+					</nav>
+					<div className="zoom">
+						Zoom
+						<div data-p="slider" className="sl">
+							<i data-s="Track" data-ax=".8" className="tr" />
+							<i data-s="Range" className="rg" style={{ width: `${zoom}%` }} />
+							<i data-s="Thumb" className="th" style={{ left: `${zoom}%` }} />
+							<input
+								type="range"
+								aria-label="Zoom of the photos"
+								aria-valuetext={`${100 + zoom} percent`}
+								value={zoom}
+								onChange={(e) => setZoom(Number(e.target.value))}
+							/>
+						</div>
+					</div>
+				</div>
 				<div className="gbar">
 					<div data-p="toggle-group" className="tg" data-ax=".02" data-ay=".5">
 						{VIEWS.map(([t, d], i) => (
@@ -269,7 +287,11 @@ export function Gallery() {
 						</div>
 					</div>
 				</div>
-				<div className="gcards" data-view={view === 0 ? "rows" : "grid"}>
+				<div
+					className="gcards"
+					data-view={view === 0 ? "rows" : "grid"}
+					style={{ "--zoom": 1 + zoom / 100 } as React.CSSProperties}
+				>
 					{CARDS.map((card, i) => {
 						const isSaved = saved.has(card.title);
 						return (

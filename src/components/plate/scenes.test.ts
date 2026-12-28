@@ -71,8 +71,8 @@ describe("labelled pages", () => {
 
 describe("sceneFor", () => {
 	it("prefers the page that was asked for", () => {
-		expect(sceneFor("text-field")?.id).toBe("shop");
-		expect(sceneFor("text-field", "booking")?.id).toBe("booking");
+		expect(sceneFor("breadcrumb")?.id).toBe("shop");
+		expect(sceneFor("breadcrumb", "gallery")?.id).toBe("gallery");
 	});
 
 	it("falls back to the page the component is on", () => {
@@ -96,8 +96,8 @@ describe("links", () => {
 
 	it("lead to a part, on its page if that is not the first", () => {
 		expect(hrefTo("card")).toBe("/?item=card");
-		expect(hrefTo("text-field", "booking")).toBe(
-			"/?page=booking&item=text-field",
+		expect(hrefTo("breadcrumb", "gallery")).toBe(
+			"/?page=gallery&item=breadcrumb",
 		);
 	});
 });

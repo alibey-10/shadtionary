@@ -17,7 +17,7 @@ const Sky = ({ f }: { f: string }) => (
 );
 
 /** A line from a hand to a kite, or any other thin stroke. */
-const Line = ({
+export const Line = ({
 	d,
 	c = DARK,
 	w = 1.2,
@@ -28,7 +28,7 @@ const Line = ({
 }) => <path d={d} fill="none" stroke={c} strokeWidth={w} />;
 
 /** A kite far enough away that only its shape is left. */
-const Far = ({
+export const Far = ({
 	x,
 	y,
 	r = 0,
@@ -51,7 +51,7 @@ const Far = ({
 );
 
 /** Someone standing, feet at 0 0, about 40 tall. `arm` is where a hand goes. */
-const Person = ({
+export const Person = ({
 	x,
 	y,
 	s = 1,

@@ -26,6 +26,7 @@ const TABS = [
 const FAQ = [
 	["Is line included?", "Yes, 200 feet of it on a hand reel."],
 	["Can a child fly it?", "From about age six, with a small sail."],
+	["How long does delivery take?", "Two days, flat in a tube."],
 	["Do you fix kites?", "For life. You only pay the postage."],
 ];
 const SIZES = [
@@ -38,15 +39,6 @@ const CARDS = [
 	{ name: "Hand reel", text: "Holds 330 feet", price: "$18" },
 	{ name: "Pocket kite", text: "Opens in seconds", price: "$24" },
 ];
-const PROMISES = [
-	"Repairs for life",
-	"Free lessons on Sundays",
-	"Made in small batches",
-	"Returns within 60 days",
-	"Spare parts for every kite",
-	"Ships flat in a tube",
-];
-
 /** Arrow keys for a row of buttons where only the chosen one is in tab order. */
 function step(
 	e: React.KeyboardEvent<HTMLElement>,
@@ -68,108 +60,9 @@ const Chevron = ({ d }: { d: string }) => (
 	</svg>
 );
 
-/** Two of the people in the avatar group, drawn; the others show initials. */
-const Face = ({ bg, hair, top }: { bg: string; hair: string; top: string }) => (
-	<svg
-		data-s="AvatarImage"
-		className="pic"
-		viewBox="0 0 40 40"
-		aria-hidden="true"
-	>
-		<g>
-			<path d="M0 0H40V40H0Z" fill={bg} />
-			<path d="M6 42Q7 29 20 29T34 42Z" fill={top} />
-			<path d="M16.5 24H23.5V31Q20 34 16.5 31Z" fill="var(--pl-paper)" />
-			<path
-				d="M13 15Q13 9 20 9T27 15V19Q27 27 20 27T13 19Z"
-				fill="var(--pl-paper)"
-			/>
-			<path d={hair} fill="var(--pl-ink)" />
-		</g>
-	</svg>
-);
-
-const calmQuery = "(prefers-reduced-motion: reduce)";
-/** Whether the visitor asked their device for less movement. */
-const useCalm = () =>
-	React.useSyncExternalStore(
-		(changed) => {
-			const query = window.matchMedia(calmQuery);
-			query.addEventListener("change", changed);
-			return () => query.removeEventListener("change", changed);
-		},
-		() => window.matchMedia(calmQuery).matches,
-		() => false,
-	);
-
-/** The strip only runs up close, where it can be stopped. */
-function Marquee() {
-	const calm = useCalm();
-	const [choice, setChoice] = React.useState<boolean>();
-	const moving = choice ?? !calm;
-	return (
-		<div
-			data-p="marquee"
-			data-ay="0"
-			className="mq"
-			data-moving={moving ? "" : undefined}
-		>
-			<div className="lane">
-				<div className="run">
-					{["a", "b"].map((k, n) => (
-						<div key={k} aria-hidden={n ? true : undefined}>
-							{PROMISES.map((text) => (
-								<span key={text}>{text}</span>
-							))}
-						</div>
-					))}
-				</div>
-			</div>
-			<div className="stop">
-				<button
-					type="button"
-					aria-label={moving ? "Pause the strip" : "Play the strip"}
-					onClick={() => setChoice(!moving)}
-				>
-					<svg viewBox="0 0 20 20" width="20" aria-hidden="true">
-						<path className="pause" d="M4.5 3h4v14h-4ZM11.5 3h4v14h-4Z" />
-						<path className="play" d="M5.5 2.5L17 10L5.5 17.5Z" />
-					</svg>
-				</button>
-			</div>
-			{/* The strip keeps moving, so its names point at fixed spots. */}
-			<i
-				data-s="Item"
-				data-side="top"
-				className="spot"
-				style={{ left: 340, top: 9 }}
-			/>
-			<i
-				data-s="Track"
-				data-side="bottom"
-				className="spot"
-				style={{ left: 800, top: 46 }}
-			/>
-		</div>
-	);
-}
-
 /** The kite in the air, close up, and laid out with what comes in the box. */
-function Slides({
-	flying,
-	color,
-	tail,
-	size,
-	name,
-}: {
-	/** Or lying in the grass, on the first picture. */
-	flying: boolean;
-	color: number;
-	tail: number;
-	size: number;
-	name: string;
-}) {
-	const kite = <Kite color={color} tail={tail} size={size} name={name} />;
+function Slides({ color, size }: { color: number; size: number }) {
+	const kite = <Kite color={color} tail={48} size={size} />;
 	const ink = { fill: "none", stroke: "var(--pl-ink)" };
 	return [
 		<React.Fragment key="air">
@@ -182,11 +75,7 @@ function Slides({
 				d="M0 356C70 338 150 334 238 356S470 402 636 356V430H0Z"
 				fill="var(--pl-ink)"
 			/>
-			<path
-				d={flying ? "M139 281Q310 268 415 172" : "M139 281Q176 356 268 322"}
-				{...ink}
-				strokeWidth="1.6"
-			/>
+			<path d="M139 281Q310 268 415 172" {...ink} strokeWidth="1.6" />
 			<g strokeLinecap="round" strokeLinejoin="round" {...ink}>
 				<path d="M103 345L113 316L118 345" strokeWidth="7" />
 				<path d="M113 314L106 290" strokeWidth="15" stroke="var(--pl-a)" />
@@ -194,16 +83,7 @@ function Slides({
 				<path d="M105 266Q95 272 88 266" strokeWidth="5" />
 				<circle cx="106" cy="268" r="8" fill="var(--pl-ink)" stroke="none" />
 			</g>
-			<g
-				className="aloft"
-				style={{
-					transform: flying
-						? "translate(446px, 178px) rotate(18deg) scale(.9)"
-						: "translate(352px, 326px) rotate(-84deg) scale(.9)",
-				}}
-			>
-				{kite}
-			</g>
+			<g transform="translate(446 178) rotate(18) scale(.9)">{kite}</g>
 		</React.Fragment>,
 		<React.Fragment key="close">
 			<path d="M0 0H636V430H0Z" fill="var(--pl-at)" />
@@ -227,7 +107,7 @@ function Slides({
 				<path d="M487 280Q520 330 486 336H396" strokeWidth="2.5" />
 			</g>
 			<g transform="translate(172 188) scale(1.05)">
-				<Kite color={color} tail={16} size={size} name={name} />
+				<Kite color={color} tail={16} size={size} />
 			</g>
 		</React.Fragment>,
 	].map((scene, i) => (
@@ -239,9 +119,7 @@ function Slides({
 			role="img"
 			aria-label={
 				[
-					flying
-						? "A person on a hill flying the Kestrel kite"
-						: "A person on a hill with the Kestrel kite in the grass",
+					"A person on a hill flying the Kestrel kite",
 					"The Kestrel kite up close",
 					"The Kestrel kite next to its reel",
 				][i]
@@ -258,9 +136,6 @@ export function Shop() {
 	const [slide, setSlide] = React.useState(0);
 	const [color, setColor] = React.useState(0);
 	const [size, setSize] = React.useState(1);
-	const [tail, setTail] = React.useState(48);
-	const [name, setName] = React.useState("Maya");
-	const [flying, setFlying] = React.useState(true);
 	const [tab, setTab] = React.useState(0);
 	const [open, setOpen] = React.useState(0);
 	const [saved, setSaved] = React.useState([false, false, true]);
@@ -391,30 +266,6 @@ export function Shop() {
 						</li>
 					</ol>
 				</nav>
-				<div className="flew">
-					12 people flew it this week
-					<div data-p="avatar-group" className="avs">
-						<span>
-							<Face
-								bg="var(--pl-n2)"
-								top="var(--pl-a)"
-								hair="M11 21Q9 7 20 6.5T29 21Q27 21 26.5 15Q21 16 17 12.5Q14 15 13.5 17Q13.5 21 11 21Z"
-							/>
-						</span>
-						<span data-s="AvatarFallback">JM</span>
-						<span data-s="Avatar" data-side="bottom">
-							<Face
-								bg="var(--pl-at)"
-								top="var(--pl-ink)"
-								hair="M12.5 17Q11 7.5 20 7.5T27.5 17Q26.5 12.5 20 12.5T12.5 17Z"
-							/>
-						</span>
-						<span className="alt">RO</span>
-						<span data-s="AvatarGroupCount" className="cnt">
-							+8
-						</span>
-					</div>
-				</div>
 			</div>
 			<div className="prod">
 				<div>
@@ -434,13 +285,7 @@ export function Shop() {
 								className="track"
 								style={{ transform: `translateX(${-slide * 100}%)` }}
 							>
-								<Slides
-									flying={flying}
-									color={color}
-									tail={tail}
-									size={SIZES[size].scale}
-									name={name}
-								/>
+								<Slides color={color} size={SIZES[size].scale} />
 							</div>
 						</div>
 						<i
@@ -519,33 +364,12 @@ export function Shop() {
 					</div>
 				</div>
 				<div className="buy">
-					<div className="row">
+					<div>
 						<h3>Kestrel</h3>
-						<div data-p="tooltip" data-z="2" className="tip">
-							<button
-								data-s="TooltipTrigger"
-								type="button"
-								className="q"
-								aria-label="What wind does it need?"
-								aria-describedby={`${id}tip`}
-							>
-								?
-							</button>
-							<span
-								data-s="TooltipContent"
-								id={`${id}tip`}
-								role="tooltip"
-								className="bub"
-							>
-								Flies in 6 to 22 mph
-								<i
-									data-s="Arrow"
-									data-side="bottom"
-									data-ax=".16"
-									data-ay=".84"
-								/>
-							</span>
-						</div>
+						<p>
+							A steady kite for beaches and hills. Good for a first flight, and
+							still fun after a hundred.
+						</p>
 					</div>
 					<fieldset data-p="radio-group" className="opt radios">
 						<legend data-s="Legend">Sail color</legend>
@@ -606,57 +430,6 @@ export function Shop() {
 							))}
 						</div>
 					</div>
-					<div className="opt">
-						<div className="lab">
-							Tail <span>{Math.round(6 + tail / 7)} feet</span>
-						</div>
-						<div data-p="slider" className="sl">
-							<i data-s="Track" data-ax=".8" className="tr" />
-							<i data-s="Range" className="rg" style={{ width: `${tail}%` }} />
-							<i data-s="Thumb" className="th" style={{ left: `${tail}%` }} />
-							<input
-								type="range"
-								aria-label="Tail length"
-								aria-valuetext={`${Math.round(6 + tail / 7)} feet`}
-								value={tail}
-								onChange={(e) => setTail(Number(e.target.value))}
-							/>
-						</div>
-					</div>
-					<div data-p="text-field" data-ay=".51" className="tf">
-						<label data-s="FieldLabel" className="lab" htmlFor={`${id}name`}>
-							Your name
-						</label>
-						<input
-							data-s="Input"
-							id={`${id}name`}
-							maxLength={8}
-							value={name}
-							aria-describedby={`${id}namehelp`}
-							onChange={(e) => setName(e.target.value)}
-						/>
-						<small data-s="FieldDescription" id={`${id}namehelp`}>
-							We paint it on the sail. Up to 8 letters.
-						</small>
-					</div>
-					<div>
-						<button
-							data-p="switch"
-							type="button"
-							role="switch"
-							aria-checked={flying}
-							className="sw"
-							onClick={() => {
-								setFlying(!flying);
-								setSlide(0);
-							}}
-						>
-							<span data-s="Root" className="tk">
-								<i data-s="Thumb" data-side="top" />
-							</span>
-							<span data-s="Label">Show it flying</span>
-						</button>
-					</div>
 					<button data-p="button" type="button" className="add">
 						<svg
 							data-s="Icon"
@@ -674,7 +447,7 @@ export function Shop() {
 						</svg>
 						<span data-s="Label">Add to bag, ${SIZES[size].price}</span>
 					</button>
-					<div data-p="accordion" data-ay=".462" className="acc">
+					<div data-p="accordion" data-ay=".362" className="acc">
 						{FAQ.map(([q, a], i) => (
 							<div
 								key={q}
@@ -821,7 +594,6 @@ export function Shop() {
 					</article>
 				))}
 			</div>
-			<Marquee />
 		</div>
 	);
 }

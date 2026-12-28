@@ -57,13 +57,17 @@ export const plainName = (name: string, title: string) =>
 		return words[0] + words.slice(1).toLowerCase();
 	});
 
+/** Names that are plural already, so they take no "a". */
+const PLURAL = /^(Tabs|Testimonials)$/;
+
 /** "Input OTP" as it reads inside a sentence: "an input OTP". */
 export function inSentence(title: string) {
 	const words = title.replace(/\b(?!Gantt|Sankey)[A-Z][a-z]+/g, (w) =>
 		w.toLowerCase(),
 	);
-	if (title === "Tabs") return words;
-	return `${/^[aeiou]/i.test(words) ? "an" : "a"} ${words}`;
+	if (PLURAL.test(title)) return words;
+	// Said letter by letter: "an eff-ay-cue".
+	return `${/^([aeiou]|FAQ)/i.test(words) ? "an" : "a"} ${words}`;
 }
 
 /** "A tooltip is a tiny label. It ..." without the name: "is a tiny label." */

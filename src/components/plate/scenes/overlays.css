@@ -121,6 +121,9 @@
 }
 
 /* Lightbox */
+.sc-over .lb-win {
+	height: 340px;
+}
 .sc-over .wall {
 	display: grid;
 	grid-template-columns: repeat(3, 1fr);
@@ -164,7 +167,7 @@
 }
 .sc-over .ar {
 	position: absolute;
-	top: 126px;
+	top: calc(50% - 22px);
 	width: 44px;
 	height: 44px;
 	display: grid;
@@ -297,7 +300,7 @@
 
 /* Hover card, popover and context menu, each with the thing that opened it */
 .sc-over .post {
-	height: 180px;
+	height: 208px;
 	display: grid;
 	grid-template-columns: 366px 1fr;
 	gap: 18px;
@@ -364,7 +367,7 @@
 	display: grid;
 	grid-template-columns: 268px 1fr;
 	gap: 24px;
-	height: 504px;
+	height: 580px;
 }
 .sc-over .trg {
 	display: block;
@@ -473,7 +476,7 @@
 
 /* Drawer */
 .sc-over .phone {
-	height: 504px;
+	height: 580px;
 	padding: 6px;
 	border: 2px solid var(--sc-line);
 	border-radius: 34px;
@@ -555,4 +558,55 @@
 	.sc-over .pop .x::after {
 		inset: -6px;
 	}
+}
+.sc-over .tip {
+	display: flex;
+	align-items: center;
+	gap: 13px;
+}
+.sc-over .bub {
+	position: relative;
+	padding: 6px 12px;
+	border-radius: 8px;
+	background: var(--sc-solid);
+	color: var(--sc-on-solid);
+	font-weight: 550;
+}
+.sc-over .bub i {
+	position: absolute;
+	left: -5px;
+	top: 11px;
+	width: 12px;
+	height: 12px;
+	background: var(--sc-solid);
+	rotate: 45deg;
+}
+.sc-over .q {
+	width: 28px;
+	height: 28px;
+	display: grid;
+	place-items: center;
+	border: 2px solid var(--sc-line);
+	border-radius: 50%;
+	font-weight: 750;
+	line-height: 1;
+}
+.sc-over .tip {
+	position: relative;
+	width: fit-content;
+}
+.sc-over .q {
+	width: 42px;
+	height: 42px;
+	border-radius: 9px;
+}
+.sc-over .bub i {
+	top: calc(50% - 6px);
+}
+.sc-over .tip .ptr {
+	left: 22px;
+	top: 24px;
+}
+.sc-over .q:focus-visible {
+	outline-offset: -3px;
 }

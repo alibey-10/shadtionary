@@ -54,7 +54,7 @@ describe("every component", () => {
 			if (rest.at(-1)?.endsWith("]")) rest.pop();
 			const ask = rest.pop() ?? "";
 			expect(first, word.slug).toMatch(
-				/^Add (a [^aeiouAEIOU]|an [aeiou]|tabs).* to this page: (a|an|one|it|the) .+\.$/,
+				/^Add (a (?!FAQ)[^aeiouAEIOU]|an ([aeiou]|FAQ)|tabs|testimonials).* to this page: (a|an|one|it|the) .+\.$/,
 			);
 			expect(second).toBe("Its parts:");
 			expect(rest.length, word.slug).toBeGreaterThanOrEqual(2);
@@ -83,6 +83,9 @@ describe("words", () => {
 		expect(inSentence("Data Table")).toBe("a data table");
 		expect(inSentence("Gantt Chart")).toBe("a Gantt chart");
 		expect(inSentence("Tabs")).toBe("tabs");
+		expect(inSentence("Testimonials")).toBe("testimonials");
+		expect(inSentence("FAQ Section")).toBe("an FAQ section");
+		expect(inSentence("CTA Section")).toBe("a CTA section");
 	});
 
 	it("find a part by its name, or by how it starts", () => {
