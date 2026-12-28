@@ -210,6 +210,8 @@
 }
 .entry-info {
 	min-width: 0;
+}
+.home .entry-info {
 	animation: p-in 0.22s backwards cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 @keyframes p-in {
@@ -228,6 +230,10 @@
 	line-height: 1.45;
 	font-weight: var(--pl-weight-text);
 	color: var(--pl-ink-soft);
+}
+.entry .def strong {
+	font-weight: var(--pl-weight-strong);
+	color: var(--pl-ink);
 }
 .entry-actions,
 .entry-tools {
@@ -248,6 +254,8 @@
 	align-items: center;
 	justify-content: center;
 	gap: 6px 14px;
+}
+.home .entry-names {
 	animation: p-in 0.22s both cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 .entry-compare {
@@ -1035,8 +1043,8 @@
 	}
 }
 @media (prefers-reduced-motion: reduce) {
-	.entry-info,
-	.entry-names,
+	.home .entry-info,
+	.home .entry-names,
 	.intro-peek {
 		animation: none;
 	}

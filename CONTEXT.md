@@ -27,7 +27,7 @@ A small picture of a component, copied from the Scene it is drawn on (`src/compo
 _Avoid_: Thumbnail, a second drawing of the same component
 
 **Entry page**:
-`/content/{slug}`: name, other names, definition and **Prompt**, then the locked Plate, then the article. The Plate names the parts it shows; the article lists only the parts it does not show.
+`/content/{slug}`: shares the zoomed Plate's full-bleed header (name, definition, **Examples link**, and **Prompt**, with no back breadcrumb), followed by the locked Plate with other names and comparison links below it, then the article. See [design.md](design.md). The Plate names the parts it shows; the article lists only the parts it does not show.
 _Avoid_: Repeating the drawn parts below the drawing
 
 **Prompt**:

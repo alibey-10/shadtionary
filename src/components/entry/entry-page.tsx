@@ -1,10 +1,7 @@
 import { Link } from "@tanstack/react-router";
-import { Arrow } from "@/components/arrow";
-import { ExamplesLink } from "@/components/examples-link";
 import { PlateStage } from "@/components/plate/plate-stage";
 import { namesOn, sceneFor } from "@/components/plate/scenes";
-import { PromptButton } from "@/components/prompt-button";
-import { Synonyms } from "@/components/synonyms";
+import { WordHeader, WordNames } from "@/components/plate/word-header";
 import entries from "@/contstants/data.json";
 import { urls } from "@/contstants/urls";
 import type { EntryArticle } from "@/lib/content.parse";
@@ -12,7 +9,6 @@ import {
 	akaOf,
 	partFor,
 	plainName,
-	promptFor,
 	titleOf,
 	toWord,
 	type WordBody,
@@ -55,7 +51,6 @@ export function EntryPage({
 	const title = titleOf(slug);
 	const scene = sceneFor(slug);
 	const word = toWord(body);
-	const prompt = promptFor(word);
 	const confused = comparisonsWith(slug);
 	const others = confused.flatMap((c) => c.entries).filter((s) => s !== slug);
 	const near = neighboursOf(slug);
@@ -71,32 +66,8 @@ export function EntryPage({
 			shown={slug}
 		>
 			<div className="ent-fold">
-				<header className="ent-head ent-wrap">
-					{scene ? (
-						<div className="ent-crumb">
-							<Link
-								to="/"
-								search={{ page: scene.id, at: slug }}
-								className="ent-back"
-							>
-								<Arrow flip />
-								Back to {scene.name}
-							</Link>
-						</div>
-					) : null}
-					<div className="ent-hero">
-						<div className="ent-id">
-							<h1>{title}</h1>
-							<p className="ent-def">
-								<Inline md={article.defMd} />
-							</p>
-							<Synonyms items={word.aka} className="ent-aka" />
-						</div>
-						<div className="ent-actions">
-							<ExamplesLink slug={slug} />
-							<PromptButton key={slug} text={prompt} />
-						</div>
-					</div>
+				<header className="pbar">
+					<WordHeader word={word} def={<Inline md={article.defMd} />} />
 				</header>
 				{scene ? (
 					<PlateStage
@@ -106,8 +77,12 @@ export function EntryPage({
 						onOpen={() => {}}
 						parts={word.parts}
 						drawn={drawn}
-					/>
-				) : null}
+					>
+						<WordNames word={word} />
+					</PlateStage>
+				) : (
+					<WordNames word={word} />
+				)}
 			</div>
 
 			<article className="ent-wrap ent-article">
