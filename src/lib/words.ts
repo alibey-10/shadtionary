@@ -101,6 +101,51 @@ const isVisible = ({ name, role }: Part) =>
 const CHARTS =
 	/-(chart|plot|diagram)$|heatmap|^(cohort-grid|sparkline|bar-list|distribution-bar|histogram|treemap)$/;
 
+/** Components that people open, press or move through, not just read. */
+const KEYBOARD = new Set([
+	"accordion",
+	"alert",
+	"button",
+	"calendar",
+	"card",
+	"carousel",
+	"checkbox-group",
+	"combobox",
+	"context-menu",
+	"data-table",
+	"date-picker",
+	"dialog",
+	"drawer",
+	"dropdown-menu",
+	"faq-section",
+	"hover-card",
+	"input-otp",
+	"lightbox",
+	"navigation-bar",
+	"navigation-menu",
+	"popover",
+	"pricing-table",
+	"radio-group",
+	"select",
+	"sheet",
+	"site-header",
+	"slider",
+	"stepper",
+	"switch",
+	"tabs",
+	"toggle-group",
+	"tooltip",
+	"wizard",
+]);
+
+/** Only a reminder: AI tools know the details, but skip them if not asked. */
+function accessFor({ slug, title }: Word) {
+	const it = PLURAL.test(title) ? "them" : "it";
+	return KEYBOARD.has(slug)
+		? `Make ${it} accessible and fully usable with the keyboard.`
+		: `Make ${it} accessible.`;
+}
+
 /** What only the person asking knows, left open at the end of the request. */
 function blankFor(slug: string) {
 	if (/^(tooltip|popover|hover-card|context-menu)$/.test(slug))
@@ -111,7 +156,8 @@ function blankFor(slug: string) {
 
 /**
  * A request for the component that is ready to paste into an AI tool: what it
- * is, the parts it should have, and how it should behave.
+ * is, the parts it should have, how it should behave, and that everyone should
+ * be able to use it.
  */
 export function promptFor(word: Word) {
 	const gist = gistOf(word);
@@ -127,6 +173,7 @@ export function promptFor(word: Word) {
 		"Its parts:",
 		...parts,
 		word.ask,
+		accessFor(word),
 		blankFor(word.slug),
 	]
 		.filter(Boolean)

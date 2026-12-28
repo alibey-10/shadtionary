@@ -40,4 +40,4 @@ Avoid a select when there are only two to four options (use a radio group or a t
 
 ## In a prompt
 
-Only one option can be picked. The list must also work with the keyboard.
+Only one option can be picked, and picking it closes the list.
