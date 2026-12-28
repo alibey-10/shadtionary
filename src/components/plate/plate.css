@@ -210,7 +210,7 @@
 }
 .entry-info {
 	min-width: 0;
-	animation: p-in 0.22s both cubic-bezier(0.2, 0.8, 0.2, 1);
+	animation: p-in 0.22s backwards cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 @keyframes p-in {
 	from {
@@ -310,6 +310,8 @@
 		margin-left: -12px;
 	}
 	.entry .full-entry {
+		position: relative;
+		z-index: 1;
 		grid-column: 2;
 		grid-row: 1;
 		align-self: center;
