@@ -497,6 +497,10 @@
 	color: var(--pl-on-a);
 	font-weight: 750;
 	font-size: 18px;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	gap: 10px;
 }
 .sc-shop .acc {
 	border-top: 2px solid var(--sc-line);

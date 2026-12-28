@@ -114,7 +114,7 @@ export function promptFor(word: Word) {
 		: `it ${gist}`;
 	const parts = word.parts.filter(isVisible).map(({ name, role }) => {
 		const start = role.slice(0, 2);
-		return `- ${name}: ${start.toLowerCase()}${role.slice(2)}`;
+		return `- ${plainName(name, word.title)}: ${start.toLowerCase()}${role.slice(2)}`;
 	});
 	return [
 		`Add ${inSentence(word.title)} to this page: ${what}`,

@@ -52,7 +52,7 @@ The page behind goes dark and cannot be used. Escape, the x and a click outside 
   <tr>
     <td width="50%" valign="top">
       <a href="https://shadtionary.com/?q=box+that+pops+up"><img alt="Searching for “box that pops up” finds Dialog first, with a picture of it" src="docs/readme/search.webp"></a>
-      <p><b>66 components, by description</b><br>Press <kbd>/</kbd> and type what you see. Other names work too: “modal” finds Dialog.</p>
+      <p><b>67 components, by description</b><br>Press <kbd>/</kbd> and type what you see. Other names work too: “modal” finds Dialog.</p>
     </td>
     <td width="50%" valign="top">
       <a href="https://shadtionary.com/comparison"><img alt="A drawer coming up from the bottom of a phone, next to a sheet sliding in from the side of a browser" src="docs/readme/comparisons.webp"></a>

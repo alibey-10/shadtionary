@@ -61,6 +61,8 @@ describe("every component", () => {
 			expect(rest.length, word.slug).toBeLessThanOrEqual(10);
 			for (const part of rest) {
 				expect(part, word.slug).toMatch(/^- [A-Z].+: \S.+$/);
+				// "Media", not "CellMedia": plain words, not names in code.
+				expect(part.split(":")[0], word.slug).not.toMatch(/[a-z][A-Z]/);
 				expect(part, word.slug).not.toMatch(
 					/^- (Root|\w*(Portal|Provider|Positioner|Viewport))\b|invisible/i,
 				);

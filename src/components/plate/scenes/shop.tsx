@@ -657,8 +657,22 @@ export function Shop() {
 							<span data-s="Label">Show it flying</span>
 						</button>
 					</div>
-					<button type="button" className="add">
-						Add to bag, ${SIZES[size].price}
+					<button data-p="button" type="button" className="add">
+						<svg
+							data-s="Icon"
+							viewBox="0 0 20 20"
+							width="20"
+							aria-hidden="true"
+						>
+							<path
+								d="M3.5 6.5h13l1 11h-15ZM6.8 9V5.2a3.2 3.2 0 0 1 6.4 0V9"
+								fill="none"
+								stroke="currentColor"
+								strokeWidth="2"
+								strokeLinejoin="round"
+							/>
+						</svg>
+						<span data-s="Label">Add to bag, ${SIZES[size].price}</span>
 					</button>
 					<div data-p="accordion" data-ay=".462" className="acc">
 						{FAQ.map(([q, a], i) => (

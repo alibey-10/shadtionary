@@ -106,6 +106,18 @@ export const describedAs: Record<
 	Record<string, string[]>
 > = {
 	component: {
+		button: [
+			"heart button",
+			"like button",
+			"buy button",
+			"submit button",
+			"main button",
+			"secondary button",
+			"outline button",
+			"ghost button",
+			"destructive button",
+			"thing you click",
+		],
 		"combo-chart": ["graph with two axes", "bars and a line together"],
 		histogram: [
 			"how often something happens",
@@ -954,11 +966,6 @@ export const missingWords: MissingWord[] = [
 		near: [],
 	},
 	{
-		names: ["button", "heart button", "cta", "call to action", "like button"],
-		note: "A plain button is just called a button.",
-		near: ["toggle-group", "switch"],
-	},
-	{
 		names: ["hero", "hero section", "banner at the top", "big picture on top"],
 		note: "The large opening block of a page is called the hero section.",
 		near: ["full-bleed", "split-layout", "site-header", "carousel"],
@@ -1128,6 +1135,22 @@ export const missingWords: MissingWord[] = [
 		],
 		note: "Quotes from happy customers are called testimonials.",
 		near: ["card", "carousel"],
+	},
+	{
+		names: ["social proof"],
+		note: "Signs that other people trust you, such as quotes, ratings and customer logos, are called social proof.",
+		near: ["logo-cloud", "avatar-group", "card"],
+	},
+	{
+		names: [
+			"border radius",
+			"rounded corners",
+			"round corners",
+			"rounded edges",
+			"corner radius",
+		],
+		note: "How round the corners of a box are is called its border radius.",
+		near: [],
 	},
 	{
 		names: [
