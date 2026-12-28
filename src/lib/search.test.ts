@@ -12,6 +12,13 @@ const slugs = (query: string, kind?: SearchKind) =>
 /** What people typed or might type, by what it should lead to. */
 const descriptions: Record<"component" | "style" | "transition", string[][]> = {
 	component: [
+		["button", "button"],
+		["heart button", "button"],
+		["call to action", "button"],
+		["cta", "button"],
+		["primary button", "button"],
+		["secondary button", "button"],
+		["ghost button", "button"],
 		["popup that asks if you are sure", "dialog"],
 		["confirm delete", "dialog"],
 		["sticky header", "site-header"],
@@ -398,7 +405,9 @@ const noEntryYet = [
 	["three lines button on mobile", "hamburger menu"],
 	["grey boxes while loading", "skeleton"],
 	["turning circle while waiting", "spinner"],
-	["heart button", "button"],
+	["social proof", "social proof"],
+	["rounded corners", "border radius"],
+	["border radius", "border radius"],
 	["big picture at the top of the homepage", "hero"],
 	["cookie message", "cookie banner"],
 	["bar that fills up while uploading", "progress bar"],
@@ -424,7 +433,6 @@ const noEntryYet = [
 	["red dot with a number", "badge"],
 	["little number on an icon", "badge"],
 	["page numbers at the bottom", "pagination"],
-	["button", "button"],
 	["menu with file edit view", "menubar"],
 	["map showing where users come from", "map"],
 	["light and dark mode button", "dark mode"],

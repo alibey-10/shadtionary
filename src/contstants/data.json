@@ -1,5 +1,18 @@
 [
 	{
+		"slug": "button",
+		"title": "Button",
+		"description": "A button is a small box with a word or two on it that does something when you click it, such as buying, saving or sending.",
+		"alsoCalled": [
+			"primary button",
+			"CTA",
+			"call to action",
+			"push button",
+			"icon button"
+		],
+		"tags": []
+	},
+	{
 		"slug": "full-bleed",
 		"title": "Full-bleed Section",
 		"description": "A full-bleed section is a picture, video or color that runs to both edges of the screen, with no margins at the sides.",

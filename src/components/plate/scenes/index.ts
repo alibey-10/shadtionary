@@ -77,6 +77,7 @@ export const SCENES: Scene[] = [
 				"slider",
 				"text-field",
 				"switch",
+				"button",
 				"accordion",
 			],
 		},
