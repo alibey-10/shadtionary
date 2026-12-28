@@ -39,4 +39,4 @@ Avoid a navigation menu when all links fit in one row (use a navigation bar), wh
 
 ## In a prompt
 
-The panels must open with a click and with the keyboard, not only on hover.
+The panels must also open with a click, not only on hover.

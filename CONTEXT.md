@@ -31,7 +31,7 @@ _Avoid_: Thumbnail, a second drawing of the same component
 _Avoid_: Repeating the drawn parts below the drawing
 
 **Prompt**:
-The text behind "Copy as a prompt", built by `promptFor` (`src/lib/words.ts`): "Add a sheet to this page", what it is, its visible parts with their roles, and the behavior from the article's "In a prompt" section.
+The text behind "Copy as a prompt", built by `promptFor` (`src/lib/words.ts`): "Add a sheet to this page", what it is, its visible parts with their roles, the behavior from the article's "In a prompt" section, and one line that asks for accessibility. That line also asks for the keyboard if the component is in `KEYBOARD`; it never explains how.
 _Avoid_: Snippet, code example, parts nobody can see (Root, Portal, Provider)
 
 **Examples link**:
@@ -128,7 +128,8 @@ _Avoid_: State that a link cannot restore
 2. Write `src/content/{slug}.md` in the **Entry article structure**.
 3. Draw it into the **Scene** where people would meet it, with `data-p` on the component and `data-s` on each visible part.
 4. Name it in the `left` or `right` margin of that Scene in `src/components/plate/scenes/index.ts`, where it comes from top to bottom.
-5. Run `bun run test`, then look at `/content/{slug}` and `/?item={slug}` in light and dark, wide and at phone width.
+5. If people open, press or move through it, add its slug to `KEYBOARD` in `src/lib/words.ts`.
+6. Run `bun run test`, then look at `/content/{slug}` and `/?item={slug}` in light and dark, wide and at phone width.
 
 ## Example dialogue
 

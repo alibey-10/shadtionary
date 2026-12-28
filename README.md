@@ -44,6 +44,7 @@ Its parts:
 - Footer: bottom row with the buttons, such as Cancel and Delete
 - Close: small x that closes the dialog
 The page behind goes dark and cannot be used. Escape, the x and a click outside all close it.
+Make it accessible and fully usable with the keyboard.
 ```
 
 ## What you can look up

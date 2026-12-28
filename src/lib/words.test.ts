@@ -52,6 +52,9 @@ describe("every component", () => {
 			const [first = "", second, ...rest] = promptFor(word).split("\n");
 			// What to fill in comes last, where there is something to fill in.
 			if (rest.at(-1)?.endsWith("]")) rest.pop();
+			expect(rest.pop(), word.slug).toMatch(
+				/^Make (it|them) accessible( and fully usable with the keyboard)?\.$/,
+			);
 			const ask = rest.pop() ?? "";
 			expect(first, word.slug).toMatch(
 				/^Add (a (?!FAQ)[^aeiouAEIOU]|an ([aeiou]|FAQ)|tabs|testimonials).* to this page: (a|an|one|it|the) .+\.$/,
@@ -68,11 +71,23 @@ describe("every component", () => {
 				);
 			}
 			expect(ask, word.slug).toMatch(/^[A-Z].{15,170}\.$/);
-			expect(promptFor(word).length, word.slug).toBeLessThanOrEqual(750);
+			expect(promptFor(word).length, word.slug).toBeLessThanOrEqual(800);
 			expect(promptFor(word), word.slug).not.toMatch(
 				/\b(often|usually) see|[*`]/,
 			);
 		}
+	});
+
+	it("asks for the keyboard only where there is something to operate", () => {
+		const lineFor = (slug: string) =>
+			words
+				.filter((word) => word.slug === slug)
+				.map((word) => promptFor(word).match(/^Make .+$/m)?.[0]);
+		const keyboard = "accessible and fully usable with the keyboard.";
+		expect(lineFor("dialog")).toEqual([`Make it ${keyboard}`]);
+		expect(lineFor("tabs")).toEqual([`Make them ${keyboard}`]);
+		expect(lineFor("bar-chart")).toEqual(["Make it accessible."]);
+		expect(lineFor("testimonials")).toEqual(["Make them accessible."]);
 	});
 });
 
