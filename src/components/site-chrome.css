@@ -605,11 +605,6 @@
 .sitefoot-about p {
 	color: var(--pl-n4);
 }
-.sitefoot-about p a {
-	color: var(--pl-ink);
-	text-decoration: underline;
-	text-underline-offset: 4px;
-}
 .sitefoot .sitehead-logo {
 	width: fit-content;
 	padding: 8px 0;

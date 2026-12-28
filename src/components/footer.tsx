@@ -23,13 +23,7 @@ export function Footer() {
 				<Link to="/" className="sitehead-logo" aria-label="Shadtionary home">
 					<LogoFull />
 				</Link>
-				<p>
-					Built by the creator of{" "}
-					<a href={urls.shoogle} target="_blank" rel="noopener noreferrer">
-						Shoogle.dev
-					</a>
-					. &copy; {new Date().getFullYear()} Shadtionary.
-				</p>
+				<p>The visual dictionary for web UI.</p>
 			</div>
 			<nav aria-label="Footer">
 				{siteLinks.map(({ to, label }) => (
