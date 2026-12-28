@@ -2,10 +2,7 @@ import { createFileRoute, notFound } from "@tanstack/react-router";
 import { EntryPage } from "@/components/entry/entry-page";
 import entries from "@/contstants/data.json";
 import { loadEntry } from "@/lib/content.functions";
-import { titleOf } from "@/lib/words";
-
-/** Search results show about this many characters of a title. */
-const TITLE_MAX = 72;
+import { componentTitle, titleOf } from "@/lib/words";
 
 export const Route = createFileRoute("/content/$slug")({
 	loader: async ({ params }) => {
@@ -22,14 +19,7 @@ export const Route = createFileRoute("/content/$slug")({
 		const { slug, description, alsoCalled } = entry;
 		const url = `${match.context.origin}/content/${slug}`;
 		const name = titleOf(slug);
-		const names = alsoCalled[0] ? `${name} (${alsoCalled[0]})` : name;
-		const title =
-			[
-				`${names}: what it is and what its parts are called · Shadtionary`,
-				`${names}: what it is and its parts · Shadtionary`,
-				`${name}: what it is and what its parts are called · Shadtionary`,
-			].find((t) => t.length <= TITLE_MAX) ??
-			`${name}: what it is and its parts · Shadtionary`;
+		const title = componentTitle(slug);
 
 		return {
 			meta: [

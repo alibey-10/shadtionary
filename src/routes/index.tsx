@@ -24,10 +24,22 @@ export const Route = createFileRoute("/")({
 	},
 	head: async ({ match }) => {
 		// Loaded when needed, to keep the pages out of every other page's code.
-		const { titleFor } = await import("@/components/plate/title");
+		const { descriptionFor, titleFor } = await import(
+			"@/components/plate/title"
+		);
 		const title = titleFor(match.search);
+		const description = descriptionFor(match.search);
 		return {
-			meta: [{ title }, { property: "og:title", content: title }],
+			meta: [
+				{ title },
+				{ property: "og:title", content: title },
+				...(description
+					? [
+							{ name: "description", content: description },
+							{ property: "og:description", content: description },
+						]
+					: []),
+			],
 		};
 	},
 });

@@ -16,6 +16,12 @@ const entryBySlug = new Map(entries.map((entry) => [entry.slug, entry]));
 export const titleOf = (slug: string) =>
 	entryBySlug.get(slug)?.title.replace(/ \(.+\)$/, "") ?? slug;
 
+export const componentTitle = (slug: string) =>
+	`${titleOf(slug)} Component - Shadtionary`;
+
+export const descriptionOf = (slug: string) =>
+	entryBySlug.get(slug)?.description;
+
 export const akaOf = (slug: string): string[] =>
 	entryBySlug.get(slug)?.alsoCalled ?? [];
 
