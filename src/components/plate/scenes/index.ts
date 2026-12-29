@@ -1,23 +1,37 @@
 import { type ComponentType, lazy } from "react";
 // The styles are not lazy: the server renders a page before its script arrives.
 import "./scenes.css";
-import "./app.css";
-import "./booking.css";
+import "./bento.css";
+import "./account.css";
+import "./actions.css";
+import "./app-layout.css";
+import "./blog.css";
+import "./browse.css";
 import "./charts.css";
-import "./dashboard.css";
+import "./checkout.css";
+import "./company.css";
+import "./content.css";
+import "./data.css";
+import "./dates.css";
+import "./details.css";
+import "./errors.css";
+import "./feedback.css";
+import "./fields.css";
 import "./gallery.css";
 import "./landing.css";
 import "./layouts.css";
+import "./navigation.css";
+import "./orders.css";
 import "./overlays.css";
-import "./phone.css";
 import "./photo.css";
+import "./pickers.css";
+import "./product.css";
+import "./products.css";
 import "./shop.css";
 
 export type Scene = {
 	id: string;
 	name: string;
-	/** Not a page from a real site, but one kind of component side by side. */
-	family?: true;
 	/**
 	 * Entry slugs named in each margin, from top to bottom, which is also the
 	 * order for the Tab key. The scene marks them with `data-p`.
@@ -32,7 +46,7 @@ export type Scene = {
 };
 
 function scene(
-	it: Pick<Scene, "id" | "name" | "family" | "left" | "right">,
+	it: Pick<Scene, "id" | "name" | "left" | "right">,
 	get: () => Promise<ComponentType>,
 ): Scene {
 	let loading: Promise<ComponentType> | undefined;
@@ -109,62 +123,53 @@ export const SCENES: Scene[] = [
 	),
 	scene(
 		{
-			id: "dashboard",
-			name: "Dashboard",
-			left: [
-				"sparkline",
-				"area-chart",
-				"bar-list",
-				"data-table",
-				"activity-heatmap",
-			],
+			id: "browse",
+			name: "Browse",
+			left: ["filter-panel", "category-grid"],
+			right: ["filter-chips", "search-suggestions", "image-hotspots"],
+		},
+		() => import("./browse").then((m) => m.Browse),
+	),
+	scene(
+		{
+			id: "products",
+			name: "Products",
+			left: ["product-card", "price"],
+			right: ["quick-view", "wishlist-button", "product-recommendations"],
+		},
+		() => import("./products").then((m) => m.Products),
+	),
+	scene(
+		{
+			id: "details",
+			name: "Product details",
+			left: ["product-gallery", "swatch-picker", "product-reviews"],
+			right: ["buy-box", "trust-badges", "size-guide"],
+		},
+		() => import("./details").then((m) => m.Details),
+	),
+	scene(
+		{
+			id: "checkout",
+			name: "Checkout",
+			left: ["shopping-cart", "mini-cart", "checkout-form"],
 			right: [
-				"date-picker",
-				"calendar",
-				"radar-chart",
-				"donut-chart",
-				"dropdown-menu",
-				"timeline",
+				"promo-code-field",
+				"express-checkout",
+				"payment-form",
+				"order-summary",
 			],
 		},
-		() => import("./dashboard").then((m) => m.Dashboard),
+		() => import("./checkout").then((m) => m.Checkout),
 	),
 	scene(
 		{
-			id: "app",
-			name: "App",
-			left: ["sidebar", "badge", "file-upload", "avatar"],
-			right: ["search-bar", "command-palette", "chat", "toast"],
+			id: "orders",
+			name: "Orders",
+			left: ["order-confirmation", "order-history"],
+			right: ["order-tracker", "invoice"],
 		},
-		() => import("./app").then((m) => m.App),
-	),
-	scene(
-		{
-			id: "phone",
-			name: "Phone app",
-			left: ["login-form", "spinner", "progress-bar"],
-			right: ["hamburger-menu", "skeleton", "empty-state"],
-		},
-		() => import("./phone").then((m) => m.Phone),
-	),
-	scene(
-		{
-			id: "booking",
-			name: "Booking form",
-			left: [
-				"navigation-bar",
-				"wizard",
-				"stepper",
-				"text-field",
-				"date-input",
-				"time-input",
-				"checkbox-group",
-				"textarea",
-				"switch",
-			],
-			right: ["sheet", "combobox", "input-otp"],
-		},
-		() => import("./booking").then((m) => m.Booking),
+		() => import("./orders").then((m) => m.Orders),
 	),
 	scene(
 		{
@@ -179,7 +184,6 @@ export const SCENES: Scene[] = [
 		{
 			id: "layouts",
 			name: "Layouts",
-			family: true,
 			left: ["full-bleed", "zigzag-layout", "bento-grid"],
 			right: ["split-layout", "masonry-layout"],
 		},
@@ -187,34 +191,297 @@ export const SCENES: Scene[] = [
 	),
 	scene(
 		{
+			id: "actions",
+			name: "Actions",
+			left: ["button", "bulk-action-bar", "floating-action-button"],
+			right: ["toggle-group", "split-button", "toolbar", "button-group", "kbd"],
+		},
+		() => import("./actions").then((m) => m.Actions),
+	),
+	scene(
+		{
+			id: "fields",
+			name: "Fields",
+			left: [
+				"rich-text-editor",
+				"prompt-input",
+				"text-field",
+				"tag-input",
+				"search-bar",
+				"phone-input",
+			],
+			right: [
+				"file-upload",
+				"textarea",
+				"password-field",
+				"input-otp",
+				"number-field",
+			],
+		},
+		() => import("./fields").then((m) => m.Fields),
+	),
+	scene(
+		{
+			id: "pickers",
+			name: "Pickers",
+			left: ["select", "color-picker", "checkbox-group"],
+			right: ["combobox", "radio-cards", "slider", "switch", "radio-group"],
+		},
+		() => import("./pickers").then((m) => m.Pickers),
+	),
+	scene(
+		{
+			id: "dates",
+			name: "Dates",
+			left: ["time-slot-picker", "time-picker"],
+			right: ["date-picker", "calendar", "date-input", "time-input"],
+		},
+		() => import("./dates").then((m) => m.Dates),
+	),
+	scene(
+		{
+			id: "navigation",
+			name: "Navigation",
+			left: [
+				"navigation-bar",
+				"sidebar",
+				"menubar",
+				"wizard",
+				"stepper",
+				"bottom-navigation",
+			],
+			right: [
+				"tabs",
+				"command-palette",
+				"breadcrumb",
+				"pagination",
+				"tree-view",
+				"hamburger-menu",
+			],
+		},
+		() => import("./navigation").then((m) => m.Navigation),
+	),
+	scene(
+		{
 			id: "overlays",
 			name: "Overlays",
-			family: true,
-			left: ["dialog", "lightbox", "hover-card"],
-			right: ["sheet", "context-menu", "tooltip", "drawer", "popover"],
+			left: ["dialog", "alert-dialog", "hover-card", "dropdown-menu"],
+			right: [
+				"sheet",
+				"context-menu",
+				"tooltip",
+				"drawer",
+				"popover",
+				"product-tour",
+				"action-sheet",
+			],
 		},
 		() => import("./overlays").then((m) => m.Overlays),
 	),
 	scene(
 		{
-			id: "charts",
-			name: "Wind charts",
-			family: true,
-			left: ["bar-chart", "combo-chart", "histogram", "dot-plot"],
-			right: ["line-chart", "waterfall-chart", "scatter-plot", "heatmap"],
+			id: "feedback",
+			name: "Feedback",
+			left: ["alert", "notification-center", "skeleton"],
+			right: ["badge", "toast", "progress-bar", "spinner", "empty-state"],
 		},
-		() => import("./charts").then((m) => m.Charts),
+		() => import("./feedback").then((m) => m.Feedback),
 	),
 	scene(
 		{
-			id: "more-charts",
-			name: "Season charts",
-			family: true,
-			left: ["gantt-chart", "funnel-chart", "treemap", "distribution-bar"],
-			right: ["pie-chart", "sankey-diagram", "cohort-grid", "radial-chart"],
+			id: "errors",
+			name: "Errors",
+			left: [
+				"error-page",
+				"field-error",
+				"error-state",
+				"offline-banner",
+				"maintenance-page",
+			],
+			right: [
+				"crash-screen",
+				"error-summary",
+				"access-denied",
+				"session-expired",
+			],
 		},
-		() => import("./more-charts").then((m) => m.MoreCharts),
+		() => import("./errors").then((m) => m.Errors),
 	),
+	scene(
+		{
+			id: "data",
+			name: "Data",
+			left: [
+				"data-table",
+				"kanban-board",
+				"event-calendar",
+				"member-list",
+				"task-list",
+			],
+			right: [
+				"kpi-card",
+				"onboarding-checklist",
+				"timeline",
+				"description-list",
+				"list",
+			],
+		},
+		() => import("./data").then((m) => m.Data),
+	),
+	scene(
+		{
+			id: "app-layout",
+			name: "App layout",
+			left: ["app-shell", "page-header", "resizable-panels", "accordion"],
+			right: ["list-detail", "card", "divider"],
+		},
+		() => import("./app-layout").then((m) => m.AppLayout),
+	),
+	scene(
+		{
+			id: "content",
+			name: "Content",
+			left: ["video-player", "lightbox", "audio-player", "before-after-slider"],
+			right: ["image-gallery", "chat", "code-block", "map"],
+		},
+		() => import("./content").then((m) => m.Content),
+	),
+	scene(
+		{
+			id: "account",
+			name: "Account",
+			left: ["login-form", "settings-page"],
+			right: ["profile-page", "avatar", "avatar-group"],
+		},
+		() => import("./account").then((m) => m.Account),
+	),
+	scene(
+		{
+			id: "trends",
+			name: "Trend charts",
+			left: ["area-chart", "combo-chart", "sparkline", "activity-heatmap"],
+			right: ["line-chart", "gantt-chart", "cohort-grid"],
+		},
+		() => import("./trends").then((m) => m.Trends),
+	),
+	scene(
+		{
+			id: "compare",
+			name: "Comparison charts",
+			left: ["bar-chart", "dot-plot", "histogram", "radar-chart"],
+			right: ["bar-list", "heatmap", "scatter-plot", "waterfall-chart"],
+		},
+		() => import("./compare").then((m) => m.Compare),
+	),
+	scene(
+		{
+			id: "shares",
+			name: "Share charts",
+			left: ["distribution-bar", "pie-chart", "funnel-chart", "donut-chart"],
+			right: ["treemap", "sankey-diagram", "radial-chart"],
+		},
+		() => import("./shares").then((m) => m.Shares),
+	),
+	scene(
+		{
+			id: "product",
+			name: "Product",
+			left: [
+				"announcement-bar",
+				"section-header",
+				"how-it-works",
+				"offer-popup",
+				"comparison-table",
+				"device-mockup",
+			],
+			right: [
+				"countdown-timer",
+				"case-study",
+				"integrations-section",
+				"app-download",
+			],
+		},
+		() => import("./product").then((m) => m.Product),
+	),
+	scene(
+		{
+			id: "blog",
+			name: "Blog",
+			left: ["article-header", "pull-quote", "blog-section", "changelog"],
+			right: [
+				"table-of-contents",
+				"author-card",
+				"back-to-top",
+				"share-buttons",
+			],
+		},
+		() => import("./blog").then((m) => m.Blog),
+	),
+	scene(
+		{
+			id: "company",
+			name: "Company",
+			left: ["team-section", "project-grid", "cookie-banner"],
+			right: [
+				"contact-form",
+				"job-openings",
+				"social-links",
+				"language-switcher",
+			],
+		},
+		() => import("./company").then((m) => m.Company),
+	),
+];
+
+/**
+ * How the bar over the Plate groups the pages: by Scene id, with the label there,
+ * which is shorter where the section says the rest. Kept apart from SCENES, as
+ * the order of those decides where links to an entry lead.
+ */
+export const SECTIONS: { name: string; pages: Record<string, string> }[] = [
+	{
+		name: "E-commerce",
+		pages: {
+			shop: "Shop",
+			browse: "Browse",
+			products: "Products",
+			details: "Details",
+			checkout: "Checkout",
+			orders: "Orders",
+		},
+	},
+	{
+		name: "Marketing",
+		pages: {
+			landing: "Landing",
+			product: "Product",
+			blog: "Blog",
+			company: "Company",
+			gallery: "Gallery",
+			layouts: "Layouts",
+		},
+	},
+	{
+		name: "App UI",
+		pages: {
+			actions: "Actions",
+			fields: "Fields",
+			pickers: "Pickers",
+			dates: "Dates",
+			navigation: "Navigation",
+			overlays: "Overlays",
+			feedback: "Feedback",
+			errors: "Errors",
+			data: "Data",
+			"app-layout": "Layout",
+			content: "Content",
+			account: "Account",
+		},
+	},
+	{
+		name: "Charts",
+		pages: { trends: "Trends", compare: "Compare", shares: "Shares" },
+	},
 ];
 
 /** The page each entry is drawn on (its first one, if several). */
@@ -224,7 +491,22 @@ export const sceneOf = new Map<string, string>([
 	// The landing page shows it too, but this drawing came first.
 	["logo-cloud", "gallery"],
 	// With its clear and search buttons, which the one in the shop does not have.
-	["search-bar", "app"],
+	["search-bar", "fields"],
+	// The shop and the gallery are examples of whole pages. What every app has
+	// is at home on the board of its own kind.
+	["alert", "feedback"],
+	["button", "actions"],
+	["toggle-group", "actions"],
+	["breadcrumb", "navigation"],
+	["navigation-bar", "navigation"],
+	["pagination", "navigation"],
+	["tabs", "navigation"],
+	["radio-group", "pickers"],
+	["select", "pickers"],
+	["slider", "pickers"],
+	["accordion", "app-layout"],
+	["card", "app-layout"],
+	["avatar-group", "account"],
 ]);
 for (const { id, left, right } of SCENES)
 	for (const slug of [...left, ...right])

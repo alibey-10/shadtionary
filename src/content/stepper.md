@@ -8,7 +8,7 @@ Use it when a task has about three to seven steps in a fixed order. The stepper 
 - **Step indicator**
 - **Progress steps**
 - **Progress tracker**
-- **Number stepper** — different: in Apple's guidelines, a stepper is the pair of plus and minus buttons that changes a number
+- **Number stepper** — different: in Apple's guidelines, a stepper is the pair of plus and minus buttons that changes a number, see [Number Field](/content/number-field)
 
 ## Component Anatomy
 

@@ -4,17 +4,11 @@ import { Arrow } from "@/components/arrow";
 import { Synonyms } from "@/components/synonyms";
 import { akaOf, titleOf, toWord } from "@/lib/words";
 import { guessSearch, type HomeSearch } from "./links";
+import { PageIndex, pageSearch } from "./page-index";
 import { PlateStage } from "./plate-stage";
 import { canQuiz } from "./quiz";
 import { type Game, QuizHeader, quizFor, startGame } from "./quiz-header";
-import {
-	namesOn,
-	pageName,
-	SCENES,
-	type Scene,
-	sceneFor,
-	sceneOf,
-} from "./scenes";
+import { namesOn, pageName, SCENES, sceneFor, sceneOf } from "./scenes";
 import { WordHeader, WordNames } from "./word-header";
 import { WordIndex } from "./word-index";
 
@@ -50,14 +44,6 @@ const KINDS: {
 		line: "Preview each transition live, scrub through it, and copy the prompt.",
 	},
 ];
-
-/** TanStack marks a link current if its search is a subset; match all of it. */
-const EXACT = { exact: true, includeSearch: true, explicitUndefined: true };
-
-/** The first page needs no address of its own. */
-const pageSearch = (scene: Scene): HomeSearch => ({
-	page: scene === SCENES[0] ? undefined : scene.id,
-});
 
 export function Home() {
 	const search = route.useSearch();
@@ -117,7 +103,7 @@ export function Home() {
 		if (playing || !stopped.current) return;
 		stopped.current = false;
 		top.current
-			?.querySelector<HTMLElement>('.pages nav a[aria-current="page"]')
+			?.querySelector<HTMLElement>('.ix a[aria-current="page"]')
 			?.focus({ preventScroll: true });
 	}, [playing]);
 
@@ -279,29 +265,7 @@ export function Home() {
 									</div>
 								) : null}
 							</div>
-							{view ? null : (
-								<div className="pages">
-									<nav aria-label="Example pages">
-										{SCENES.map((s, i) => (
-											<Link
-												key={s.id}
-												// Sets the kinds of components apart from the real pages.
-												data-first={
-													s.family && !SCENES[i - 1]?.family ? "" : undefined
-												}
-												to="/"
-												search={pageSearch(s)}
-												resetScroll={false}
-												activeOptions={EXACT}
-												aria-current={s === scene ? "page" : undefined}
-												onPointerEnter={() => s.load().catch(() => {})}
-											>
-												{s.name}
-											</Link>
-										))}
-									</nav>
-								</div>
-							)}
+							{view ? null : <PageIndex scene={scene} />}
 						</div>
 					)}
 				</div>

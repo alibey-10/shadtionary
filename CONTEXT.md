@@ -15,8 +15,16 @@ The labelled drawing the site is built around, after the labelled house in a pri
 _Avoid_: Hero, screenshot, live demo
 
 **Scene**:
-One page drawn for the Plate, such as Shop or Dashboard: a React component 1120px wide in `src/components/plate/scenes/`, listed in `SCENES` in that folder's `index.ts` with the entries named in its left and right margin. A Scene with `family` shows variants of one thing, such as Overlays or Wind charts, and not a page you would meet; its tab stands after a divider. In the interface a Scene is called a page.
+One page drawn for the Plate, such as Shop or Landing: a React component 1120px wide in `src/components/plate/scenes/`, listed in `SCENES` in that folder's `index.ts` with the entries named in its left and right margin. Some are boards that show things of one kind in a bento grid, such as Overlays, Checkout or Errors, and not a page you would meet. The order of `SCENES` decides where links to an Entry lead, so the **Page index** has its own order. In the interface a Scene is called a page.
 _Avoid_: Mockup, template, slide
+
+**Section**:
+A named group of **Scenes** that people look for together: E-commerce, Marketing, App UI, Charts. `SECTIONS` in `src/components/plate/scenes/index.ts` lists the Scene ids of each, with the label they have in the **Page index**, which is shorter where the Section says the rest ("Trends" under Charts). Every Scene is in exactly one Section. Not to be confused with `group`, which sorts Entries.
+_Avoid_: Category, family, tab group
+
+**Page index**:
+The bar over the Plate (`src/components/plate/page-index.tsx`). It shows one Section and its pages, and unfolds to all Sections, like the index of a printed dictionary. See [design.md](design.md).
+_Avoid_: Tabs, menu, navigation menu
 
 **Scene marks**:
 The attributes that tie a Scene to the dictionary. `data-p="<slug>"` is a component; `data-s="<name>"` is one of its parts and matches a name (or the start of one) in that entry's Part/Role table; `data-z="2"` floats above others and hides while another part is open; `data-ax`/`data-ay` (0 to 1) say where its leader line ends.
@@ -118,6 +126,7 @@ _Avoid_: State that a link cannot restore
 
 - Each **Entry** has an **Entry index** and an **Entry body**, matched by `slug`; the tests fail if either is missing
 - Each **Entry** is drawn in at least one **Scene**; the first one in `SCENES` is where links to it lead
+- Each **Scene** is in exactly one **Section**; a new Scene needs a line in `SECTIONS`
 - Every part marked in a **Scene** is named in the **Entry body** of its component
 - Every **Entry body** follows the **Entry article structure**, and every **Comparison body** the **Comparison article structure**
 - Each **Comparison** has a **Comparison index** and a **Comparison body**, matched by `slug`, and compares Entries that exist

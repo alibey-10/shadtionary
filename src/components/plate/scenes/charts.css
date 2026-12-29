@@ -152,3 +152,14 @@
 .sc-rep .accent {
 	fill: var(--pl-a-text);
 }
+.sc-rep .far .key.col {
+	left: 276px;
+	top: 52px;
+}
+.sc-rep .fxr {
+	display: flex;
+	gap: 22px;
+}
+.sc-rep [data-p="activity-heatmap"] .key {
+	gap: 4px;
+}

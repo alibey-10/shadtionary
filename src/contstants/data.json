@@ -1,5 +1,946 @@
 [
 	{
+		"slug": "product-card",
+		"title": "Product Card",
+		"group": "shop",
+		"description": "A product card is a box about one product in a shop: a picture, the name, the price and often a button to add it to the bag.",
+		"alsoCalled": ["product tile", "item card"],
+		"tags": []
+	},
+	{
+		"slug": "price",
+		"title": "Price",
+		"group": "shop",
+		"description": "A price shows what something costs now and, in a sale, the old price crossed out and how much you save.",
+		"alsoCalled": [
+			"sale price",
+			"compare-at price",
+			"strikethrough price",
+			"price tag"
+		],
+		"tags": []
+	},
+	{
+		"slug": "wishlist-button",
+		"title": "Wishlist Button",
+		"group": "shop",
+		"description": "A wishlist button is a button, usually a heart, that saves a product for later.",
+		"alsoCalled": ["save button", "favorite button", "save for later"],
+		"tags": []
+	},
+	{
+		"slug": "quick-view",
+		"title": "Quick View",
+		"group": "shop",
+		"description": "A quick view is a small window that shows a product without leaving the list.",
+		"alsoCalled": ["product quick view", "quick look", "quick shop"],
+		"tags": []
+	},
+	{
+		"slug": "product-recommendations",
+		"title": "Product Recommendations",
+		"group": "shop",
+		"description": "Product recommendations are a row of other products that fit the one you are looking at, often called \"You may also like\".",
+		"alsoCalled": [
+			"related products",
+			"cross-sells",
+			"upsells",
+			"recommended for you"
+		],
+		"tags": []
+	},
+	{
+		"slug": "filter-panel",
+		"title": "Filter Panel",
+		"group": "shop",
+		"description": "A filter panel is a column of checkboxes, sliders and other choices that narrows a long list down to what fits.",
+		"alsoCalled": ["filter sidebar", "facets", "faceted search", "refine by"],
+		"tags": []
+	},
+	{
+		"slug": "filter-chips",
+		"title": "Filter Chips",
+		"group": "shop",
+		"description": "Filter chips are a row of small pills above a list that show which filters are on, each with an x to take it off.",
+		"alsoCalled": ["applied filters", "active filters", "removable chips"],
+		"tags": []
+	},
+	{
+		"slug": "search-suggestions",
+		"title": "Search Suggestions",
+		"group": "shop",
+		"description": "Search suggestions are a list of words and products that shows up under a search field while you type.",
+		"alsoCalled": [
+			"predictive search",
+			"instant search",
+			"search autocomplete"
+		],
+		"tags": []
+	},
+	{
+		"slug": "category-grid",
+		"title": "Category Grid",
+		"group": "shop",
+		"description": "A category grid is a set of pictures with names that lead to the main groups of products in a shop.",
+		"alsoCalled": ["collection list", "shop by category", "category tiles"],
+		"tags": []
+	},
+	{
+		"slug": "image-hotspots",
+		"title": "Image Hotspots",
+		"group": "shop",
+		"description": "Image hotspots are a few small dots on a photo that open a product or a note when you click them.",
+		"alsoCalled": ["shoppable image", "shop the look", "product hotspots"],
+		"tags": []
+	},
+	{
+		"slug": "product-gallery",
+		"title": "Product Gallery",
+		"group": "shop",
+		"description": "A product gallery is one big product picture with small ones next to it that switch it.",
+		"alsoCalled": ["product images", "thumbnail gallery", "media gallery"],
+		"tags": []
+	},
+	{
+		"slug": "buy-box",
+		"title": "Buy Box",
+		"group": "shop",
+		"description": "A buy box is the part of a product page with the price, the options and the button that adds it to the bag.",
+		"alsoCalled": [
+			"add-to-cart section",
+			"buy buttons",
+			"sticky add to cart",
+			"product info panel"
+		],
+		"tags": []
+	},
+	{
+		"slug": "swatch-picker",
+		"title": "Swatch Picker",
+		"group": "shop",
+		"description": "A swatch picker is a row of small color dots or fabric samples for choosing a version of a product.",
+		"alsoCalled": ["color swatches", "variant picker", "variation selector"],
+		"tags": []
+	},
+	{
+		"slug": "size-guide",
+		"title": "Size Guide",
+		"group": "shop",
+		"description": "A size guide is a table that turns body measurements into sizes.",
+		"alsoCalled": ["size chart", "fit guide", "measurement chart"],
+		"tags": []
+	},
+	{
+		"slug": "product-reviews",
+		"title": "Product Reviews",
+		"group": "shop",
+		"description": "Product reviews are the opinions of people who bought a product: the average score, a bar for each number of stars, and what they wrote.",
+		"alsoCalled": [
+			"ratings and reviews",
+			"customer reviews",
+			"user reviews",
+			"review summary"
+		],
+		"tags": []
+	},
+	{
+		"slug": "trust-badges",
+		"title": "Trust Badges",
+		"group": "shop",
+		"description": "Trust badges are a row of small promises with icons, such as free delivery, 30-day returns and safe payment.",
+		"alsoCalled": [
+			"incentives",
+			"guarantee badges",
+			"trust strip",
+			"shop benefits"
+		],
+		"tags": []
+	},
+	{
+		"slug": "shopping-cart",
+		"title": "Shopping Cart",
+		"group": "shop",
+		"description": "A shopping cart is the page with everything you are about to buy, one line for each product.",
+		"alsoCalled": ["cart page", "shopping bag", "basket"],
+		"tags": []
+	},
+	{
+		"slug": "mini-cart",
+		"title": "Mini Cart",
+		"group": "shop",
+		"description": "A mini cart is a small box that drops or slides out after you add something to the bag, and shows what is in it.",
+		"alsoCalled": ["cart drawer", "cart flyout", "bag preview", "side cart"],
+		"tags": []
+	},
+	{
+		"slug": "promo-code-field",
+		"title": "Promo Code Field",
+		"group": "shop",
+		"description": "A promo code field is a text field with an Apply button where you type a code to pay less.",
+		"alsoCalled": ["coupon field", "discount code", "voucher code"],
+		"tags": []
+	},
+	{
+		"slug": "order-summary",
+		"title": "Order Summary",
+		"group": "shop",
+		"description": "An order summary is the box that adds up what you pay: the products, the discount, delivery, tax and the total.",
+		"alsoCalled": ["cart totals", "cart summary", "order review"],
+		"tags": []
+	},
+	{
+		"slug": "express-checkout",
+		"title": "Express Checkout",
+		"group": "shop",
+		"description": "Express checkout is a row of buttons such as Apple Pay and Google Pay that fill in the address and pay in one step.",
+		"alsoCalled": [
+			"accelerated checkout",
+			"wallet buttons",
+			"one-click checkout"
+		],
+		"tags": []
+	},
+	{
+		"slug": "payment-form",
+		"title": "Payment Form",
+		"group": "shop",
+		"description": "A payment form is the part of a checkout where you choose how to pay and type in your card number.",
+		"alsoCalled": ["payment methods", "payment options", "credit card form"],
+		"tags": []
+	},
+	{
+		"slug": "checkout-form",
+		"title": "Checkout Form",
+		"group": "shop",
+		"description": "A checkout form collects everything needed to finish an order: contact, address, delivery and payment.",
+		"alsoCalled": ["checkout page", "one-page checkout", "guest checkout"],
+		"tags": []
+	},
+	{
+		"slug": "order-confirmation",
+		"title": "Order Confirmation",
+		"group": "shop",
+		"description": "An order confirmation is the page after paying that says thank you, gives the order number and tells you what happens next.",
+		"alsoCalled": ["thank-you page", "receipt page"],
+		"tags": []
+	},
+	{
+		"slug": "order-tracker",
+		"title": "Order Tracker",
+		"group": "shop",
+		"description": "An order tracker shows where a parcel is: ordered, packed, on its way or delivered.",
+		"alsoCalled": [
+			"order status",
+			"shipment tracking",
+			"delivery status",
+			"track your order"
+		],
+		"tags": []
+	},
+	{
+		"slug": "order-history",
+		"title": "Order History",
+		"group": "shop",
+		"description": "An order history is the list of everything you bought before, with the status of each order and a way to buy it again.",
+		"alsoCalled": [
+			"past orders",
+			"your orders",
+			"purchase history",
+			"my orders"
+		],
+		"tags": []
+	},
+	{
+		"slug": "invoice",
+		"title": "Invoice",
+		"group": "shop",
+		"description": "An invoice is the paper that says who sold what to whom, with each line, the tax and the total.",
+		"alsoCalled": ["bill", "billing statement", "tax invoice"],
+		"tags": []
+	},
+	{
+		"slug": "number-field",
+		"title": "Number Field",
+		"group": "forms",
+		"description": "A number field is a field for a number with a minus and a plus button next to it.",
+		"alsoCalled": [
+			"quantity selector",
+			"number input",
+			"quantity stepper",
+			"counter",
+			"spin button"
+		],
+		"tags": []
+	},
+	{
+		"slug": "phone-input",
+		"title": "Phone Input",
+		"group": "forms",
+		"description": "A phone input is a field for a phone number with the flag and code of the country in front.",
+		"alsoCalled": ["phone number field", "country code picker"],
+		"tags": []
+	},
+	{
+		"slug": "radio-cards",
+		"title": "Radio Cards",
+		"group": "forms",
+		"description": "Radio cards are a set of big boxes side by side of which you can choose one, each with a title and a short text.",
+		"alsoCalled": ["choice cards", "selectable tiles", "option cards"],
+		"tags": []
+	},
+	{
+		"slug": "time-slot-picker",
+		"title": "Time Slot Picker",
+		"group": "forms",
+		"description": "A time slot picker shows the free times of a day as buttons, so you can book one.",
+		"alsoCalled": ["appointment picker", "booking slots", "time booking"],
+		"tags": []
+	},
+	{
+		"slug": "offer-popup",
+		"title": "Offer Popup",
+		"group": "overlays",
+		"description": "An offer popup is a box that opens over a shop and gives you a discount for your email address.",
+		"alsoCalled": [
+			"discount popup",
+			"promo popup",
+			"exit-intent popup",
+			"welcome offer"
+		],
+		"tags": []
+	},
+	{
+		"slug": "maintenance-page",
+		"title": "Maintenance Page",
+		"group": "sections",
+		"description": "A maintenance page is the page people see while a site is down on purpose.",
+		"alsoCalled": [
+			"down for maintenance page",
+			"site offline page",
+			"scheduled downtime page"
+		],
+		"tags": []
+	},
+	{
+		"slug": "session-expired",
+		"title": "Session Expired",
+		"group": "messages",
+		"description": "A session expired message tells people that they were logged out after some time, and lets them log in again where they are.",
+		"alsoCalled": [
+			"session timeout message",
+			"logged out message",
+			"log in again dialog"
+		],
+		"tags": []
+	},
+	{
+		"slug": "access-denied",
+		"title": "Access Denied",
+		"group": "messages",
+		"description": "An access denied message says that something exists, but that you may not open it.",
+		"alsoCalled": [
+			"permission denied",
+			"no access page",
+			"request access page"
+		],
+		"tags": []
+	},
+	{
+		"slug": "offline-banner",
+		"title": "Offline Banner",
+		"group": "messages",
+		"description": "An offline banner is a thin bar that says the internet connection is gone.",
+		"alsoCalled": [
+			"no internet banner",
+			"connection lost bar",
+			"offline indicator"
+		],
+		"tags": []
+	},
+	{
+		"slug": "crash-screen",
+		"title": "Crash Screen",
+		"group": "messages",
+		"description": "A crash screen is the screen people see when the whole app has stopped working.",
+		"alsoCalled": [
+			"error boundary screen",
+			"app crashed screen",
+			"something went wrong screen"
+		],
+		"tags": []
+	},
+	{
+		"slug": "error-state",
+		"title": "Error State",
+		"group": "messages",
+		"description": "An error state is a message in place of one part of a page that did not load, with a button to try again.",
+		"alsoCalled": [
+			"failed to load message",
+			"error placeholder",
+			"retry state"
+		],
+		"tags": []
+	},
+	{
+		"slug": "error-summary",
+		"title": "Error Summary",
+		"group": "messages",
+		"description": "An error summary is a box at the top of a form that lists everything that has to be fixed.",
+		"alsoCalled": ["form error summary", "validation summary", "error list"],
+		"tags": []
+	},
+	{
+		"slug": "field-error",
+		"title": "Field Error",
+		"group": "messages",
+		"description": "A field error is a short message right under a field that says what is wrong and how to fix it.",
+		"alsoCalled": ["validation message", "inline error", "form error"],
+		"tags": []
+	},
+	{
+		"slug": "announcement-bar",
+		"title": "Announcement Bar",
+		"group": "sections",
+		"description": "An announcement bar is a thin strip above the header of a website with one piece of news, such as a sale, an event or a new version.",
+		"alsoCalled": ["promo bar", "top banner", "hello bar"],
+		"tags": []
+	},
+	{
+		"slug": "section-header",
+		"title": "Section Header",
+		"group": "sections",
+		"description": "A section header is the text that opens a part of a page: a small line on top, a heading, and a sentence or two that says what comes next.",
+		"alsoCalled": ["section heading", "section title", "heading block"],
+		"tags": []
+	},
+	{
+		"slug": "how-it-works",
+		"title": "How It Works Section",
+		"group": "sections",
+		"description": "A how it works section is a row of three or four numbered steps that shows how to get from the start to the result.",
+		"alsoCalled": ["process section", "steps section", "numbered steps"],
+		"tags": []
+	},
+	{
+		"slug": "integrations-section",
+		"title": "Integrations Section",
+		"group": "sections",
+		"description": "An integrations section is a grid of the other apps a product works with, each with its logo and a word about what the two do together.",
+		"alsoCalled": ["integrations grid", "connected apps", "app directory"],
+		"tags": []
+	},
+	{
+		"slug": "comparison-table",
+		"title": "Comparison Table",
+		"group": "sections",
+		"description": "A comparison table is a table with one product or plan in each column and one feature in each row, so you can see what differs.",
+		"alsoCalled": [
+			"feature comparison",
+			"compare plans table",
+			"comparison chart"
+		],
+		"tags": []
+	},
+	{
+		"slug": "device-mockup",
+		"title": "Device Mockup",
+		"group": "content",
+		"description": "A device mockup is a drawn phone, laptop or browser window with a screenshot inside, so people see your product as it looks in use.",
+		"alsoCalled": ["device frame", "phone frame", "browser mockup"],
+		"tags": []
+	},
+	{
+		"slug": "app-download",
+		"title": "App Download Section",
+		"group": "sections",
+		"description": "An app download section is a part of a page that leads to a phone app, with store buttons and often a code to scan.",
+		"alsoCalled": [
+			"get the app section",
+			"download section",
+			"app store badges"
+		],
+		"tags": []
+	},
+	{
+		"slug": "case-study",
+		"title": "Case Study Card",
+		"group": "sections",
+		"description": "A case study card is a box about one customer that shows the best result as a big number and leads to the full story.",
+		"alsoCalled": ["customer story", "success story", "client story"],
+		"tags": []
+	},
+	{
+		"slug": "countdown-timer",
+		"title": "Countdown Timer",
+		"group": "content",
+		"description": "A countdown timer is a row of numbers that shows the days, hours, minutes and seconds left until something starts or ends.",
+		"alsoCalled": ["countdown", "countdown clock", "launch countdown"],
+		"tags": []
+	},
+	{
+		"slug": "article-header",
+		"title": "Article Header",
+		"group": "sections",
+		"description": "An article header is the top of a blog post or a news story: the title, who wrote it, when, and how long it takes to read.",
+		"alsoCalled": ["blog post header", "post header", "article title block"],
+		"tags": []
+	},
+	{
+		"slug": "table-of-contents",
+		"title": "Table of Contents",
+		"group": "menus",
+		"description": "A table of contents is a list of links to the headings of a page that marks the part you are reading.",
+		"alsoCalled": ["on this page", "scrollspy", "jump links"],
+		"tags": []
+	},
+	{
+		"slug": "pull-quote",
+		"title": "Pull Quote",
+		"group": "content",
+		"description": "A pull quote is one sentence of an article, set large between the paragraphs, so that people who skim stop and read.",
+		"alsoCalled": ["blockquote", "quote block", "large quote"],
+		"tags": []
+	},
+	{
+		"slug": "author-card",
+		"title": "Author Card",
+		"group": "content",
+		"description": "An author card is a small box at the end of an article with the photo of the writer and a line or two about them.",
+		"alsoCalled": ["author box", "author bio", "about the author"],
+		"tags": []
+	},
+	{
+		"slug": "share-buttons",
+		"title": "Share Buttons",
+		"group": "content",
+		"description": "Share buttons are a row of buttons that send a page to other people, by copying the link or opening another app.",
+		"alsoCalled": ["social share buttons", "share bar", "share links"],
+		"tags": []
+	},
+	{
+		"slug": "blog-section",
+		"title": "Blog Section",
+		"group": "sections",
+		"description": "A blog section is a group of the newest articles, each with a picture, a title and a date, that leads to the whole blog.",
+		"alsoCalled": ["latest posts", "article grid", "post grid"],
+		"tags": []
+	},
+	{
+		"slug": "changelog",
+		"title": "Changelog",
+		"group": "content",
+		"description": "A changelog is a list of what has changed in a product, newest first, with a date or a version for every entry.",
+		"alsoCalled": ["release notes", "what's new page", "product updates"],
+		"tags": []
+	},
+	{
+		"slug": "back-to-top",
+		"title": "Back to Top Button",
+		"group": "menus",
+		"description": "A back to top button is a small button in the corner of a long page that takes you back to the start.",
+		"alsoCalled": ["scroll to top button", "jump to top"],
+		"tags": []
+	},
+	{
+		"slug": "team-section",
+		"title": "Team Section",
+		"group": "sections",
+		"description": "A team section is a group of photos of the people behind a company, each with a name and what they do.",
+		"alsoCalled": ["meet the team", "team grid", "our people"],
+		"tags": []
+	},
+	{
+		"slug": "contact-form",
+		"title": "Contact Form",
+		"group": "forms",
+		"description": "A contact form is a short form with a name, an email address and a message that people send you from your website.",
+		"alsoCalled": ["contact us form", "get in touch form", "contact section"],
+		"tags": []
+	},
+	{
+		"slug": "project-grid",
+		"title": "Project Grid",
+		"group": "sections",
+		"description": "A project grid is a set of large pictures of finished work, each with a name and a year, that lead to the full story.",
+		"alsoCalled": ["portfolio grid", "selected work", "work showcase"],
+		"tags": []
+	},
+	{
+		"slug": "job-openings",
+		"title": "Job Openings",
+		"group": "sections",
+		"description": "Job openings are a list of the jobs a company wants to fill, with the place and the kind of contract, grouped by team.",
+		"alsoCalled": ["open positions", "open roles", "careers section"],
+		"tags": []
+	},
+	{
+		"slug": "social-links",
+		"title": "Social Links",
+		"group": "menus",
+		"description": "Social links are a row of small icons that lead to your profiles on other sites, such as Instagram or YouTube.",
+		"alsoCalled": ["social icons", "social media icons", "social media links"],
+		"tags": []
+	},
+	{
+		"slug": "language-switcher",
+		"title": "Language Switcher",
+		"group": "menus",
+		"description": "A language switcher is a small menu that changes the language of a website, and sometimes the country and the currency.",
+		"alsoCalled": ["language selector", "language picker", "locale switcher"],
+		"tags": []
+	},
+	{
+		"slug": "cookie-banner",
+		"title": "Cookie Banner",
+		"group": "overlays",
+		"description": "A cookie banner is a box on a website that asks if it may store small files, called cookies, that remember or follow you.",
+		"alsoCalled": ["cookie consent", "consent banner", "cookie notice"],
+		"tags": []
+	},
+	{
+		"slug": "error-page",
+		"title": "Error Page",
+		"group": "sections",
+		"description": "An error page is the page people see when a link leads nowhere or the site is broken, with a way back.",
+		"alsoCalled": ["404 page", "not found page", "page not found"],
+		"tags": []
+	},
+	{
+		"slug": "kanban-board",
+		"title": "Kanban Board",
+		"group": "content",
+		"description": "A kanban board is a set of columns, one for each stage of the work, with a card for every task.",
+		"alsoCalled": ["kanban", "task board", "Trello board", "board view"],
+		"tags": []
+	},
+	{
+		"slug": "kpi-card",
+		"title": "KPI Card",
+		"group": "content",
+		"description": "A KPI card is a small box with one important number, what it stands for, and how it has changed since last time.",
+		"alsoCalled": ["metric card", "stat tile", "scorecard"],
+		"tags": []
+	},
+	{
+		"slug": "onboarding-checklist",
+		"title": "Onboarding Checklist",
+		"group": "content",
+		"description": "An onboarding checklist is a short list of first steps in a new app, with a bar that fills up as you finish them.",
+		"alsoCalled": ["getting started list", "setup checklist", "setup guide"],
+		"tags": []
+	},
+	{
+		"slug": "event-calendar",
+		"title": "Event Calendar",
+		"group": "content",
+		"description": "An event calendar is a week or a month with your appointments drawn in it as blocks.",
+		"alsoCalled": ["scheduler", "week view", "agenda"],
+		"tags": []
+	},
+	{
+		"slug": "tree-view",
+		"title": "Tree View",
+		"group": "menus",
+		"description": "A tree view is a list of folders that open to show what is inside, and more folders in those.",
+		"alsoCalled": ["tree", "file tree", "folder tree", "file explorer"],
+		"tags": []
+	},
+	{
+		"slug": "member-list",
+		"title": "Member List",
+		"group": "content",
+		"description": "A member list is a list of the people who can use something, each with a role such as Admin, and a button to invite more.",
+		"alsoCalled": ["team members", "user management", "people list"],
+		"tags": []
+	},
+	{
+		"slug": "description-list",
+		"title": "Description List",
+		"group": "content",
+		"description": "A description list is a list of facts in pairs, with the name on the left and what it is on the right.",
+		"alsoCalled": [
+			"key-value list",
+			"definition list",
+			"details list",
+			"spec sheet"
+		],
+		"tags": ["<dl />"]
+	},
+	{
+		"slug": "task-list",
+		"title": "Task List",
+		"group": "content",
+		"description": "A task list is a list of things to do, each with a box to tick when it is done.",
+		"alsoCalled": ["to-do list", "todo list", "checklist", "issue list"],
+		"tags": []
+	},
+	{
+		"slug": "list",
+		"title": "List",
+		"group": "content",
+		"description": "A list is a column of rows that all look alike, such as messages or songs.",
+		"alsoCalled": ["list view", "stacked list", "list group"],
+		"tags": ["<ul />"]
+	},
+	{
+		"slug": "app-shell",
+		"title": "App Shell",
+		"group": "sections",
+		"description": "An app shell is the frame around every screen of an app: the bar on top, the menu at the side and the empty place where the content goes.",
+		"alsoCalled": ["application shell", "app layout", "page layout"],
+		"tags": []
+	},
+	{
+		"slug": "list-detail",
+		"title": "List-Detail Layout",
+		"group": "sections",
+		"description": "A list-detail layout is a page in two halves: a list on one side, and the item you chose from it on the other.",
+		"alsoCalled": ["master-detail", "two-pane layout", "inbox layout"],
+		"tags": []
+	},
+	{
+		"slug": "page-header",
+		"title": "Page Header",
+		"group": "sections",
+		"description": "A page header is the top part of one screen in an app, with its title, the main button and often a row of tabs.",
+		"alsoCalled": ["page title bar", "title bar", "screen header"],
+		"tags": []
+	},
+	{
+		"slug": "resizable-panels",
+		"title": "Resizable Panels",
+		"group": "sections",
+		"description": "Resizable panels are an arrangement of areas side by side, with a line between them that you drag to give one more room.",
+		"alsoCalled": ["splitter", "split pane", "resizable layout"],
+		"tags": ["<ResizablePanelGroup />"]
+	},
+	{
+		"slug": "profile-page",
+		"title": "Profile Page",
+		"group": "sections",
+		"description": "A profile page is a page about one person, with a picture, a name, a few numbers and what they have made or posted.",
+		"alsoCalled": ["user profile", "profile header", "profile card"],
+		"tags": []
+	},
+	{
+		"slug": "image-gallery",
+		"title": "Image Gallery",
+		"group": "content",
+		"description": "An image gallery is a set of pictures in even rows, all cut to the same shape.",
+		"alsoCalled": ["photo grid", "photo gallery", "image grid"],
+		"tags": []
+	},
+	{
+		"slug": "video-player",
+		"title": "Video Player",
+		"group": "content",
+		"description": "A video player is a film with its controls: a button to play and stop, a line to jump along, the sound and the full screen.",
+		"alsoCalled": ["media player", "embedded video", "video embed"],
+		"tags": ["<video />"]
+	},
+	{
+		"slug": "audio-player",
+		"title": "Audio Player",
+		"group": "content",
+		"description": "An audio player is a small box for listening: a play button, a line or wave that shows where you are, and the time.",
+		"alsoCalled": ["music player", "podcast player", "sound player"],
+		"tags": ["<audio />"]
+	},
+	{
+		"slug": "code-block",
+		"title": "Code Block",
+		"group": "content",
+		"description": "A code block is a box that shows program code in letters of equal width, with colors for its parts and a button to copy it.",
+		"alsoCalled": ["code snippet", "syntax highlighter", "code sample"],
+		"tags": ["<pre />"]
+	},
+	{
+		"slug": "before-after-slider",
+		"title": "Before/After Slider",
+		"group": "content",
+		"description": "A before/after slider is a pair of pictures on top of each other, with a handle you drag to see more of one or the other.",
+		"alsoCalled": [
+			"image comparison slider",
+			"comparison slider",
+			"compare slider",
+			"before and after slider"
+		],
+		"tags": []
+	},
+	{
+		"slug": "map",
+		"title": "Map",
+		"group": "content",
+		"description": "A map is a piece of a city or country that you can move and zoom, with a pin on the place that matters.",
+		"alsoCalled": ["embedded map", "map view", "location map"],
+		"tags": []
+	},
+	{
+		"slug": "alert-dialog",
+		"title": "Alert Dialog",
+		"group": "overlays",
+		"description": "An alert dialog is a small box that stops you with one question, such as \"Delete this file?\", and stays until you answer it.",
+		"alsoCalled": ["confirmation dialog", "confirm dialog", "are-you-sure box"],
+		"tags": ["<AlertDialog />"]
+	},
+	{
+		"slug": "product-tour",
+		"title": "Product Tour",
+		"group": "overlays",
+		"description": "A product tour is a series of small bubbles that point at parts of an app, one after another, and say what each is for.",
+		"alsoCalled": [
+			"coach marks",
+			"guided tour",
+			"walkthrough",
+			"onboarding tour"
+		],
+		"tags": []
+	},
+	{
+		"slug": "notification-center",
+		"title": "Notification Center",
+		"group": "overlays",
+		"description": "A notification center is a panel that opens from the bell and lists what happened while you were away, the newest first.",
+		"alsoCalled": ["notification inbox", "notifications panel", "bell menu"],
+		"tags": []
+	},
+	{
+		"slug": "password-field",
+		"title": "Password Field",
+		"group": "forms",
+		"description": "A password field is a box that hides what you type behind dots.",
+		"alsoCalled": ["password input", "show password field"],
+		"tags": ["<input type=\"password\" />"]
+	},
+	{
+		"slug": "prompt-input",
+		"title": "Prompt Input",
+		"group": "forms",
+		"description": "A prompt input is a large box for asking an AI something, with buttons for files, the model and sending built into it.",
+		"alsoCalled": ["AI chat input", "prompt box", "composer"],
+		"tags": []
+	},
+	{
+		"slug": "rich-text-editor",
+		"title": "Rich Text Editor",
+		"group": "forms",
+		"description": "A rich text editor is a text box where you can make words bold, add links and build lists.",
+		"alsoCalled": ["WYSIWYG editor", "text editor", "RTE"],
+		"tags": []
+	},
+	{
+		"slug": "tag-input",
+		"title": "Tag Input",
+		"group": "forms",
+		"description": "A tag input is a field that turns every word you enter into a small tag with an x.",
+		"alsoCalled": ["tags input", "token field", "chips input"],
+		"tags": []
+	},
+	{
+		"slug": "time-picker",
+		"title": "Time Picker",
+		"group": "forms",
+		"description": "A time picker is a panel for choosing a time from lists or a clock, designed by the site itself.",
+		"alsoCalled": ["time selector", "time dropdown"],
+		"tags": []
+	},
+	{
+		"slug": "color-picker",
+		"title": "Color Picker",
+		"group": "forms",
+		"description": "A color picker is a panel for choosing a color: a field of shades, a strip with all hues and a box for the exact code.",
+		"alsoCalled": ["colour picker", "color chooser", "color selector"],
+		"tags": ["<input type=\"color\" />"]
+	},
+	{
+		"slug": "settings-page",
+		"title": "Settings Page",
+		"group": "forms",
+		"description": "A settings page is a page of choices about how an app works for you.",
+		"alsoCalled": ["settings screen", "preferences page", "account settings"],
+		"tags": []
+	},
+	{
+		"slug": "menubar",
+		"title": "Menubar",
+		"group": "menus",
+		"description": "A menubar is a row of words such as File, Edit and View at the top of an editor, and each one opens a menu.",
+		"alsoCalled": ["menu bar", "application menu", "File menu"],
+		"tags": ["<Menubar />"]
+	},
+	{
+		"slug": "toolbar",
+		"title": "Toolbar",
+		"group": "menus",
+		"description": "A toolbar is a row of tools for the thing you are working on, mostly as icons.",
+		"alsoCalled": ["editing toolbar", "tools palette"],
+		"tags": []
+	},
+	{
+		"slug": "button-group",
+		"title": "Button Group",
+		"group": "forms",
+		"description": "A button group is a few buttons joined into one block, and each does something of its own.",
+		"alsoCalled": ["joined buttons", "grouped buttons", "attached buttons"],
+		"tags": ["<ButtonGroup />"]
+	},
+	{
+		"slug": "split-button",
+		"title": "Split Button",
+		"group": "forms",
+		"description": "A split button is a button in two halves: the big one does the usual thing, and the small arrow next to it opens other ways to do it.",
+		"alsoCalled": ["button with dropdown", "combo button", "dropdown button"],
+		"tags": []
+	},
+	{
+		"slug": "kbd",
+		"title": "Keyboard Key",
+		"group": "forms",
+		"description": "A keyboard key is a small box around a letter or sign that looks like the key you should press.",
+		"alsoCalled": ["kbd", "keycap", "keyboard shortcut"],
+		"tags": ["<kbd />"]
+	},
+	{
+		"slug": "divider",
+		"title": "Divider",
+		"group": "content",
+		"description": "A divider is a thin line between two things that shows where one ends and the next begins.",
+		"alsoCalled": ["separator", "horizontal rule", "rule"],
+		"tags": ["<Separator />", "<hr />"]
+	},
+	{
+		"slug": "bulk-action-bar",
+		"title": "Bulk Action Bar",
+		"group": "menus",
+		"description": "A bulk action bar is a bar that appears when you select rows in a list, with what you can do to all of them at once.",
+		"alsoCalled": ["selection bar", "batch actions", "multi-select toolbar"],
+		"tags": []
+	},
+	{
+		"slug": "floating-action-button",
+		"title": "Floating Action Button",
+		"group": "menus",
+		"description": "A floating action button is a round button that stays above the page in one corner, for the one thing people do most on that screen.",
+		"alsoCalled": ["FAB", "floating button", "round plus button"],
+		"tags": []
+	},
+	{
+		"slug": "action-sheet",
+		"title": "Action Sheet",
+		"group": "overlays",
+		"description": "An action sheet is a stack of big buttons that comes up from the bottom of a phone and asks what to do with the thing you tapped.",
+		"alsoCalled": ["action menu sheet", "iOS action sheet", "options sheet"],
+		"tags": []
+	},
+	{
+		"slug": "bottom-navigation",
+		"title": "Bottom Navigation",
+		"group": "menus",
+		"description": "A bottom navigation is a row of three to five icons at the lower edge of a phone app that leads to its main screens.",
+		"alsoCalled": ["bottom tab bar", "bottom tabs", "bottom bar"],
+		"tags": []
+	},
+	{
 		"slug": "sidebar",
 		"title": "Sidebar",
 		"group": "menus",
@@ -193,12 +1134,7 @@
 		"title": "Testimonials",
 		"group": "sections",
 		"description": "Testimonials are a few quotes from happy customers, shown with their name and often their photo.",
-		"alsoCalled": [
-			"customer quotes",
-			"customer reviews",
-			"reviews section",
-			"wall of love"
-		],
+		"alsoCalled": ["customer quotes", "wall of love", "client testimonials"],
 		"tags": []
 	},
 	{
@@ -207,6 +1143,7 @@
 		"group": "sections",
 		"description": "A pricing table shows the plans of a product side by side, each with its price, what you get and a button to choose it.",
 		"alsoCalled": [
+			"pricing",
 			"pricing section",
 			"pricing plans",
 			"pricing cards",

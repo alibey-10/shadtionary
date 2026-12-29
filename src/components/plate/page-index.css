@@ -1,0 +1,443 @@
+/* The page index: a bar with one section's pages, which unfolds to all of them.
+   Both resting places are laid out here, so they are right before any script
+   runs. page-index-fold.ts only moves things from one to the other. */
+.ix-slot {
+	--ix-tab: var(--pl-paper);
+	position: relative;
+	z-index: 5;
+	width: 100%;
+	height: 42px;
+	margin-top: 12px;
+	text-align: start;
+	/* Nothing outside is laid out again while the bar moves. */
+	contain: layout size;
+}
+/* Paper is darker than the bar in the dark: the tab has to be lighter. */
+.dark .ix-slot {
+	--ix-tab: var(--pl-line-strong);
+}
+.ix {
+	position: absolute;
+	top: 0;
+	left: 0;
+	width: max-content;
+	overflow: clip;
+	border: 1px solid var(--pl-line);
+	border-radius: 12px;
+	background: var(--pl-n1);
+	transition:
+		background-color 0.22s ease,
+		border-color 0.22s ease,
+		box-shadow 0.28s ease;
+}
+.ix[data-open] {
+	border-color: var(--pl-line-strong);
+	border-radius: 16px;
+	background: var(--pl-paper);
+	box-shadow: var(--pl-shadow-md);
+}
+/* In the middle, like the title above it, and on whole pixels. */
+@media (min-width: 860px) {
+	.ix {
+		left: 50%;
+		translate: -50%;
+	}
+	@supports (translate: round(-50%, 1px)) {
+		.ix {
+			left: round(down, 50%, 1px);
+			translate: round(-50%, 1px);
+		}
+	}
+}
+.ix-sheet {
+	position: relative;
+}
+.ix-row {
+	position: relative;
+	display: flex;
+	align-items: center;
+	height: 40px;
+	padding: 0 3px;
+	border-radius: 11px;
+	opacity: 0;
+	transition:
+		opacity 0.18s ease,
+		background-color 0.18s ease;
+}
+.ix-row[data-on] {
+	background: var(--pl-n1);
+}
+.ix-row[data-on],
+.ix[data-open] .ix-row {
+	opacity: 1;
+}
+/* Folded, the other lines take no room, but their links are in the HTML. */
+.ix:not([data-open], [data-moving]) .ix-row:not([data-on]) {
+	position: absolute;
+	visibility: hidden;
+}
+.ix-sec {
+	position: relative;
+	isolation: isolate;
+	flex: none;
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 14px;
+	height: 34px;
+	padding: 0 10px 0 12px;
+	border-radius: 8px;
+	font-size: var(--pl-text-md);
+	font-weight: var(--pl-weight-strong);
+	letter-spacing: -0.005em;
+	white-space: nowrap;
+	text-align: start;
+	color: var(--pl-ink);
+	cursor: pointer;
+}
+.ix-sec::before {
+	content: "";
+	position: absolute;
+	z-index: -1;
+	inset: 0 var(--in, 0px) 0 0;
+	border-radius: 8px;
+	transition: background-color 0.15s ease;
+}
+.ix-mark {
+	flex: none;
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+	gap: 2px;
+	width: 14px;
+}
+.ix-mark i {
+	width: 9px;
+	height: 2px;
+	border-radius: 1px;
+	background: var(--pl-n3);
+}
+.ix-mark i[data-on] {
+	width: 14px;
+	background: var(--pl-a);
+}
+.ix-rule {
+	flex: none;
+	width: 1px;
+	height: 16px;
+	margin: 0 6px 0 4px;
+	background: var(--pl-line-strong);
+	transition: opacity 0.18s ease;
+}
+.ix-row:not([data-on]) .ix-mark {
+	visibility: hidden;
+}
+.ix-row:not([data-on]) .ix-rule {
+	opacity: 0;
+}
+/* A line longer than the bar scrolls sideways, with room for the tab's shadow. */
+.ix-pages {
+	position: relative;
+	flex: 1;
+	display: flex;
+	min-width: 0;
+	margin-block: -3px;
+	padding-block: 3px;
+	overflow-x: auto;
+	scrollbar-width: none;
+}
+/* It fades at an end that has more behind it. Without anything to scroll the
+   animation does not run, and so nothing fades. */
+@property --ix-left {
+	syntax: "<length>";
+	inherits: false;
+	initial-value: 0px;
+}
+@property --ix-right {
+	syntax: "<length>";
+	inherits: false;
+	initial-value: 0px;
+}
+@keyframes ix-ends {
+	0% {
+		--ix-left: 0px;
+		--ix-right: 32px;
+	}
+	12%,
+	88% {
+		--ix-left: 32px;
+		--ix-right: 32px;
+	}
+	100% {
+		--ix-left: 32px;
+		--ix-right: 0px;
+	}
+}
+@supports (animation-timeline: scroll()) {
+	.ix:not([data-open], [data-moving]) .ix-pages {
+		mask: linear-gradient(
+			90deg,
+			#0000,
+			#000 var(--ix-left),
+			#000 calc(100% - var(--ix-right)),
+			#0000
+		);
+		animation: ix-ends linear both;
+		animation-timeline: scroll(self inline);
+	}
+}
+/* The white tab is in the current page's cell, and slides behind the others. */
+.ix-pages li {
+	position: relative;
+	z-index: 1;
+	flex: none;
+}
+.ix-pages li:has(.ix-tab) {
+	z-index: 0;
+}
+.ix-tab {
+	position: absolute;
+	inset: 0;
+	border-radius: 8px;
+	background: var(--ix-tab);
+	box-shadow: var(--pl-shadow-sm);
+}
+.ix-pages a {
+	position: relative;
+	display: flex;
+	align-items: center;
+	height: 34px;
+	padding: 0 12px;
+	border-radius: 8px;
+	font-size: var(--pl-text-md);
+	font-weight: var(--pl-weight-label);
+	color: var(--pl-n4);
+	white-space: nowrap;
+	transition:
+		color 0.15s ease,
+		background-color 0.15s ease;
+}
+.ix-pages a[aria-current] {
+	color: var(--pl-ink);
+}
+.home .ix :is(a, button):focus-visible {
+	outline-offset: -3px;
+}
+@media (hover: hover) and (pointer: fine) {
+	.ix-pages a:hover {
+		color: var(--pl-ink);
+	}
+	.ix[data-open]:not([data-rested])
+		.ix-row:not([data-on])
+		:is(.ix-sec::before, .ix-pages a):hover {
+		background: var(--pl-n1);
+	}
+	.ix-row[data-on] .ix-sec:hover::before {
+		background: color-mix(in srgb, var(--pl-ink) 6%, transparent);
+	}
+}
+
+/* Moving: the lines are laid out as if it were open, behind a window of the
+   size and at the place that the script gives it. Layers of their own only for
+   as long as that takes, so that text at rest is drawn sharp. */
+.ix[data-moving] {
+	left: 0;
+	translate: none;
+	contain: strict;
+}
+.ix[data-moving] .ix-view {
+	height: 100%;
+}
+.ix[data-moving],
+.ix[data-moving] :is(.ix-sheet, .ix-tab),
+.ix[data-moving] .ix-row[data-on] :is(.ix-mark, .ix-rule, li) {
+	will-change: transform;
+}
+
+/* What was scrolled out of the bar comes from behind the section's name. */
+.ix[data-moving] .ix-row[data-on] .ix-sec {
+	z-index: 2;
+}
+.ix[data-moving] .ix-row[data-on] .ix-sec::before {
+	background: var(--pl-n1);
+	transition: none;
+}
+
+/* Open, the pages of all sections share their columns. */
+@media (min-width: 1000px) {
+	/* Only the longest section fills this and scrolls. Open it is as wide, so
+	   from that one only the height changes. */
+	.ix {
+		max-width: 822px;
+	}
+	.ix-pages li + li {
+		margin-left: 2px;
+	}
+	/* Whole pixels, so that nothing shifts when it stops moving. */
+	.ix-pages li {
+		width: calc-size(max-content, round(up, size, 1px));
+	}
+	.ix-sec {
+		min-width: calc-size(max-content, round(up, size, 1px));
+	}
+	.ix:is([data-open], [data-moving]) .ix-sheet {
+		display: grid;
+		grid-template-columns: max-content max-content repeat(
+				var(--ix-columns),
+				auto
+			);
+		width: 820px;
+		padding: 4px;
+	}
+	.ix:is([data-open], [data-moving]) .ix-row {
+		display: grid;
+		grid-column: 1 / -1;
+		grid-template-columns: subgrid;
+		align-items: start;
+		height: auto;
+		padding-block: 3px;
+	}
+	.ix:is([data-open], [data-moving]) .ix-rule {
+		margin-top: 9px;
+	}
+	.ix:is([data-open], [data-moving]) .ix-pages {
+		display: grid;
+		grid-column: 3 / -1;
+		grid-template-columns: subgrid;
+		row-gap: 2px;
+		margin-block: 0;
+		padding-block: 0;
+		overflow: visible;
+	}
+	/* The first of each line; the number of columns is in page-index.tsx. */
+	.ix:is([data-open], [data-moving]) .ix-pages li:nth-child(6n + 1) {
+		margin-left: 0;
+	}
+}
+
+/* Narrow: the line scrolls sideways, and open it has three columns under each
+   name. The width is also in page-index-fold.ts. */
+@media (max-width: 999px) {
+	.ix-slot {
+		height: 46px;
+	}
+	/* Folded and open alike, so on a tablet only its height changes. */
+	.ix {
+		width: 100%;
+		max-width: 640px;
+	}
+	.ix-row {
+		height: 44px;
+	}
+	.ix-sec,
+	.ix-pages a {
+		height: 38px;
+	}
+	.ix-pages {
+		gap: 2px;
+	}
+	.ix:is([data-open], [data-moving]) .ix-sheet {
+		padding: 4px;
+	}
+	.ix[data-open] .ix-row,
+	.ix[data-moving] .ix-row:not([data-on]) {
+		display: block;
+		height: auto;
+		padding: 3px 3px 5px;
+	}
+	/* Already as wide as it will be. */
+	.ix[data-moving]:not([data-open]) .ix-row[data-on] {
+		margin-right: -8px;
+	}
+	.ix[data-open] .ix-sec {
+		width: 100%;
+	}
+	.ix[data-open] .ix-rule {
+		display: none;
+	}
+	.ix[data-open] .ix-pages,
+	.ix[data-moving] .ix-row:not([data-on]) .ix-pages {
+		display: grid;
+		grid-template-columns: repeat(3, 1fr);
+		gap: 0;
+		margin-block: 0;
+		padding-block: 0;
+		overflow: visible;
+	}
+	.ix[data-open] .ix-pages a,
+	.ix[data-moving] .ix-row:not([data-on]) .ix-pages a {
+		height: 36px;
+	}
+	.ix[data-open] .ix-view {
+		max-height: 446px;
+		overflow-y: auto;
+		overscroll-behavior: contain;
+		scrollbar-width: none;
+		mask: linear-gradient(
+			#0000,
+			#000 var(--up, 0px),
+			#000 calc(100% - var(--down, 0px)),
+			#0000
+		);
+	}
+	/* The window decides how much of it can be seen. */
+	.ix[data-moving] .ix-view {
+		max-height: none;
+	}
+}
+
+/* The drawing steps back while the index is open, and a click on it closes that. */
+.home .fold > .stage {
+	transition: opacity 0.28s ease;
+}
+.home .fold:has(.ix[data-open]) > .stage {
+	opacity: 0.28;
+	pointer-events: none;
+}
+
+/* Without scripts it cannot unfold: show all of it. */
+@media (scripting: none) {
+	.ix-slot {
+		height: auto;
+		contain: none;
+	}
+	.ix {
+		position: static;
+		margin-inline: auto;
+		translate: none;
+	}
+	.ix .ix-sheet .ix-row {
+		position: relative;
+		height: auto;
+		visibility: visible;
+		opacity: 1;
+	}
+	.ix .ix-pages {
+		flex-wrap: wrap;
+	}
+}
+@media (prefers-reduced-motion: reduce) {
+	.ix,
+	.ix *,
+	.ix-sec::before,
+	.home .fold > .stage {
+		transition: none;
+	}
+}
+@media (forced-colors: active) {
+	.ix-tab {
+		forced-color-adjust: none;
+		background: SelectedItem;
+	}
+	.ix-pages a[aria-current] {
+		forced-color-adjust: none;
+		color: SelectedItemText;
+	}
+	.ix-mark i {
+		forced-color-adjust: none;
+		background: GrayText;
+	}
+	.ix-mark i[data-on] {
+		background: CanvasText;
+	}
+}

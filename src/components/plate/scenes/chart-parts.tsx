@@ -10,10 +10,11 @@ export const N1 = "var(--pl-n1)";
 export const N2 = "var(--pl-n2)";
 export const N3 = "var(--pl-n3)";
 
-/** Both chart pages use one grid: a wide and a slim chart, or two halves. */
+/** All chart pages use one grid: a wide and a slim chart, two halves, or one. */
 export const WIDE = 660;
 export const SLIM = 372;
 export const HALF = 516;
+export const FULL = 1068;
 export const H = 164;
 /** Where every x-axis sits, so charts in a row share a baseline. */
 export const BASE = 138;
@@ -96,7 +97,7 @@ export const Legend = ({
 		{...pinned}
 	>
 		{of.map(([label, color, shape = "box"]) => (
-			<span key={label}>
+			<span key={`${label}${color}`}>
 				<i className={shape} style={{ color }} />
 				{label}
 			</span>

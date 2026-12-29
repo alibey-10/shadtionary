@@ -1,0 +1,320 @@
+/* A board of components that do the same kind of job: each in a warm tile of
+   its own size, drawn in white with the usual ink edge. */
+.sc.bn {
+	display: grid;
+	grid-template-columns: repeat(12, 1fr);
+	gap: 14px;
+	padding: 14px;
+}
+.bn .t {
+	position: relative;
+	display: grid;
+	place-items: center;
+	min-width: 0;
+	padding: 24px;
+	border-radius: 10px;
+	background: var(--pl-n1);
+}
+.dark .bn .t {
+	background: color-mix(in srgb, var(--pl-n1) 62%, var(--pl-paper));
+}
+.bn .box {
+	width: 100%;
+	border: 2px solid var(--sc-line);
+	border-radius: 12px;
+	background: var(--pl-paper);
+}
+.bn .pad {
+	padding: 18px 20px;
+}
+.bn b,
+.bn label {
+	font-weight: 650;
+}
+.bn .big {
+	font-size: 23px;
+	letter-spacing: -0.02em;
+	line-height: 1.2;
+}
+.bn .dim {
+	color: var(--pl-n4);
+}
+.bn small {
+	font-size: 14px;
+}
+.bn .fx {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+}
+.bn .gap {
+	margin-left: auto;
+}
+.bn .btn {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 8px;
+	height: 38px;
+	padding: 0 15px;
+	border: 2px solid var(--sc-line);
+	border-radius: 9px;
+	background: var(--pl-paper);
+	font-weight: 650;
+	white-space: nowrap;
+}
+.bn .btn:hover {
+	background: var(--pl-n1);
+}
+.bn .btn.go {
+	border-color: var(--pl-a);
+	background: var(--pl-a);
+	color: var(--pl-on-a);
+}
+.bn .btn.go:hover {
+	border-color: var(--pl-a-hover);
+	background: var(--pl-a-hover);
+}
+.bn .btn:disabled {
+	opacity: 0.45;
+}
+.bn .ib {
+	flex: none;
+	display: grid;
+	place-items: center;
+	width: 34px;
+	height: 34px;
+	border-radius: 8px;
+}
+.bn .ib:hover {
+	background: var(--pl-n1);
+}
+.bn .ib[aria-pressed="true"],
+.bn .ib[data-on] {
+	background: var(--sc-solid);
+	color: var(--sc-on-solid);
+}
+.bn .fld {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	width: 100%;
+	height: 40px;
+	padding: 0 12px;
+	border: 2px solid var(--sc-line);
+	border-radius: 9px;
+	background: var(--pl-paper);
+}
+.bn .fld input {
+	flex: 1;
+	min-width: 0;
+	height: 100%;
+}
+.bn .vr {
+	flex: none;
+	align-self: stretch;
+	width: 2px;
+	margin: 6px 4px;
+	background: var(--pl-n2);
+}
+.bn .hr {
+	height: 2px;
+	background: var(--pl-n1);
+}
+.bn .av {
+	flex: none;
+	display: grid;
+	place-items: center;
+	width: 38px;
+	height: 38px;
+	border: 2px solid var(--sc-line);
+	border-radius: 50%;
+	background: var(--pl-at);
+	font-size: 13px;
+	font-style: normal;
+	font-weight: 700;
+}
+.bn .av[data-tint="1"] {
+	background: var(--pl-n2);
+}
+.bn .av[data-tint="2"] {
+	background: var(--sc-solid);
+	color: var(--sc-on-solid);
+}
+.bn .ck {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	cursor: pointer;
+}
+.bn .ck input {
+	position: absolute;
+	opacity: 0;
+}
+.bn .ck i {
+	flex: none;
+	display: grid;
+	place-items: center;
+	width: 20px;
+	height: 20px;
+	border: 2px solid var(--sc-line);
+	border-radius: 6px;
+	background: var(--pl-paper);
+	color: var(--sc-on-solid);
+}
+.bn .ck input:checked + i {
+	background: var(--sc-solid);
+}
+.bn .ck input:focus-visible + i {
+	outline: 3px solid var(--pl-a);
+	outline-offset: 2px;
+}
+.bn .sw {
+	flex: none;
+	width: 44px;
+	height: 26px;
+	padding: 3px;
+	border-radius: 13px;
+	background: var(--pl-n3);
+	transition: background-color 0.15s ease;
+}
+.bn .sw i {
+	display: block;
+	width: 20px;
+	height: 20px;
+	border-radius: 50%;
+	background: #fff;
+	transition: translate 0.15s ease;
+}
+.bn .sw[aria-checked="true"] {
+	background: var(--pl-a);
+}
+.bn .sw[aria-checked="true"] i {
+	translate: 18px;
+}
+.bn .menu {
+	border: 2px solid var(--sc-line);
+	border-radius: 10px;
+	background: var(--pl-paper);
+	padding: 5px;
+}
+.bn .menu button {
+	display: flex;
+	align-items: center;
+	gap: 14px;
+	width: 100%;
+	padding: 7px 11px;
+	border-radius: 6px;
+	text-align: start;
+}
+.bn .menu button:is(:hover, [data-on]) {
+	background: var(--pl-n1);
+}
+/* The upper or lower part of a phone, cut off by its tile. */
+.bn .phone {
+	position: relative;
+	width: 268px;
+	height: 100%;
+	border: 7px solid var(--pl-slab);
+	background: var(--pl-paper);
+	overflow: hidden;
+}
+.bn .phone.low {
+	align-self: start;
+	margin-top: -24px;
+	border-top: 0;
+	border-radius: 0 0 34px 34px;
+}
+.bn .bars {
+	display: grid;
+	gap: 10px;
+	width: 100%;
+}
+.bn .bars i {
+	height: 9px;
+	border-radius: 5px;
+	background: var(--pl-n2);
+}
+.bn .btn.sm {
+	height: 32px;
+	padding: 0 12px;
+	font-size: 14px;
+}
+.bn .lk {
+	display: inline-flex;
+	align-items: center;
+	gap: 7px;
+	font-weight: 650;
+}
+.bn .lk:hover {
+	color: var(--pl-a-text);
+}
+.bn .bare {
+	width: 100%;
+}
+.bn .stars {
+	display: inline-flex;
+	gap: 2px;
+}
+/* A product, in a frame that crops it. */
+.bn .good {
+	display: block;
+	border-radius: 8px;
+	overflow: hidden;
+}
+.bn .good svg {
+	width: 100%;
+	height: 100%;
+}
+/* A frame this wide would cut off the tail of a kite. */
+.bn :is(.swp, .rec) .good .dia {
+	transform: scale(0.8);
+	transform-origin: 100px 100px;
+}
+/* Minus, number, plus. */
+.bn .qty {
+	display: inline-flex;
+	align-items: center;
+	height: 36px;
+	border: 2px solid var(--sc-line);
+	border-radius: 9px;
+	background: var(--pl-paper);
+	font-weight: 700;
+	font-variant-numeric: tabular-nums;
+}
+.bn .qty button {
+	display: grid;
+	place-items: center;
+	width: 34px;
+	height: 100%;
+	border-radius: 7px;
+}
+.bn .qty button:hover:not(:disabled) {
+	background: var(--pl-n1);
+}
+.bn .qty button:disabled {
+	opacity: 0.35;
+}
+.bn .qty > span,
+.bn .qty > input {
+	min-width: 26px;
+	text-align: center;
+}
+/* Something to pay: the price now is what counts, the old one is history. */
+.bn .was {
+	color: var(--pl-n4);
+	text-decoration: line-through;
+}
+.bn .veil {
+	position: absolute;
+	inset: 0;
+	background: color-mix(in srgb, var(--pl-ink) 58%, transparent);
+}
+.dark .bn .veil {
+	background: color-mix(in srgb, var(--pl-paper) 68%, transparent);
+}
+@media (prefers-reduced-motion: reduce) {
+	.bn * {
+		transition: none;
+	}
+}

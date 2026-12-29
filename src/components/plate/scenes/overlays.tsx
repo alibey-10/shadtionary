@@ -1,16 +1,9 @@
 import * as React from "react";
-import { Photo, type PhotoName } from "./photo";
+import { useDrawn } from "./bento";
+import { escapeTo, useOnVisit } from "./on-visit";
+import { Photo } from "./photo";
 import { usePanel } from "./use-panel";
 import "./overlays.css";
-
-const ALBUM: [PhotoName, string][] = [
-	["lowTide", "North beach, a little after six"],
-	["fort", "A box kite over the old walls"],
-	["launch", "Waiting for the wind to come back"],
-	["clubDay", "Four kites up, none tangled"],
-	["reel", "Sixty turns of line, wound by hand"],
-	["lastFlight", "One more before dark"],
-];
 
 const Icon = ({ d, size = 18 }: { d: string; size?: number }) => (
 	<svg viewBox="0 0 20 20" width={size} aria-hidden="true">
@@ -253,101 +246,6 @@ function SheetPart() {
 							<Icon d={CROSS} />
 						</button>
 					</div>
-				</div>
-			</div>
-		</div>
-	);
-}
-
-function LightboxPart() {
-	const [shot, setShot] = React.useState(0);
-	const step = (n: number) => setShot((shot + n + ALBUM.length) % ALBUM.length);
-	const [open, setOpen, root] = usePanel({
-		reset: () => setShot(0),
-		onKey: (key) => {
-			if (key === "ArrowLeft") step(-1);
-			if (key === "ArrowRight") step(1);
-		},
-	});
-	return (
-		<div
-			ref={root}
-			data-p="lightbox"
-			className="win lb-win"
-			data-ax=".168"
-			data-ay=".34"
-		>
-			<div className="under wall" inert={open}>
-				{ALBUM.map(([of, name], i) => (
-					<button
-						key={of}
-						// Behind the open viewer it can hardly be seen, so not named then.
-						data-s={!open && i === shot ? "Trigger" : undefined}
-						data-back={i === shot ? "" : undefined}
-						type="button"
-						aria-label={`Open photo: ${name}`}
-						aria-haspopup="dialog"
-						onClick={() => {
-							setShot(i);
-							setOpen(true);
-						}}
-					>
-						<Photo of={of} />
-					</button>
-				))}
-			</div>
-			<div className="over" data-closed={open ? undefined : ""}>
-				<i
-					data-s="Overlay"
-					data-side="right"
-					data-ax=".985"
-					data-ay=".28"
-					className="veil full"
-				/>
-				{/* The whole layer is the dialog, but the veil takes the clicks. */}
-				<div
-					className="viewer"
-					role="dialog"
-					aria-label="Photo viewer"
-					tabIndex={-1}
-				>
-					<div data-s="Media" className="media">
-						<Photo of={ALBUM[shot][0]} />
-					</div>
-					<span data-s="Counter" className="ctr" aria-live="polite">
-						{shot + 1} of {ALBUM.length}
-					</span>
-					<button
-						data-s="Close"
-						data-enter=""
-						type="button"
-						aria-label="Close"
-						className="x"
-						onClick={() => setOpen(false)}
-					>
-						<Icon d={CROSS} />
-					</button>
-					<button
-						data-s="Previous"
-						type="button"
-						aria-label="Previous photo"
-						className="ar l"
-						onClick={() => step(-1)}
-					>
-						<Icon d="M12 4L6 10l6 6" size={22} />
-					</button>
-					<button
-						data-s="Next"
-						type="button"
-						aria-label="Next photo"
-						className="ar r"
-						onClick={() => step(1)}
-					>
-						<Icon d="M8 4l6 6-6 6" size={22} />
-					</button>
-					<span data-s="Caption" className="cap">
-						{ALBUM[shot][1]}
-					</span>
 				</div>
 			</div>
 		</div>
@@ -603,13 +501,316 @@ function DrawerPart() {
 	);
 }
 
+function AlertDialogPart() {
+	const [open, setOpen, root] = usePanel();
+	const [gone, setGone] = React.useState(false);
+	return (
+		<div
+			ref={root}
+			data-p="alert-dialog"
+			className="win ad"
+			data-ax=".168"
+			data-ay=".5"
+		>
+			<div className="under acct" inert={open}>
+				<b>{gone ? "Account closed" : "Your account"}</b>
+				<p>mia@updraft.example</p>
+				<button
+					data-s="Trigger"
+					data-side="left"
+					data-back=""
+					type="button"
+					aria-haspopup="dialog"
+					onClick={() => {
+						setGone(false);
+						setOpen(true);
+					}}
+				>
+					{gone ? "Start again" : "Close account"}
+				</button>
+			</div>
+			<div className="over" data-closed={open ? undefined : ""}>
+				{/* Not a `.veil`, which would close it: this one has to be answered. */}
+				<i data-s="Overlay" data-side="right" data-ay=".07" className="dark" />
+				<div
+					className="dlg"
+					role="alertdialog"
+					aria-label="Close your account?"
+					tabIndex={-1}
+				>
+					<b data-s="Title" data-side="left">
+						Close your account?
+					</b>
+					<p data-s="Description" data-side="right">
+						All 86 flights are deleted. Nobody can bring them back.
+					</p>
+					<div className="fo">
+						<button
+							data-s="Cancel button"
+							data-side="left"
+							type="button"
+							data-enter=""
+							onClick={() => setOpen(false)}
+						>
+							Cancel
+						</button>
+						<button
+							data-s="Action button"
+							data-side="right"
+							type="button"
+							className="go"
+							onClick={() => {
+								setGone(true);
+								setOpen(false);
+							}}
+						>
+							Close account
+						</button>
+					</div>
+				</div>
+			</div>
+		</div>
+	);
+}
+
+const TOUR = [
+	["Add a kite", "Start here. A photo and a name are enough."],
+	["Find a spot", "The map shows where the wind is good."],
+	["Your flights", "Every flight you log ends up in here."],
+];
+
+function TourPart() {
+	const [step, setStep] = React.useState(0);
+	const [open, setOpen, root] = usePanel({ reset: () => setStep(0) });
+	const last = step === TOUR.length - 1;
+	return (
+		<div
+			ref={root}
+			data-p="product-tour"
+			className="win tour"
+			data-ax=".975"
+			data-ay=".97"
+		>
+			<div className="under tl-bar" inert={open}>
+				{TOUR.map(([name]) => (
+					<span key={name}>
+						<Icon d="M10 3v14M3 10h14" size={14} />
+						<i />
+					</span>
+				))}
+				<div className="tl-ph">
+					<Photo of="firstLight" />
+				</div>
+				<button data-back="" type="button" onClick={() => setOpen(true)}>
+					Show me around
+				</button>
+			</div>
+			<div className="over" data-closed={open ? undefined : ""}>
+				<i data-s="Overlay" data-side="right" data-ay=".9" className="dark" />
+				<i
+					data-s="Spotlight"
+					data-side="left"
+					className="lit"
+					style={{ left: 14 + step * 104 }}
+				/>
+				<div
+					data-s="Bubble"
+					data-side="left"
+					data-ay=".8"
+					className="tour-tip"
+					role="dialog"
+					aria-label={TOUR[step][0]}
+					tabIndex={-1}
+				>
+					<u style={{ left: 40 + step * 104 }} />
+					<b>{TOUR[step][0]}</b>
+					<p>{TOUR[step][1]}</p>
+					<div>
+						<span data-s="Step count" data-side="bottom">
+							{step + 1} of {TOUR.length}
+						</span>
+						<button
+							data-s="Skip button"
+							data-side="bottom"
+							type="button"
+							onClick={() => setOpen(false)}
+						>
+							Skip
+						</button>
+						<button
+							data-s="Next button"
+							data-side="right"
+							data-enter=""
+							type="button"
+							className="go"
+							onClick={() => (last ? setOpen(false) : setStep(step + 1))}
+						>
+							{last ? "Done" : "Next"}
+						</button>
+					</div>
+				</div>
+			</div>
+		</div>
+	);
+}
+
+function ActionSheetPart() {
+	const [open, setOpen, ref] = useDrawn(true);
+	return (
+		<div
+			ref={ref}
+			data-p="action-sheet"
+			className="ash"
+			data-ax=".97"
+			data-ay=".06"
+		>
+			<button
+				type="button"
+				className="shot"
+				aria-label="Open the actions"
+				onClick={() => setOpen(true)}
+			>
+				<Photo of="launch" />
+			</button>
+			<div data-off={open ? undefined : ""}>
+				<button
+					data-s="Overlay"
+					data-side="left"
+					data-ay=".12"
+					type="button"
+					className="veil"
+					aria-label="Close"
+					onClick={() => setOpen(false)}
+				/>
+				<div className="sheet">
+					<div className="stack">
+						<small data-s="Title" className="dim">
+							1 photo
+						</small>
+						<button data-s="Action" data-side="right" type="button">
+							Share
+						</button>
+						<button type="button">Copy</button>
+						<button
+							data-s="Destructive action"
+							data-side="left"
+							type="button"
+							className="red"
+						>
+							Delete
+						</button>
+					</div>
+					<button
+						data-s="Cancel button"
+						data-side="right"
+						type="button"
+						className="stack"
+						onClick={() => setOpen(false)}
+					>
+						Cancel
+					</button>
+				</div>
+			</div>
+		</div>
+	);
+}
+
+const FLIGHTS = [
+	["Kestrel", "North beach, 42 min"],
+	["Gull", "Castle hill, 31 min"],
+	["Pocket", "Airfield, 24 min"],
+	["Kestrel", "Reservoir, 20 min"],
+];
+
+function MenuPart() {
+	const [open, setOpen] = React.useState(true);
+	const trigger = React.useRef<HTMLButtonElement>(null);
+	const root = useOnVisit(() => setOpen(true));
+	const items = () => [
+		...(root.current?.querySelectorAll<HTMLElement>("[role=menuitem]") ?? []),
+	];
+	const press = () => {
+		trigger.current?.focus();
+		trigger.current?.click();
+	};
+	return (
+		// biome-ignore lint/a11y/noStaticElementInteractions: arrow keys move between the menu items
+		<div
+			data-p="dropdown-menu"
+			data-z="2"
+			data-ax="0"
+			data-ay=".6"
+			className="dd"
+			ref={root}
+			onKeyDown={(e) => {
+				if (open) escapeTo(e, trigger.current);
+				const by = { ArrowDown: 1, ArrowUp: -1 }[e.key];
+				if (!by) return;
+				e.preventDefault();
+				if (!open) press();
+				const all = items();
+				const at = all.indexOf(document.activeElement as HTMLElement);
+				requestAnimationFrame(() =>
+					all[at < 0 ? 0 : (at + by + all.length) % all.length].focus(),
+				);
+			}}
+		>
+			<button
+				ref={trigger}
+				data-s="Trigger"
+				type="button"
+				aria-label="Actions for this flight"
+				aria-haspopup="menu"
+				aria-expanded={open}
+				onClick={() => setOpen(!open)}
+			>
+				<svg viewBox="0 0 20 20" width="20" aria-hidden="true">
+					<path
+						d="M3.5 10h.01M10 10h.01M16.5 10h.01"
+						stroke="currentColor"
+						strokeWidth="3.6"
+						strokeLinecap="round"
+					/>
+				</svg>
+			</button>
+			<div
+				data-s="Content"
+				data-side="left"
+				data-ay=".74"
+				role="menu"
+				data-shut={open ? undefined : ""}
+			>
+				<span data-s="Label" data-side="left">
+					This flight
+				</span>
+				<button
+					data-s="Item"
+					data-side="left"
+					type="button"
+					role="menuitem"
+					onClick={press}
+				>
+					Edit <kbd data-s="Shortcut">E</kbd>
+				</button>
+				<button type="button" role="menuitem" onClick={press}>
+					Share <kbd>S</kbd>
+				</button>
+				<hr data-s="Separator" data-side="right" />
+				<button type="button" role="menuitem" onClick={press}>
+					Delete <kbd>D</kbd>
+				</button>
+			</div>
+		</div>
+	);
+}
+
 export function Overlays() {
 	return (
 		<div className="sc sc-over">
 			<DialogPart />
 			<SheetPart />
 			<div className="col">
-				<LightboxPart />
+				<AlertDialogPart />
 				<HoverCardPart />
 			</div>
 			<div className="pair">
@@ -619,6 +820,20 @@ export function Overlays() {
 					<TooltipPart />
 					<PopoverPart />
 				</div>
+			</div>
+			<div className="trio">
+				<div className="flog">
+					{FLIGHTS.map(([kite, text]) => (
+						<p key={text}>
+							<b>{kite}</b>
+							<br />
+							{text}
+						</p>
+					))}
+					<MenuPart />
+				</div>
+				<TourPart />
+				<ActionSheetPart />
 			</div>
 		</div>
 	);

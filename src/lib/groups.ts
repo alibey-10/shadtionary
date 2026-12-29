@@ -9,5 +9,6 @@ export const groups = [
 	{ id: "messages", name: "Messages and loading" },
 	{ id: "content", name: "Showing content" },
 	{ id: "sections", name: "Page sections and layouts" },
+	{ id: "shop", name: "Shopping" },
 	{ id: "charts", name: "Charts" },
 ] as const;

@@ -8,7 +8,7 @@ Use it when people must decide, confirm or finish something short before they go
 - **Modal dialog**
 - **Popup** — loose: people also say it for small panels
 - **Dialog box**
-- **Alert dialog** — the version that asks you to confirm, such as "Delete this file?"
+- **Alert dialog** — a different thing: it asks you to confirm and has to be answered, see [Alert Dialog](/content/alert-dialog)
 - **Lightbox** — the version for photos and video; see [Lightbox](/content/lightbox)
 
 ## Component Anatomy

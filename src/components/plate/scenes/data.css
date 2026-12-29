@@ -1,0 +1,579 @@
+.bn-data .kb {
+	align-self: stretch;
+	display: grid;
+	grid-template-columns: repeat(3, 1fr);
+	gap: 12px;
+	width: 100%;
+}
+.bn-data .kb .box {
+	display: flex;
+	flex-direction: column;
+	gap: 9px;
+	padding: 12px 10px;
+}
+.bn-data .kb .hd {
+	padding: 0 4px;
+	font-size: 16px;
+}
+.bn-data .kb .n {
+	margin-left: auto;
+	min-width: 24px;
+	border-radius: 12px;
+	background: var(--pl-n1);
+	font-size: 14px;
+	font-weight: 650;
+	line-height: 24px;
+	text-align: center;
+}
+.bn-data .cd {
+	padding: 11px 10px 10px 12px;
+	border: 2px solid var(--pl-n2);
+	border-radius: 9px;
+	background: var(--pl-paper);
+	cursor: grab;
+}
+.bn-data .cd:hover {
+	border-color: var(--pl-n3);
+}
+.bn-data .cd .fx {
+	margin-top: 12px;
+	gap: 6px;
+}
+.bn-data .cd .av {
+	width: 28px;
+	height: 28px;
+	font-size: 11px;
+}
+.bn-data .cd button {
+	display: grid;
+	place-items: center;
+	width: 26px;
+	height: 26px;
+	border-radius: 6px;
+	color: var(--pl-n4);
+}
+.bn-data .cd button:hover {
+	background: var(--pl-n1);
+}
+.bn-data .tg {
+	padding: 2px 8px;
+	border-radius: 6px;
+	background: var(--pl-at);
+	font-size: 13px;
+	font-weight: 600;
+}
+.bn-data .add {
+	display: flex;
+	align-items: center;
+	gap: 7px;
+	width: fit-content;
+	margin-top: auto;
+	padding: 5px 6px;
+	border-radius: 7px;
+	font-weight: 600;
+	color: var(--pl-n4);
+}
+.bn-data .add:hover {
+	background: var(--pl-n1);
+}
+.bn-data .kpi {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 14px;
+	padding: 15px 18px;
+}
+.bn-data .kpi span:first-child {
+	font-weight: 600;
+}
+.bn-data .kpi b {
+	display: block;
+	width: fit-content;
+	font-size: 46px;
+	font-weight: 800;
+	letter-spacing: -0.04em;
+	line-height: 1.12;
+}
+.bn-data .kpi p {
+	white-space: nowrap;
+	font-size: 14px;
+}
+.bn-data .kpi svg:not(.up svg) {
+	width: 108px;
+}
+.bn-data .up {
+	display: inline-flex;
+	align-items: center;
+	gap: 3px;
+	color: var(--pl-a-text);
+	font-weight: 700;
+}
+.bn-data .obw {
+	display: grid;
+	place-items: center;
+	width: 100%;
+	min-height: 220px;
+}
+.bn-data .ob {
+	padding: 12px 10px 8px;
+}
+.bn-data .ob > .fx:first-child {
+	padding-left: 8px;
+	font-size: 17px;
+}
+.bn-data .pg {
+	margin: 4px 8px 8px;
+}
+.bn-data .pg > i {
+	flex: 1;
+	height: 8px;
+	border-radius: 4px;
+	background: var(--pl-n2);
+	overflow: hidden;
+}
+.bn-data .pg > i i {
+	display: block;
+	height: 100%;
+	border-radius: 4px;
+	background: var(--pl-a);
+	transition: width 0.25s ease;
+}
+.bn-data .st {
+	width: 100%;
+	padding: 8px;
+	border-radius: 8px;
+	font-weight: 600;
+}
+.bn-data .st:hover {
+	background: var(--pl-n1);
+}
+.bn-data .st > i {
+	display: grid;
+	place-items: center;
+	width: 20px;
+	height: 20px;
+	border: 2px solid var(--pl-n3);
+	border-radius: 50%;
+}
+.bn-data .st[data-done] {
+	color: var(--pl-n4);
+}
+.bn-data .st[data-done] > i {
+	border-color: var(--sc-solid);
+	background: var(--sc-solid);
+	color: var(--sc-on-solid);
+}
+.bn-data .st[data-done] span {
+	text-decoration: line-through;
+}
+.bn-data .ec > .hd {
+	padding: 10px 12px 10px 18px;
+	border-bottom: 2px solid var(--sc-line);
+	gap: 6px;
+}
+.bn-data .ec > .hd .big {
+	margin-right: 10px;
+}
+.bn-data .seg {
+	display: flex;
+	padding: 3px;
+	border-radius: 9px;
+	background: var(--pl-n1);
+}
+.bn-data .seg button {
+	height: 28px;
+	padding: 0 14px;
+	border-radius: 6px;
+	font-size: 14px;
+	font-weight: 600;
+}
+.bn-data .seg [aria-pressed="true"] {
+	background: var(--sc-solid);
+	color: var(--sc-on-solid);
+}
+.bn-data .gr {
+	display: grid;
+	padding: 8px 10px 10px 4px;
+}
+.bn-data .gr > b {
+	width: fit-content;
+	margin: 0 0 7px 8px;
+	font-size: 14px;
+}
+.bn-data .gr > b[data-now] {
+	color: var(--pl-a-text);
+}
+.bn-data .hrs {
+	display: grid;
+	grid-template-rows: repeat(5, 1fr);
+	width: fit-content;
+	padding-left: 8px;
+	font-size: 13px;
+	color: var(--pl-n4);
+}
+.bn-data .hrs small {
+	font-size: 13px;
+	line-height: 1;
+}
+.bn-data .dy {
+	position: relative;
+	height: 255px;
+	border-left: 2px solid var(--pl-n1);
+	background: linear-gradient(var(--pl-n1) 2px, transparent 2px) 0 0 / 100% 20%;
+}
+.bn-data .dy span {
+	position: absolute;
+	inset: 0 4px auto 3px;
+	padding: 6px 9px;
+	border-radius: 7px;
+	background: var(--pl-n2);
+	font-size: 14px;
+	font-weight: 650;
+	line-height: 1.2;
+}
+.bn-data .dy [data-tone="a"] {
+	background: var(--pl-at);
+}
+.bn-data .dy [data-tone="k"] {
+	background: var(--sc-solid);
+	color: var(--sc-on-solid);
+}
+.bn-data .now {
+	position: absolute;
+	inset: 45% 0 auto -1px;
+	height: 2px;
+	background: var(--pl-a);
+}
+.bn-data .now::before {
+	content: "";
+	position: absolute;
+	top: -4px;
+	left: -5px;
+	width: 10px;
+	height: 10px;
+	border-radius: 50%;
+	background: var(--pl-a);
+}
+.bn-data .mb {
+	padding: 14px 18px 6px;
+}
+.bn-data .rw {
+	min-height: 58px;
+	border-bottom: 2px solid var(--pl-n1);
+	line-height: 1.25;
+}
+.bn-data .rw:last-child {
+	border: 0;
+}
+.bn-data .rl {
+	position: relative;
+	display: flex;
+	align-items: center;
+}
+.bn-data .rl select {
+	appearance: none;
+	width: 96px;
+	height: 32px;
+	padding: 0 12px;
+	border: 2px solid var(--pl-n2);
+	border-radius: 8px;
+	background: transparent;
+	font: inherit;
+	font-size: 14px;
+	font-weight: 600;
+}
+.bn-data .rl select:disabled {
+	border-color: transparent;
+	opacity: 1;
+}
+.bn-data .rl select:disabled + svg {
+	display: none;
+}
+.bn-data .rl svg {
+	position: absolute;
+	right: 11px;
+	pointer-events: none;
+}
+.bn-data .wait {
+	border-style: dashed;
+	background: none;
+	font-size: 16px;
+}
+.bn-data .ds {
+	padding: 14px 18px 8px;
+}
+.bn-data dl {
+	margin-top: 6px;
+}
+.bn-data dl > div {
+	display: grid;
+	grid-template-columns: 116px 1fr;
+	padding: 11px 0;
+	border-top: 2px solid var(--pl-n1);
+}
+.bn-data dl > div:first-child {
+	border: 0;
+}
+.bn-data dt {
+	width: fit-content;
+	color: var(--pl-n4);
+}
+.bn-data dd {
+	font-weight: 600;
+}
+.bn-data .ts {
+	padding: 4px 16px;
+}
+.bn-data .ts .rw {
+	min-height: 50px;
+	font-weight: 600;
+}
+.bn-data .ts .ck {
+	font-weight: inherit;
+	gap: 13px;
+}
+.bn-data .ts .rw:has(:checked) {
+	color: var(--pl-n4);
+}
+.bn-data .ts .rw:has(:checked) .ck {
+	text-decoration: line-through;
+}
+.bn-data .fl {
+	color: var(--pl-a-text);
+}
+.bn-data .fl path {
+	fill: currentColor;
+}
+.bn-data .du {
+	min-width: 48px;
+	text-align: end;
+}
+.bn-data .nw {
+	color: var(--pl-n4);
+	gap: 15px;
+}
+.bn-data .nw input {
+	flex: 1;
+	height: 40px;
+	font-weight: 500;
+}
+.bn-data .ls {
+	padding: 5px;
+}
+.bn-data .ls .rw {
+	width: 100%;
+	min-height: 61px;
+	padding: 0 12px 0 8px;
+	border: 0;
+	border-radius: 8px;
+	gap: 13px;
+	text-align: start;
+}
+.bn-data .ls .rw:is(:hover, [data-on]) {
+	background: var(--pl-n1);
+}
+.bn-data .md {
+	width: 62px;
+	height: 44px;
+	border-radius: 7px;
+	overflow: hidden;
+}
+.bn-data .dt {
+	position: relative;
+}
+.bn-data .dt caption {
+	height: 30px;
+	line-height: 30px;
+}
+.bn-data .tb {
+	position: absolute;
+	top: 4px;
+	right: 0;
+	display: flex;
+	gap: 8px;
+}
+.bn-data .tb > * {
+	height: 32px;
+	padding: 0 10px;
+	border: 2px solid var(--sc-line);
+	border-radius: 9px;
+	font-weight: 600;
+}
+.bn-data .tb label {
+	width: 184px;
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	font-weight: 450;
+}
+/* Easier to hit on a phone, where all of this is drawn smaller. */
+.bn-data .tb label::before {
+	content: "";
+	position: absolute;
+	inset: -12px 0 0;
+	width: 184px;
+}
+.bn-data .tb svg {
+	flex: none;
+}
+.bn-data .tb input {
+	width: 100%;
+}
+.bn-data .tb [aria-pressed="true"] {
+	background: var(--sc-solid);
+	color: var(--sc-on-solid);
+}
+.bn-data td.none {
+	padding: 0;
+	color: var(--pl-n4);
+}
+.bn-data .pgr {
+	display: flex;
+	justify-content: flex-end;
+	align-items: center;
+	gap: 10px;
+	margin-top: 5px;
+	color: var(--pl-n4);
+}
+.bn-data .pgr > span:last-child {
+	display: flex;
+	color: var(--pl-ink);
+}
+.bn-data .pgr button {
+	width: 28px;
+	height: 26px;
+	display: grid;
+	place-items: center;
+	border-radius: 6px;
+}
+.bn-data .pgr button:disabled {
+	color: var(--pl-n3);
+	cursor: default;
+}
+.bn-data .pgr path {
+	fill: none;
+	stroke: currentColor;
+	stroke-width: 2.2;
+}
+.bn-data .dt caption {
+	margin-bottom: 8px;
+	font-weight: 700;
+	text-align: left;
+}
+.bn-data .dt td {
+	font-variant-numeric: tabular-nums;
+}
+.bn-data .dt table {
+	width: 100%;
+	text-align: left;
+}
+.bn-data .dt th,
+.bn-data .dt td {
+	height: 38px;
+	padding: 0;
+	border-bottom: 1.5px solid var(--pl-n2);
+}
+.bn-data .dt :is(th, td):nth-child(4),
+.bn-data .dt :is(th, td):nth-child(5) {
+	text-align: right;
+}
+.bn-data .dt :is(th, td):nth-child(6) {
+	padding-left: 44px;
+}
+.bn-data .dt :is(th, td):last-child {
+	width: 34px;
+	padding-left: 7px;
+}
+.bn-data .dt tfoot td {
+	border: 0;
+	font-weight: 700;
+}
+/* Under the times above it, after the four columns it spans. */
+.bn-data .dt tfoot td:nth-child(2) {
+	text-align: right;
+}
+.bn-data .dt th {
+	color: var(--pl-n4);
+}
+.bn-data .dt th button {
+	display: inline-flex;
+	align-items: center;
+	gap: 5px;
+	font-weight: 600;
+}
+.bn-data .dt th[aria-sort] {
+	color: var(--pl-ink);
+}
+.bn-data .dt th button:focus-visible {
+	outline: none;
+	text-decoration: underline 3px var(--pl-a);
+	text-underline-offset: 4px;
+}
+.bn-data .tm li {
+	position: relative;
+	width: fit-content;
+	padding: 0 0 7px 25px;
+	line-height: 1.3;
+}
+.bn-data .tm li:last-child {
+	padding-bottom: 0;
+}
+.bn-data .tm i {
+	position: absolute;
+	left: 0;
+	top: 3px;
+	width: 14px;
+	height: 14px;
+	border-radius: 50%;
+	background: var(--pl-paper);
+	border: 3px solid var(--sc-chart);
+}
+.bn-data .tm li:last-child i {
+	border-color: var(--pl-a);
+	background: var(--pl-a);
+}
+.bn-data .tm em {
+	position: absolute;
+	left: 6px;
+	top: 17px;
+	bottom: -3px;
+	width: 2px;
+	background: var(--sc-chart);
+}
+.bn-data .tm p {
+	width: fit-content;
+}
+.bn-data .tm b {
+	font-weight: 700;
+}
+.bn-data .tm time {
+	margin-left: 8px;
+	color: var(--pl-n4);
+}
+.bn-data .dt {
+	padding: 12px 18px 10px;
+}
+.bn-data .dt .tb {
+	top: 10px;
+	right: 14px;
+}
+.bn-data .dt caption {
+	padding-left: 2px;
+	font-size: 17px;
+}
+.bn-data .dt :is(th, td):first-child {
+	padding-left: 2px;
+}
+.bn-data .dt tbody tr:hover td {
+	background: var(--pl-n1);
+}
+.bn-data .pgr button:not(:disabled):hover {
+	background: var(--pl-n1);
+}
+.bn-data .tm li {
+	padding: 0 0 26px 30px;
+	font-size: 16px;
+}
+.bn-data .tm em {
+	bottom: -5px;
+}

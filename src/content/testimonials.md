@@ -5,8 +5,7 @@ They work because they come from someone like the reader. Together with a [Logo 
 ## Also known as
 
 - **Customer quotes**
-- **Customer reviews** — usually with stars, and often taken from another site
-- **Reviews section**
+- **Client testimonials**
 - **Wall of love** — when there are dozens of them
 - **Customer stories** — when each quote leads to a longer article
 
@@ -32,7 +31,7 @@ Use testimonials when **a customer can say it better than you**:
 - **Course and event pages** — what people took home
 - **Freelancers and agencies** — what clients say about working together
 
-Avoid testimonials when nobody has said anything yet (use a stats section or nothing at all), when well-known customers say enough by name (use a logo cloud), or when people want to read every opinion (use a list of reviews that can be sorted). Never invent a quote, and ask before you use a name or a photo.
+Avoid testimonials when nobody has said anything yet (use a stats section or nothing at all), when well-known customers say enough by name (use a logo cloud), or when people want to read every opinion (use product reviews). Never invent a quote, and ask before you use a name or a photo.
 
 **A quote about one clear result** is stronger than general praise. **A full name and a role** make it easier to believe. **Many quotes** fit in a masonry layout or a carousel; if they slide by themselves, people need a way to stop them.
 

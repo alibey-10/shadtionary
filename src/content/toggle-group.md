@@ -8,7 +8,6 @@ Some groups allow one pick, others several. It changes how something looks or wo
 - **Segmented button** — the name in Material Design 3, now replaced by the connected button group
 - **Button group** — different: in shadcn/ui, joined buttons that each run an action and do not stay pressed
 - **Toggle button group**
-- **Filter chips** — similar, but each choice is a separate pill
 
 ## Component Anatomy
 

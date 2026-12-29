@@ -1,0 +1,335 @@
+.bn-lay .sh {
+	display: grid;
+	grid-template-columns: 146px 1fr;
+	grid-template-rows: 54px 1fr;
+	height: 348px;
+	overflow: hidden;
+}
+.bn-lay .sh[data-slim] {
+	grid-template-columns: 58px 1fr;
+}
+.bn-lay .top {
+	grid-column: 1 / -1;
+	padding: 0 12px 0 8px;
+	border-bottom: 2px solid var(--sc-line);
+}
+.bn-lay .top .av {
+	width: 32px;
+	height: 32px;
+	font-size: 11px;
+}
+.bn-lay .ws {
+	height: 36px;
+	padding: 0 9px 0 6px;
+	border-radius: 8px;
+	gap: 8px;
+	font-weight: 700;
+}
+.bn-lay .ws:hover {
+	background: var(--pl-n1);
+}
+.bn-lay .ws i {
+	width: 24px;
+	height: 24px;
+	border-radius: 6px;
+	background: var(--pl-a);
+}
+.bn-lay .find {
+	flex: 1;
+	height: 34px;
+	padding: 0 12px;
+	border-radius: 8px;
+	background: var(--pl-n1);
+	gap: 8px;
+}
+.bn-lay .sd {
+	display: flex;
+	flex-direction: column;
+	gap: 3px;
+	padding: 9px 7px;
+	border-right: 2px solid var(--sc-line);
+}
+.bn-lay .sd button {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	height: 36px;
+	padding: 0 11px;
+	border-radius: 7px;
+	font-weight: 600;
+	white-space: nowrap;
+}
+.bn-lay .sd button svg {
+	flex: none;
+}
+.bn-lay .sd button:hover {
+	background: var(--pl-n1);
+}
+.bn-lay .sd [data-on],
+.bn-lay .sd [data-on]:hover {
+	background: var(--pl-at);
+}
+.bn-lay .sd .col {
+	margin-top: auto;
+	color: var(--pl-n4);
+}
+.bn-lay [data-slim] .sd span {
+	display: none;
+}
+.bn-lay .ct {
+	padding: 16px 18px;
+}
+.bn-lay .ct > div {
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	gap: 10px;
+	margin: 11px 0 18px;
+}
+.bn-lay .ct span {
+	height: 104px;
+	border-radius: 8px;
+	overflow: hidden;
+}
+.bn-lay .ct i {
+	display: block;
+	height: 10px;
+	margin-bottom: 11px;
+	border-radius: 5px;
+	background: var(--pl-n2);
+}
+.bn-lay .ct i:last-child {
+	width: 60%;
+}
+.bn-lay .ld {
+	display: grid;
+	grid-template-columns: 186px 1fr;
+	height: 348px;
+	overflow: hidden;
+}
+.bn-lay .ld > div:first-child {
+	padding: 7px;
+	border-right: 2px solid var(--sc-line);
+}
+.bn-lay .ld > div:first-child button {
+	position: relative;
+	display: grid;
+	grid-template-columns: 1fr auto;
+	align-items: baseline;
+	width: 100%;
+	padding: 11px 10px 11px 20px;
+	border-radius: 8px;
+	text-align: start;
+}
+.bn-lay .ld button span {
+	grid-column: 1 / -1;
+	overflow: hidden;
+	font-size: 14px;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+.bn-lay .ld > div:first-child button:hover {
+	background: var(--pl-n1);
+}
+.bn-lay .ld > div:first-child [data-on],
+.bn-lay .ld > div:first-child [data-on]:hover {
+	background: var(--pl-at);
+}
+.bn-lay .ld button > i {
+	position: absolute;
+	top: 18px;
+	left: 7px;
+	width: 8px;
+	height: 8px;
+	border-radius: 50%;
+	background: var(--pl-a);
+}
+.bn-lay .dt {
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	padding: 17px 20px;
+}
+.bn-lay .dt .big {
+	margin: 15px 0 7px;
+}
+.bn-lay .dt p {
+	font-size: 16px;
+	line-height: 1.5;
+}
+.bn-lay .dt > .fx:last-child {
+	margin-top: auto;
+}
+.bn-lay .hd {
+	padding: 16px 20px 0;
+}
+.bn-lay .pt {
+	width: fit-content;
+	margin-bottom: 4px;
+	gap: 6px;
+	font-size: 14px;
+	font-weight: 550;
+}
+.bn-lay .hd > .fx > b {
+	font-size: 32px;
+	font-weight: 750;
+	letter-spacing: -0.03em;
+	line-height: 1.15;
+}
+.bn-lay .ok {
+	padding: 3px 10px;
+	border-radius: 13px;
+	background: var(--pl-at);
+	font-size: 14px;
+	font-weight: 650;
+}
+.bn-lay .hd p {
+	width: fit-content;
+	margin-top: 3px;
+}
+.bn-lay .tabs {
+	display: flex;
+	gap: 24px;
+	margin-top: 13px;
+	border-top: 2px solid var(--pl-n1);
+}
+.bn-lay .tabs button {
+	position: relative;
+	height: 44px;
+	font-weight: 600;
+	color: var(--pl-n4);
+}
+.bn-lay .tabs [aria-pressed="true"] {
+	color: var(--pl-ink);
+}
+.bn-lay .tabs [aria-pressed="true"]::after {
+	content: "";
+	position: absolute;
+	inset: auto 0 0;
+	height: 4px;
+	background: var(--pl-a);
+}
+.bn-lay .rz {
+	display: grid;
+	grid-template-rows: 100%;
+	height: 168px;
+	overflow: hidden;
+}
+.bn-lay .rz > div:first-child {
+	padding: 17px 20px;
+	background: var(--pl-paper);
+	overflow: hidden;
+}
+.bn-lay code {
+	font-family: ui-monospace, "SF Mono", Menlo, monospace;
+	font-size: 16px;
+	line-height: 1.75;
+	white-space: pre;
+}
+.bn-lay code em {
+	color: var(--pl-a-text);
+	font-style: normal;
+}
+.bn-lay .hnd {
+	position: relative;
+	display: grid;
+	place-items: center;
+	border-inline: 2px solid var(--sc-line);
+	background: var(--pl-n1);
+	cursor: col-resize;
+	touch-action: none;
+}
+.bn-lay .hnd:is(:hover, :focus-visible) {
+	outline: none;
+	background: var(--pl-at);
+}
+.bn-lay .hnd i {
+	width: 4px;
+	height: 28px;
+	background:
+		radial-gradient(circle, var(--sc-line) 2px, transparent 2.5px) 0 0 / 4px 9px;
+}
+.bn-lay .see {
+	min-width: 0;
+}
+.bn-lay .dv {
+	display: grid;
+	gap: 12px;
+	width: 270px;
+}
+.bn-lay .ln {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	font-weight: 550;
+	color: var(--pl-n4);
+}
+.bn-lay .ln i {
+	flex: 1;
+	height: 2px;
+	background: var(--pl-n3);
+}
+.bn-lay .dv p {
+	justify-content: center;
+	gap: 8px;
+	margin-top: 2px;
+	font-size: 14px;
+}
+.bn-lay .dv .vr {
+	margin: 3px 2px;
+	background: var(--pl-n3);
+}
+.bn-lay .crd {
+	align-self: stretch;
+	display: flex;
+	flex-direction: column;
+	overflow: hidden;
+}
+.bn-lay .crd .shot {
+	flex: 1;
+	min-height: 150px;
+}
+.bn-lay .crd .ch {
+	display: flex;
+	padding: 13px 12px 0 18px;
+}
+.bn-lay .crd .ch p,
+.bn-lay .crd .ch b {
+	display: block;
+	width: fit-content;
+}
+.bn-lay .crd > p {
+	padding: 8px 18px 14px;
+	font-size: 16px;
+}
+.bn-lay .cf {
+	padding: 10px 12px 10px 18px;
+	border-top: 2px solid var(--pl-n1);
+}
+.bn-lay .acc {
+	min-height: 254px;
+	padding: 4px 6px;
+}
+.bn-lay .acc > i {
+	display: block;
+	height: 2px;
+	margin: 0 14px;
+	background: var(--pl-n1);
+}
+.bn-lay .acc button {
+	display: flex;
+	align-items: center;
+	width: 100%;
+	height: 56px;
+	padding: 0 14px;
+	border-radius: 8px;
+	font-size: 17px;
+	font-weight: 650;
+	text-align: start;
+}
+.bn-lay .acc button:focus-visible {
+	outline-offset: -3px;
+}
+.bn-lay .acc p {
+	padding: 0 50px 16px 14px;
+	font-size: 16px;
+}

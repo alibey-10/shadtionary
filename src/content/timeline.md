@@ -8,7 +8,6 @@ Use it when the order matters, such as a delivery, a history of changes or the s
 - **Activity log**
 - **Event history**
 - **Vertical timeline**
-- **Order tracker** — the version that follows a delivery
 - **Audit log** — the version that records who changed what
 - **Roadmap** — when the events are plans
 - **Stepper** — different: it shows where you are in a task; see [Stepper](/content/stepper)

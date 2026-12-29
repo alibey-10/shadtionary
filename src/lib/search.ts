@@ -294,7 +294,9 @@ function scorePhrase(phrase: Phrase, query: Phrase, ladder: Ladder) {
 	const [typed = ""] = query.keys;
 	if (text === query.text) return ladder[0];
 	// "menubar" is not quite "menu bar".
-	if (key === typed || stems === query.stems) return ladder[0] - 6;
+	if (key === typed) return ladder[0] - 6;
+	// "pricing" is close to "price", but a name that is just "pricing" is closer.
+	if (stems === query.stems) return ladder[0] - 11;
 	if (key.startsWith(typed)) return ladder[1];
 	if (keys.some((k) => k.startsWith(typed))) return ladder[2];
 	if (typed.length > 2 && key.includes(typed)) return ladder[3];

@@ -8,7 +8,14 @@ import { partFor } from "@/lib/words";
 import { wordBodies } from "@/lib/words.server";
 import { hrefTo, parseHomeSearch } from "./links";
 import { canQuiz, makeRound } from "./quiz";
-import { namesOn, pageName, SCENES, sceneFor, sceneOf } from "./scenes";
+import {
+	namesOn,
+	pageName,
+	SCENES,
+	SECTIONS,
+	sceneFor,
+	sceneOf,
+} from "./scenes";
 import { titleFor } from "./title";
 
 const slugs = entries.map((entry) => entry.slug);
@@ -53,25 +60,20 @@ describe("labelled pages", () => {
 			expect(unknown, slug).toEqual([]);
 		}
 	});
-	it("tells real pages from kinds of components", () => {
-		const layouts = SCENES.find((s) => s.id === "layouts");
-		expect(layouts?.name).toBe("Layouts");
-		expect(layouts && namesOn(layouts)).toEqual([
-			"full-bleed",
-			"zigzag-layout",
-			"bento-grid",
-			"split-layout",
-			"masonry-layout",
+	it("each stand in one section of the page index", () => {
+		const listed = SECTIONS.flatMap((s) => Object.keys(s.pages));
+		expect(listed.sort()).toEqual(SCENES.map((s) => s.id).sort());
+		expect(SECTIONS.map((s) => s.name)).toEqual([
+			"E-commerce",
+			"Marketing",
+			"App UI",
+			"Charts",
 		]);
-		const families = SCENES.filter((s) => s.family);
-		expect(families.map((s) => s.name)).toEqual([
-			"Layouts",
-			"Overlays",
-			"Wind charts",
-			"Season charts",
-		]);
-		// They stand together at the end, behind one line.
-		expect(SCENES.slice(-families.length)).toEqual(families);
+	});
+
+	it("start with the shop, which has no address of its own", () => {
+		expect(SCENES[0].id).toBe("shop");
+		expect(Object.keys(SECTIONS[0].pages)[0]).toBe("shop");
 	});
 
 	it("are called a page once", () => {
@@ -79,18 +81,19 @@ describe("labelled pages", () => {
 		expect(titleFor({ page: "landing" })).toBe(
 			"Landing page with every part named · Shadtionary",
 		);
-		expect(titleFor({ page: "app" })).toContain("App page with");
+		expect(titleFor({ page: "actions" })).toContain("Actions page with");
 	});
 });
 
 describe("sceneFor", () => {
 	it("prefers the page that was asked for", () => {
-		expect(sceneFor("breadcrumb")?.id).toBe("shop");
+		expect(sceneFor("breadcrumb")?.id).toBe("navigation");
+		expect(sceneFor("breadcrumb", "shop")?.id).toBe("shop");
 		expect(sceneFor("breadcrumb", "gallery")?.id).toBe("gallery");
 	});
 
 	it("falls back to the page the component is on", () => {
-		expect(sceneFor("dialog", "booking")?.id).toBe("overlays");
+		expect(sceneFor("dialog", "shop")?.id).toBe("overlays");
 		expect(sceneFor("dialog", "nope")?.id).toBe("overlays");
 		expect(sceneFor("nope")).toBeUndefined();
 	});

@@ -1,0 +1,406 @@
+.bn-fields .rte .tools {
+	display: flex;
+	align-items: center;
+	gap: 3px;
+	padding: 6px 8px;
+	border-bottom: 2px solid var(--sc-line);
+}
+.bn-fields .blk {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	height: 34px;
+	padding: 0 10px;
+	border-radius: 8px;
+	font-weight: 600;
+}
+.bn-fields .blk:hover {
+	background: var(--pl-n1);
+}
+.bn-fields [data-mark] {
+	font-size: 17px;
+	font-weight: 800;
+}
+.bn-fields [data-mark="I"] {
+	font-style: italic;
+}
+.bn-fields [data-mark="U"] {
+	text-decoration: underline;
+	text-underline-offset: 3px;
+}
+.bn-fields .page {
+	padding: 18px 22px 6px;
+	font-size: 16px;
+	line-height: 1.5;
+}
+.bn-fields .page p {
+	margin: 6px 0 8px;
+}
+.bn-fields .page ul {
+	padding-left: 20px;
+	list-style: disc;
+}
+.bn-fields .sel {
+	padding: 1px 0;
+	background: var(--pl-at);
+}
+.bn-fields .count {
+	display: block;
+	width: fit-content;
+	margin: 0 18px 12px auto;
+}
+.bn-fields .ask {
+	padding: 12px;
+	border-radius: 18px;
+}
+.bn-fields .att {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	width: fit-content;
+	padding: 4px 9px 4px 4px;
+	border-radius: 9px;
+	background: var(--pl-n1);
+	font-size: 14px;
+	font-weight: 600;
+}
+.bn-fields .att > span {
+	width: 34px;
+	height: 26px;
+	border-radius: 6px;
+	overflow: hidden;
+}
+.bn-fields .ask textarea {
+	display: block;
+	width: 100%;
+	margin: 10px 0;
+	padding: 2px 6px;
+	resize: none;
+	font-size: 17px;
+}
+.bn-fields .plus {
+	border: 2px solid var(--pl-n2);
+	border-radius: 50%;
+}
+.bn-fields .mdl {
+	display: flex;
+	align-items: center;
+	gap: 7px;
+	height: 34px;
+	padding: 0 10px;
+	border-radius: 17px;
+	font-weight: 600;
+}
+.bn-fields .mdl:hover {
+	background: var(--pl-n1);
+}
+.bn-fields .send {
+	display: grid;
+	place-items: center;
+	width: 38px;
+	height: 38px;
+	border-radius: 50%;
+	background: var(--pl-a);
+	color: var(--pl-on-a);
+}
+.bn-fields .send i {
+	width: 13px;
+	height: 13px;
+	border-radius: 3px;
+	background: currentColor;
+}
+.bn-fields :is(.tags, .pass, .two, .one) label {
+	display: block;
+	width: fit-content;
+	margin-bottom: 6px;
+}
+.bn-fields :is(.tags, .pass, .two, .one) {
+	width: 100%;
+}
+.bn-fields :is(.tags, .pass, .two, .one) small {
+	display: block;
+	width: fit-content;
+	margin-top: 7px;
+}
+.bn-fields .tags .fld {
+	height: 46px;
+	padding-left: 7px;
+}
+.bn-fields .tag {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	height: 30px;
+	padding: 0 10px;
+	border-radius: 7px;
+	background: var(--pl-at);
+	font-weight: 600;
+}
+.bn-fields .pass .fld {
+	height: 46px;
+	font-size: 17px;
+}
+.bn-fields .str {
+	display: grid;
+	grid-template-columns: repeat(3, 1fr);
+	gap: 5px;
+	margin-top: 9px;
+}
+.bn-fields .str i {
+	height: 6px;
+	border-radius: 3px;
+	background: var(--pl-n2);
+}
+.bn-fields .str:not([data-good="0"]) i:first-child,
+.bn-fields .str:is([data-good="2"], [data-good="3"]) i:nth-child(2),
+.bn-fields .str[data-good="3"] i {
+	background: var(--pl-a);
+}
+.bn-fields .hid,
+.bn-fields .dz input {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	overflow: hidden;
+	clip-path: inset(50%);
+	white-space: nowrap;
+}
+/* Search bar */
+.bn-fields .se {
+	width: 100%;
+	height: 44px;
+	border: 2px solid var(--sc-line);
+	border-radius: 10px;
+	background: var(--pl-paper);
+}
+.bn-fields .se form {
+	display: flex;
+	align-items: center;
+	height: 100%;
+	padding: 0 5px 0 13px;
+}
+.bn-fields .se [data-s="Icon"] {
+	flex: none;
+	display: grid;
+}
+.bn-fields .se input {
+	flex: 1;
+	min-width: 0;
+	height: 100%;
+	margin: 0 6px 0 4px;
+	padding: 0 7px;
+	border-radius: 6px;
+	font-size: 16px;
+	appearance: none;
+}
+.bn-fields .se input::-webkit-search-cancel-button {
+	display: none;
+}
+.bn-fields .se .sm {
+	height: 32px;
+	margin-left: 6px;
+	padding: 0 14px;
+	border-radius: 7px;
+	background: var(--sc-solid);
+	color: var(--sc-on-solid);
+	font-weight: 650;
+}
+/* File upload */
+.bn-fields .fu {
+	align-self: stretch;
+	width: 100%;
+	display: flex;
+	flex-direction: column;
+	gap: 12px;
+}
+.bn-fields .dz {
+	position: relative;
+	flex: 1;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	padding: 42px 16px 34px;
+	border: 2px dashed var(--pl-n3);
+	border-radius: 12px;
+}
+.bn-fields .dz[data-over] {
+	border-color: var(--pl-a);
+	background: var(--pl-n1);
+}
+.bn-fields .dz b {
+	margin-top: 10px;
+	font-size: 17px;
+	font-weight: 700;
+}
+.bn-fields .dz label {
+	margin: 14px 0 16px;
+	padding: 8px 18px;
+	border: 2px solid var(--sc-line);
+	border-radius: 9px;
+	font-weight: 650;
+	cursor: pointer;
+}
+.bn-fields .dz label:hover {
+	background: var(--pl-n1);
+}
+.bn-fields .dz label:has(:focus-visible) {
+	outline: 3px solid var(--pl-a);
+	outline-offset: 2px;
+}
+.bn-fields .dz .dim {
+	font-size: 14px;
+}
+.bn-fields .fu ul {
+	min-height: 0;
+	overflow-y: auto;
+}
+.bn-fields .fu li {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	height: 46px;
+	padding: 0 5px 0 12px;
+	border: 1.5px solid var(--pl-line-strong);
+	border-radius: 9px;
+}
+.bn-fields .fu li + li {
+	margin-top: 8px;
+}
+.bn-fields .fu li span {
+	flex: 1;
+	min-width: 0;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+.bn-fields .fu .ib:focus-visible {
+	outline-offset: -3px;
+}
+.bn-fields .fu .none {
+	padding: 12px 0;
+	text-align: center;
+}
+.bn-fields .two {
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	gap: 22px;
+}
+.bn-fields :is(.two, .one) .fld {
+	height: 46px;
+	font-size: 16px;
+}
+.bn-fields [data-bad] {
+	border-color: var(--pl-a);
+}
+.bn-fields .bad {
+	color: var(--pl-a-text);
+	font-weight: 650;
+}
+.bn-fields .one textarea {
+	display: block;
+	width: 100%;
+	padding: 10px 13px;
+	border: 2px solid var(--sc-line);
+	border-radius: 9px;
+	background: var(--pl-paper);
+	resize: none;
+	font-size: 16px;
+}
+.bn-fields .otp {
+	position: relative;
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	width: fit-content;
+}
+.bn-fields .otp div {
+	display: flex;
+	gap: 6px;
+}
+.bn-fields .otp span {
+	display: grid;
+	place-items: center;
+	width: 46px;
+	height: 54px;
+	border: 2px solid var(--sc-line);
+	border-radius: 9px;
+	background: var(--pl-paper);
+	font-size: 24px;
+	font-weight: 700;
+}
+.bn-fields .otp:focus-within [data-on] {
+	outline: 3px solid var(--pl-a);
+	outline-offset: -2px;
+}
+.bn-fields .otp:not(:focus-within) [data-on]::after {
+	content: "";
+	width: 2px;
+	height: 24px;
+	background: var(--pl-a);
+}
+.bn-fields .dash {
+	width: 12px;
+	height: 3px;
+	border-radius: 2px;
+	background: var(--pl-n4);
+}
+.bn-fields .otp input {
+	position: absolute;
+	inset: 0;
+	width: 100%;
+	opacity: 0;
+}
+.bn-fields .tel {
+	gap: 0;
+	padding: 0;
+	font-size: 17px;
+}
+.bn-fields .tel input {
+	padding: 0 13px;
+	border-radius: 0 7px 7px 0;
+}
+.bn-fields .ct {
+	position: relative;
+	gap: 9px;
+	height: 100%;
+	padding: 0 12px;
+	border-right: 2px solid var(--pl-n2);
+	border-radius: 7px 0 0 7px;
+	font-weight: 600;
+}
+.bn-fields .ct:hover {
+	background: var(--pl-n1);
+}
+.bn-fields .ct > .pic {
+	outline: 2px solid var(--sc-line);
+	border-radius: 2px;
+}
+/* The real list of countries lies on top, unseen. */
+.bn-fields .ct select {
+	position: absolute;
+	inset: 0;
+	width: 100%;
+	opacity: 0;
+	cursor: pointer;
+}
+.bn-fields .ct:has(:focus-visible) {
+	outline: 3px solid var(--pl-a);
+	outline-offset: -2px;
+}
+.bn-fields .nmb {
+	width: fit-content;
+}
+.bn-fields .nmb .qty {
+	height: 48px;
+	font-size: 20px;
+}
+.bn-fields .nmb .qty button {
+	width: 48px;
+}
+.bn-fields .nmb .qty input {
+	width: 62px;
+	height: 100%;
+	border-inline: 2px solid var(--pl-n2);
+	font-weight: 700;
+}
