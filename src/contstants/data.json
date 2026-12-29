@@ -1248,7 +1248,7 @@
 	{
 		"slug": "combo-chart",
 		"title": "Combo Chart",
-		"group": "charts",
+		"group": "trends",
 		"description": "A combo chart puts two kinds of chart in one, usually bars with a line on top, sometimes with a second (dual) axis for the line.",
 		"alsoCalled": [
 			"combination chart",
@@ -1262,7 +1262,7 @@
 	{
 		"slug": "waterfall-chart",
 		"title": "Waterfall Chart",
-		"group": "charts",
+		"group": "comparisons",
 		"description": "A waterfall chart shows how you get from one total to another, one step at a time.",
 		"alsoCalled": ["bridge chart", "cascade chart", "flying bricks chart"],
 		"tags": []
@@ -1270,7 +1270,7 @@
 	{
 		"slug": "histogram",
 		"title": "Histogram",
-		"group": "charts",
+		"group": "distribution",
 		"description": "A histogram shows how often values fall in each range, such as how many people are 20 to 29, 30 to 39 and so on.",
 		"alsoCalled": [
 			"distribution chart",
@@ -1282,7 +1282,7 @@
 	{
 		"slug": "sparkline",
 		"title": "Sparkline",
-		"group": "charts",
+		"group": "trends",
 		"description": "A sparkline is a tiny line chart without numbers or scales, placed next to a figure.",
 		"alsoCalled": ["mini chart", "micro chart", "spark chart", "inline chart"],
 		"tags": []
@@ -1290,7 +1290,7 @@
 	{
 		"slug": "bar-list",
 		"title": "Bar List",
-		"group": "charts",
+		"group": "comparisons",
 		"description": "A bar list is a ranking where each row has a name, a number and a bar behind or beside it.",
 		"alsoCalled": [
 			"ranked bar list",
@@ -1302,7 +1302,7 @@
 	{
 		"slug": "distribution-bar",
 		"title": "Distribution Bar",
-		"group": "charts",
+		"group": "shares",
 		"description": "A distribution bar is one bar split into colored parts that add up to 100%, such as the bar that shows what fills up your phone storage.",
 		"alsoCalled": [
 			"segmented bar",
@@ -1315,7 +1315,7 @@
 	{
 		"slug": "donut-chart",
 		"title": "Donut Chart",
-		"group": "charts",
+		"group": "shares",
 		"description": "A donut chart is a ring cut into colored parts, where each part shows its share of the whole.",
 		"alsoCalled": ["doughnut chart", "ring chart", "donut graph"],
 		"tags": []
@@ -1323,7 +1323,7 @@
 	{
 		"slug": "funnel-chart",
 		"title": "Funnel Chart",
-		"group": "charts",
+		"group": "shares",
 		"description": "A funnel chart shows how many people are left after each step, such as visit, sign up and buy.",
 		"alsoCalled": ["conversion funnel", "sales funnel", "funnel diagram"],
 		"tags": []
@@ -1331,7 +1331,7 @@
 	{
 		"slug": "cohort-grid",
 		"title": "Cohort Grid",
-		"group": "charts",
+		"group": "trends",
 		"description": "A cohort grid is a table showing how many people from each starting group stay active after week one, week two and beyond. Also called a retention table.",
 		"alsoCalled": [
 			"cohort table",
@@ -1344,7 +1344,7 @@
 	{
 		"slug": "activity-heatmap",
 		"title": "Activity Heatmap",
-		"group": "charts",
+		"group": "trends",
 		"description": "An activity heatmap is a year of small squares, one for each day, with a stronger color on busier days.",
 		"alsoCalled": [
 			"contribution graph",
@@ -1357,7 +1357,7 @@
 	{
 		"slug": "heatmap",
 		"title": "Heatmap",
-		"group": "charts",
+		"group": "comparisons",
 		"description": "A heatmap is a table where color stands in for numbers: the stronger the color, the higher the value.",
 		"alsoCalled": ["heat map", "heatmap chart", "matrix heatmap"],
 		"tags": []
@@ -1365,7 +1365,7 @@
 	{
 		"slug": "treemap",
 		"title": "Treemap",
-		"group": "charts",
+		"group": "shares",
 		"description": "A treemap is a rectangle filled with smaller rectangles, where a bigger one means a bigger share.",
 		"alsoCalled": ["tree map", "treemap chart", "treemap diagram"],
 		"tags": []
@@ -1373,7 +1373,7 @@
 	{
 		"slug": "sankey-diagram",
 		"title": "Sankey Diagram",
-		"group": "charts",
+		"group": "diagrams",
 		"description": "A Sankey diagram is a flow diagram that shows how an amount splits up and moves from one place to the next, with thicker bands for bigger amounts.",
 		"alsoCalled": ["Sankey chart", "Sankey graph"],
 		"tags": []
@@ -1381,7 +1381,7 @@
 	{
 		"slug": "gantt-chart",
 		"title": "Gantt Chart",
-		"group": "charts",
+		"group": "trends",
 		"description": "A Gantt chart is a project plan drawn as bars on a calendar, one bar for each task, with milestones and links between tasks.",
 		"alsoCalled": [
 			"Gantt diagram",
@@ -1394,7 +1394,7 @@
 	{
 		"slug": "dot-plot",
 		"title": "Dot Plot",
-		"group": "charts",
+		"group": "comparisons",
 		"description": "A dot plot marks values with dots along a line for each item. With two dots joined per line, as in before and after, it is a dumbbell chart.",
 		"alsoCalled": ["dot chart", "Cleveland dot plot", "dumbbell chart"],
 		"tags": []
@@ -1402,7 +1402,7 @@
 	{
 		"slug": "scatter-plot",
 		"title": "Scatter Plot",
-		"group": "charts",
+		"group": "distribution",
 		"description": "A scatter plot is a field of dots, one for each item, placed by two numbers. It shows whether the two go together.",
 		"alsoCalled": ["scatter chart", "scatter graph", "XY chart", "scattergram"],
 		"tags": []
@@ -1410,7 +1410,7 @@
 	{
 		"slug": "radial-chart",
 		"title": "Radial Chart",
-		"group": "charts",
+		"group": "comparisons",
 		"description": "A radial chart is a set of rings inside each other, where a longer ring means a bigger number. With one ring it works as a progress ring.",
 		"alsoCalled": ["radial bar chart", "circular bar chart", "activity rings"],
 		"tags": []
@@ -1418,7 +1418,7 @@
 	{
 		"slug": "radar-chart",
 		"title": "Radar Chart",
-		"group": "charts",
+		"group": "comparisons",
 		"description": "A radar chart scores one thing on several points at once, on lines that spread out from the center.",
 		"alsoCalled": ["spider chart", "web chart", "star plot"],
 		"tags": []
@@ -1426,7 +1426,7 @@
 	{
 		"slug": "pie-chart",
 		"title": "Pie Chart",
-		"group": "charts",
+		"group": "shares",
 		"description": "A pie chart is a circle cut into slices, where each slice shows its share of the whole.",
 		"alsoCalled": ["pie graph", "circle graph"],
 		"tags": []
@@ -1434,7 +1434,7 @@
 	{
 		"slug": "bar-chart",
 		"title": "Bar Chart",
-		"group": "charts",
+		"group": "comparisons",
 		"description": "A bar chart compares amounts with bars: the longer the bar, the bigger the number.",
 		"alsoCalled": ["bar graph", "column chart"],
 		"tags": []
@@ -1442,7 +1442,7 @@
 	{
 		"slug": "line-chart",
 		"title": "Line Chart",
-		"group": "charts",
+		"group": "trends",
 		"description": "A line chart joins points with a line to show how something changes over time.",
 		"alsoCalled": ["line graph", "trend chart", "time series chart"],
 		"tags": []
@@ -1450,7 +1450,7 @@
 	{
 		"slug": "area-chart",
 		"title": "Area Chart",
-		"group": "charts",
+		"group": "trends",
 		"description": "An area chart is a line chart with the space under the line filled in.",
 		"alsoCalled": ["area graph", "filled line chart", "mountain chart"],
 		"tags": []
@@ -1458,7 +1458,7 @@
 	{
 		"slug": "box-plot",
 		"title": "Box Plot",
-		"group": "charts",
+		"group": "distribution",
 		"description": "A box plot is a box with a thin line on each side that sums up many numbers.",
 		"alsoCalled": ["boxplot", "box-and-whisker plot", "whisker chart"],
 		"tags": []
@@ -1466,7 +1466,7 @@
 	{
 		"slug": "violin-plot",
 		"title": "Violin Plot",
-		"group": "charts",
+		"group": "distribution",
 		"description": "A violin plot is a rounded shape for each group that is wide where most numbers lie.",
 		"alsoCalled": ["violin chart", "violin graph"],
 		"tags": []
@@ -1474,7 +1474,7 @@
 	{
 		"slug": "bubble-chart",
 		"title": "Bubble Chart",
-		"group": "charts",
+		"group": "distribution",
 		"description": "A bubble chart is a field of circles placed by two numbers, where the size of each circle shows a third.",
 		"alsoCalled": ["bubble plot", "bubble graph"],
 		"tags": []
@@ -1482,7 +1482,7 @@
 	{
 		"slug": "beeswarm-plot",
 		"title": "Beeswarm Plot",
-		"group": "charts",
+		"group": "distribution",
 		"description": "A beeswarm plot is a cloud with one dot for each item on a single scale, where dots that would overlap move aside.",
 		"alsoCalled": ["swarm plot", "beeswarm chart"],
 		"tags": []
@@ -1490,7 +1490,7 @@
 	{
 		"slug": "parallel-coordinates",
 		"title": "Parallel Coordinates Plot",
-		"group": "charts",
+		"group": "distribution",
 		"description": "A parallel coordinates plot is a row of upright scales with one line running across all of them for each item.",
 		"alsoCalled": [
 			"parallel coordinates",
@@ -1503,7 +1503,7 @@
 	{
 		"slug": "population-pyramid",
 		"title": "Population Pyramid",
-		"group": "charts",
+		"group": "distribution",
 		"description": "A population pyramid is a pair of bar charts that grow left and right from a shared middle, with one row for each age group.",
 		"alsoCalled": ["butterfly chart", "age pyramid", "mirrored bar chart"],
 		"tags": []
@@ -1511,7 +1511,7 @@
 	{
 		"slug": "stacked-bar-chart",
 		"title": "Stacked Bar Chart",
-		"group": "charts",
+		"group": "shares",
 		"description": "A stacked bar chart is a set of bars that are each cut into colored parts, one on top of the other.",
 		"alsoCalled": [
 			"stacked column chart",
@@ -1523,7 +1523,7 @@
 	{
 		"slug": "sunburst-chart",
 		"title": "Sunburst Chart",
-		"group": "charts",
+		"group": "shares",
 		"description": "A sunburst chart is a set of rings around a middle, where each ring splits the one inside it into smaller parts.",
 		"alsoCalled": [
 			"sunburst diagram",
@@ -1536,7 +1536,7 @@
 	{
 		"slug": "circle-packing",
 		"title": "Circle Packing",
-		"group": "charts",
+		"group": "shares",
 		"description": "Circle packing is a drawing of circles inside bigger circles, where the size shows the number and the nesting shows the groups.",
 		"alsoCalled": [
 			"packed circles",
@@ -1550,7 +1550,7 @@
 	{
 		"slug": "waffle-chart",
 		"title": "Waffle Chart",
-		"group": "charts",
+		"group": "shares",
 		"description": "A waffle chart is a square made of 100 small squares, some of them colored in, so each one stands for one percent.",
 		"alsoCalled": [
 			"square pie chart",
@@ -1563,7 +1563,7 @@
 	{
 		"slug": "word-cloud",
 		"title": "Word Cloud",
-		"group": "charts",
+		"group": "comparisons",
 		"description": "A word cloud is a group of words in different sizes, where the most common ones are biggest.",
 		"alsoCalled": ["tag cloud", "text cloud", "wordle"],
 		"tags": []
@@ -1571,7 +1571,7 @@
 	{
 		"slug": "org-chart",
 		"title": "Org Chart",
-		"group": "charts",
+		"group": "diagrams",
 		"description": "An org chart is a drawing of boxes joined by lines that shows who leads whom in a company.",
 		"alsoCalled": [
 			"organization chart",
@@ -1585,7 +1585,7 @@
 	{
 		"slug": "network-graph",
 		"title": "Network Graph",
-		"group": "charts",
+		"group": "diagrams",
 		"description": "A network graph is a drawing of dots joined by lines that shows who or what is connected.",
 		"alsoCalled": [
 			"network diagram",
@@ -1599,7 +1599,7 @@
 	{
 		"slug": "flowchart",
 		"title": "Flowchart",
-		"group": "charts",
+		"group": "diagrams",
 		"description": "A flowchart is a drawing of boxes joined by arrows that shows the steps of a process and where it splits.",
 		"alsoCalled": [
 			"flow chart",
@@ -1613,7 +1613,7 @@
 	{
 		"slug": "venn-diagram",
 		"title": "Venn Diagram",
-		"group": "charts",
+		"group": "diagrams",
 		"description": "A Venn diagram is a set of circles that overlap where things are shared.",
 		"alsoCalled": [
 			"Euler diagram",
@@ -1626,7 +1626,7 @@
 	{
 		"slug": "chord-diagram",
 		"title": "Chord Diagram",
-		"group": "charts",
+		"group": "diagrams",
 		"description": "A chord diagram is a circle with ribbons across it that join the parts that have something to do with each other.",
 		"alsoCalled": ["chord chart", "dependency wheel", "chord graph"],
 		"tags": []
@@ -1634,7 +1634,7 @@
 	{
 		"slug": "stream-graph",
 		"title": "Stream Graph",
-		"group": "charts",
+		"group": "trends",
 		"description": "A stream graph is a set of wavy bands around a middle line that grow and shrink over time.",
 		"alsoCalled": ["streamgraph", "stream chart", "ThemeRiver"],
 		"tags": []
@@ -1642,7 +1642,7 @@
 	{
 		"slug": "bump-chart",
 		"title": "Bump Chart",
-		"group": "charts",
+		"group": "trends",
 		"description": "A bump chart is a set of lines that cross each other as places in a ranking change over time.",
 		"alsoCalled": [
 			"rank chart",
@@ -1655,7 +1655,7 @@
 	{
 		"slug": "chart-card",
 		"title": "Chart Card",
-		"group": "charts",
+		"group": "trends",
 		"description": "A chart card is a box that holds one chart with its title, one big number and a way to pick the period.",
 		"alsoCalled": [
 			"chart widget",
@@ -1669,7 +1669,7 @@
 	{
 		"slug": "candlestick-chart",
 		"title": "Candlestick Chart",
-		"group": "charts",
+		"group": "trends",
 		"description": "A candlestick chart is a row of small bars with thin lines above and below that shows how a price moved.",
 		"alsoCalled": [
 			"candle chart",
@@ -1682,7 +1682,7 @@
 	{
 		"slug": "slope-chart",
 		"title": "Slope Chart",
-		"group": "charts",
+		"group": "trends",
 		"description": "A slope chart is a pair of columns joined by lines, one for before and one for after.",
 		"alsoCalled": ["slopegraph", "before-and-after chart"],
 		"tags": []
@@ -1690,7 +1690,7 @@
 	{
 		"slug": "uptime-bar",
 		"title": "Uptime Bar",
-		"group": "charts",
+		"group": "trends",
 		"description": "An uptime bar is a row of thin bars, one for each day, that shows when a service was working.",
 		"alsoCalled": [
 			"status tracker",
@@ -1704,7 +1704,7 @@
 	{
 		"slug": "lollipop-chart",
 		"title": "Lollipop Chart",
-		"group": "charts",
+		"group": "comparisons",
 		"description": "A lollipop chart is a bar chart with thin lines in place of the bars and a dot at the end of each.",
 		"alsoCalled": ["lollipop graph", "lollipop plot"],
 		"tags": []
@@ -1712,7 +1712,7 @@
 	{
 		"slug": "bullet-chart",
 		"title": "Bullet Chart",
-		"group": "charts",
+		"group": "comparisons",
 		"description": "A bullet chart is a thin bar in front of shaded zones with a short line for the goal.",
 		"alsoCalled": ["bullet graph", "target chart", "bar against a target"],
 		"tags": []
@@ -1720,7 +1720,7 @@
 	{
 		"slug": "gauge-chart",
 		"title": "Gauge Chart",
-		"group": "charts",
+		"group": "comparisons",
 		"description": "A gauge chart is a half circle with a needle that points at one number, as on a car's dashboard.",
 		"alsoCalled": [
 			"gauge",
@@ -1734,7 +1734,7 @@
 	{
 		"slug": "choropleth-map",
 		"title": "Choropleth Map",
-		"group": "charts",
+		"group": "comparisons",
 		"description": "A choropleth map is a map where each area is colored by its number: the stronger the color, the higher.",
 		"alsoCalled": [
 			"map chart",
@@ -1748,7 +1748,7 @@
 	{
 		"slug": "bubble-map",
 		"title": "Bubble Map",
-		"group": "charts",
+		"group": "comparisons",
 		"description": "A bubble map is a map with circles on it, where a bigger circle means a higher number at that place.",
 		"alsoCalled": [
 			"proportional symbol map",
@@ -1761,7 +1761,7 @@
 	{
 		"slug": "polar-area-chart",
 		"title": "Polar Area Chart",
-		"group": "charts",
+		"group": "comparisons",
 		"description": "A polar area chart is a circle of slices with the same angle that reach out to different lengths.",
 		"alsoCalled": [
 			"rose chart",

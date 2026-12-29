@@ -49,9 +49,9 @@ A component on pages of two sections counts in both.
 **Charts**
 
 - Trends: Area Chart, Combo Chart, Sparkline, Activity Heatmap, Line Chart, Gantt Chart, Cohort Grid, Stream Graph, Bump Chart, Chart Card, Candlestick Chart, Slope Chart, Uptime Bar
-- Compare: Bar Chart, Dot Plot, Radar Chart, Bar List, Heatmap, Waterfall Chart, Lollipop Chart, Bullet Chart, Gauge Chart, Choropleth Map, Bubble Map, Polar Area Chart
-- Spread: Histogram, Scatter Plot, Box Plot, Violin Plot, Bubble Chart, Beeswarm Plot, Parallel Coordinates Plot, Population Pyramid
-- Shares: Distribution Bar, Pie Chart, Funnel Chart, Donut Chart, Treemap, Radial Chart, Stacked Bar Chart, Sunburst Chart, Circle Packing, Waffle Chart, Word Cloud
+- Compare: Bar Chart, Dot Plot, Radar Chart, Bar List, Heatmap, Waterfall Chart, Lollipop Chart, Bullet Chart, Gauge Chart, Choropleth Map, Bubble Map, Polar Area Chart, Radial Chart, Word Cloud
+- Distribution: Histogram, Scatter Plot, Box Plot, Violin Plot, Bubble Chart, Beeswarm Plot, Parallel Coordinates Plot, Population Pyramid
+- Shares: Distribution Bar, Pie Chart, Funnel Chart, Donut Chart, Treemap, Stacked Bar Chart, Sunburst Chart, Circle Packing, Waffle Chart
 - Diagrams: Org Chart, Venn Diagram, Chord Diagram, Sankey Diagram, Flowchart, Network Graph
 
 ## How the list was made

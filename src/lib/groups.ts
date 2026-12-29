@@ -10,5 +10,9 @@ export const groups = [
 	{ id: "content", name: "Showing content" },
 	{ id: "sections", name: "Page sections and layouts" },
 	{ id: "shop", name: "Shopping" },
-	{ id: "charts", name: "Charts" },
+	{ id: "trends", name: "Trend charts" },
+	{ id: "comparisons", name: "Comparison charts and maps" },
+	{ id: "distribution", name: "Distribution charts" },
+	{ id: "shares", name: "Share charts" },
+	{ id: "diagrams", name: "Diagrams" },
 ] as const;

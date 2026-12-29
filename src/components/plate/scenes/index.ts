@@ -416,6 +416,7 @@ export const SCENES: Scene[] = [
 				"radar-chart",
 				"lollipop-chart",
 				"gauge-chart",
+				"radial-chart",
 				"bubble-map",
 			],
 			right: [
@@ -423,6 +424,7 @@ export const SCENES: Scene[] = [
 				"heatmap",
 				"waterfall-chart",
 				"bullet-chart",
+				"word-cloud",
 				"choropleth-map",
 				"polar-area-chart",
 			],
@@ -432,7 +434,7 @@ export const SCENES: Scene[] = [
 	scene(
 		{
 			id: "spread",
-			name: "Spread charts",
+			name: "Distribution charts",
 			left: ["histogram", "box-plot", "bubble-chart", "parallel-coordinates"],
 			right: [
 				"scatter-plot",
@@ -453,15 +455,8 @@ export const SCENES: Scene[] = [
 				"funnel-chart",
 				"donut-chart",
 				"sunburst-chart",
-				"waffle-chart",
 			],
-			right: [
-				"treemap",
-				"stacked-bar-chart",
-				"radial-chart",
-				"circle-packing",
-				"word-cloud",
-			],
+			right: ["treemap", "stacked-bar-chart", "waffle-chart", "circle-packing"],
 		},
 		() => import("./shares").then((m) => m.Shares),
 	),
@@ -575,7 +570,7 @@ export const SECTIONS: { name: string; pages: Record<string, string> }[] = [
 		pages: {
 			trends: "Trends",
 			compare: "Compare",
-			spread: "Spread",
+			spread: "Distribution",
 			shares: "Shares",
 			diagrams: "Diagrams",
 		},

@@ -783,6 +783,127 @@ function GaugeChart() {
 	);
 }
 
+/** Words from the logbook: how often, then where: middle, baseline and size. */
+const WORDS: [string, number, number, number, number][] = [
+	["wind", 214, 330, 104, 72],
+	["line", 131, 186, 76, 44],
+	["beach", 118, 496, 82, 42],
+	["tail", 96, 480, 124, 36],
+	["launch", 84, 176, 118, 34],
+	["gust", 71, 414, 34, 31],
+	["sunset", 58, 268, 30, 28],
+	["knot", 47, 582, 44, 26],
+	["kids", 44, 570, 120, 25],
+	["loop", 39, 338, 142, 24],
+	["sand", 35, 90, 90, 23],
+	["repair", 29, 260, 142, 21],
+	["cold", 26, 120, 40, 20],
+	["seagull", 22, 424, 148, 19],
+	["reel", 20, 344, 30, 18],
+	["dune", 18, 620, 84, 18],
+	["tangle", 17, 82, 124, 17],
+	["coffee", 15, 498, 28, 17],
+	["rain", 13, 196, 34, 16],
+	["tent", 12, 540, 148, 16],
+];
+
+function WordCloud() {
+	const [hot, on] = useHot(0);
+	const [word, n] = WORDS[hot];
+	return (
+		<Chart
+			slug="word-cloud"
+			at={[0.96, 0.5]}
+			title="Words in the logbook"
+			w={WIDE}
+			legend={
+				<span data-s="Count" data-side="top" className="unit">
+					{word}, {n} times
+				</span>
+			}
+		>
+			<g textAnchor="middle" data-s="Cloud" {...pin("right", 0.97, 0.63)}>
+				{WORDS.map(([w, , wx, wy, s], i) => (
+					<text
+						key={w}
+						data-s={i === 0 ? "TopWord" : i === 1 ? "Word" : undefined}
+						{...(i ? pin("left", 0, 0.6) : pin("bottom", 0.8, 0.8))}
+						x={wx}
+						y={wy}
+						className={i === hot ? "vl accent" : "vl"}
+						style={{ fontSize: s, opacity: i === hot ? 1 : 0.45 + s / 110 }}
+						{...on(i)}
+					>
+						{w}
+					</text>
+				))}
+			</g>
+		</Chart>
+	);
+}
+
+const GOALS: [string, number, string, number][] = [
+	["Lessons", 78, A, 70],
+	["Members", 60, INK, 53],
+	["Kites built", 42, N3, 36],
+];
+
+function RadialChart() {
+	const [hot, on] = useHot(0);
+	const thick = 13;
+	return (
+		<Chart
+			slug="radial-chart"
+			at={[0.035, 0.6]}
+			title="Goals for the year"
+			w={SLIM}
+			legend={<span className="unit">Full ring, goal met</span>}
+			aside={
+				<Legend
+					column
+					pinned={pin("right", 1.04, 0.87)}
+					of={GOALS.map(([n, v, f]) => [`${n}, ${v}%`, f])}
+				/>
+			}
+		>
+			<g fill="none" strokeWidth={thick} transform="rotate(-90 88 82)">
+				<g
+					data-s="PolarGrid"
+					{...pin("left", 0.18, 0.117)}
+					stroke="color-mix(in oklab, var(--pl-n2) 50%, var(--pl-n1))"
+				>
+					{GOALS.map(([name, , , r]) => (
+						<circle key={name} cx="88" cy="82" r={r} />
+					))}
+				</g>
+				{GOALS.map(([name, v, f, r], i) => (
+					<circle
+						key={name}
+						data-s={i === 0 ? "RadialBar" : undefined}
+						{...pin("right", 0.7, 0.068)}
+						cx="88"
+						cy="82"
+						r={r}
+						stroke={f}
+						strokeDasharray={`${((v / 100) * 2 * Math.PI * r).toFixed(1)} 999`}
+						{...on(i)}
+					/>
+				))}
+			</g>
+			<text
+				data-s="Label"
+				data-side="left"
+				x="88"
+				y="88"
+				textAnchor="middle"
+				className="vl big"
+			>
+				{GOALS[hot][1]}%
+			</text>
+		</Chart>
+	);
+}
+
 /**
  * The county of the club, which is made up. Corners first; the borders between
  * them get their bends from `border`, the same ones for both neighbors.
@@ -1116,6 +1237,8 @@ export function Compare() {
 				<LollipopChart />
 				<BulletChart />
 				<GaugeChart />
+				<WordCloud />
+				<RadialChart />
 				<ChoroplethMap />
 				<BubbleMap />
 				<PolarAreaChart />

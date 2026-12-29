@@ -59,6 +59,10 @@
 	gap: 8px;
 	font-size: 15px;
 }
+/* Its squares are on the right, where the page's leader line comes from. */
+.sc-rep [data-p="waffle-chart"] .key.col {
+	left: 0;
+}
 .sc-rep .key span {
 	display: flex;
 	align-items: center;

@@ -54,7 +54,7 @@ The components are drawn on 29 pages in four sections:
 - **[E-commerce](https://shadtionary.com/?page=browse)**: filters, product cards, reviews, carts, checkout, orders
 - **[Marketing](https://shadtionary.com/?page=landing)**: heroes, pricing, testimonials, blog, footers, page layouts
 - **[App UI](https://shadtionary.com/?page=actions)**: buttons, fields, pickers, menus, dialogs, errors, tables, accounts, node editors
-- **[Charts](https://shadtionary.com/?page=trends)**: trends, comparisons, spread, shares, maps, diagrams
+- **[Charts](https://shadtionary.com/?page=trends)**: trends, comparisons, maps, distribution, shares, diagrams
 
 <table>
   <tr>
