@@ -92,8 +92,13 @@
 	letter-spacing: -0.005em;
 	white-space: nowrap;
 	text-align: start;
-	color: var(--pl-ink);
+	color: var(--pl-n4);
 	cursor: pointer;
+	transition: color 0.15s ease;
+}
+/* Grey until chosen, like the pages: so it is a choice and not a heading. */
+.ix-row[data-on] .ix-sec {
+	color: var(--pl-ink);
 }
 .ix-sec::before {
 	content: "";
@@ -224,15 +229,22 @@
 	outline-offset: -3px;
 }
 @media (hover: hover) and (pointer: fine) {
-	.ix-pages a:hover {
+	.ix[data-open]:not([data-rested]) .ix-sec:hover,
+	.ix:not([data-rested]) .ix-pages a:hover {
 		color: var(--pl-ink);
 	}
-	.ix[data-open]:not([data-rested])
-		.ix-row:not([data-on])
-		:is(.ix-sec::before, .ix-pages a):hover {
+	/* A pseudo-element does not work inside :is(), so it has its own selector. */
+	.ix[data-open]:not([data-rested]) .ix-row:not([data-on])
+		.ix-sec:hover::before,
+	.ix[data-open]:not([data-rested]) .ix-row:not([data-on]) .ix-pages a:hover {
 		background: var(--pl-n1);
 	}
-	.ix-row[data-on] .ix-sec:hover::before {
+	/* The current line is grey already. :where() lets "moving" below win. */
+	:where(.ix:not([data-rested])) .ix-row[data-on] .ix-sec:hover::before,
+	.ix[data-open]:not([data-rested])
+		.ix-row[data-on]
+		.ix-pages
+		a:not([aria-current]):hover {
 		background: color-mix(in srgb, var(--pl-ink) 6%, transparent);
 	}
 }

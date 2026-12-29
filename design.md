@@ -33,6 +33,7 @@ The bar over the whole Plate: `src/components/plate/page-index.tsx`, its places 
 - **At rest the stylesheet alone places it.** Then the server's HTML is right before any script runs, and fonts and resizing need no script. The script only moves things between the two resting places, with one critically damped spring (no overshoot), and removes everything it set.
 - **A new page first, then the fold.** The bar folds in the commit that brings the new Scene, so that drawing it cannot drop frames of the motion.
 - **Mouse and touch move, the keyboard does not wait.** Keyboard, Back and reduced motion get the end result at once.
+- **Names answer like pages.** All four names can be clicked, so they look alike: grey at rest, ink on a grey field under the mouse. Only the current one is ink at rest, on its grey line and with the mark.
 - **Resting mouse:** after opening, nothing lights up until the mouse moves, and a second click on the same spot only closes.
 - The current section's name is a button with `aria-expanded`; everything else is a link. No menu roles.
 
