@@ -8,7 +8,6 @@ It is there to win trust at a glance. The numbers rarely change, unlike the ones
 - **Metrics section**
 - **Numbers section**
 - **Key figures**
-- **Stat cards** — when each number has a box; also used for the tiles on a dashboard
 - **Counter section** — when the numbers count up as you scroll to them
 
 ## Component Anatomy

@@ -618,7 +618,7 @@
 		"title": "KPI Card",
 		"group": "content",
 		"description": "A KPI card is a small box with one important number, what it stands for, and how it has changed since last time.",
-		"alsoCalled": ["metric card", "stat tile", "scorecard"],
+		"alsoCalled": ["metric card", "stat card", "stat tile", "scorecard"],
 		"tags": []
 	},
 	{
@@ -1042,6 +1042,7 @@
 		"group": "messages",
 		"description": "A spinner is a small turning circle that says something is loading.",
 		"alsoCalled": [
+			"activity indicator",
 			"loader",
 			"loading spinner",
 			"loading circle",
@@ -1108,12 +1109,7 @@
 		"title": "Stats Section",
 		"group": "sections",
 		"description": "A stats section is a row of a few big numbers, each with a short label, that shows what a company or product has achieved.",
-		"alsoCalled": [
-			"metrics section",
-			"stats band",
-			"key figures",
-			"stat cards"
-		],
+		"alsoCalled": ["metrics section", "stats band", "key figures"],
 		"tags": []
 	},
 	{
@@ -1407,7 +1403,7 @@
 		"slug": "scatter-plot",
 		"title": "Scatter Plot",
 		"group": "charts",
-		"description": "A scatter plot is a field of dots, one for each item, placed by two numbers. When the dots also differ in size, it is a bubble chart.",
+		"description": "A scatter plot is a field of dots, one for each item, placed by two numbers. It shows whether the two go together.",
 		"alsoCalled": ["scatter chart", "scatter graph", "XY chart", "scattergram"],
 		"tags": []
 	},
@@ -1415,7 +1411,7 @@
 		"slug": "radial-chart",
 		"title": "Radial Chart",
 		"group": "charts",
-		"description": "A radial chart is a set of rings inside each other, where a longer ring means a bigger number. With one ring it works as a gauge or progress ring.",
+		"description": "A radial chart is a set of rings inside each other, where a longer ring means a bigger number. With one ring it works as a progress ring.",
 		"alsoCalled": ["radial bar chart", "circular bar chart", "activity rings"],
 		"tags": []
 	},
@@ -1457,6 +1453,322 @@
 		"group": "charts",
 		"description": "An area chart is a line chart with the space under the line filled in.",
 		"alsoCalled": ["area graph", "filled line chart", "mountain chart"],
+		"tags": []
+	},
+	{
+		"slug": "box-plot",
+		"title": "Box Plot",
+		"group": "charts",
+		"description": "A box plot is a box with a thin line on each side that sums up many numbers.",
+		"alsoCalled": ["boxplot", "box-and-whisker plot", "whisker chart"],
+		"tags": []
+	},
+	{
+		"slug": "violin-plot",
+		"title": "Violin Plot",
+		"group": "charts",
+		"description": "A violin plot is a rounded shape for each group that is wide where most numbers lie.",
+		"alsoCalled": ["violin chart", "violin graph"],
+		"tags": []
+	},
+	{
+		"slug": "bubble-chart",
+		"title": "Bubble Chart",
+		"group": "charts",
+		"description": "A bubble chart is a field of circles placed by two numbers, where the size of each circle shows a third.",
+		"alsoCalled": ["bubble plot", "bubble graph"],
+		"tags": []
+	},
+	{
+		"slug": "beeswarm-plot",
+		"title": "Beeswarm Plot",
+		"group": "charts",
+		"description": "A beeswarm plot is a cloud with one dot for each item on a single scale, where dots that would overlap move aside.",
+		"alsoCalled": ["swarm plot", "bee swarm chart", "beeswarm chart"],
+		"tags": []
+	},
+	{
+		"slug": "parallel-coordinates",
+		"title": "Parallel Coordinates Plot",
+		"group": "charts",
+		"description": "A parallel coordinates plot is a row of upright scales with one line running across all of them for each item.",
+		"alsoCalled": [
+			"parallel coordinates",
+			"parallel plot",
+			"parallel axes chart",
+			"parallel coordinates chart"
+		],
+		"tags": []
+	},
+	{
+		"slug": "population-pyramid",
+		"title": "Population Pyramid",
+		"group": "charts",
+		"description": "A population pyramid is a pair of bar charts that grow left and right from a shared middle, with one row for each age group.",
+		"alsoCalled": ["butterfly chart", "age pyramid", "mirrored bar chart"],
+		"tags": []
+	},
+	{
+		"slug": "stacked-bar-chart",
+		"title": "Stacked Bar Chart",
+		"group": "charts",
+		"description": "A stacked bar chart is a set of bars that are each cut into colored parts, one on top of the other.",
+		"alsoCalled": [
+			"stacked column chart",
+			"stacked bar graph",
+			"segmented bar chart"
+		],
+		"tags": []
+	},
+	{
+		"slug": "sunburst-chart",
+		"title": "Sunburst Chart",
+		"group": "charts",
+		"description": "A sunburst chart is a set of rings around a middle, where each ring splits the one inside it into smaller parts.",
+		"alsoCalled": [
+			"sunburst diagram",
+			"multi-level pie chart",
+			"radial treemap",
+			"sunburst"
+		],
+		"tags": []
+	},
+	{
+		"slug": "circle-packing",
+		"title": "Circle Packing",
+		"group": "charts",
+		"description": "Circle packing is a drawing of circles inside bigger circles, where the size shows the number and the nesting shows the groups.",
+		"alsoCalled": [
+			"packed circles",
+			"circle pack",
+			"packed bubble chart",
+			"circle packing chart",
+			"circle treemap"
+		],
+		"tags": []
+	},
+	{
+		"slug": "waffle-chart",
+		"title": "Waffle Chart",
+		"group": "charts",
+		"description": "A waffle chart is a square made of 100 small squares, some of them colored in, so each one stands for one percent.",
+		"alsoCalled": [
+			"square pie chart",
+			"dot matrix chart",
+			"icon array",
+			"waffle plot"
+		],
+		"tags": []
+	},
+	{
+		"slug": "word-cloud",
+		"title": "Word Cloud",
+		"group": "charts",
+		"description": "A word cloud is a group of words in different sizes, where the most common ones are biggest.",
+		"alsoCalled": ["tag cloud", "text cloud", "wordle"],
+		"tags": []
+	},
+	{
+		"slug": "org-chart",
+		"title": "Org Chart",
+		"group": "charts",
+		"description": "An org chart is a drawing of boxes joined by lines that shows who leads whom in a company.",
+		"alsoCalled": [
+			"organization chart",
+			"tree diagram",
+			"hierarchy chart",
+			"organizational chart",
+			"family tree"
+		],
+		"tags": []
+	},
+	{
+		"slug": "network-graph",
+		"title": "Network Graph",
+		"group": "charts",
+		"description": "A network graph is a drawing of dots joined by lines that shows who or what is connected.",
+		"alsoCalled": [
+			"network diagram",
+			"node-link diagram",
+			"force-directed graph",
+			"node graph",
+			"network chart"
+		],
+		"tags": []
+	},
+	{
+		"slug": "flowchart",
+		"title": "Flowchart",
+		"group": "charts",
+		"description": "A flowchart is a drawing of boxes joined by arrows that shows the steps of a process and where it splits.",
+		"alsoCalled": [
+			"flow chart",
+			"process diagram",
+			"workflow diagram",
+			"process map",
+			"flow diagram"
+		],
+		"tags": []
+	},
+	{
+		"slug": "venn-diagram",
+		"title": "Venn Diagram",
+		"group": "charts",
+		"description": "A Venn diagram is a set of circles that overlap where things are shared.",
+		"alsoCalled": [
+			"Euler diagram",
+			"set diagram",
+			"overlapping circles",
+			"Venn chart"
+		],
+		"tags": []
+	},
+	{
+		"slug": "chord-diagram",
+		"title": "Chord Diagram",
+		"group": "charts",
+		"description": "A chord diagram is a circle with ribbons across it that join the parts that have something to do with each other.",
+		"alsoCalled": ["chord chart", "dependency wheel", "chord graph"],
+		"tags": []
+	},
+	{
+		"slug": "stream-graph",
+		"title": "Stream Graph",
+		"group": "charts",
+		"description": "A stream graph is a set of wavy bands around a middle line that grow and shrink over time.",
+		"alsoCalled": ["streamgraph", "theme river", "stream chart", "ThemeRiver"],
+		"tags": []
+	},
+	{
+		"slug": "bump-chart",
+		"title": "Bump Chart",
+		"group": "charts",
+		"description": "A bump chart is a set of lines that cross each other as places in a ranking change over time.",
+		"alsoCalled": [
+			"rank chart",
+			"ranking chart",
+			"position chart",
+			"bumps chart"
+		],
+		"tags": []
+	},
+	{
+		"slug": "chart-card",
+		"title": "Chart Card",
+		"group": "charts",
+		"description": "A chart card is a box that holds one chart with its title, one big number and a way to pick the period.",
+		"alsoCalled": [
+			"chart widget",
+			"analytics card",
+			"chart panel",
+			"graph card",
+			"dashboard chart"
+		],
+		"tags": []
+	},
+	{
+		"slug": "candlestick-chart",
+		"title": "Candlestick Chart",
+		"group": "charts",
+		"description": "A candlestick chart is a row of small bars with thin lines above and below that shows how a price moved.",
+		"alsoCalled": [
+			"candle chart",
+			"stock chart",
+			"K-line chart",
+			"Japanese candlestick chart"
+		],
+		"tags": []
+	},
+	{
+		"slug": "slope-chart",
+		"title": "Slope Chart",
+		"group": "charts",
+		"description": "A slope chart is a pair of columns joined by lines, one for before and one for after.",
+		"alsoCalled": ["slope graph", "before-and-after chart", "slopegraph"],
+		"tags": []
+	},
+	{
+		"slug": "uptime-bar",
+		"title": "Uptime Bar",
+		"group": "charts",
+		"description": "An uptime bar is a row of thin bars, one for each day, that shows when a service was working.",
+		"alsoCalled": [
+			"status tracker",
+			"uptime chart",
+			"status page bars",
+			"incident history",
+			"status bar chart"
+		],
+		"tags": []
+	},
+	{
+		"slug": "lollipop-chart",
+		"title": "Lollipop Chart",
+		"group": "charts",
+		"description": "A lollipop chart is a bar chart with thin lines in place of the bars and a dot at the end of each.",
+		"alsoCalled": ["lollipop graph", "lollipop plot"],
+		"tags": []
+	},
+	{
+		"slug": "bullet-chart",
+		"title": "Bullet Chart",
+		"group": "charts",
+		"description": "A bullet chart is a thin bar in front of shaded zones with a short line for the goal.",
+		"alsoCalled": ["bullet graph", "target chart", "bar against a target"],
+		"tags": []
+	},
+	{
+		"slug": "gauge-chart",
+		"title": "Gauge Chart",
+		"group": "charts",
+		"description": "A gauge chart is a half circle with a needle that points at one number, as on a car's dashboard.",
+		"alsoCalled": [
+			"gauge",
+			"speedometer",
+			"dial chart",
+			"meter chart",
+			"speedometer chart"
+		],
+		"tags": []
+	},
+	{
+		"slug": "choropleth-map",
+		"title": "Choropleth Map",
+		"group": "charts",
+		"description": "A choropleth map is a map where each area is colored by its number: the stronger the color, the higher.",
+		"alsoCalled": [
+			"map chart",
+			"filled map",
+			"shaded map",
+			"geo chart",
+			"colored map"
+		],
+		"tags": []
+	},
+	{
+		"slug": "bubble-map",
+		"title": "Bubble Map",
+		"group": "charts",
+		"description": "A bubble map is a map with circles on it, where a bigger circle means a higher number at that place.",
+		"alsoCalled": [
+			"proportional symbol map",
+			"dot size map",
+			"bubble map chart",
+			"graduated symbol map"
+		],
+		"tags": []
+	},
+	{
+		"slug": "polar-area-chart",
+		"title": "Polar Area Chart",
+		"group": "charts",
+		"description": "A polar area chart is a circle of slices with the same angle that reach out to different lengths.",
+		"alsoCalled": [
+			"rose chart",
+			"Nightingale chart",
+			"coxcomb chart",
+			"Nightingale rose chart"
+		],
 		"tags": []
 	},
 	{
@@ -1833,6 +2145,92 @@
 		"tags": []
 	},
 	{
+		"slug": "two-factor-setup",
+		"title": "Two-Factor Setup",
+		"group": "forms",
+		"description": "A two-factor setup is a short guide that joins an account to an app on your phone, so that logging in needs a password and a code.",
+		"alsoCalled": [
+			"2FA setup",
+			"two-step verification",
+			"authenticator setup",
+			"multi-factor setup",
+			"MFA setup"
+		],
+		"tags": []
+	},
+	{
+		"slug": "password-reset",
+		"title": "Password Reset",
+		"group": "forms",
+		"description": "A password reset is a small form that emails you a link when you cannot log in.",
+		"alsoCalled": [
+			"forgot password form",
+			"reset password page",
+			"account recovery",
+			"forgot password page",
+			"lost password form"
+		],
+		"tags": []
+	},
+	{
+		"slug": "feedback-form",
+		"title": "Feedback Form",
+		"group": "forms",
+		"description": "A feedback form is a quick question about how something went, with a few faces, stars or numbers and room for a sentence.",
+		"alsoCalled": [
+			"survey",
+			"satisfaction survey",
+			"feedback widget",
+			"NPS survey",
+			"rating form",
+			"CSAT survey"
+		],
+		"tags": []
+	},
+	{
+		"slug": "toggle-button",
+		"title": "Toggle Button",
+		"group": "forms",
+		"description": "A toggle button is a button that stays pressed until you press it again.",
+		"alsoCalled": [
+			"press button",
+			"toggle",
+			"latching button",
+			"two-state button"
+		],
+		"tags": []
+	},
+	{
+		"slug": "inline-edit",
+		"title": "Inline Edit",
+		"group": "forms",
+		"description": "An inline edit is a piece of text that turns into a field when you click it, so you change it right where you read it.",
+		"alsoCalled": [
+			"edit in place",
+			"editable text",
+			"click to edit",
+			"in-place editing",
+			"editable field",
+			"inline editing"
+		],
+		"tags": []
+	},
+	{
+		"slug": "transfer-list",
+		"title": "Transfer List",
+		"group": "forms",
+		"description": "A transfer list is a pair of lists side by side with arrows between them that move things from one to the other.",
+		"alsoCalled": [
+			"dual listbox",
+			"pick list",
+			"shuttle",
+			"dual list",
+			"list builder",
+			"list shuttle"
+		],
+		"tags": []
+	},
+	{
 		"slug": "tabs",
 		"title": "Tabs",
 		"group": "menus",
@@ -1885,11 +2283,92 @@
 		"tags": ["<nav aria-label=\"breadcrumb\"></nav>"]
 	},
 	{
+		"slug": "scrollbar",
+		"title": "Scrollbar",
+		"group": "menus",
+		"description": "A scrollbar is a thin track at the edge of a page or box with a handle that shows where you are.",
+		"alsoCalled": [
+			"scroll area",
+			"scroll bar",
+			"custom scrollbar",
+			"scrollable area"
+		],
+		"tags": []
+	},
+	{
 		"slug": "card",
 		"title": "Card",
 		"group": "content",
 		"description": "A card is a box that keeps everything about one thing together: a picture, a title, a short text and a button.",
 		"alsoCalled": ["tile", "panel", "content card"],
+		"tags": []
+	},
+	{
+		"slug": "qr-code",
+		"title": "QR Code",
+		"group": "content",
+		"description": "A QR code is a square of small black and white dots that a phone camera can read.",
+		"alsoCalled": ["quick response code", "2D barcode", "scan code", "QR"],
+		"tags": []
+	},
+	{
+		"slug": "reasoning-steps",
+		"title": "Reasoning Steps",
+		"group": "content",
+		"description": "Reasoning steps are a list you can fold out that shows what an AI is thinking or doing before it answers.",
+		"alsoCalled": [
+			"chain of thought",
+			"thinking block",
+			"agent steps",
+			"reasoning trace",
+			"thinking steps"
+		],
+		"tags": []
+	},
+	{
+		"slug": "comment-thread",
+		"title": "Comment Thread",
+		"group": "content",
+		"description": "A comment thread is a list of remarks where answers stand under the one they reply to.",
+		"alsoCalled": [
+			"comments section",
+			"discussion",
+			"replies",
+			"comment section",
+			"threaded comments",
+			"nested comments"
+		],
+		"tags": []
+	},
+	{
+		"slug": "node-editor",
+		"title": "Node Editor",
+		"group": "content",
+		"description": "A node editor is a canvas with boxes that you join with lines to build a process, without writing code.",
+		"alsoCalled": [
+			"workflow builder",
+			"flow editor",
+			"node canvas",
+			"automation builder",
+			"flow builder",
+			"node-based editor",
+			"visual programming editor"
+		],
+		"tags": []
+	},
+	{
+		"slug": "leaderboard",
+		"title": "Leaderboard",
+		"group": "content",
+		"description": "A leaderboard is a list of people in order of their points, often with the top three on a podium.",
+		"alsoCalled": [
+			"ranking list",
+			"high scores",
+			"scoreboard",
+			"ranking table",
+			"high score list",
+			"league table"
+		],
 		"tags": []
 	},
 	{

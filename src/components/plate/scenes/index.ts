@@ -193,7 +193,12 @@ export const SCENES: Scene[] = [
 		{
 			id: "actions",
 			name: "Actions",
-			left: ["button", "bulk-action-bar", "floating-action-button"],
+			left: [
+				"button",
+				"bulk-action-bar",
+				"floating-action-button",
+				"toggle-button",
+			],
 			right: ["toggle-group", "split-button", "toolbar", "button-group", "kbd"],
 		},
 		() => import("./actions").then((m) => m.Actions),
@@ -209,6 +214,7 @@ export const SCENES: Scene[] = [
 				"tag-input",
 				"search-bar",
 				"phone-input",
+				"feedback-form",
 			],
 			right: [
 				"file-upload",
@@ -216,6 +222,7 @@ export const SCENES: Scene[] = [
 				"password-field",
 				"input-otp",
 				"number-field",
+				"inline-edit",
 			],
 		},
 		() => import("./fields").then((m) => m.Fields),
@@ -224,7 +231,7 @@ export const SCENES: Scene[] = [
 		{
 			id: "pickers",
 			name: "Pickers",
-			left: ["select", "color-picker", "checkbox-group"],
+			left: ["select", "color-picker", "checkbox-group", "transfer-list"],
 			right: ["combobox", "radio-cards", "slider", "switch", "radio-group"],
 		},
 		() => import("./pickers").then((m) => m.Pickers),
@@ -317,6 +324,7 @@ export const SCENES: Scene[] = [
 				"event-calendar",
 				"member-list",
 				"task-list",
+				"leaderboard",
 			],
 			right: [
 				"kpi-card",
@@ -332,7 +340,13 @@ export const SCENES: Scene[] = [
 		{
 			id: "app-layout",
 			name: "App layout",
-			left: ["app-shell", "page-header", "resizable-panels", "accordion"],
+			left: [
+				"app-shell",
+				"page-header",
+				"resizable-panels",
+				"accordion",
+				"scrollbar",
+			],
 			right: ["list-detail", "card", "divider"],
 		},
 		() => import("./app-layout").then((m) => m.AppLayout),
@@ -341,8 +355,15 @@ export const SCENES: Scene[] = [
 		{
 			id: "content",
 			name: "Content",
-			left: ["video-player", "lightbox", "audio-player", "before-after-slider"],
-			right: ["image-gallery", "chat", "code-block", "map"],
+			left: [
+				"video-player",
+				"lightbox",
+				"audio-player",
+				"before-after-slider",
+				"reasoning-steps",
+				"node-editor",
+			],
+			right: ["image-gallery", "chat", "code-block", "map", "comment-thread"],
 		},
 		() => import("./content").then((m) => m.Content),
 	),
@@ -350,8 +371,14 @@ export const SCENES: Scene[] = [
 		{
 			id: "account",
 			name: "Account",
-			left: ["login-form", "settings-page"],
-			right: ["profile-page", "avatar", "avatar-group"],
+			left: ["login-form", "settings-page", "two-factor-setup"],
+			right: [
+				"profile-page",
+				"avatar",
+				"avatar-group",
+				"password-reset",
+				"qr-code",
+			],
 		},
 		() => import("./account").then((m) => m.Account),
 	),
@@ -359,8 +386,23 @@ export const SCENES: Scene[] = [
 		{
 			id: "trends",
 			name: "Trend charts",
-			left: ["area-chart", "combo-chart", "sparkline", "activity-heatmap"],
-			right: ["line-chart", "gantt-chart", "cohort-grid"],
+			left: [
+				"area-chart",
+				"combo-chart",
+				"sparkline",
+				"activity-heatmap",
+				"stream-graph",
+				"chart-card",
+				"slope-chart",
+			],
+			right: [
+				"line-chart",
+				"gantt-chart",
+				"cohort-grid",
+				"bump-chart",
+				"candlestick-chart",
+				"uptime-bar",
+			],
 		},
 		() => import("./trends").then((m) => m.Trends),
 	),
@@ -368,19 +410,69 @@ export const SCENES: Scene[] = [
 		{
 			id: "compare",
 			name: "Comparison charts",
-			left: ["bar-chart", "dot-plot", "histogram", "radar-chart"],
-			right: ["bar-list", "heatmap", "scatter-plot", "waterfall-chart"],
+			left: [
+				"bar-chart",
+				"dot-plot",
+				"radar-chart",
+				"lollipop-chart",
+				"gauge-chart",
+				"bubble-map",
+			],
+			right: [
+				"bar-list",
+				"heatmap",
+				"waterfall-chart",
+				"bullet-chart",
+				"choropleth-map",
+				"polar-area-chart",
+			],
 		},
 		() => import("./compare").then((m) => m.Compare),
 	),
 	scene(
 		{
+			id: "spread",
+			name: "Spread charts",
+			left: ["histogram", "box-plot", "bubble-chart", "parallel-coordinates"],
+			right: [
+				"scatter-plot",
+				"violin-plot",
+				"beeswarm-plot",
+				"population-pyramid",
+			],
+		},
+		() => import("./spread").then((m) => m.Spread),
+	),
+	scene(
+		{
 			id: "shares",
 			name: "Share charts",
-			left: ["distribution-bar", "pie-chart", "funnel-chart", "donut-chart"],
-			right: ["treemap", "sankey-diagram", "radial-chart"],
+			left: [
+				"distribution-bar",
+				"pie-chart",
+				"funnel-chart",
+				"donut-chart",
+				"sunburst-chart",
+				"waffle-chart",
+			],
+			right: [
+				"treemap",
+				"stacked-bar-chart",
+				"radial-chart",
+				"circle-packing",
+				"word-cloud",
+			],
 		},
 		() => import("./shares").then((m) => m.Shares),
+	),
+	scene(
+		{
+			id: "diagrams",
+			name: "Diagrams",
+			left: ["org-chart", "chord-diagram", "flowchart"],
+			right: ["venn-diagram", "sankey-diagram", "network-graph"],
+		},
+		() => import("./diagrams").then((m) => m.Diagrams),
 	),
 	scene(
 		{
@@ -480,7 +572,13 @@ export const SECTIONS: { name: string; pages: Record<string, string> }[] = [
 	},
 	{
 		name: "Charts",
-		pages: { trends: "Trends", compare: "Compare", shares: "Shares" },
+		pages: {
+			trends: "Trends",
+			compare: "Compare",
+			spread: "Spread",
+			shares: "Shares",
+			diagrams: "Diagrams",
+		},
 	},
 ];
 

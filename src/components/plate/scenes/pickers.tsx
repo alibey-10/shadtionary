@@ -568,6 +568,93 @@ function RadioCardsPart() {
 	);
 }
 
+const HOME = ["Tent", "Camera", "Thermos", "Second kite"];
+const BAG = ["Gull kite", "Gloves", "Line, 50 m"];
+
+function TransferPart() {
+	const [{ lists, on }, set, ref] = useDrawn({
+		lists: [HOME, BAG],
+		on: ["Camera", "Thermos"],
+	});
+	const names = ["At home", "In the bag"];
+	const move = (to: 0 | 1) => {
+		const from = 1 - to;
+		const going = lists[from].filter((x) => on.includes(x));
+		const next = [...lists];
+		next[from] = lists[from].filter((x) => !on.includes(x));
+		next[to] = [...lists[to], ...going];
+		set({ lists: next, on: on.filter((x) => !going.includes(x)) });
+	};
+	const side = (n: 0 | 1) => {
+		const picked = lists[n].filter((x) => on.includes(x)).length;
+		return (
+			<fieldset
+				data-s={n ? "Target list" : "Source list"}
+				data-side={n ? "right" : "left"}
+				data-ay=".75"
+				className="box"
+			>
+				<legend className="hid">{names[n]}</legend>
+				<div className="fx hd">
+					<b data-s={n ? undefined : "List title"} data-side="left">
+						{names[n]}
+					</b>
+					<small
+						data-s={n ? "Count" : undefined}
+						data-side="right"
+						className="gap dim"
+					>
+						{picked ? `${picked} of ${lists[n].length}` : lists[n].length}
+					</small>
+				</div>
+				{lists[n].map((item, i) => (
+					<label
+						key={item}
+						data-s={n === 0 && i === 0 ? "Item" : undefined}
+						data-side="top"
+						className="ck"
+					>
+						<input
+							type="checkbox"
+							checked={on.includes(item)}
+							onChange={() =>
+								set({
+									lists,
+									on: on.includes(item)
+										? on.filter((x) => x !== item)
+										: [...on, item],
+								})
+							}
+						/>
+						<i>{on.includes(item) ? <Icon of="tick" size={12} /> : null}</i>
+						{item}
+					</label>
+				))}
+			</fieldset>
+		);
+	};
+	return (
+		<div ref={ref} data-p="transfer-list" className="trf" data-ay=".5">
+			{side(0)}
+			<div data-s="Move buttons" data-side="bottom" className="mv">
+				{([1, 0] as const).map((to) => (
+					<button
+						key={to}
+						type="button"
+						className="btn"
+						aria-label={to ? "Put in the bag" : "Leave at home"}
+						disabled={!lists[1 - to].some((x) => on.includes(x))}
+						onClick={() => move(to)}
+					>
+						<Icon of={to ? "right" : "left"} size={15} />
+					</button>
+				))}
+			</div>
+			{side(1)}
+		</div>
+	);
+}
+
 export function Pickers() {
 	return (
 		<div className="sc bn bn-pick">
@@ -594,6 +681,9 @@ export function Pickers() {
 			</Tile>
 			<Tile at="5/8/6/13">
 				<RadioPart />
+			</Tile>
+			<Tile at="6/1/7/13">
+				<TransferPart />
 			</Tile>
 		</div>
 	);

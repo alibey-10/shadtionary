@@ -5,6 +5,7 @@ Use it at the top of a dashboard, three or four in a row. Big numbers on a landi
 ## Also known as
 
 - **Metric card**
+- **Stat card**
 - **Stat tile**
 - **Scorecard**
 - **KPI tile**

@@ -163,3 +163,70 @@
 .sc-rep [data-p="activity-heatmap"] .key {
 	gap: 4px;
 }
+/* A card around a chart, so it brings its own frame. */
+.sc-rep .cc {
+	padding-top: 0;
+	border-top: 0;
+}
+.sc-rep .cc > div {
+	height: 100%;
+	padding: 12px 20px 10px;
+	border: 2px solid var(--sc-line);
+	border-radius: 14px;
+}
+.sc-rep .cc-h,
+.sc-rep .cc-n {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	white-space: nowrap;
+}
+.sc-rep .cc-h b {
+	font-size: 16px;
+	font-weight: 700;
+}
+.sc-rep .cc-sw {
+	display: flex;
+	padding: 3px;
+	border-radius: 9px;
+	background: var(--pl-n1);
+}
+.sc-rep .cc-sw button {
+	height: 26px;
+	padding: 0 10px;
+	border-radius: 6px;
+	font-size: 14px;
+	font-weight: 600;
+}
+.sc-rep .cc-sw [aria-pressed="true"] {
+	background: var(--pl-paper);
+	box-shadow: 0 0 0 2px var(--sc-line);
+}
+.sc-rep .cc-n {
+	justify-content: flex-start;
+	gap: 12px;
+	margin: 6px 0;
+	font-size: 14px;
+	color: var(--pl-n4);
+}
+.sc-rep .cc-n > b {
+	font-size: 38px;
+	font-weight: 800;
+	line-height: 1.1;
+	letter-spacing: -0.02em;
+	color: var(--pl-ink);
+}
+.sc-rep .cc-n span b {
+	color: var(--pl-a-text);
+}
+.sc-rep .cc-n [data-up] {
+	color: var(--pl-ink);
+}
+.sc-rep .ring {
+	fill: none;
+	stroke: var(--pl-ink);
+	stroke-width: 2;
+}
+.sc-rep [data-s="SizeLegend"] {
+	gap: 8px;
+}

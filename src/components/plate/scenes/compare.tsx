@@ -10,11 +10,13 @@ import {
 	HALF,
 	INK,
 	Legend,
+	N1,
 	N2,
 	N3,
 	PAPER,
 	pin,
 	ramp,
+	round,
 	SLIM,
 	Tip,
 	useHot,
@@ -348,211 +350,6 @@ function Heatmap() {
 	);
 }
 
-/** Flights in each five minutes. Adds up to the year's 754. */
-const LASTED = [14, 38, 72, 110, 132, 118, 92, 68, 48, 32, 19, 11];
-
-function Histogram() {
-	const [hot, on] = useHot(8);
-	const y = yScale(150);
-	const x = (minutes: number) => 40 + (minutes / 60) * (HALF - 52);
-	return (
-		<Chart
-			slug="histogram"
-			at={[0.185, 0.765]}
-			title="How long flights last, minutes"
-			w={HALF}
-		>
-			<Grid
-				at={[y(50), y(100), y(150)]}
-				w={HALF}
-				pinned={pin("right", 0.99, 0.5)}
-			/>
-			<YAxis
-				pinned={pin("left", -0.22, 0.06)}
-				t={[
-					["0", y(0)],
-					["50", y(50)],
-					["100", y(100)],
-					["150", y(150)],
-				]}
-			/>
-			{LASTED.map((v, i) => (
-				<rect
-					key={v}
-					data-s={i === 1 ? "Bin" : undefined}
-					{...pin("left", 0.14, 0.3)}
-					x={x(i * 5)}
-					y={y(v)}
-					width={x(5) - x(0)}
-					height={BASE - y(v)}
-					fill={i === hot ? INK : N2}
-					stroke={INK}
-					strokeWidth="2"
-				/>
-			))}
-			<Baseline w={HALF} />
-			<rect
-				data-s="ReferenceLine"
-				{...pin("right", 0.5, 0.03)}
-				x={x(25.5) - 2}
-				y="2"
-				width="4"
-				height={BASE - 2}
-				fill={A}
-			/>
-			<text x={x(25.5) - 9} y="13" textAnchor="end" className="vl halo">
-				Half are under 26
-			</text>
-			<Tip
-				x={x(hot < 5 ? hot * 5 + 5 : hot * 5)}
-				from={hot < 5 ? "right" : "left"}
-				y={y(LASTED[hot]) - 7}
-				max={HALF}
-				at={pin("right", 0.96, 0.5)}
-				lines={[`${hot * 5} to ${hot * 5 + 5} min`, `${LASTED[hot]} flights`]}
-			/>
-			<XAxis
-				pinned={pin("right", 1.012, 0.5)}
-				t={[0, 10, 20, 30, 40, 50, 60].map((m) => [m, x(m)])}
-			/>
-			{LASTED.map((v, i) => (
-				<rect
-					key={v}
-					x={x(i * 5)}
-					y="0"
-					width={x(5) - x(0)}
-					height={H}
-					fill="transparent"
-					{...on(i)}
-				/>
-			))}
-		</Chart>
-	);
-}
-
-/** One flight each: wind in mph, minutes in the air. */
-const LOGGED: [number, number][] = [
-	[4, 11],
-	[5, 19],
-	[5.5, 8],
-	[6.5, 16],
-	[7, 27],
-	[7.5, 13],
-	[8, 21],
-	[8.5, 30],
-	[9, 17],
-	[9.5, 25],
-	[10, 34],
-	[10.5, 20],
-	[11, 28],
-	[11.5, 38],
-	[12, 24],
-	[12.5, 33],
-	[13, 41],
-	[13.5, 29],
-	[14, 36],
-	[14.5, 45],
-	[15, 31],
-	[15.5, 40],
-	[16, 49],
-	[16.5, 35],
-	[17, 43],
-	[18, 52],
-	[18.5, 39],
-	[19, 47],
-	[20, 55],
-	[21, 44],
-	[22, 53],
-	[23, 57],
-];
-
-/** Least squares, so the trend line is the real one. */
-const TREND = (() => {
-	const n = LOGGED.length;
-	const mx = LOGGED.reduce((s, p) => s + p[0], 0) / n;
-	const my = LOGGED.reduce((s, p) => s + p[1], 0) / n;
-	const slope =
-		LOGGED.reduce((s, p) => s + (p[0] - mx) * (p[1] - my), 0) /
-		LOGGED.reduce((s, p) => s + (p[0] - mx) ** 2, 0);
-	return (mph: number) => my + slope * (mph - mx);
-})();
-
-function ScatterPlot() {
-	const [hot, on] = useHot(29);
-	const y = yScale(60);
-	const x = (mph: number) => Math.round(400 + mph * 184) / 10;
-	const [wind, time] = LOGGED[hot];
-	return (
-		<Chart
-			slug="scatter-plot"
-			at={[0.951, 0.21]}
-			title="More wind, longer flights"
-			w={HALF}
-			legend={<span className="unit">Minutes up, by wind in mph</span>}
-		>
-			<Grid
-				at={[y(20), y(40), y(60)]}
-				cross={[5, 10, 15, 20, 25].map(x)}
-				w={HALF}
-				pinned={pin("right", 0.995, 0.334)}
-			/>
-			<YAxis
-				pinned={pin("left", -0.22, 0.06)}
-				t={[
-					["0", y(0)],
-					["20", y(20)],
-					["40", y(40)],
-					["60", y(60)],
-				]}
-			/>
-			<Baseline w={HALF} />
-			<path
-				data-s="ReferenceLine"
-				{...pin("right", 0.99, 0.01)}
-				d={`M${x(3)} ${y(TREND(3))}L${x(24.5)} ${y(TREND(24.5))}`}
-				stroke={A}
-				strokeWidth="2.5"
-			/>
-			<g data-s="Scatter" {...pin("left", 0.17, 0.62)}>
-				{LOGGED.map(([w, t], i) => (
-					<circle
-						key={w}
-						data-s={i === 0 ? "Dot" : undefined}
-						{...pin("left", 0.3, 0.5)}
-						cx={x(w)}
-						cy={y(t)}
-						r={i === hot ? 7 : 5}
-						fill={i === hot ? A : INK}
-						stroke={PAPER}
-						strokeWidth="1.5"
-					/>
-				))}
-			</g>
-			<Tip
-				x={x(wind) + 14}
-				y={y(time) + 42}
-				max={HALF}
-				at={pin("right", 0.95, 0.5)}
-				lines={[`${wind} mph, ${time} min`]}
-			/>
-			<XAxis
-				pinned={pin("right", 1.012, 0.5)}
-				t={[0, 5, 10, 15, 20, 25].map((m) => [m, x(m)])}
-			/>
-			{LOGGED.map(([w, t], i) => (
-				<circle
-					key={w}
-					cx={x(w)}
-					cy={y(t)}
-					r="10"
-					fill="transparent"
-					{...on(i)}
-				/>
-			))}
-		</Chart>
-	);
-}
-
 const TRAITS = ["Speed", "Lift", "Control", "Strength", "Ease", "Lightness"];
 /** Out of 10, in the order of TRAITS. More is better on each of them. */
 const SCORES: [string, number[], string][] = [
@@ -736,6 +533,572 @@ function WaterfallChart() {
 	);
 }
 
+/** The longest flight of each, in minutes. */
+const LONGEST: [string, number][] = [
+	["Mia", 58],
+	["Jonas", 54],
+	["Ana", 47],
+	["Li", 43],
+	["Ruth", 36],
+	["Omar", 29],
+	["Ines", 21],
+	["Theo", 12],
+];
+
+function LollipopChart() {
+	const [hot, on] = useHot(0);
+	const y = yScale(60, 22);
+	const x = (i: number) => 68 + i * 59;
+	return (
+		<Chart
+			slug="lollipop-chart"
+			at={[0.132, 0.61]}
+			title="Longest flight, minutes"
+			w={HALF}
+		>
+			<Grid at={[y(20), y(40), y(60)]} w={HALF} name={null} />
+			<YAxis
+				t={[
+					["0", y(0)],
+					["20", y(20)],
+					["40", y(40)],
+					["60", y(60)],
+				]}
+			/>
+			{LONGEST.map(([name, v], i) => (
+				<g key={name} {...on(i)}>
+					<rect x={x(i) - 29} y="0" width="59" height={H} fill="transparent" />
+					<rect
+						data-s={i === 0 ? "Stem" : undefined}
+						{...pin("left", 0.5, 0.6)}
+						x={x(i) - 1.5}
+						y={y(v)}
+						width="3"
+						height={BASE - y(v)}
+						fill={i === hot ? A : INK}
+					/>
+					<circle
+						data-s={i === 5 ? "Dot" : undefined}
+						data-side="right"
+						cx={x(i)}
+						cy={y(v)}
+						r="9"
+						fill={i === hot ? A : INK}
+					/>
+				</g>
+			))}
+			<text
+				data-s="Label"
+				{...pin("left", -0.3, 0.5)}
+				x={x(hot)}
+				y={y(LONGEST[hot][1]) - 14}
+				textAnchor="middle"
+				className="vl halo"
+			>
+				{LONGEST[hot][1]}
+			</text>
+			<Baseline w={HALF} name="Baseline" pinned={pin("bottom", 0.122, 0.5)} />
+			<XAxis t={LONGEST.map(([name], i) => [name, x(i)])} />
+		</Chart>
+	);
+}
+
+/** Flights from each spot, and how many the club had hoped for. */
+const HOPED: [string, number, number][] = [
+	["North beach", 286, 260],
+	["Castle hill", 204, 240],
+	["Airfield", 157, 140],
+	["Reservoir", 107, 130],
+];
+
+function BulletChart() {
+	const x = (n: number) => round(104 + (n / 320) * (HALF - 116));
+	return (
+		<Chart
+			slug="bullet-chart"
+			at={[0.965, 0.59]}
+			title="Flights against the goal"
+			w={HALF}
+			legend={
+				<Legend
+					pinned={pin("top", 0.55, 0)}
+					of={[
+						["Flights", INK],
+						["Goal", A],
+					]}
+				/>
+			}
+		>
+			{HOPED.map(([name, v, goal], i) => {
+				const y = i * 34;
+				return (
+					<g key={name}>
+						<text
+							data-s={i === 0 ? "Label" : undefined}
+							data-side="left"
+							y={y + 19}
+							className="vl"
+						>
+							{name}
+						</text>
+						<g
+							data-s={i === 1 ? "Ranges" : undefined}
+							{...pin("right", 0.99, 0.5)}
+						>
+							<rect
+								x={x(0)}
+								y={y}
+								width={x(320) - x(0)}
+								height="26"
+								fill={N1}
+							/>
+							<rect
+								x={x(0)}
+								y={y}
+								width={x(goal * 0.85) - x(0)}
+								height="26"
+								fill={N2}
+							/>
+							<rect
+								x={x(0)}
+								y={y}
+								width={x(goal * 0.55) - x(0)}
+								height="26"
+								fill={N3}
+							/>
+						</g>
+						<rect
+							data-s={i === 3 ? "Bar" : undefined}
+							{...pin("bottom", 0.46, 0.7)}
+							x={x(0)}
+							y={y + 8}
+							width={x(v) - x(0)}
+							height="10"
+							fill={INK}
+						/>
+						<rect
+							data-s={i === 3 ? "Target" : undefined}
+							{...pin("right", 0.9, 0.7)}
+							x={x(goal) - 2.5}
+							y={y + 1}
+							width="5"
+							height="24"
+							fill={A}
+						/>
+					</g>
+				);
+			})}
+			<XAxis
+				name="Scale"
+				pinned={pin("bottom", 0.49, 0.95)}
+				t={[0, 100, 200, 300].map((n) => [n, x(n)])}
+			/>
+		</Chart>
+	);
+}
+
+const ZONES: [string, number, number, string][] = [
+	["calm", 0, 8, N2],
+	["good", 8, 22, N3],
+	["strong", 22, 30, AM],
+	["too much", 30, 40, A],
+];
+
+function GaugeChart() {
+	const wind = 18;
+	const [cx, cy, r] = [186, 142, 116];
+	/** Half a turn for 0 to 40 mph, from left to right. */
+	const at = (mph: number, radius: number) => {
+		const a = Math.PI * (1 - mph / 40);
+		return `${round(cx + Math.cos(a) * radius)} ${round(cy - Math.sin(a) * radius)}`;
+	};
+	return (
+		<Chart
+			slug="gauge-chart"
+			at={[0.2, 0.67]}
+			title="Wind at North beach"
+			w={SLIM}
+			legend={<span className="unit">mph right now, good</span>}
+		>
+			<g
+				data-s="Track"
+				{...pin("left", 0.075, 0.72)}
+				fill="none"
+				strokeWidth="26"
+			>
+				{ZONES.map(([name, from, to, fill], i) => (
+					<path
+						key={name}
+						data-s={i === 3 ? "Zone" : undefined}
+						{...pin("right", 0.86, 0.5)}
+						d={`M${at(from + (i ? 0.25 : 0), r - 13)}A${r - 13} ${r - 13} 0 0 1 ${at(to - (i < 3 ? 0.25 : 0), r - 13)}`}
+						stroke={fill}
+					/>
+				))}
+			</g>
+			<g data-s="Scale" {...pin("top", 0.57, 0.05)} className="ax">
+				{[0, 10, 20, 30, 40].map((mph) => {
+					const [x, y] = at(mph, r + 9)
+						.split(" ")
+						.map(Number);
+					return (
+						<text
+							key={mph}
+							x={x}
+							y={y + (mph === 20 ? 4 : mph % 40 ? 2 : 0)}
+							textAnchor={mph === 20 ? "middle" : mph < 20 ? "end" : "start"}
+						>
+							{mph}
+						</text>
+					);
+				})}
+			</g>
+			<path
+				data-s="Needle"
+				{...pin("left", 0.4, 0.4)}
+				d={`M${at(wind, 98)}L${at(wind + 20, 7)}L${at(wind - 20, 7)}Z`}
+				fill={INK}
+			/>
+			<circle
+				data-s="Pivot"
+				{...pin("left", 0.1, 0.5)}
+				cx={cx}
+				cy={cy}
+				r="10"
+				fill={INK}
+				stroke={PAPER}
+				strokeWidth="3"
+			/>
+			<text
+				data-s="Value"
+				data-side="right"
+				x={cx + 18}
+				y={cy + 6}
+				className="vl"
+				style={{ fontSize: 24 }}
+			>
+				{wind}
+			</text>
+		</Chart>
+	);
+}
+
+/**
+ * The county of the club, which is made up. Corners first; the borders between
+ * them get their bends from `border`, the same ones for both neighbors.
+ */
+const CORNERS: Record<string, [number, number]> = {
+	a: [38, 34],
+	b: [112, 8],
+	c: [188, 24],
+	d: [262, 6],
+	e: [350, 20],
+	f: [420, 12],
+	g: [10, 84],
+	h: [98, 74],
+	i: [170, 90],
+	j: [246, 66],
+	k: [318, 88],
+	l: [440, 70],
+	m: [54, 132],
+	n: [128, 146],
+	o: [204, 138],
+	p: [276, 158],
+	q: [352, 140],
+	r: [410, 122],
+};
+/** A border that bends: halves it four times, each middle a little off. */
+function border(from: string, to: string) {
+	const flip = from > to;
+	const [a, b] = flip ? [to, from] : [from, to];
+	let seed = a.charCodeAt(0) * 31 + b.charCodeAt(0) * 17;
+	const wobble = () => {
+		seed = (seed * 73 + 41) % 1009;
+		return seed / 1009 - 0.5;
+	};
+	const bend = (
+		p: [number, number],
+		q: [number, number],
+		depth: number,
+	): [number, number][] => {
+		if (!depth) return [p];
+		const [dx, dy] = [q[0] - p[0], q[1] - p[1]];
+		const off = wobble() * 0.36;
+		const mid: [number, number] = [
+			(p[0] + q[0]) / 2 - dy * off,
+			(p[1] + q[1]) / 2 + dx * off,
+		];
+		return [...bend(p, mid, depth - 1), ...bend(mid, q, depth - 1)];
+	};
+	const line = [...bend(CORNERS[a], CORNERS[b], 4), CORNERS[b]];
+	return flip ? line.reverse() : line;
+}
+/** Name, corners in order, where its middle is, and how many members live there. */
+const DISTRICTS: [string, string, [number, number], number][] = [
+	["Westcliff", "abhg", [64, 52], 31],
+	["Old Harbor", "bcih", [142, 50], 74],
+	["Millbrook", "cdji", [216, 46], 52],
+	["Fernhill", "dekj", [294, 46], 38],
+	["Eastmoor", "eflk", [382, 48], 12],
+	["Southport", "ghnm", [72, 110], 88],
+	["Castle Hill", "hion", [150, 112], 46],
+	["Lakeside", "ijpo", [224, 112], 27],
+	["Greenfield", "jkqp", [298, 114], 25],
+	["Pine Ridge", "klrq", [380, 106], 19],
+];
+const SHAPES = DISTRICTS.map(([, corners]) => {
+	const line = [...corners].flatMap((c, i) =>
+		border(c, corners[(i + 1) % corners.length]).slice(0, -1),
+	);
+	return `M${line.map(([x, y]) => `${round(x)} ${round(y)}`).join("L")}Z`;
+});
+
+function ChoroplethMap() {
+	const [hot, on] = useHot(5);
+	const [name, , [x, y], members] = DISTRICTS[hot];
+	return (
+		<Chart
+			slug="choropleth-map"
+			at={[0.65, 0.4]}
+			title="Where our 412 members live"
+			w={WIDE}
+		>
+			<g transform="translate(20 0)">
+				{DISTRICTS.map(([district, , , n], i) => (
+					<path
+						key={district}
+						data-s={i === 1 ? "Region" : undefined}
+						{...pin("left", 0.3, 0.5)}
+						d={SHAPES[i]}
+						fill={ramp(n / 90)}
+						{...on(i)}
+					/>
+				))}
+				<path
+					data-s="Border"
+					{...pin("bottom", 0.52, 0.5)}
+					d={SHAPES.join("")}
+					fill="none"
+					stroke={PAPER}
+					strokeWidth="2.5"
+					strokeLinejoin="round"
+					pointerEvents="none"
+				/>
+				<path
+					d={SHAPES[hot]}
+					fill="none"
+					stroke={INK}
+					strokeWidth="3"
+					strokeLinejoin="round"
+					pointerEvents="none"
+				/>
+				<Tip
+					x={x}
+					y={y > 80 ? y - 14 : y + 48}
+					max={WIDE}
+					at={pin("left", 0, 0.5)}
+					lines={[`${name}: ${members}`]}
+				/>
+			</g>
+			<g data-s="Legend" {...pin("right", 1, 0.6)}>
+				<text x="500" y="80" className="vl">
+					Members
+				</text>
+				{[12, 31, 50, 69, 88].map((n, i) => (
+					<g key={n}>
+						<rect
+							x={500 + i * 32}
+							y="90"
+							width="32"
+							height="18"
+							fill={ramp(n / 90)}
+						/>
+						<text x={516 + i * 32} y="126" textAnchor="middle" className="soft">
+							{n}
+						</text>
+					</g>
+				))}
+			</g>
+		</Chart>
+	);
+}
+
+/** Flights that started at each spot in 2026: 754. */
+const STARTS: [string, number, number, number][] = [
+	["North beach", 78, 40, 286],
+	["Castle hill", 112, 110, 204],
+	["Airfield", 326, 52, 157],
+	["Reservoir", 296, 116, 107],
+];
+const reach = (n: number) => round(Math.sqrt(n) * 1.75);
+
+function BubbleMap() {
+	const [hot, on] = useHot(0);
+	return (
+		<Chart slug="bubble-map" at={[0.045, 0.6]} title="Where we fly" w={WIDE}>
+			<g transform="translate(20 0)">
+				<path
+					data-s="BaseMap"
+					{...pin("bottom", 0.67, 0.9)}
+					d={SHAPES.join("")}
+					fill={N1}
+					stroke={PAPER}
+					strokeWidth="2.5"
+				/>
+				{STARTS.map(([spot, x, y, n], i) => (
+					<circle
+						key={spot}
+						data-s={i === 2 ? "Bubble" : undefined}
+						{...pin("top", 0.5, 0.1)}
+						cx={x}
+						cy={y}
+						r={reach(n)}
+						fill={i === hot ? A : INK}
+						fillOpacity={i === hot ? 0.85 : 0.35}
+						stroke={i === hot ? A : INK}
+						strokeWidth="2"
+						{...on(i)}
+					/>
+				))}
+				<g pointerEvents="none">
+					{STARTS.map(([spot, x, y, n], i) => (
+						<text
+							key={spot}
+							data-s={i === 3 ? "Label" : undefined}
+							data-side="bottom"
+							x={x + reach(n) + 7}
+							y={y + 5}
+							className="vl"
+						>
+							{spot}
+							<tspan className="plain" dx="6">
+								{n}
+							</tspan>
+						</text>
+					))}
+				</g>
+			</g>
+			<g data-s="SizeLegend" {...pin("right", 1.05, 0.5)}>
+				<text x="512" y="36" className="vl">
+					Flights
+				</text>
+				{[300, 150, 50].map((n) => {
+					const r = reach(n);
+					return (
+						<g key={n}>
+							<circle
+								cx="544"
+								cy={112 - r}
+								r={r}
+								fill="none"
+								stroke={INK}
+								strokeWidth="2"
+							/>
+							<path
+								d={`M544 ${112 - r * 2}H588`}
+								stroke={N3}
+								strokeWidth="1.5"
+							/>
+							<text x="593" y={117 - r * 2} className="soft">
+								{n}
+							</text>
+						</g>
+					);
+				})}
+			</g>
+		</Chart>
+	);
+}
+
+/** Days of 2026 with the wind from there. 365 in all. */
+const WINDS: [string, string, number][] = [
+	["N", "north", 28],
+	["NE", "northeast", 22],
+	["E", "east", 18],
+	["SE", "southeast", 30],
+	["S", "south", 44],
+	["SW", "southwest", 84],
+	["W", "west", 92],
+	["NW", "northwest", 47],
+];
+
+function PolarAreaChart() {
+	const [hot, on] = useHot(6);
+	const [cx, cy] = [112, 80];
+	/** The area is the number, so the radius is its root. */
+	const r = (days: number) => Math.sqrt(days) * 7;
+	const at = (turn: number, radius: number) =>
+		[
+			round(cx + Math.sin(turn * Math.PI * 2) * radius),
+			round(cy - Math.cos(turn * Math.PI * 2) * radius),
+		] as const;
+	return (
+		<Chart
+			slug="polar-area-chart"
+			at={[0.36, 0.5]}
+			title="Where the wind came from"
+			w={SLIM}
+			legend={<span className="unit">Days in 2026</span>}
+		>
+			<g
+				data-s="Grid"
+				{...pin("right", 0.93, 0.25)}
+				fill="none"
+				stroke={N2}
+				strokeWidth="1.5"
+			>
+				{[100, 50, 15].map((days) => (
+					<circle key={days} cx={cx} cy={cy} r={round(r(days))} />
+				))}
+			</g>
+			{WINDS.map(([name, , days], i) => {
+				const [a, b] = [(i - 0.5) / 8, (i + 0.5) / 8];
+				const rad = round(r(days));
+				return (
+					<path
+						key={name}
+						data-s={i === 5 ? "Sector" : undefined}
+						{...pin("left", 0.24, 0.39)}
+						d={`M${cx} ${cy}L${at(a, rad).join(" ")}A${rad} ${rad} 0 0 1 ${at(b, rad).join(" ")}Z`}
+						fill={i === hot ? A : INK}
+						stroke={PAPER}
+						strokeWidth="2.5"
+						{...on(i)}
+					/>
+				);
+			})}
+			<g data-s="Labels" {...pin("left", 0.02, 0.5)} pointerEvents="none">
+				{WINDS.map(([name, , days], i) => {
+					const [x, y] = at(i / 8, Math.max(r(days) + 13, 50));
+					return days > 80 ? (
+						<text
+							key={name}
+							x={at(i / 8, 46)[0]}
+							y={at(i / 8, 46)[1] + 5}
+							textAnchor="middle"
+							className={i === hot ? "vl on-a" : "vl on-paper"}
+						>
+							{name}
+						</text>
+					) : (
+						<text key={name} x={x} y={y + 5} textAnchor="middle" className="vl">
+							{name}
+						</text>
+					);
+				})}
+			</g>
+			<g data-s="Value" {...pin("right", 1.04, 0.3)}>
+				<text x="214" y="108" className="vl" style={{ fontSize: 28 }}>
+					{WINDS[hot][2]} days
+				</text>
+				<text x="214" y="130">
+					from the {WINDS[hot][1]}
+				</text>
+			</g>
+		</Chart>
+	);
+}
+
 export function Compare() {
 	return (
 		<div className="sc sc-rep">
@@ -748,10 +1111,14 @@ export function Compare() {
 				<BarList />
 				<DotPlot />
 				<Heatmap />
-				<Histogram />
-				<ScatterPlot />
 				<RadarChart />
 				<WaterfallChart />
+				<LollipopChart />
+				<BulletChart />
+				<GaugeChart />
+				<ChoroplethMap />
+				<BubbleMap />
+				<PolarAreaChart />
 			</div>
 		</div>
 	);

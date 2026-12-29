@@ -1,5 +1,6 @@
 import * as React from "react";
 import { Avatar, Icon, Tile, useDrawn } from "./bento";
+import { useOnVisit } from "./on-visit";
 import { Photo } from "./photo";
 import "./app-layout.css";
 
@@ -396,6 +397,146 @@ function DividerPart() {
 	);
 }
 
+const RULES = [
+	["Look up first", "No power lines, no trees, no planes."],
+	["Keep your distance", "Two line lengths from the next kite."],
+	["Wear gloves", "A tight line cuts like a knife."],
+	["Never in a storm", "Land when you hear thunder."],
+	["Let children go first", "Hold the line together with them."],
+	["Pack up well", "Leave no line on the beach."],
+	["Ask for help", "Someone from the club is always there."],
+];
+
+/**
+ * How far a box is scrolled, as shares of its length: where the thumb starts
+ * and how long it is. The page scrolls the box itself; this only draws it.
+ */
+function useThumb(size: number, side: "y" | "x") {
+	const box = React.useRef<HTMLElement>(null);
+	const [at, setAt] = React.useState({ from: 0, size });
+	const look = React.useCallback(() => {
+		const el = box.current;
+		if (!el) return;
+		const [pos, all, seen] =
+			side === "y"
+				? [el.scrollTop, el.scrollHeight, el.clientHeight]
+				: [el.scrollLeft, el.scrollWidth, el.clientWidth];
+		if (all) setAt({ from: pos / all, size: seen / all });
+	}, [side]);
+	React.useLayoutEffect(look, [look]);
+	const pull = {
+		onPointerDown: (e: React.PointerEvent<HTMLElement>) => {
+			e.preventDefault();
+			e.currentTarget.setPointerCapture(e.pointerId);
+			drag(e, true);
+		},
+		onPointerMove: (e: React.PointerEvent<HTMLElement>) => {
+			if (e.buttons) drag(e);
+		},
+	};
+	const hold = React.useRef(0);
+	/** The middle of the thumb goes where the pointer is, or stays under it. */
+	const drag = (e: React.PointerEvent<HTMLElement>, start = false) => {
+		const el = box.current;
+		if (!el) return;
+		const track = e.currentTarget.getBoundingClientRect();
+		const p =
+			side === "y"
+				? (e.clientY - track.top) / track.height
+				: (e.clientX - track.left) / track.width;
+		if (start) {
+			const inside = p >= at.from && p <= at.from + at.size;
+			hold.current = inside ? p - at.from : at.size / 2;
+		}
+		const to = p - hold.current;
+		if (side === "y") el.scrollTop = to * el.scrollHeight;
+		else el.scrollLeft = to * el.scrollWidth;
+	};
+	return { box, at, look, pull };
+}
+
+function ScrollbarPart() {
+	const down = useThumb(0.5, "y");
+	const along = useThumb(0.6, "x");
+	const ref = useOnVisit(() => {
+		if (down.box.current) down.box.current.scrollTop = 0;
+		if (along.box.current) along.box.current.scrollLeft = 0;
+	});
+	const pct = (n: number) => `${(n * 100).toFixed(2)}%`;
+	return (
+		<div
+			ref={ref}
+			data-p="scrollbar"
+			className="sbr"
+			data-ax=".003"
+			data-ay=".5"
+		>
+			<div className="box dn">
+				<section
+					ref={down.box}
+					data-s="Content"
+					data-side="left"
+					data-ay=".3"
+					aria-label="Rules of the beach"
+					// biome-ignore lint/a11y/noNoninteractiveTabindex: to scroll it with the keyboard
+					tabIndex={0}
+					onScroll={down.look}
+				>
+					{RULES.map(([rule, why]) => (
+						<p key={rule}>
+							<b>{rule}</b>
+							<br />
+							<span className="dim">{why}</span>
+						</p>
+					))}
+				</section>
+				<div
+					data-s="Track"
+					data-side="bottom"
+					data-ay=".9"
+					className="trk"
+					aria-hidden="true"
+					{...down.pull}
+				>
+					<i
+						data-s="Thumb"
+						data-side="top"
+						data-ay=".4"
+						style={{ top: pct(down.at.from), height: pct(down.at.size) }}
+					/>
+				</div>
+			</div>
+			<div className="box al">
+				<section
+					ref={along.box}
+					aria-label="Photos of the day"
+					// biome-ignore lint/a11y/noNoninteractiveTabindex: to scroll it with the keyboard
+					tabIndex={0}
+					onScroll={along.look}
+				>
+					{(
+						["clubDay", "launch", "closeUp", "nightKite", "tails"] as const
+					).map((photo) => (
+						<span key={photo}>
+							<Photo of={photo} />
+						</span>
+					))}
+				</section>
+				<div
+					data-s="Horizontal scrollbar"
+					data-side="right"
+					data-ax=".96"
+					className="trk"
+					aria-hidden="true"
+					{...along.pull}
+				>
+					<i style={{ left: pct(along.at.from), width: pct(along.at.size) }} />
+				</div>
+			</div>
+		</div>
+	);
+}
+
 export function AppLayout() {
 	return (
 		<div className="sc bn bn-lay">
@@ -419,6 +560,9 @@ export function AppLayout() {
 			</Tile>
 			<Tile at="4/8/5/13">
 				<DividerPart />
+			</Tile>
+			<Tile at="5/1/6/13">
+				<ScrollbarPart />
 			</Tile>
 		</div>
 	);

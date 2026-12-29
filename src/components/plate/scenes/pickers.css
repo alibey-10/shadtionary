@@ -267,3 +267,38 @@
 	font-size: 21px;
 	letter-spacing: -0.02em;
 }
+.bn-pick .trf {
+	display: grid;
+	grid-template-columns: 1fr auto 1fr;
+	align-items: center;
+	gap: 18px;
+	width: 100%;
+	max-width: 760px;
+}
+.bn-pick .trf fieldset {
+	align-self: stretch;
+	min-width: 0;
+	min-height: 214px;
+	padding: 0 8px 8px;
+}
+.bn-pick .trf .hd {
+	margin: 0 -8px 6px;
+	padding: 10px 16px;
+	border-bottom: 2px solid var(--sc-line);
+}
+.bn-pick .trf .ck {
+	padding: 7px 8px;
+	border-radius: 7px;
+	font-weight: 450;
+}
+.bn-pick .trf .ck:hover {
+	background: var(--pl-n1);
+}
+.bn-pick .mv {
+	display: grid;
+	gap: 10px;
+}
+.bn-pick .mv .btn {
+	width: 44px;
+	padding: 0;
+}

@@ -2,6 +2,7 @@ import * as React from "react";
 import { Portrait, Switch, Tile, useDrawn } from "./bento";
 import { useOnVisit } from "./on-visit";
 import { Photo, type PhotoName } from "./photo";
+import { QrCode } from "./qr";
 import "./account.css";
 
 const EMAIL = "mia@updraft.example";
@@ -352,6 +353,175 @@ function AvatarGroupPart() {
 	);
 }
 
+const BACKUP = ["kite-4417", "wind-9025", "sand-3381", "gull-7760"];
+
+function TwoFactorPart() {
+	const id = React.useId();
+	const [code, set, ref] = useDrawn("4182");
+	const [done, setDone, end] = useDrawn(false);
+	return (
+		<div ref={ref} className="bare">
+			<div
+				ref={end}
+				data-p="two-factor-setup"
+				data-ax="0"
+				data-ay=".5"
+				className="box tfa"
+			>
+				<b data-s="Title" data-side="left" className="big">
+					Turn on two-step login
+				</b>
+				{/* Only drawn: nothing typed here is sent or kept anywhere. */}
+				<form
+					className="tfa-in"
+					autoComplete="off"
+					onSubmit={(e) => {
+						e.preventDefault();
+						if (code.length === 6) setDone(true);
+					}}
+				>
+					<div data-s="QR code" data-side="left" className="tfa-qr">
+						<QrCode of="key" />
+					</div>
+					<ol>
+						<li data-s="Step" data-side="right">
+							<b>Scan this with your login app</b>
+							<span data-s="Setup key" data-side="right" className="dim">
+								Or type KITE KITE KITE
+							</span>
+						</li>
+						<li>
+							<label htmlFor={`${id}code`}>
+								<b>Type the six digits it shows</b>
+							</label>
+							<input
+								data-s="Code field"
+								data-side="right"
+								id={`${id}code`}
+								inputMode="numeric"
+								autoComplete="off"
+								data-1p-ignore=""
+								data-lpignore="true"
+								placeholder="000000"
+								value={code}
+								disabled={done}
+								onChange={(e) =>
+									set(e.target.value.replace(/\D/g, "").slice(0, 6))
+								}
+							/>
+						</li>
+						<li>
+							<b>Save your backup codes</b>
+							<span
+								data-s="Backup codes"
+								data-side="right"
+								className="bk"
+								data-off={done ? undefined : ""}
+							>
+								{BACKUP.map((c) => (
+									<code key={c}>{done ? c : "•••••••••"}</code>
+								))}
+							</span>
+						</li>
+					</ol>
+					<button
+						data-s="Turn on button"
+						data-side="bottom"
+						type="submit"
+						className="btn go"
+						disabled={done || code.length < 6}
+					>
+						{done ? "It is on" : "Turn on"}
+					</button>
+				</form>
+			</div>
+		</div>
+	);
+}
+
+function PasswordResetPart() {
+	const id = React.useId();
+	const [email, setEmail, ref] = useDrawn(EMAIL);
+	const [sent, setSent, end] = useDrawn(false);
+	return (
+		<div ref={ref} className="bare">
+			<div
+				ref={end}
+				data-p="password-reset"
+				data-ax="1"
+				data-ay=".5"
+				className="box log"
+			>
+				<form
+					autoComplete="off"
+					noValidate
+					onSubmit={(e) => {
+						e.preventDefault();
+						if (sent) setSent(false);
+						else if (email.includes("@")) setSent(true);
+					}}
+				>
+					<h3 data-s="Title" data-side="right">
+						{sent ? "Look in your inbox" : "Forgot your password?"}
+					</h3>
+					<output data-s="Help text" data-side="right" className="hp">
+						{sent
+							? `If ${email} is a member, a link is on its way. It works for one hour.`
+							: "Tell us your email, and we send you a link to choose a new one."}
+					</output>
+					{sent ? null : (
+						<div data-s="Email field" data-side="left" className="fd">
+							<label htmlFor={`${id}email`}>Email</label>
+							<input
+								id={`${id}email`}
+								type="email"
+								autoComplete="off"
+								data-1p-ignore=""
+								data-lpignore="true"
+								value={email}
+								onChange={(e) => setEmail(e.target.value)}
+							/>
+						</div>
+					)}
+					<button
+						data-s="Send button"
+						data-side="left"
+						type="submit"
+						className="go"
+					>
+						{sent ? "Send it again" : "Send the link"}
+					</button>
+					<span data-s="Back link" data-side="right" className="nt lnk">
+						Back to log in
+					</span>
+				</form>
+			</div>
+		</div>
+	);
+}
+
+function QrPart() {
+	return (
+		<div
+			data-p="qr-code"
+			data-ax="1"
+			data-ay=".3"
+			className="box qrc"
+			role="img"
+			aria-label="QR code that opens updraft.example"
+		>
+			<div data-s="Quiet zone" data-side="top" data-ay=".03" className="qrz">
+				<QrCode of="site" logo marks />
+			</div>
+			<span data-s="Caption" data-side="right">
+				<b>Scan to join the club</b>
+				<br />
+				<span className="dim">updraft.example</span>
+			</span>
+		</div>
+	);
+}
+
 export function Account() {
 	return (
 		<div className="sc bn bn-acc">
@@ -371,6 +541,15 @@ export function Account() {
 			</Tile>
 			<Tile at="3/8/4/13">
 				<AvatarGroupPart />
+			</Tile>
+			<Tile at="4/1/6/8">
+				<TwoFactorPart />
+			</Tile>
+			<Tile at="4/8/5/13">
+				<PasswordResetPart />
+			</Tile>
+			<Tile at="5/8/6/13">
+				<QrPart />
 			</Tile>
 		</div>
 	);

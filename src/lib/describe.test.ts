@@ -52,9 +52,9 @@ describe("what the AI answers", () => {
 				"<img src=x onerror=alert(1)>",
 				"component:nope",
 				{ toString: () => "component:tabs" },
-				"missing:word-cloud",
+				"missing:line-plot",
 			]),
-		).toEqual(["component:dialog", "missing:word-cloud"]);
+		).toEqual(["component:dialog", "missing:line-plot"]);
 		expect(knownPicks("component:dialog")).toEqual([]);
 		expect(knownPicks([...items.keys()])).toHaveLength(3);
 	});
@@ -70,11 +70,11 @@ describe("what the AI answers", () => {
 	});
 
 	it("says when a word has no entry yet, with what comes near", () => {
-		const result = withPicks(search("zzzz"), ["missing:word-cloud"]);
-		expect(result.missing?.names[0]).toBe("word cloud");
+		const result = withPicks(search("zzzz"), ["missing:line-plot"]);
+		expect(result.missing?.names[0]).toBe("line plot");
 		expect(result.hits.map(({ item }) => item.slug)).toEqual([
-			"treemap",
-			"bar-list",
+			"dot-plot",
+			"line-chart",
 		]);
 		// What comes near can also be a style or a transition.
 		expect(slugs(["missing:dark-mode"])).toEqual(["circle-reveal"]);

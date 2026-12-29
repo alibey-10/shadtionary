@@ -693,6 +693,215 @@ function NumberPart() {
 	);
 }
 
+/** From sad to happy: the bend of the mouth is all that changes. */
+const FACES = [
+	["Bad", -5],
+	["Not good", -2.5],
+	["Okay", 0],
+	["Good", 3],
+	["Great", 5.5],
+] as const;
+
+function FeedbackPart() {
+	const id = React.useId();
+	const [{ face, text, sent }, set, ref] = useDrawn({
+		face: 3,
+		text: "More time with the big kites!",
+		sent: false,
+	});
+	return (
+		<div ref={ref} data-p="feedback-form" className="bare" data-ay=".5">
+			<form
+				className="box fbk"
+				onSubmit={(e) => {
+					e.preventDefault();
+					set({ face, text, sent: !sent });
+				}}
+			>
+				<fieldset disabled={sent}>
+					<legend data-s="Question" data-side="left">
+						How was your first lesson?
+					</legend>
+					<div
+						data-s="Rating scale"
+						data-side="left"
+						data-ay=".4"
+						className="fcs"
+					>
+						{FACES.map(([name, bend], i) => (
+							<label
+								key={name}
+								data-s={i === face ? "Chosen face" : undefined}
+								data-side="top"
+							>
+								<input
+									type="radio"
+									name={`${id}face`}
+									checked={i === face}
+									onChange={() => set({ face: i, text, sent })}
+								/>
+								<svg viewBox="0 0 40 40" aria-hidden="true">
+									<circle cx="20" cy="20" r="17.5" />
+									<path
+										d={`M12.5 26Q20 ${26 + bend * 1.5} 27.5 26M14 15.5v1M26 15.5v1`}
+									/>
+								</svg>
+								<span data-s={i === 0 ? "Label" : undefined} data-side="left">
+									{i === 0 || i === 4 ? (
+										name
+									) : (
+										<span className="hid">{name}</span>
+									)}
+								</span>
+							</label>
+						))}
+					</div>
+				</fieldset>
+				<textarea
+					data-s="Comment box"
+					data-side="left"
+					rows={2}
+					aria-label="What could be better?"
+					placeholder="What could be better?"
+					value={text}
+					disabled={sent}
+					onChange={(e) => set({ face, text: e.target.value, sent })}
+				/>
+				<div className="fx">
+					<output className="dim">
+						{sent ? "Thank you, that helps." : "Two minutes, no name needed"}
+					</output>
+					<button
+						data-s="Send button"
+						data-side="bottom"
+						type="submit"
+						className={sent ? "btn gap" : "btn go gap"}
+					>
+						{sent ? "Change it" : "Send"}
+					</button>
+				</div>
+			</form>
+		</div>
+	);
+}
+
+const DETAILS: [string, string][] = [
+	["Name", "Sunday flight"],
+	["Meet at", "North beach"],
+	["Bring", "Gloves and water"],
+];
+
+function InlineEditPart() {
+	const [{ rows, at, draft }, set, ref] = useDrawn({
+		rows: DETAILS,
+		at: 1,
+		draft: "North beach, by the",
+	});
+	const box = React.useRef<HTMLDListElement>(null);
+	/** Closes the field and puts the focus back on the text it came from. */
+	const close = (next: [string, string][]) => {
+		const was = at;
+		set({ rows: next, at: -1, draft: "" });
+		requestAnimationFrame(() =>
+			box.current?.querySelectorAll<HTMLElement>("dd > button")[was]?.focus(),
+		);
+	};
+	const save = () =>
+		close(
+			rows.map((row, i) =>
+				i === at && draft.trim() ? [row[0], draft.trim()] : row,
+			),
+		);
+	return (
+		<div ref={ref} className="bare">
+			<dl
+				ref={box}
+				data-p="inline-edit"
+				className="box ile"
+				data-ax="1"
+				data-ay=".17"
+			>
+				{rows.map(([name, value], i) => (
+					<div key={name}>
+						<dt data-s={i === 0 ? "Label" : undefined} data-side="left">
+							{name}
+						</dt>
+						<dd>
+							{i === at ? (
+								<form
+									className="fx"
+									onSubmit={(e) => {
+										e.preventDefault();
+										save();
+									}}
+								>
+									<input
+										data-s="Field"
+										data-side="left"
+										aria-label={name}
+										autoComplete="off"
+										value={draft}
+										onChange={(e) => set({ rows, at, draft: e.target.value })}
+										onKeyDown={(e) => {
+											if (e.key !== "Escape") return;
+											e.preventDefault();
+											e.stopPropagation();
+											close(rows);
+										}}
+									/>
+									<button
+										data-s="Save button"
+										data-side="bottom"
+										type="submit"
+										className="ib"
+										data-on=""
+										aria-label="Save"
+									>
+										<Icon of="tick" size={15} />
+									</button>
+									<button
+										data-s="Cancel button"
+										data-side="right"
+										type="button"
+										className="ib"
+										aria-label="Cancel"
+										onClick={() => close(rows)}
+									>
+										<Icon of="cross" size={14} />
+									</button>
+								</form>
+							) : (
+								<button
+									type="button"
+									className="val"
+									aria-label={`${name}: ${value}. Edit`}
+									onClick={(e) => {
+										const row = e.currentTarget.closest("dd");
+										set({ rows, at: i, draft: value });
+										requestAnimationFrame(() =>
+											row?.querySelector("input")?.select(),
+										);
+									}}
+								>
+									<span data-s={i === 0 ? "Value" : undefined} data-side="top">
+										{value}
+									</span>
+									<Icon
+										data-s={i === 2 ? "Edit icon" : undefined}
+										data-side="right"
+										of="pen"
+										size={15}
+									/>
+								</button>
+							)}
+						</dd>
+					</div>
+				))}
+			</dl>
+		</div>
+	);
+}
+
 export function Fields() {
 	return (
 		<div className="sc bn bn-fields">
@@ -728,6 +937,12 @@ export function Fields() {
 			</Tile>
 			<Tile at="6/8/7/13">
 				<NumberPart />
+			</Tile>
+			<Tile at="7/1/8/8">
+				<FeedbackPart />
+			</Tile>
+			<Tile at="7/8/8/13">
+				<InlineEditPart />
 			</Tile>
 		</div>
 	);

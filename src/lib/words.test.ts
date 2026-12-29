@@ -59,7 +59,7 @@ describe("every component", () => {
 			);
 			const ask = rest.pop() ?? "";
 			expect(first, word.slug).toMatch(
-				/^Add (a (?!FAQ)[^aeiouAEIOU]|an ([aeiou]|FAQ)|tabs|testimonials|resizable panels|share buttons|social links|job openings|filter chips|search suggestions|image hotspots|product recommendations|product reviews|trust badges|radio cards).* to this page: (a|an|one|it|the) .+\.$/,
+				/^Add (a (?!FAQ)[^aeiouAEIOU]|an ([aeiou]|FAQ)|tabs|testimonials|resizable panels|share buttons|social links|job openings|filter chips|search suggestions|image hotspots|product recommendations|product reviews|trust badges|radio cards|reasoning steps).* to this page: (a|an|one|it|the) .+\.$/,
 			);
 			expect(second).toBe("Its parts:");
 			expect(rest.length, word.slug).toBeGreaterThanOrEqual(2);

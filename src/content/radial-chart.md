@@ -7,7 +7,6 @@ Each ring is its own value with its own goal, so the rings do not add up to a wh
 - **Radial bar chart**
 - **Circular bar chart**
 - **Activity rings** — the name on Apple Watch
-- **Gauge** — when there is one value on a half circle
 - **Progress ring** — when one ring shows how much is done
 
 ## Component Anatomy
@@ -33,7 +32,7 @@ Use a radial chart when you want to show **how close a few values are to their g
 
 Avoid a radial chart when the values are close together (use a bar chart), when they add up to one whole (use a donut chart), or when there are more than about four rings (use a bar list). Always show the empty rest of the ring, or nobody can tell how far it could go.
 
-**A gauge** is a half ring for one value, like a speedometer. **The number itself** should be written in the middle or beside the ring.
+**One half ring with a needle** is a [Gauge Chart](/content/gauge-chart). **The number itself** should be written in the middle or beside the ring.
 
 ## In a prompt
 

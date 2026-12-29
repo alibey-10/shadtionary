@@ -241,3 +241,113 @@
 	background: var(--sc-solid);
 	color: var(--sc-on-solid);
 }
+.bn-acc .tfa {
+	padding: 28px 28px 30px;
+}
+.bn-acc .tfa > .big {
+	display: block;
+	width: fit-content;
+}
+.bn-acc .tfa-in {
+	display: grid;
+	grid-template-columns: 188px 1fr;
+	gap: 14px 28px;
+	margin-top: 22px;
+}
+.bn-acc .tfa-qr {
+	align-self: start;
+	border: 2px solid var(--pl-n2);
+	border-radius: 10px;
+}
+.bn-acc .tfa ol {
+	display: grid;
+	gap: 24px;
+	counter-reset: n;
+}
+.bn-acc .tfa li {
+	position: relative;
+	padding-left: 34px;
+	counter-increment: n;
+}
+.bn-acc .tfa li::before {
+	content: counter(n);
+	position: absolute;
+	left: 0;
+	top: 0;
+	display: grid;
+	place-items: center;
+	width: 23px;
+	height: 23px;
+	border-radius: 50%;
+	background: var(--sc-solid);
+	color: var(--sc-on-solid);
+	font-size: 13px;
+	font-weight: 700;
+}
+.bn-acc .tfa li > .dim {
+	display: block;
+	width: fit-content;
+	font-size: 14px;
+}
+.bn-acc .tfa ol {
+	grid-area: 1 / 2 / 3 / 3;
+}
+.bn-acc .tfa .btn {
+	align-self: end;
+}
+.bn-acc .tfa input {
+	display: block;
+	margin-top: 7px;
+	width: 112px;
+	height: 38px;
+	padding: 0 11px;
+	border: 2px solid var(--sc-line);
+	border-radius: 9px;
+	font-size: 18px;
+	font-weight: 650;
+	font-variant-numeric: tabular-nums;
+	letter-spacing: 0.12em;
+}
+.bn-acc .bk {
+	display: grid;
+	grid-template-columns: repeat(2, max-content);
+	gap: 5px 8px;
+	width: fit-content;
+	margin-top: 7px;
+}
+.bn-acc .bk code {
+	min-width: 104px;
+	padding: 3px 9px;
+	border-radius: 6px;
+	background: var(--pl-n1);
+	font-size: 14px;
+	white-space: nowrap;
+}
+.bn-acc .bk[data-off] code {
+	color: var(--pl-n3);
+}
+.bn-acc .hp {
+	display: block;
+	margin-top: 6px;
+	font-size: 15px;
+}
+.bn-acc .log h3 + .hp {
+	min-height: 44px;
+}
+.bn-acc .log form > .nt.lnk {
+	align-self: center;
+	margin-top: 12px;
+}
+.bn-acc .qrc {
+	display: flex;
+	align-items: center;
+	gap: 14px;
+	padding: 12px;
+	font-size: 15px;
+}
+.bn-acc .qrz {
+	flex: none;
+	width: 168px;
+	border: 2px solid var(--pl-n2);
+	border-radius: 10px;
+}

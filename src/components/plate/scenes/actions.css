@@ -240,3 +240,11 @@
 		animation: none;
 	}
 }
+.bn-act .tgb {
+	display: flex;
+	gap: 12px;
+}
+.bn-act .tgb [aria-pressed="true"] {
+	border-color: var(--pl-a);
+	background: var(--pl-at);
+}

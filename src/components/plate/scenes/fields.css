@@ -156,7 +156,6 @@
 .bn-fields .str[data-good="3"] i {
 	background: var(--pl-a);
 }
-.bn-fields .hid,
 .bn-fields .dz input {
 	position: absolute;
 	width: 1px;
@@ -403,4 +402,117 @@
 	height: 100%;
 	border-inline: 2px solid var(--pl-n2);
 	font-weight: 700;
+}
+.bn-fields .fbk {
+	padding: 16px 18px;
+}
+.bn-fields .fbk legend {
+	width: fit-content;
+	font-size: 18px;
+	font-weight: 700;
+	letter-spacing: -0.01em;
+}
+.bn-fields .fcs {
+	display: flex;
+	justify-content: space-between;
+	width: 100%;
+	max-width: 300px;
+	margin: 12px 0 10px;
+}
+.bn-fields .fcs label {
+	position: relative;
+	display: grid;
+	justify-items: center;
+	gap: 3px;
+	min-height: 66px;
+	font-size: 14px;
+	font-weight: 450;
+	cursor: pointer;
+}
+.bn-fields .fcs input {
+	position: absolute;
+	opacity: 0;
+}
+.bn-fields .fcs svg {
+	width: 44px;
+	fill: var(--pl-paper);
+	stroke: var(--pl-ink);
+	stroke-width: 2.2;
+	stroke-linecap: round;
+}
+.bn-fields .fcs label:hover circle {
+	fill: var(--pl-n1);
+}
+.bn-fields .fcs input:checked + svg {
+	stroke: var(--pl-on-a);
+	scale: 1.12;
+}
+.bn-fields .fcs input:checked + svg circle {
+	fill: var(--pl-a);
+	stroke: var(--pl-a);
+}
+.bn-fields .fcs input:focus-visible + svg {
+	border-radius: 50%;
+	outline: 3px solid var(--pl-ink);
+	outline-offset: 1px;
+}
+.bn-fields .fbk textarea {
+	display: block;
+	width: 100%;
+	padding: 9px 12px;
+	border: 2px solid var(--sc-line);
+	border-radius: 9px;
+	font: inherit;
+	resize: none;
+}
+.bn-fields .fbk > .fx {
+	margin-top: 11px;
+	font-size: 14px;
+}
+.bn-fields .ile {
+	padding: 6px 18px;
+}
+.bn-fields .ile > div {
+	padding: 12px 0;
+}
+.bn-fields .ile > div + div {
+	border-top: 2px solid var(--pl-n1);
+}
+.bn-fields .ile dt {
+	width: fit-content;
+	color: var(--pl-n4);
+	font-size: 14px;
+}
+.bn-fields .ile dd {
+	min-height: 34px;
+	margin: 1px 0 0;
+}
+.bn-fields .ile .val {
+	display: flex;
+	align-items: center;
+	gap: 9px;
+	width: fit-content;
+	margin-left: -7px;
+	padding: 4px 7px;
+	border-radius: 7px;
+	font-weight: 650;
+}
+.bn-fields .ile .val:hover {
+	background: var(--pl-n1);
+}
+.bn-fields .ile .val svg {
+	color: var(--pl-n4);
+}
+.bn-fields .ile form {
+	gap: 6px;
+}
+.bn-fields .ile input {
+	flex: 1;
+	min-width: 0;
+	height: 36px;
+	margin-left: -9px;
+	padding: 0 7px;
+	border: 2px solid var(--pl-a);
+	border-radius: 8px;
+	font-weight: 650;
 }

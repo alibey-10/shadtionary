@@ -49,18 +49,18 @@ Make it accessible and fully usable with the keyboard.
 
 ## What you can look up
 
-The components are drawn on 27 pages in four sections:
+The components are drawn on 29 pages in four sections:
 
 - **[E-commerce](https://shadtionary.com/?page=browse)**: filters, product cards, reviews, carts, checkout, orders
 - **[Marketing](https://shadtionary.com/?page=landing)**: heroes, pricing, testimonials, blog, footers, page layouts
-- **[App UI](https://shadtionary.com/?page=actions)**: buttons, fields, pickers, menus, dialogs, errors, tables, accounts
-- **[Charts](https://shadtionary.com/?page=trends)**: trends, comparisons, shares
+- **[App UI](https://shadtionary.com/?page=actions)**: buttons, fields, pickers, menus, dialogs, errors, tables, accounts, node editors
+- **[Charts](https://shadtionary.com/?page=trends)**: trends, comparisons, spread, shares, maps, diagrams
 
 <table>
   <tr>
     <td width="50%" valign="top">
       <a href="https://shadtionary.com/?q=box+that+pops+up"><img alt="Searching for “box that pops up” finds Dialog first, with a picture of it" src="docs/readme/search.webp"></a>
-      <p><b>197 components, by description</b><br>Press <kbd>/</kbd> and type what you see, in any language. Other names work too: “modal” finds Dialog.</p>
+      <p><b>237 components, by description</b><br>Press <kbd>/</kbd> and type what you see, in any language. Other names work too: “modal” finds Dialog.</p>
     </td>
     <td width="50%" valign="top">
       <a href="https://shadtionary.com/comparison"><img alt="A drawer coming up from the bottom of a phone, next to a sheet sliding in from the side of a browser" src="docs/readme/comparisons.webp"></a>

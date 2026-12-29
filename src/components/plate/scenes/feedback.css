@@ -297,13 +297,6 @@
 .bn-feed .sp {
 	justify-content: space-between;
 }
-.bn-feed .hid {
-	position: absolute;
-	width: 1px;
-	height: 1px;
-	overflow: hidden;
-	clip-path: inset(50%);
-}
 .bn-feed .lnk {
 	color: var(--pl-a-text);
 	font-weight: 650;

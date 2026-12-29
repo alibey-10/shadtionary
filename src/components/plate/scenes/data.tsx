@@ -817,6 +817,111 @@ function TimelinePart() {
 	);
 }
 
+const BOARDS = {
+	"This month": [
+		["JB", "Jonas Berg", 41, 1],
+		["MO", "Mia Okafor", 38, -1],
+		["AS", "Ana Silva", 33, 2],
+		["LW", "Li Wei", 24, 0],
+		["RA", "Ruth Adler", 19, 1],
+		["IN", "Ines Roth", 12, -2],
+	],
+	"All year": [
+		["MO", "Mia Okafor", 148, 1],
+		["JB", "Jonas Berg", 131, -1],
+		["AS", "Ana Silva", 97, 0],
+		["RA", "Ruth Adler", 66, 1],
+		["LW", "Li Wei", 61, -1],
+		["TK", "Theo Kern", 48, 0],
+	],
+} satisfies Record<string, [string, string, number, number][]>;
+type Board = keyof typeof BOARDS;
+const ME = "Mia Okafor";
+
+function LeaderboardPart() {
+	const [board, set, ref] = useDrawn<Board>("This month");
+	const list = BOARDS[board];
+	return (
+		<div ref={ref} data-p="leaderboard" className="box ldb" data-ay=".5">
+			<div>
+				<div className="fx">
+					<b data-s="Title" data-side="left" className="big">
+						Most flights
+					</b>
+					{/* biome-ignore lint/a11y/useSemanticElements: a fieldset draws its own box */}
+					<div
+						data-s="Period switch"
+						data-side="top"
+						className="ldb-sw"
+						role="group"
+						aria-label="Time"
+					>
+						{(Object.keys(BOARDS) as Board[]).map((name) => (
+							<button
+								key={name}
+								type="button"
+								aria-pressed={name === board}
+								onClick={() => set(name)}
+							>
+								{name}
+							</button>
+						))}
+					</div>
+				</div>
+				<ol data-s="Podium" data-side="left" data-ay=".8" className="pod">
+					{list.slice(0, 3).map(([sign, name, n], i) => (
+						<li key={name} data-n={i + 1}>
+							<Avatar of={sign} tint={i} />
+							<b>{name.split(" ")[0]}</b>
+							<span
+								data-s={i === 0 ? "Top score" : undefined}
+								data-side="bottom"
+							>
+								<b>{i + 1}</b>
+								{n}
+							</span>
+						</li>
+					))}
+				</ol>
+			</div>
+			<ol start={1} className="rks">
+				{list.map(([sign, name, n, change], i) => (
+					<li
+						key={name}
+						data-s={name === ME ? "Your row" : i === 3 ? "Row" : undefined}
+						data-side="right"
+						data-me={name === ME ? "" : undefined}
+						className="fx"
+					>
+						<span data-s={i === 0 ? "Rank" : undefined} data-side="top">
+							{i + 1}
+						</span>
+						<Avatar of={sign} tint={i % 3} />
+						<b>{name}</b>
+						<small
+							data-s={i === 0 ? "Change" : undefined}
+							data-side="top"
+							className="gap dim"
+						>
+							<span aria-hidden="true">
+								{change ? `${change > 0 ? "▲" : "▼"} ${Math.abs(change)}` : "–"}
+							</span>
+							<span className="hid">
+								{change
+									? `${change > 0 ? "Up" : "Down"} ${Math.abs(change)}`
+									: "Same place"}
+							</span>
+						</small>
+						<b data-s={i === 5 ? "Score" : undefined} data-side="right">
+							{n}
+						</b>
+					</li>
+				))}
+			</ol>
+		</div>
+	);
+}
+
 export function Data() {
 	return (
 		<div className="sc bn bn-data">
@@ -849,6 +954,9 @@ export function Data() {
 			</Tile>
 			<Tile at="6/7/7/13">
 				<ListPart />
+			</Tile>
+			<Tile at="7/1/8/13">
+				<LeaderboardPart />
 			</Tile>
 		</div>
 	);

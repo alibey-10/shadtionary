@@ -1,3 +1,4 @@
+import { useDrawn } from "./bento";
 import {
 	A,
 	AM,
@@ -682,6 +683,610 @@ function ActivityHeatmap() {
 	);
 }
 
+/** The 754 flights of the year, by kite. Adds up month by month. */
+const BY_KITE: [string, string, string, number[]][] = [
+	["Pocket", N3, "", [5, 6, 10, 13, 18, 25, 30, 26, 17, 10, 7, 4]],
+	["Kestrel", A, "on-a", [7, 11, 19, 26, 35, 44, 47, 38, 28, 17, 11, 6]],
+	["Gull", INK, "on-paper", [6, 8, 12, 15, 20, 24, 24, 23, 20, 15, 10, 7]],
+	["Others", N2, "", [4, 5, 7, 8, 11, 15, 17, 15, 11, 8, 6, 3]],
+];
+const streamX = (i: number) => 6 + i * 45.8;
+/** Every band sits on the one before, and all of them around one middle line. */
+const STREAMS = BY_KITE.map((_, n) => {
+	const edge = (count: number) =>
+		MONTHS.map((__, i): [number, number] => {
+			const all = BY_KITE.reduce((sum, k) => sum + k[3][i], 0);
+			const above = BY_KITE.slice(0, count).reduce((s, k) => s + k[3][i], 0);
+			return [
+				streamX(i),
+				Math.round((70 + (above - all / 2) * 1.12) * 10) / 10,
+			];
+		});
+	return `${curve(edge(n))}${curve(edge(n + 1).reverse()).replace("M", "L")}Z`;
+});
+
+function StreamGraph() {
+	const [[layer, month], on] = useHot([1, 6]);
+	const x = streamX(month);
+	return (
+		<Chart
+			slug="stream-graph"
+			at={[0.3, 0.42]}
+			title="Which kites were in the air"
+			w={HALF}
+			legend={<span className="unit">Thicker, more flights</span>}
+		>
+			{BY_KITE.map(([kite, fill], n) => (
+				<path
+					key={kite}
+					data-s={n === 0 ? "Layer" : undefined}
+					{...pin("top", 0.397, 0.3)}
+					d={STREAMS[n]}
+					fill={fill}
+					stroke={PAPER}
+					strokeWidth="1.5"
+				/>
+			))}
+			<path
+				data-s="Cursor"
+				{...pin("bottom", 0.5, 0.92)}
+				d={`M${x} 0V${BASE}`}
+				stroke={INK}
+				strokeWidth="2"
+				strokeDasharray="4 4"
+			/>
+			{BY_KITE.map(([kite, , tone], n) => (
+				<text
+					key={kite}
+					data-s={n === 2 ? "Label" : undefined}
+					data-side="left"
+					x="240"
+					y={[28, 67, 105, 127][n]}
+					textAnchor="middle"
+					className={`vl ${tone}`}
+				>
+					{kite}
+				</text>
+			))}
+			<Tip
+				x={month > 7 ? x - 10 : x + 10}
+				from={month > 7 ? "right" : "left"}
+				y={26}
+				max={HALF}
+				at={pin("right", 0.95, 0.5)}
+				lines={[
+					`${BY_KITE[layer][0]}, ${MONTHS[month]}: ${BY_KITE[layer][3][month]}`,
+				]}
+			/>
+			<XAxis
+				pinned={pin("left", -0.02, 0.5)}
+				t={[0, 2, 4, 6, 8, 10].map((i) => [
+					MONTHS[i],
+					streamX(i) + (i ? 0 : 8),
+				])}
+			/>
+			{MONTHS.map((m, i) =>
+				BY_KITE.map(([kite], n) => {
+					const all = BY_KITE.reduce((sum, k) => sum + k[3][i], 0);
+					const above = BY_KITE.slice(0, n).reduce((s, k) => s + k[3][i], 0);
+					return (
+						<rect
+							key={`${m}${kite}`}
+							x={streamX(i) - 23}
+							y={(70 + (above - all / 2) * 1.12).toFixed(1)}
+							width="46"
+							height={(BY_KITE[n][3][i] * 1.12).toFixed(1)}
+							fill="transparent"
+							{...on([n, i])}
+						/>
+					);
+				}),
+			)}
+		</Chart>
+	);
+}
+
+/** Place in the club ranking, April to September. */
+const RANKS: [string, number[]][] = [
+	["Mia", [3, 2, 2, 1, 1, 1]],
+	["Jonas", [1, 1, 3, 3, 2, 2]],
+	["Ana", [5, 4, 1, 2, 4, 3]],
+	["Li", [2, 3, 4, 5, 3, 4]],
+	["Ruth", [4, 5, 5, 4, 5, 5]],
+];
+
+function BumpChart() {
+	const [hot, on] = useHot(0);
+	const x = (i: number) => 34 + i * 78;
+	const y = (place: number) => 14 + (place - 1) * 28;
+	const line = (places: number[]) =>
+		places
+			.map((p, i) =>
+				i
+					? `C${x(i) - 39} ${y(places[i - 1])} ${x(i) - 39} ${y(p)} ${x(i)} ${y(p)}`
+					: `M${x(0)} ${y(p)}`,
+			)
+			.join("");
+	const order = RANKS.map((_, i) => i).sort(
+		(a, b) => Number(a === hot) - Number(b === hot),
+	);
+	return (
+		<Chart
+			slug="bump-chart"
+			at={[0.93, 0.257]}
+			title="Most flights, month by month"
+			w={HALF}
+			legend={<span className="unit">1 is the top place</span>}
+		>
+			<g
+				data-s="RankAxis"
+				{...pin("left", 0, 0.4)}
+				className="ax"
+				textAnchor="middle"
+			>
+				{[1, 2, 3, 4, 5].map((p) => (
+					<text key={p} x="6" y={y(p) + 5}>
+						{p}
+					</text>
+				))}
+			</g>
+			{order.map((n) => {
+				const [name, places] = RANKS[n];
+				const color = n === hot ? A : n === 1 ? INK : N3;
+				return (
+					<g key={name} {...on(n)}>
+						<path
+							d={line(places)}
+							fill="none"
+							stroke="transparent"
+							strokeWidth="18"
+						/>
+						<path
+							data-s={n === 4 ? "Line" : undefined}
+							{...pin("bottom", 0.9, 1)}
+							d={line(places)}
+							fill="none"
+							stroke={color}
+							strokeWidth={n === hot ? 5 : 3.5}
+						/>
+						{places.map((p, i) => (
+							<circle
+								key={MONTHS[i + 3]}
+								data-s={n === 0 && i === 3 ? "Point" : undefined}
+								data-side="top"
+								cx={x(i)}
+								cy={y(p)}
+								r={n === hot ? 8 : 6.5}
+								fill={color}
+								stroke={PAPER}
+								strokeWidth="2.5"
+							/>
+						))}
+						<text
+							data-s={n === 3 ? "EndLabel" : undefined}
+							data-side="right"
+							x={x(5) + 18}
+							y={y(places[5]) + 5}
+							className={n === hot ? "vl accent" : "vl"}
+						>
+							{name}
+						</text>
+					</g>
+				);
+			})}
+			<XAxis
+				pinned={pin("bottom", 0.3, 0.95)}
+				t={RANKS[0][1].map((_, i) => [MONTHS[i + 3], x(i)])}
+			/>
+		</Chart>
+	);
+}
+
+const PERIODS = {
+	Month: {
+		value: "118",
+		delta: "9%",
+		up: true,
+		than: "than June",
+		bars: [22, 24, 31, 41],
+		names: ["Week 1", "2", "3", "4"],
+	},
+	Season: {
+		value: "328",
+		delta: "3%",
+		up: false,
+		than: "than last summer",
+		bars: [108, 118, 102],
+		names: ["Jun", "Jul", "Aug"],
+	},
+	Year: {
+		value: "754",
+		delta: "16%",
+		up: true,
+		than: "than 2025",
+		bars: [22, 30, 48, 62, 84, 108, 118, 102, 76, 50, 34, 20],
+		names: ["Jan", "", "", "Apr", "", "", "Jul", "", "", "Oct", "", ""],
+	},
+};
+type Period = keyof typeof PERIODS;
+
+function ChartCard() {
+	const [period, set, ref] = useDrawn<Period>("Year");
+	const { value, delta, up, than, bars, names } = PERIODS[period];
+	const step = 328 / bars.length;
+	const top = Math.max(...bars);
+	return (
+		<div ref={ref} className="ch cc" style={{ width: SLIM }}>
+			<div data-p="chart-card" data-ax="0" data-ay=".5">
+				<div data-s="Header" data-side="top" data-ax=".4" className="cc-h">
+					<b data-s="Title" data-side="left">
+						Flights
+					</b>
+					{/* biome-ignore lint/a11y/useSemanticElements: a fieldset draws its own box */}
+					<div
+						data-s="PeriodSwitch"
+						data-side="right"
+						className="cc-sw"
+						role="group"
+						aria-label="Period"
+					>
+						{(Object.keys(PERIODS) as Period[]).map((name) => (
+							<button
+								key={name}
+								type="button"
+								aria-pressed={name === period}
+								onClick={() => set(name)}
+							>
+								{name}
+							</button>
+						))}
+					</div>
+				</div>
+				<div className="cc-n">
+					<b data-s="Value" data-side="left">
+						{value}
+					</b>
+					<span data-s="Delta" data-side="right" data-ax="1.05">
+						<b data-up={up ? "" : undefined}>
+							{up ? "▲" : "▼"} {delta}
+						</b>{" "}
+						{than}
+					</span>
+				</div>
+				<svg
+					data-s="Chart"
+					data-side="bottom"
+					data-ay=".8"
+					viewBox="0 0 328 86"
+					width="328"
+					height="86"
+					aria-hidden="true"
+				>
+					{bars.map((v, i) => {
+						const h = Math.round((v / top) * 64);
+						return (
+							<rect
+								key={`${period}${names[i] || i}`}
+								x={(i * step + step * 0.12).toFixed(1)}
+								y={66 - h}
+								width={(step * 0.76).toFixed(1)}
+								height={h}
+								rx="3"
+								fill={v === top ? A : INK}
+							/>
+						);
+					})}
+					<g className="ax" textAnchor="middle">
+						{names.map((name, i) => (
+							<text
+								key={`${name}${bars[i]}`}
+								x={((i + 0.5) * step).toFixed(1)}
+								y="84"
+							>
+								{name}
+							</text>
+						))}
+					</g>
+				</svg>
+			</div>
+		</div>
+	);
+}
+
+/** Used Kestrels: what one sold for, by week. Each week opens near the last. */
+const WEEKS = (() => {
+	const close = [
+		72, 75, 74, 78, 82, 80, 85, 88, 86, 84, 79, 81, 77, 74, 76, 80, 83, 87, 91,
+		89, 93, 96,
+	];
+	const over = [
+		2, 1, 3, 2, 4, 1, 2, 3, 1, 2, 1, 3, 2, 1, 4, 2, 1, 3, 2, 3, 1, 2,
+	];
+	const under = [
+		1, 3, 2, 1, 2, 3, 1, 2, 4, 1, 2, 1, 3, 2, 1, 2, 3, 1, 2, 1, 2, 3,
+	];
+	return close.map((c, i) => {
+		const o = i ? close[i - 1] : 69;
+		return {
+			o,
+			c,
+			hi: Math.max(o, c) + over[i],
+			lo: Math.min(o, c) - under[i],
+		};
+	});
+})();
+
+function CandlestickChart() {
+	const [hot, on] = useHot(18);
+	const y = (d: number) => Math.round((BASE - ((d - 60) / 40) * 128) * 10) / 10;
+	const x = (i: number) => 52 + i * 27.7;
+	const w = WEEKS[hot];
+	return (
+		<Chart
+			slug="candlestick-chart"
+			at={[0.955, 0.34]}
+			title="What a used Kestrel sells for"
+			w={WIDE}
+			legend={
+				<Legend
+					pinned={pin("top", 0.6, 0)}
+					of={[
+						["Price rose", N3],
+						["Price fell", A],
+					]}
+				/>
+			}
+		>
+			<Grid
+				at={[y(80), y(90), y(100)].reverse()}
+				w={WIDE}
+				pinned={pin("top", 0.55, 0)}
+			/>
+			<path d={`M36 ${y(70)}H${WIDE}`} stroke={N2} strokeWidth="1.5" />
+			<YAxis
+				t={[60, 70, 80, 90, 100].map((d) => [`$${d}`, y(d)])}
+				pinned={pin("left", 0.1, 0.6)}
+			/>
+			{WEEKS.map(({ o, c, hi, lo }, i) => (
+				<g
+					key={x(i)}
+					data-s={i === 21 ? "Candle" : undefined}
+					{...pin("right", 0.9, 0.5)}
+				>
+					<rect
+						data-s={i === 7 ? "Wick" : undefined}
+						{...pin("top", 0.5, 0.05)}
+						x={x(i) - 1.2}
+						y={y(hi)}
+						width="2.5"
+						height={y(lo) - y(hi)}
+						fill={INK}
+					/>
+					<rect
+						data-s={i === 6 ? "Body" : undefined}
+						{...pin("bottom", 0.5, 0.9)}
+						x={x(i) - 8.5}
+						y={y(Math.max(o, c))}
+						width="17"
+						height={y(Math.min(o, c)) - y(Math.max(o, c))}
+						fill={c > o ? N3 : A}
+						stroke={INK}
+						strokeWidth={i === hot ? 3.5 : 2}
+					/>
+				</g>
+			))}
+			<Baseline w={WIDE} />
+			<Tip
+				x={x(hot) + 16}
+				from="left"
+				y={hot > 13 ? 134 : y(w.lo) + 44}
+				max={WIDE}
+				at={pin("bottom", 0.45, 0.95)}
+				lines={[`Open $${w.o}, close $${w.c}`, `Low $${w.lo}, high $${w.hi}`]}
+			/>
+			<XAxis
+				pinned={pin("bottom", 0.55, 0.95)}
+				t={[0, 4, 8, 13, 17, 21].map((i) => [
+					`Week ${i + 1}`,
+					x(i) - (i === 21 ? 12 : 0),
+				])}
+			/>
+			{WEEKS.map((_, i) => (
+				<rect
+					key={x(i)}
+					x={x(i) - 13.8}
+					y="0"
+					width="27.7"
+					height={H}
+					fill="transparent"
+					{...on(i)}
+				/>
+			))}
+		</Chart>
+	);
+}
+
+/** Flights per spot in 2025 and in 2026. */
+const THEN_NOW: [string, number, number][] = [
+	["North beach", 190, 286],
+	["Castle hill", 232, 204],
+	["Airfield", 96, 157],
+	["Reservoir", 132, 107],
+];
+
+function SlopeChart() {
+	const [hot, on] = useHot(1);
+	const y = (n: number) => Math.round((152 - ((n - 96) / 190) * 118) * 10) / 10;
+	return (
+		<Chart
+			slug="slope-chart"
+			at={[0.045, 0.52]}
+			title="Flights by spot"
+			w={SLIM}
+		>
+			<path
+				data-s="Axis"
+				{...pin("bottom", 0, 0.94)}
+				d="M136 22V158M296 22V158"
+				stroke={N2}
+				strokeWidth="2"
+			/>
+			<g data-s="ColumnLabel" {...pin("right", 1.06, 0.5)} textAnchor="middle">
+				<text x="136" y="13" className="soft">
+					2025
+				</text>
+				<text x="296" y="13" className="soft">
+					2026
+				</text>
+			</g>
+			{THEN_NOW.map(([name, a, b], i) => {
+				const color = i === hot ? A : INK;
+				return (
+					<g key={name} {...on(i)}>
+						<path
+							d={`M0 ${y(a)}H136L296 ${y(b)}H${SLIM}`}
+							fill="none"
+							stroke="transparent"
+							strokeWidth="20"
+						/>
+						<path
+							data-s={i === 0 ? "Line" : undefined}
+							{...pin("top", 0.5, 0.5)}
+							d={`M136 ${y(a)}L296 ${y(b)}`}
+							stroke={color}
+							strokeWidth={i === hot ? 4.5 : 2.5}
+						/>
+						<circle cx="136" cy={y(a)} r="6" fill={color} />
+						<circle
+							data-s={i === 3 ? "Point" : undefined}
+							{...pin("bottom", 0.5, 0.9)}
+							cx="296"
+							cy={y(b)}
+							r="6"
+							fill={color}
+						/>
+						<text
+							data-s={i === 3 ? "StartLabel" : undefined}
+							data-side="left"
+							x="124"
+							y={y(a) + 5}
+							textAnchor="end"
+							className={i === hot ? "vl" : undefined}
+						>
+							{name} {a}
+						</text>
+						<text
+							data-s={i === 0 ? "EndLabel" : undefined}
+							data-side="right"
+							x="308"
+							y={y(b) + 5}
+							className="vl"
+						>
+							{b}
+						</text>
+					</g>
+				);
+			})}
+		</Chart>
+	);
+}
+
+/** Minutes out of order, by day. The last 60 days, today at the end. */
+const SERVICES: [string, Record<number, number>][] = [
+	["Booking", { 11: 25, 38: 190, 39: 45 }],
+	["Wind station", { 6: 40, 22: 480, 23: 660, 51: 35 }],
+];
+const WINDOW = 60;
+
+function UptimeBar() {
+	const [[row, day], on] = useHot([0, 38]);
+	const x = (i: number) => i * 11.02;
+	const out = SERVICES[row][1][day] ?? 0;
+	const ago = WINDOW - 1 - day;
+	return (
+		<Chart
+			slug="uptime-bar"
+			at={[1, 0.5]}
+			title="Is everything working?"
+			w={WIDE}
+			legend={
+				<Legend
+					pinned={pin("top", 0.6, 0)}
+					of={[
+						["Working", N3],
+						["Some trouble", AM],
+						["Out of order", A],
+					]}
+				/>
+			}
+		>
+			{SERVICES.map(([name, bad], n) => {
+				const top = n * 72;
+				const lost = Object.values(bad).reduce((a, b) => a + b, 0);
+				const up = (100 - (lost / (WINDOW * 1440)) * 100).toFixed(2);
+				return (
+					<g key={name}>
+						<text
+							data-s={n === 0 ? "Service" : undefined}
+							data-side="left"
+							y={top + 14}
+							className="vl"
+						>
+							{name}
+						</text>
+						<text
+							data-s={n === 0 ? "Uptime" : undefined}
+							data-side="right"
+							x={WIDE}
+							y={top + 14}
+							textAnchor="end"
+							className="vl"
+						>
+							{up}%
+						</text>
+						<g data-s={n === 1 ? "Track" : undefined} {...pin("left", 0, 0.5)}>
+							{Array.from({ length: WINDOW }, (_, i) => {
+								const m = bad[i] ?? 0;
+								return (
+									<rect
+										key={x(i)}
+										data-s={n === 1 && i === 59 ? "Day" : undefined}
+										data-side="right"
+										x={x(i).toFixed(1)}
+										y={top + 24}
+										width="8"
+										height="36"
+										rx="2.5"
+										fill={m > 60 ? A : m ? AM : N3}
+										stroke={row === n && day === i ? INK : undefined}
+										strokeWidth="2.5"
+										{...on([n, i])}
+									/>
+								);
+							})}
+						</g>
+					</g>
+				);
+			})}
+			<g data-s="Range" {...pin("bottom", 0.05, 1.15)} className="ax">
+				<text y="154">60 days ago</text>
+				<text x={WIDE} y="154" textAnchor="end">
+					Today
+				</text>
+			</g>
+			<Tip
+				x={x(day) + 4}
+				y={row * 72 + 20}
+				max={WIDE}
+				at={pin("top", 0.12, 0.1)}
+				lines={[
+					`${ago ? `${ago} ${ago > 1 ? "days" : "day"} ago` : "Today"}: ${out ? `out for ${out > 60 ? `${Math.round(out / 6) / 10} hours` : `${out} minutes`}` : "no trouble"}`,
+				]}
+			/>
+		</Chart>
+	);
+}
+
 export function Trends() {
 	return (
 		<div className="sc sc-rep">
@@ -697,6 +1302,12 @@ export function Trends() {
 				<Sparklines />
 				<CohortGrid />
 				<ActivityHeatmap />
+				<StreamGraph />
+				<BumpChart />
+				<ChartCard />
+				<CandlestickChart />
+				<SlopeChart />
+				<UptimeBar />
 			</div>
 		</div>
 	);

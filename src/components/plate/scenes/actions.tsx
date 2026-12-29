@@ -395,6 +395,42 @@ function KbdPart() {
 	);
 }
 
+function ToggleButtonPart() {
+	const [on, set, ref] = useDrawn(["Follow the wind"]);
+	const flip = (name: string) =>
+		set(on.includes(name) ? on.filter((n) => n !== name) : [...on, name]);
+	return (
+		<div ref={ref} data-p="toggle-button" className="tgb" data-ay=".5">
+			{(
+				[
+					["wind", "Follow the wind"],
+					["bell", "Wake me up"],
+				] as const
+			).map(([icon, name], i) => (
+				<button
+					key={name}
+					data-s={i ? "Not pressed" : "Pressed"}
+					data-side={i ? "right" : "left"}
+					type="button"
+					className="btn"
+					aria-pressed={on.includes(name)}
+					onClick={() => flip(name)}
+				>
+					<Icon
+						data-s={i ? undefined : "Icon"}
+						data-side="top"
+						of={icon}
+						size={17}
+					/>
+					<span data-s={i ? "Label" : undefined} data-side="bottom">
+						{name}
+					</span>
+				</button>
+			))}
+		</div>
+	);
+}
+
 export function Actions() {
 	return (
 		<div className="sc bn bn-act">
@@ -410,8 +446,11 @@ export function Actions() {
 			<Tile at="2/8/3/13">
 				<SplitButtonPart />
 			</Tile>
-			<Tile at="3/1/6/7">
+			<Tile at="3/1/5/7">
 				<FabPart />
+			</Tile>
+			<Tile at="5/1/6/7">
+				<ToggleButtonPart />
 			</Tile>
 			<Tile at="3/7/4/13">
 				<ToolbarPart />

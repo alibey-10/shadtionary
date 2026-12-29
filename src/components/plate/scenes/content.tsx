@@ -661,6 +661,393 @@ function Chat() {
 	);
 }
 
+function ReasoningPart() {
+	const [open, set, ref] = useDrawn(true);
+	const id = React.useId();
+	return (
+		<div
+			ref={ref}
+			data-p="reasoning-steps"
+			className="rsn"
+			data-ax="-.015"
+			data-ay=".06"
+		>
+			<button
+				data-s="Trigger"
+				data-side="left"
+				type="button"
+				className="lk"
+				aria-expanded={open}
+				aria-controls={`${id}steps`}
+				onClick={() => set(!open)}
+			>
+				<Icon of="clock" size={16} />
+				<span data-s="Duration" data-side="right">
+					Thought for 8 seconds
+				</span>
+				<Icon of={open ? "down" : "right"} size={13} />
+			</button>
+			<ol id={`${id}steps`} hidden={!open}>
+				<li data-s="Step" data-side="left" data-ax=".02">
+					<i data-s="Step icon" data-side="left">
+						<Icon of="wind" size={15} />
+					</i>
+					<b>Looked up the wind for Sunday</b>
+					<br />
+					<span className="dim">North beach 24 mph, Castle hill 14 mph</span>
+				</li>
+				<li>
+					<i>
+						<Icon of="search" size={15} />
+					</i>
+					<b>Read two pages</b>
+					<span data-s="Sources" data-side="right" className="fx">
+						<span>windreport.example</span>
+						<span>kitelog.example</span>
+					</span>
+				</li>
+				<li>
+					<i>
+						<Icon of="tick" size={14} />
+					</i>
+					<b>Compared it with your kite</b>
+					<br />
+					<span className="dim">A Gull is safe up to 19 mph</span>
+				</li>
+			</ol>
+			<p data-s="Answer" data-side="right" data-ax=".9">
+				Go to <b>Castle hill</b>. The beach is too windy for a Gull.
+			</p>
+		</div>
+	);
+}
+
+type Remark = { id: number; who: string; when: string; text: string };
+const REMARKS: Remark[] = [
+	{
+		id: 1,
+		who: "Li Wei",
+		when: "2 hours ago",
+		text: "Yes, but keep the tail.",
+	},
+];
+
+function CommentsPart() {
+	const [state, set, ref] = useDrawn({
+		likes: 4,
+		liked: false,
+		draft: "",
+		replies: REMARKS,
+	});
+	const field = React.useRef<HTMLInputElement>(null);
+	const { liked, likes, draft, replies } = state;
+	/** Only the newest two are drawn, so the last number is the count. */
+	const last = replies[replies.length - 1].id;
+	return (
+		<div ref={ref} data-p="comment-thread" className="box cmt" data-ax="1">
+			<div data-s="Header" data-side="left" className="fx">
+				<b className="big">Comments</b>
+				<span className="dim">{last + 1}</span>
+			</div>
+			<div data-s="Comment" data-side="right" data-ay=".4" className="cm">
+				<span
+					data-s="Avatar"
+					data-side="left"
+					className="av"
+					aria-hidden="true"
+				>
+					AS
+				</span>
+				<div>
+					<p>
+						<span data-s="Author" data-side="top" data-ax=".8">
+							<b>Ana Silva</b> <span className="dim">3 hours ago</span>
+						</span>
+					</p>
+					<p>Can a Gull fly with a shorter line on this hill?</p>
+					<div className="fx acts">
+						<button
+							data-s="Like button"
+							data-side="left"
+							type="button"
+							className="lk"
+							aria-pressed={liked}
+							aria-label={`Like, ${likes}`}
+							onClick={() =>
+								set({
+									...state,
+									liked: !liked,
+									likes: likes + (liked ? -1 : 1),
+								})
+							}
+						>
+							<Icon of="heart" size={15} /> {likes}
+						</button>
+						<button
+							data-s="Reply button"
+							data-side="right"
+							type="button"
+							className="lk"
+							onClick={() => field.current?.focus()}
+						>
+							<Icon of="reply" size={15} /> Reply
+						</button>
+					</div>
+				</div>
+			</div>
+			<div data-s="Thread line" data-side="left" data-ax="0" className="th">
+				{replies.map(({ id, who, when, text }, i) => (
+					<div
+						key={id}
+						data-s={i ? undefined : "Reply"}
+						data-side="right"
+						className="cm"
+					>
+						<span className="av" data-tint={i + 1} aria-hidden="true">
+							{who === "You" ? "MO" : "LW"}
+						</span>
+						<div>
+							<p>
+								<b>{who}</b> <span className="dim">{when}</span>
+							</p>
+							<p>{text}</p>
+						</div>
+					</div>
+				))}
+				<form
+					data-s="Reply box"
+					data-side="right"
+					className="fx"
+					onSubmit={(e) => {
+						e.preventDefault();
+						const text = draft.trim();
+						if (!text) return;
+						set({
+							...state,
+							draft: "",
+							replies: [
+								...replies,
+								{ id: last + 1, who: "You", when: "just now", text },
+							].slice(-2),
+						});
+					}}
+				>
+					<span className="fld">
+						<input
+							ref={field}
+							aria-label="Reply to Ana"
+							placeholder="Reply to Ana"
+							autoComplete="off"
+							value={draft}
+							onChange={(e) => set({ ...state, draft: e.target.value })}
+						/>
+					</span>
+					<button type="submit" className="btn go" disabled={!draft.trim()}>
+						Reply
+					</button>
+				</form>
+			</div>
+		</div>
+	);
+}
+
+type Step = {
+	id: number;
+	x: number;
+	y: number;
+	icon: "wind" | "calendar" | "chat" | "clock";
+	kind: string;
+	name: string;
+};
+const STEP_W = 206;
+const STEPS: Step[] = [
+	{ id: 0, x: 24, y: 104, icon: "wind", kind: "When", name: "Wind over 8 mph" },
+	{
+		id: 1,
+		x: 318,
+		y: 104,
+		icon: "calendar",
+		kind: "If",
+		name: "It is a weekend",
+	},
+	{ id: 2, x: 622, y: 36, icon: "chat", kind: "Then", name: "Text the club" },
+	{
+		id: 3,
+		x: 622,
+		y: 176,
+		icon: "clock",
+		kind: "Else",
+		name: "Wait for Saturday",
+	},
+];
+const WIRES = [
+	[0, 1],
+	[1, 2],
+	[1, 3],
+];
+
+function NodeEditorPart() {
+	const [{ steps, wires, hot }, set, ref] = useDrawn({
+		steps: STEPS,
+		wires: WIRES,
+		hot: 1,
+	});
+	const board = React.useRef<HTMLDivElement>(null);
+	const grab = React.useRef<{ id: number; dx: number; dy: number } | null>(
+		null,
+	);
+	/** Where the pointer is on the board, which can be drawn at any size. */
+	const spot = (e: React.PointerEvent) => {
+		const el = board.current;
+		if (!el) return [0, 0];
+		const box = el.getBoundingClientRect();
+		const k = box.width / el.offsetWidth || 1;
+		return [(e.clientX - box.left) / k, (e.clientY - box.top) / k];
+	};
+	const move = (id: number, x: number, y: number) => {
+		const el = board.current;
+		const w = (el?.offsetWidth ?? 860) - STEP_W - 14;
+		const h = (el?.offsetHeight ?? 290) - 78;
+		set({
+			steps: steps.map((s) =>
+				s.id === id
+					? {
+							...s,
+							x: Math.max(14, Math.min(w, x)),
+							y: Math.max(14, Math.min(h, y)),
+						}
+					: s,
+			),
+			wires,
+			hot: id,
+		});
+	};
+	const add = (icon: Step["icon"], kind: string, name: string) => {
+		const id = steps.length;
+		const n = id - STEPS.length;
+		set({
+			steps: [
+				...steps,
+				{ id, x: 300 + n * 30, y: 210 - n * 24, icon, kind, name },
+			],
+			wires: [...wires, [0, id]],
+			hot: id,
+		});
+	};
+	return (
+		<div ref={ref} data-p="node-editor" className="box ned" data-ay=".3">
+			<div data-s="Step list" data-side="left" className="pal">
+				<b>Add a step</b>
+				{(
+					[
+						["chat", "Then", "Text someone"],
+						["clock", "Then", "Wait an hour"],
+						["calendar", "If", "It is a holiday"],
+					] as const
+				).map(([icon, kind, name]) => (
+					<button
+						key={name}
+						type="button"
+						disabled={steps.length > 6}
+						onClick={() => add(icon, kind, name)}
+					>
+						<Icon of={icon} size={16} /> {name}
+					</button>
+				))}
+			</div>
+			<div
+				ref={board}
+				data-s="Canvas"
+				data-side="top"
+				data-ax=".5"
+				data-ay=".04"
+				className="brd"
+			>
+				<svg aria-hidden="true">
+					{wires.map(([a, b], i) => {
+						const [from, to] = [steps[a], steps[b]];
+						const [x0, y0] = [from.x + STEP_W, from.y + 32];
+						const [x1, y1] = [to.x, to.y + 32];
+						const m = Math.max(34, Math.abs(x1 - x0) / 2);
+						return (
+							<path
+								key={`${a}-${b}`}
+								data-s={i === 0 ? "Connection" : undefined}
+								data-side="bottom"
+								data-on={a === hot || b === hot ? "" : undefined}
+								d={`M${x0} ${y0}C${x0 + m} ${y0} ${x1 - m} ${y1} ${x1} ${y1}`}
+							/>
+						);
+					})}
+				</svg>
+				{steps.map(({ id, x, y, icon, kind, name }) => (
+					<button
+						key={id}
+						data-s={id === 2 ? "Node" : undefined}
+						data-side="right"
+						type="button"
+						className="nd"
+						style={{ left: x, top: y, width: STEP_W }}
+						aria-label={`${kind} ${name}. Move it with the arrow keys`}
+						data-on={id === hot ? "" : undefined}
+						onKeyDown={(e) => {
+							const by = {
+								ArrowLeft: [-14, 0],
+								ArrowRight: [14, 0],
+								ArrowUp: [0, -14],
+								ArrowDown: [0, 14],
+							}[e.key];
+							if (!by) return;
+							e.preventDefault();
+							move(id, x + by[0], y + by[1]);
+						}}
+						onPointerDown={(e) => {
+							const [px, py] = spot(e);
+							grab.current = { id, dx: px - x, dy: py - y };
+							e.currentTarget.setPointerCapture(e.pointerId);
+						}}
+						onPointerMove={(e) => {
+							const held = grab.current;
+							if (held?.id !== id) return;
+							const [px, py] = spot(e);
+							move(id, px - held.dx, py - held.dy);
+						}}
+						onPointerUp={(e) => {
+							grab.current = null;
+							// Tells the labelled page that something moved.
+							e.currentTarget.dispatchEvent(
+								new Event("input", { bubbles: true }),
+							);
+						}}
+						onPointerCancel={() => {
+							grab.current = null;
+						}}
+					>
+						<i className="ic">
+							<Icon of={icon} size={18} />
+						</i>
+						<span>
+							<small
+								data-s={id === 2 ? "Node type" : undefined}
+								data-side="top"
+							>
+								{kind}
+							</small>
+							<b>{name}</b>
+						</span>
+						{id ? <i className="pt" /> : null}
+						<i
+							data-s={id === 1 ? "Port" : undefined}
+							data-side="bottom"
+							className="pt out"
+						/>
+					</button>
+				))}
+			</div>
+		</div>
+	);
+}
+
 export function Content() {
 	return (
 		<div className="sc bn bn-cont">
@@ -687,6 +1074,15 @@ export function Content() {
 			</Tile>
 			<Tile at="4/7/5/13">
 				<MapPart />
+			</Tile>
+			<Tile at="5/1/6/6">
+				<ReasoningPart />
+			</Tile>
+			<Tile at="5/6/6/13">
+				<CommentsPart />
+			</Tile>
+			<Tile at="6/1/7/13">
+				<NodeEditorPart />
 			</Tile>
 		</div>
 	);

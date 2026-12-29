@@ -19,7 +19,7 @@ export const H = 164;
 /** Where every x-axis sits, so charts in a row share a baseline. */
 export const BASE = 138;
 
-const round = (n: number) => Math.round(n * 10) / 10;
+export const round = (n: number) => Math.round(n * 10) / 10;
 
 /** Value to y, zero on the baseline and `max` at `top`. */
 export const yScale =
@@ -50,10 +50,13 @@ export function Chart({
 	aside,
 	children,
 	at,
+	h = H,
 }: {
 	slug: string;
 	title: string;
 	w: number;
+	/** Taller than the others. Both charts of a row need the same height. */
+	h?: number;
 	/** Right end of the title line. */
 	legend?: React.ReactNode;
 	/** Beside a round chart, over its empty right side. */
@@ -69,7 +72,7 @@ export function Chart({
 					<b>{title}</b>
 					{legend}
 				</div>
-				<svg viewBox={`0 0 ${w} ${H}`} width={w} height={H} aria-hidden="true">
+				<svg viewBox={`0 0 ${w} ${h}`} width={w} height={h} aria-hidden="true">
 					{children}
 				</svg>
 				{aside}
@@ -189,14 +192,16 @@ export const Baseline = ({
 	x = 36,
 	w,
 	name,
+	pinned = pin("bottom", 0.171, 0.5),
 }: {
 	x?: number;
 	w: number;
 	name?: string;
+	pinned?: Pin;
 }) => (
 	<rect
 		data-s={name}
-		{...pin("bottom", 0.171, 0.5)}
+		{...pinned}
 		x={x}
 		y={BASE - 1}
 		width={w - x}

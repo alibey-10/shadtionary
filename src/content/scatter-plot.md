@@ -8,7 +8,7 @@ Look for the shape of the cloud: a rising band means that when one number goes u
 - **Scatter graph**
 - **XY chart**
 - **Scattergram**
-- **Bubble chart** — the version where the size of the dot shows a third number
+- **Bubble chart** — different: there, the size of the dot shows a third number; see [Bubble Chart](/content/bubble-chart)
 
 ## Component Anatomy
 
@@ -35,7 +35,7 @@ Use a scatter plot when you want to see **whether two numbers are related**:
 
 Avoid a scatter plot when one side is a list of names (use a dot plot or a bar chart), when you follow one thing over time (use a line chart), or when thousands of dots lie on top of each other (use a heatmap). Name both scales, or the dots mean nothing.
 
-**See-through dots** show where many lie on top of each other. **A bubble chart** adds a third number as the size of the dot. **Four corners** with a name each, such as "easy and useful", turn it into a decision aid.
+**See-through dots** show where many lie on top of each other. A [Bubble Chart](/content/bubble-chart) adds a third number as the size of the dot. **Four corners** with a name each, such as "easy and useful", turn it into a decision aid.
 
 ## In a prompt
 
