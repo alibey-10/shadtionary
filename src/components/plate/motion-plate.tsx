@@ -6,6 +6,7 @@ import {
 import { HugeiconsIcon } from "@hugeicons/react";
 import { Link } from "@tanstack/react-router";
 import * as React from "react";
+import { BarGlass } from "@/components/site-glass";
 import { Synonyms } from "@/components/synonyms";
 import { splitAka } from "@/lib/words";
 import "./motion-plate.css";
@@ -210,6 +211,7 @@ export function MotionPlate({
 		<div ref={root} className="motion" data-kind={kind}>
 			<div className="mmid">
 				<div className="mstick">
+					<BarGlass />
 					<div className="mframe">
 						<MotionPreview
 							ref={stage}

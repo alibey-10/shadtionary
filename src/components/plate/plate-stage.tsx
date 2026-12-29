@@ -1,5 +1,6 @@
 import * as React from "react";
 import { akaOf, type Part, partFor, plainName, titleOf } from "@/lib/words";
+import { BrowserChrome } from "./browser-chrome";
 import { fitView, frameOf, holePath, type Label, PAD } from "./label-layout";
 import { PlateCamera, reducedMotion } from "./plate-camera";
 import type { Scene } from "./scenes";
@@ -53,6 +54,7 @@ function SceneView({ scene, onDraw }: { scene: Scene; onDraw: () => void }) {
 	const [View] = React.useState(() => scene.loaded ?? scene.Lazy);
 	return (
 		<>
+			<BrowserChrome name={scene.name} path={scene.path ?? scene.id} />
 			<View />
 			<Drawn onDraw={onDraw} />
 		</>

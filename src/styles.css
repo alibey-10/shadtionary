@@ -152,8 +152,24 @@
   --chart-5: var(--pl-n2);
   --sidebar: var(--pl-n1);
   --radius: 0.625rem;
-  /* The site header's height, its bottom line included. */
-  --header-h: 60px;
+  --header-h: 52px;
+  /* The color of frosted glass, over a blur. */
+  --glass: color-mix(in srgb, var(--pl-field) 78%, transparent);
+  /* How far its glass fades out below it; longer where it can wait for a scroll. */
+  --header-fade: 10px;
+}
+
+/* Milkier for those who ask for less transparency. */
+@media (prefers-reduced-transparency: reduce) {
+  :root {
+    --glass: color-mix(in srgb, var(--pl-field) 92%, transparent);
+  }
+}
+
+@supports (animation-timeline: scroll()) {
+  :root {
+    --header-fade: 18px;
+  }
 }
 
 @theme inline {
@@ -216,7 +232,7 @@
     @apply border-border;
   }
   html {
-    scroll-padding-top: calc(var(--header-h) + 16px);
+    scroll-padding-top: calc(var(--header-h) + 18px);
   }
   @media (prefers-reduced-motion: no-preference) {
     html {

@@ -9,6 +9,7 @@ import { Link, useLinkProps, useRouterState } from "@tanstack/react-router";
 import * as React from "react";
 
 import { LogoFull } from "@/components/logo";
+import { SiteGlass } from "@/components/site-glass";
 import { SiteSearch } from "@/components/site-search";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { urls } from "@/contstants/urls";
@@ -184,42 +185,47 @@ export function Header() {
 	}, [menuOpen]);
 
 	return (
-		<header className="sitehead">
-			<a href="#main" className="sitehead-skip">
-				Skip to the page
-			</a>
-			<Link to="/" className="sitehead-logo" aria-label="Shadtionary home">
-				<LogoFull />
-			</Link>
-			<SiteSearch />
-			<div className="sitehead-nav">
-				<SiteNav current={current} />
-			</div>
-			<div className="sitehead-tools">
-				<HeaderTools />
-			</div>
-			<div ref={menu} className="sitehead-menu">
-				<button
-					ref={menuButton}
-					type="button"
-					className="sitehead-icon"
-					aria-expanded={menuOpen}
-					aria-controls="site-menu"
-					aria-label={menuOpen ? "Close the menu" : "Open the menu"}
-					onClick={() => setMenuOpen(!menuOpen)}
-				>
-					<HugeiconsIcon
-						icon={menuOpen ? Cancel01Icon : Menu01Icon}
-						strokeWidth={2.2}
-					/>
-				</button>
-				<div id="site-menu" className="sitehead-sheet" hidden={!menuOpen}>
-					<SiteNav current={current} onChoose={() => setMenuOpen(false)} />
-					<div className="sitehead-tools">
-						<HeaderTools />
+		<>
+			{/* Beside the header, not in it: a bar that sticks below the header
+			    lies between the two, and phones place the open search by the window. */}
+			<SiteGlass />
+			<header className="sitehead">
+				<a href="#main" className="sitehead-skip">
+					Skip to the page
+				</a>
+				<Link to="/" className="sitehead-logo" aria-label="Shadtionary home">
+					<LogoFull />
+				</Link>
+				<SiteSearch />
+				<div className="sitehead-nav">
+					<SiteNav current={current} />
+				</div>
+				<div className="sitehead-tools">
+					<HeaderTools />
+				</div>
+				<div ref={menu} className="sitehead-menu">
+					<button
+						ref={menuButton}
+						type="button"
+						className="sitehead-icon"
+						aria-expanded={menuOpen}
+						aria-controls="site-menu"
+						aria-label={menuOpen ? "Close the menu" : "Open the menu"}
+						onClick={() => setMenuOpen(!menuOpen)}
+					>
+						<HugeiconsIcon
+							icon={menuOpen ? Cancel01Icon : Menu01Icon}
+							strokeWidth={2.2}
+						/>
+					</button>
+					<div id="site-menu" className="sitehead-sheet" hidden={!menuOpen}>
+						<SiteNav current={current} onChoose={() => setMenuOpen(false)} />
+						<div className="sitehead-tools">
+							<HeaderTools />
+						</div>
 					</div>
 				</div>
-			</div>
-		</header>
+			</header>
+		</>
 	);
 }

@@ -52,9 +52,8 @@
 	display: flex;
 	gap: 8px;
 	margin: 0 -28px;
-	padding: 10px 28px;
-	background: var(--pl-field);
-	border-bottom: 1px solid var(--pl-line);
+	/* Close to the header's own row, so the two read as one. */
+	padding: 4px 28px 10px;
 }
 .gbar .pbtn {
 	gap: 7px;
@@ -302,7 +301,7 @@
 	}
 	.gbar {
 		margin: 0 -16px;
-		padding: 10px 16px;
+		padding: 4px 16px 10px;
 	}
 }
 /* No room beside the search: the switch gets a low row of its own, and what is
@@ -311,7 +310,7 @@
 	.gbar:has(fieldset) {
 		flex-wrap: wrap;
 		row-gap: 6px;
-		padding-block: 8px;
+		padding-block: 4px 8px;
 	}
 	/* Leaves the search what the two buttons do not need. */
 	.gbar:has(fieldset) .gfind {

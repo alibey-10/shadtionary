@@ -22,6 +22,7 @@ import {
 	UseSwitch,
 } from "@/components/plate/motion-prompt";
 import "@/components/plate/plate.css";
+import { BarGlass } from "@/components/site-glass";
 import { Synonyms } from "@/components/synonyms";
 import { motionUrlSlug } from "@/lib/motion-urls";
 import { splitAka } from "@/lib/words";
@@ -117,6 +118,7 @@ export function MotionGallery({
 				</Link>
 			</header>
 			<div className="gbar">
+				<BarGlass />
 				<search className="gfind">
 					<HugeiconsIcon icon={Search01Icon} size={20} strokeWidth={2} />
 					<input
