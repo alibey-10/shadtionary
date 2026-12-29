@@ -1,0 +1,236 @@
+.bn-brw .fp {
+	display: grid;
+	gap: 16px;
+	padding: 18px;
+}
+.bn-brw .fp fieldset {
+	display: grid;
+	gap: 10px;
+	padding-top: 14px;
+	border-top: 2px solid var(--pl-n1);
+}
+.bn-brw .fp legend {
+	float: left;
+	font-size: 16px;
+	font-weight: 700;
+}
+.bn-brw .fp .ck {
+	font-weight: 500;
+}
+.bn-brw .pr,
+.bn-brw .sz {
+	padding-top: 14px;
+	border-top: 2px solid var(--pl-n1);
+}
+.bn-brw .pr label,
+.bn-brw .sz button {
+	font-size: 16px;
+	font-weight: 700;
+}
+.bn-brw .fp input[type="range"] {
+	appearance: none;
+	display: block;
+	width: 100%;
+	height: 24px;
+	margin-top: 8px;
+	border-radius: 12px;
+	background:
+		linear-gradient(90deg, var(--pl-ink) var(--at), var(--pl-n2) var(--at))
+		center / 100% 7px no-repeat;
+}
+.bn-brw .fp input[type="range"]::-webkit-slider-thumb {
+	appearance: none;
+	width: 24px;
+	height: 24px;
+	border: 3px solid var(--sc-line);
+	border-radius: 50%;
+	background: var(--pl-paper);
+}
+.bn-brw .fp input[type="range"]::-moz-range-thumb {
+	width: 18px;
+	height: 18px;
+	border: 3px solid var(--sc-line);
+	border-radius: 50%;
+	background: var(--pl-paper);
+}
+.bn-brw .sz button {
+	display: flex;
+	align-items: center;
+	width: 100%;
+}
+.bn-brw .fp > .btn {
+	height: 42px;
+	font-size: 16px;
+}
+.bn-brw .chips {
+	justify-self: start;
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 9px;
+	min-height: 40px;
+}
+.bn-brw .chips > :first-child {
+	margin-right: 8px;
+	font-size: 17px;
+}
+.bn-brw .chips .lk {
+	margin-left: 6px;
+}
+.bn-brw .chip {
+	display: inline-flex;
+	align-items: center;
+	gap: 4px;
+	height: 38px;
+	padding: 0 6px 0 14px;
+	border: 2px solid var(--sc-line);
+	border-radius: 19px;
+	background: var(--pl-paper);
+	font-weight: 600;
+	white-space: nowrap;
+}
+.bn-brw .chip button {
+	display: grid;
+	place-items: center;
+	width: 25px;
+	height: 25px;
+	border-radius: 50%;
+}
+.bn-brw .chip button:hover {
+	background: var(--pl-at);
+}
+.bn-brw .sug {
+	width: 100%;
+	max-width: 560px;
+}
+.bn-brw .sug .fld {
+	height: 46px;
+	font-size: 17px;
+}
+.bn-brw .pan {
+	display: grid;
+	grid-template-columns: 1fr 1.05fr;
+	margin-top: 7px;
+	overflow: hidden;
+}
+.bn-brw .pan[data-shut] {
+	visibility: hidden;
+}
+.bn-brw :is(.ws, .gs) {
+	display: grid;
+	align-content: start;
+	gap: 2px;
+	height: 158px;
+	padding: 8px;
+}
+.bn-brw .gs {
+	border-left: 2px solid var(--pl-n1);
+}
+.bn-brw :is(.ws, .gs) button {
+	display: flex;
+	align-items: center;
+	gap: 11px;
+	padding: 9px 10px;
+	border-radius: 7px;
+	font-size: 16px;
+	text-align: start;
+	white-space: pre;
+}
+.bn-brw .gs button {
+	flex-direction: row-reverse;
+	justify-content: space-between;
+	padding: 5px 5px 5px 12px;
+	font-size: 15px;
+}
+.bn-brw :is(.ws, .gs) button:is(:hover, [data-on]) {
+	background: var(--pl-n1);
+}
+.bn-brw :is(.ws, .gs) p {
+	padding: 9px 10px;
+}
+.bn-brw .gs .good {
+	flex: none;
+	width: 60px;
+	height: 60px;
+}
+.bn-brw .pan .all {
+	grid-column: 1 / -1;
+	justify-self: stretch;
+	justify-content: center;
+	height: 42px;
+	border-top: 2px solid var(--pl-n1);
+}
+.bn-brw .cat .g {
+	display: grid;
+	grid-template-columns: 1.25fr 1fr 1fr;
+	grid-template-rows: 1fr 1fr;
+	gap: 10px;
+	height: 340px;
+	margin-top: 14px;
+}
+.bn-brw .cat .box {
+	display: flex;
+	flex-direction: column;
+	overflow: hidden;
+	text-align: start;
+}
+.bn-brw .cat .box:first-child {
+	grid-row: 1 / 3;
+}
+.bn-brw .cat .good {
+	flex: 1;
+	min-height: 0;
+	border-radius: 0;
+	border-bottom: 2px solid var(--sc-line);
+}
+.bn-brw .cat .box > .fx {
+	gap: 6px;
+	padding: 7px 11px 8px;
+	white-space: nowrap;
+}
+.bn-brw .cat .box:first-child > .fx {
+	padding: 11px 14px 12px;
+	font-size: 18px;
+}
+.bn-brw .cat .box:hover b {
+	color: var(--pl-a-text);
+}
+.bn-brw .hot {
+	position: relative;
+	height: 100%;
+	min-height: 340px;
+	overflow: hidden;
+}
+.bn-brw .hot .im {
+	position: absolute;
+	inset: 0;
+}
+.bn-brw .dot {
+	position: absolute;
+	width: 30px;
+	height: 30px;
+	margin: -15px;
+	border: 9px solid var(--pl-slab);
+	border-radius: 50%;
+	background: #fff;
+	box-shadow: 0 0 0 5px rgb(255 255 255 / 0.55);
+	transition: border-width 0.15s ease;
+}
+.bn-brw .dot[aria-expanded="true"] {
+	border-width: 4px;
+	border-color: #fff;
+	background: var(--pl-slab);
+}
+.bn-brw .pc {
+	position: absolute;
+	inset: auto 12px 12px;
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	width: auto;
+	padding: 9px 12px 9px 9px;
+}
+.bn-brw .pc .good {
+	width: 54px;
+	height: 54px;
+}

@@ -37,7 +37,7 @@ Use a sheet when a task needs **some room but not a page of its own**:
 - **Settings and short forms** — change something and go back to work
 - **Phone menus** — the links behind a hamburger button
 
-Avoid a sheet when the task is long (use a page or a wizard), when you only need a yes or no (use a dialog), or for a short notice (use an alert). On a phone, a panel from the bottom is easier to reach: use a drawer.
+Avoid a sheet when the task is long (use a page or a wizard), when you only need a yes or no (use an alert dialog), or for a short notice (use an alert). On a phone, a panel from the bottom is easier to reach: use a drawer.
 
 **From the right** is usual for carts, details and settings. **From the left** is usual for menus. **Closing** should work with the x, the Escape key and a click on the dark page.
 

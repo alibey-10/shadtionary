@@ -5,7 +5,6 @@ It is only the links. The strip around them, with the logo and the sign-in butto
 ## Also known as
 
 - **Navbar**
-- **Nav bar**
 - **Main menu**
 - **Top nav**
 - **Header nav**

@@ -95,24 +95,29 @@ export const plainName = (name: string, title: string) =>
 			: code;
 		if (!rest)
 			return title.replace(/ [A-Z][a-z]+/g, (word) => word.toLowerCase());
-		if (!/^[A-Z]/.test(rest)) return code;
+		if (!/^[A-Z]/.test(rest) || /^[A-Z]+$/.test(rest)) return code;
 		const words = rest
 			.replace(/([a-z])([A-Z])/g, "$1 $2")
+			.replace(/^([XY])(?=Axis)/, "$1 ")
 			.replace("Drop Off", "Drop-off");
 		return words[0] + words.slice(1).toLowerCase();
 	});
 
 /** "Input OTP" without its capitals, but for names: "input OTP". */
 export const lowerName = (title: string) =>
-	title.replace(/\b(?!Gantt|Sankey)[A-Z][a-z]+/g, (w) => w.toLowerCase());
+	title.replace(/\b(?!Gantt|Sankey|Venn)[A-Z][a-z]+/g, (w) => w.toLowerCase());
 
 /** Names that are plural already, so they take no "a". */
-const PLURAL = /^(Tabs|Testimonials)$/;
+const PLURAL =
+	/^(Tabs|Testimonials|Resizable Panels|Share Buttons|Social Links|Job Openings|Filter Chips|Search Suggestions|Image Hotspots|Product Recommendations|Product Reviews|Trust Badges|Radio Cards|Reasoning Steps)$/;
+
+/** Uncountable names that take no "a" in a sentence, while still singular. */
+const UNCOUNTABLE = /^(Circle Packing|Express Checkout|Pagination)$/;
 
 /** "Input OTP" as it reads inside a sentence: "an input OTP". */
 export function inSentence(title: string) {
 	const words = lowerName(title);
-	if (PLURAL.test(title)) return words;
+	if (PLURAL.test(title) || UNCOUNTABLE.test(title)) return words;
 	// Said letter by letter: "an eff-ay-cue".
 	return `${/^([aeiou]|FAQ)/i.test(words) ? "an" : "a"} ${words}`;
 }
@@ -139,57 +144,160 @@ export function clueFor(word: Word) {
 
 /** Whether a part is one you can see, and not just the component itself. */
 const isVisible = ({ name, role }: Part) =>
-	!/^(Root|Field|FieldSet)$|(Provider|Portal|Positioner|Viewport|Anchor|Spacer|Def)$/.test(
+	!/^(Root|FieldSet)$|(Provider|Portal|Positioner|Viewport|Anchor|Spacer|Def)$/.test(
 		name,
-	) && !/^(The whole|Invisible|Holds) |^Top part with|together$/.test(role);
+	) &&
+	!/^(The whole|Invisible|Holds) |^Keeps the label,|^Top part with|together$/.test(
+		role,
+	);
 
 const CHARTS =
-	/-(chart|plot|diagram)$|heatmap|^(cohort-grid|sparkline|bar-list|distribution-bar|histogram|treemap)$/;
+	/-(chart|plot|diagram|graph)$|heatmap|^(cohort-grid|sparkline|bar-list|distribution-bar|histogram|treemap|flowchart|choropleth-map|bubble-map|parallel-coordinates|population-pyramid|circle-packing|word-cloud|uptime-bar)$/;
 
 /** Components that people open, press or move through, not just read. */
 const KEYBOARD = new Set([
+	"access-denied",
 	"accordion",
+	"action-sheet",
 	"alert",
+	"alert-dialog",
+	"announcement-bar",
+	"app-download",
+	"app-shell",
+	"audio-player",
+	"back-to-top",
+	"before-after-slider",
+	"blog-section",
+	"bottom-navigation",
+	"bulk-action-bar",
 	"button",
+	"button-group",
+	"buy-box",
 	"calendar",
 	"card",
 	"carousel",
+	"case-study",
+	"category-grid",
+	"chart-card",
 	"chat",
 	"checkbox-group",
+	"checkout-form",
+	"code-block",
+	"color-picker",
 	"combobox",
 	"command-palette",
+	"comment-thread",
+	"comparison-table",
+	"contact-form",
 	"context-menu",
+	"cookie-banner",
+	"crash-screen",
 	"data-table",
 	"date-picker",
 	"dialog",
 	"drawer",
 	"dropdown-menu",
+	"error-page",
+	"error-state",
+	"error-summary",
+	"event-calendar",
+	"express-checkout",
 	"faq-section",
+	"feedback-form",
 	"file-upload",
+	"filter-chips",
+	"filter-panel",
+	"floating-action-button",
 	"hamburger-menu",
 	"hover-card",
+	"image-gallery",
+	"image-hotspots",
+	"inline-edit",
 	"input-otp",
+	"invoice",
+	"job-openings",
+	"kanban-board",
+	"language-switcher",
+	"leaderboard",
 	"lightbox",
+	"list",
+	"list-detail",
 	"login-form",
+	"maintenance-page",
+	"map",
+	"member-list",
+	"menubar",
+	"mini-cart",
 	"navigation-bar",
 	"navigation-menu",
+	"node-editor",
+	"notification-center",
+	"number-field",
+	"offer-popup",
+	"offline-banner",
+	"onboarding-checklist",
+	"order-confirmation",
+	"order-history",
+	"order-summary",
+	"order-tracker",
+	"page-header",
 	"pagination",
+	"password-field",
+	"password-reset",
+	"payment-form",
+	"phone-input",
 	"popover",
 	"pricing-table",
+	"product-card",
+	"product-gallery",
+	"product-recommendations",
+	"product-reviews",
+	"product-tour",
+	"profile-page",
+	"project-grid",
+	"promo-code-field",
+	"prompt-input",
+	"quick-view",
+	"radio-cards",
 	"radio-group",
+	"reasoning-steps",
+	"resizable-panels",
+	"rich-text-editor",
+	"scrollbar",
 	"search-bar",
+	"search-suggestions",
 	"select",
+	"session-expired",
+	"settings-page",
+	"share-buttons",
 	"sheet",
+	"shopping-cart",
 	"sidebar",
 	"site-header",
+	"size-guide",
 	"slider",
+	"social-links",
+	"split-button",
 	"star-rating",
 	"stepper",
+	"swatch-picker",
 	"switch",
+	"table-of-contents",
 	"tabs",
+	"tag-input",
+	"task-list",
+	"time-picker",
+	"time-slot-picker",
 	"toast",
+	"toggle-button",
 	"toggle-group",
+	"toolbar",
 	"tooltip",
+	"transfer-list",
+	"tree-view",
+	"two-factor-setup",
+	"video-player",
+	"wishlist-button",
 	"wizard",
 ]);
 

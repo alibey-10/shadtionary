@@ -9,7 +9,7 @@ Use it when a site has too many pages for one row of links. It takes you to othe
 - **Nav menu**
 - **Site menu**
 - **Navbar** — the simple row of links; see [Navigation Bar](/content/navigation-bar)
-- **Menubar** — different: the File, Edit, View row in desktop programs
+- **Menubar** — different: the File, Edit, View row in desktop programs, see [Menubar](/content/menubar)
 
 ## Component Anatomy
 

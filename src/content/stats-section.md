@@ -1,6 +1,6 @@
 A stats section is a row of a few big numbers, each with a short label, that shows what a company or product has achieved.
 
-It is there to win trust at a glance. The numbers rarely change, unlike the ones on a dashboard, where a [Sparkline](/content/sparkline) or a chart shows how they are moving.
+It is there to win trust at a glance. The numbers rarely change, unlike the ones on a dashboard, where a [KPI Card](/content/kpi-card) or a chart shows how they are moving.
 
 ## Also known as
 
@@ -8,7 +8,6 @@ It is there to win trust at a glance. The numbers rarely change, unlike the ones
 - **Metrics section**
 - **Numbers section**
 - **Key figures**
-- **Stat cards** — when each number has a box; also used for the tiles on a dashboard
 - **Counter section** — when the numbers count up as you scroll to them
 
 ## Component Anatomy

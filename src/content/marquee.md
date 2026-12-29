@@ -14,7 +14,7 @@ Use it to hint at a long list in a short space, not for anything people must rea
 
 | Part | Role |
 |------|------|
-| **Marquee** (Root) | The window the strip slides through |
+| **Marquee** (Root) | The whole window the strip slides through |
 | **Track** | The moving strip, repeated so there is no gap |
 | **Item** | One logo, quote or word in the strip |
 | **Gap** | Space between two items |

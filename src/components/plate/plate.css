@@ -48,10 +48,6 @@
 .intro .intro-line {
 	width: min(100%, 660px);
 }
-.intro .pages {
-	max-width: 100%;
-	margin-top: 12px;
-}
 .pbar h1 {
 	font-size: var(--title);
 	line-height: 1.04;
@@ -105,92 +101,10 @@
 	min-width: 0;
 	overflow: hidden;
 }
-.pages {
-	min-width: 0;
-	min-height: 42px;
-	display: flex;
-	justify-content: space-between;
-	align-items: center;
-	gap: 8px 28px;
-}
-.pages nav {
-	min-width: 0;
-	display: flex;
-	gap: 20px;
-	overflow-x: auto;
-	scrollbar-width: none;
-}
-.pages nav a {
-	padding: 7px 0 5px;
-	border-bottom: 2px solid transparent;
-	font-weight: var(--pl-weight-label);
-	font-size: var(--pl-text-md);
-	color: var(--pl-n4);
-	white-space: nowrap;
-	transition:
-		color 0.15s,
-		border-color 0.15s;
-}
-.pages nav a:hover {
-	color: var(--pl-ink);
-	border-color: var(--pl-line-strong);
-}
-.pages nav a[aria-current] {
-	border-color: var(--pl-a);
-	color: var(--pl-ink);
-	font-weight: var(--pl-weight-label);
-}
-/* With room for all of them, one control for the drawing, unlike the site's
-   own links in the header. */
-@media (min-width: 860px) {
-	.pages nav {
-		gap: 2px;
-		padding: 3px;
-		border: 1px solid var(--pl-line);
-		border-radius: 11px;
-		background: var(--pl-n1);
-	}
-	.pages nav a {
-		padding: 6px 13px;
-		border: 1px solid transparent;
-		border-radius: 8px;
-	}
-	.pages nav a:hover {
-		border-color: transparent;
-	}
-	.pages nav a[aria-current] {
-		border-color: transparent;
-		background: var(--pl-paper);
-		box-shadow: var(--pl-shadow-sm);
-	}
-}
-/* Just wide enough for all of them, if they stand closer together. */
-@media (min-width: 860px) and (max-width: 1179px) {
-	.pages nav a {
-		padding-inline: clamp(3.5px, 2.2vw - 15.5px, 10px);
-		font-size: clamp(13px, 1.42vw, 15px);
-	}
-}
-/* The rest are kinds of components, not pages from a real site. */
-.pages nav a[data-first] {
-	position: relative;
-	margin-left: 21px;
-}
-.pages nav a[data-first]::before {
-	content: "";
-	position: absolute;
-	inset-block: 8px;
-	left: -12px;
-	width: 1px;
-	background: var(--pl-line-strong);
-}
 .home :is(a, button):focus-visible,
 .plate :is(a, button):focus-visible {
 	outline: 3px solid var(--pl-a);
 	outline-offset: 2px;
-}
-.pages nav a:focus-visible {
-	outline-offset: -3px;
 }
 /* Tertiary: quiet until it is pointed at. */
 .textbtn {
@@ -632,7 +546,11 @@
 	line-height: 1.3;
 	font-weight: var(--pl-weight-label);
 	letter-spacing: -0.01em;
-	white-space: nowrap;
+	/* The longest names take two lines rather than leave the page. */
+	width: max-content;
+	max-width: 11.4em;
+	white-space: normal;
+	text-wrap: balance;
 }
 .pl-lb.part > * {
 	display: block;
@@ -814,7 +732,8 @@
 		display: none;
 	}
 	.pl-lb.part {
-		white-space: normal;
+		width: auto;
+		max-width: none;
 		letter-spacing: 0;
 	}
 	.pl-lb.part > * {
@@ -831,7 +750,7 @@
 	}
 	.pl-lb.part a {
 		position: relative;
-		padding-left: 38px;
+		padding: 9px 4px 9px 38px;
 	}
 	/* The same number is on the drawing. */
 	.pl-part-no {
@@ -845,7 +764,10 @@
 		font-size: var(--pl-text-md);
 		line-height: 1.25;
 		font-weight: var(--pl-weight-strong);
+		letter-spacing: -0.02em;
 		overflow-wrap: anywhere;
+		hyphens: auto;
+		hyphenate-limit-chars: 14 6 4;
 	}
 	.pl-part-aka {
 		display: block;
@@ -963,19 +885,8 @@
 		width: auto;
 		margin-top: -6px;
 	}
-	.intro .pages {
-		margin-top: 0;
-	}
 	.intro-peek {
 		justify-content: flex-start;
-	}
-	/* Runs off the edge, to show that there is more. */
-	.pages nav {
-		margin: 0 -16px;
-		padding: 0 16px;
-	}
-	.pages nav a {
-		padding: 9px 0 6px;
 	}
 	.pbar:has(.entry) {
 		padding: 16px 16px 14px;
@@ -1033,11 +944,6 @@
 	}
 	.quiz .stop {
 		justify-self: start;
-	}
-}
-@media (max-width: 600px) {
-	.pages {
-		flex-wrap: wrap;
 	}
 }
 @media (max-width: 520px) {
@@ -1101,7 +1007,6 @@
 	.intro-peek {
 		animation: none;
 	}
-	.pages nav a,
 	.textbtn,
 	.entry-compare {
 		transition: none;
@@ -1122,12 +1027,6 @@
 		forced-color-adjust: none;
 		background: SelectedItem;
 		color: SelectedItemText;
-	}
-	.pages nav a {
-		border-color: Canvas;
-	}
-	.pages nav a[aria-current] {
-		border-color: SelectedItem;
 	}
 	.pl-mask {
 		fill: Canvas;

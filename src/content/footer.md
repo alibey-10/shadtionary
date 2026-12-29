@@ -16,7 +16,7 @@ People scroll there on purpose when they look for something small, such as an ad
 |------|------|
 | **Footer** (Root) | The whole block at the bottom |
 | **Brand** | Logo or name of the site |
-| **LinkGroup** | One column of links that belong together |
+| **LinkGroup** | One column of related links |
 | **GroupTitle** | Names the links below it |
 | **SocialLinks** | Icons that lead to the site on other platforms |
 | **LegalLine** | Last line, with the copyright, privacy and terms |

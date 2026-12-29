@@ -35,7 +35,7 @@ Use a drawer when people need a **short task or a list of choices** without leav
 - **Filters** — narrow a list without leaving it
 - **Details** — tap a pin on a map and pull up the address
 
-Avoid a drawer when the task is long (use a page or a wizard), when you only need a yes or no (use a dialog), or on a large screen (use a sheet or a dialog). Do not rely on swiping alone: add a button to close it.
+Avoid a drawer when the task is long (use a page or a wizard), when you only need a yes or no (use an alert dialog), or on a large screen (use a sheet or a dialog). Do not rely on swiping alone: add a button to close it.
 
 **The grab bar** at the top tells people they can swipe it. **Stops along the way** let a drawer open halfway first and fill the screen when you pull it up. **A common pair** is a drawer on phones and a dialog on computers for the same task.
 

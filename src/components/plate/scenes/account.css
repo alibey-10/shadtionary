@@ -1,0 +1,353 @@
+.bn-acc .prefs {
+	padding: 18px 0 0;
+	overflow: hidden;
+}
+.bn-acc .prefs .big {
+	display: block;
+	width: fit-content;
+	margin: 0 20px 4px;
+}
+.bn-acc .set {
+	margin: 0 20px;
+	padding: 12px 0;
+	border-bottom: 2px solid var(--pl-n1);
+}
+.bn-acc .set p {
+	width: fit-content;
+	font-size: 14px;
+}
+.bn-acc .set .gap {
+	display: grid;
+}
+.bn-acc .save {
+	margin-top: 14px;
+	padding: 11px 14px 11px 20px;
+	border-top: 2px solid var(--sc-line);
+	background: var(--pl-at);
+	font-weight: 600;
+}
+.bn-acc .save[data-off] {
+	background: var(--pl-n1);
+}
+.bn-acc .pf {
+	align-self: stretch;
+	overflow: hidden;
+}
+.bn-acc .cov {
+	height: 122px;
+}
+.bn-acc .in {
+	padding: 0 18px 18px;
+}
+.bn-acc .me {
+	width: 82px;
+	height: 82px;
+	margin-top: -38px;
+	border: 4px solid var(--pl-paper);
+	border-radius: 50%;
+	overflow: hidden;
+}
+.bn-acc .in > div:nth-child(2) {
+	width: fit-content;
+	margin-top: 4px;
+}
+.bn-acc .in p {
+	margin: 9px 0 10px;
+}
+.bn-acc .nm {
+	width: fit-content;
+	gap: 20px;
+}
+.bn-acc .nm b {
+	font-size: 18px;
+}
+.bn-acc .shots {
+	display: grid;
+	grid-template-columns: repeat(3, 1fr);
+	gap: 6px;
+	margin-top: 13px;
+}
+.bn-acc .shots span {
+	height: 66px;
+	border-radius: 7px;
+	overflow: hidden;
+}
+.bn-acc .lnk {
+	color: var(--pl-a-text);
+	font-weight: 650;
+	text-decoration: underline;
+	text-underline-offset: 3px;
+}
+.bn-acc .log {
+	padding: 24px 26px 22px;
+}
+.bn-acc .log form {
+	display: flex;
+	flex-direction: column;
+}
+.bn-acc .log h3 {
+	width: fit-content;
+	font-size: 26px;
+}
+.bn-acc .fd {
+	margin-top: 12px;
+}
+.bn-acc .fd label {
+	display: block;
+	width: fit-content;
+	margin-bottom: 4px;
+	font-size: 14px;
+	font-weight: 650;
+}
+.bn-acc .fd input {
+	display: block;
+	width: 100%;
+	height: 42px;
+	padding: 0 11px;
+	border: 2px solid var(--sc-line);
+	border-radius: 9px;
+}
+.bn-acc .fd input[aria-invalid] {
+	border-color: var(--pl-a);
+}
+.bn-acc .pw {
+	position: relative;
+}
+.bn-acc .pw input {
+	padding-right: 62px;
+}
+.bn-acc .pw button {
+	position: absolute;
+	inset: 6px 6px 6px auto;
+	padding: 0 8px;
+	border-radius: 6px;
+	font-size: 14px;
+	font-weight: 650;
+}
+.bn-acc .pw button:hover {
+	background: var(--pl-n1);
+}
+.bn-acc .log form > .lnk {
+	align-self: flex-end;
+	margin-top: 7px;
+	font-size: 14px;
+}
+.bn-acc .log .go {
+	height: 44px;
+	margin-top: 13px;
+	border-radius: 9px;
+	background: var(--pl-a);
+	color: var(--pl-on-a);
+	font-size: 16px;
+	font-weight: 700;
+}
+.bn-acc .nt {
+	display: block;
+	margin-top: 12px;
+	font-size: 14px;
+	text-align: center;
+}
+.bn-acc .nt[role="alert"] {
+	color: var(--pl-a-text);
+	font-weight: 650;
+}
+.bn-acc .card {
+	max-width: 370px;
+}
+.bn-acc .face {
+	position: relative;
+	flex: none;
+	display: grid;
+	place-items: center;
+	width: 54px;
+	height: 54px;
+	border-radius: 50%;
+	background: var(--pl-at);
+	font-size: 17px;
+	font-weight: 700;
+}
+.bn-acc .face > span,
+.bn-acc .face > .ph {
+	display: block;
+	width: 100%;
+	height: 100%;
+	border-radius: 50%;
+	overflow: hidden;
+}
+.bn-acc .face > i {
+	position: absolute;
+	right: 1px;
+	bottom: 1px;
+	width: 24px;
+	height: 24px;
+	border: 4px solid var(--pl-n1);
+	border-radius: 50%;
+	background: var(--pl-a);
+}
+.bn-acc .face > i[data-off] {
+	background: var(--pl-n4);
+}
+.bn-acc .avs {
+	gap: 18px;
+}
+.bn-acc .face.xl {
+	width: 88px;
+	height: 88px;
+}
+.bn-acc .face.lg {
+	width: 66px;
+	height: 66px;
+	background: var(--pl-n3);
+	font-size: 21px;
+}
+.bn-acc .face.sm {
+	width: 48px;
+	height: 48px;
+	outline: 2px solid var(--pl-n3);
+}
+.bn-acc .face.sq {
+	width: 48px;
+	height: 48px;
+	border-radius: 13px;
+	background: var(--sc-solid);
+	color: var(--sc-on-solid);
+	font-size: 15px;
+}
+.bn-acc .grp {
+	display: grid;
+	justify-items: center;
+	gap: 16px;
+}
+.bn-acc .avg {
+	display: flex;
+}
+/* The ring has the color of the tile, so each one seems cut out. */
+.bn-acc .avg .face {
+	width: 62px;
+	height: 62px;
+	border: 4px solid var(--pl-n1);
+}
+.dark .bn-acc .avg .face,
+.dark .bn-acc .face > i {
+	border-color: color-mix(in srgb, var(--pl-n1) 62%, var(--pl-paper));
+}
+.bn-acc .avg .face + .face {
+	margin-left: -16px;
+}
+.bn-acc .avg .face:nth-child(4) {
+	background: var(--pl-n3);
+}
+.bn-acc .avg .more {
+	background: var(--sc-solid);
+	color: var(--sc-on-solid);
+}
+.bn-acc .tfa {
+	padding: 28px 28px 30px;
+}
+.bn-acc .tfa > .big {
+	display: block;
+	width: fit-content;
+}
+.bn-acc .tfa-in {
+	display: grid;
+	grid-template-columns: 188px 1fr;
+	gap: 14px 28px;
+	margin-top: 22px;
+}
+.bn-acc .tfa-qr {
+	align-self: start;
+	border: 2px solid var(--pl-n2);
+	border-radius: 10px;
+}
+.bn-acc .tfa ol {
+	display: grid;
+	gap: 24px;
+	counter-reset: n;
+}
+.bn-acc .tfa li {
+	position: relative;
+	padding-left: 34px;
+	counter-increment: n;
+}
+.bn-acc .tfa li::before {
+	content: counter(n);
+	position: absolute;
+	left: 0;
+	top: 0;
+	display: grid;
+	place-items: center;
+	width: 23px;
+	height: 23px;
+	border-radius: 50%;
+	background: var(--sc-solid);
+	color: var(--sc-on-solid);
+	font-size: 13px;
+	font-weight: 700;
+}
+.bn-acc .tfa li > .dim {
+	display: block;
+	width: fit-content;
+	font-size: 14px;
+}
+.bn-acc .tfa ol {
+	grid-area: 1 / 2 / 3 / 3;
+}
+.bn-acc .tfa .btn {
+	align-self: end;
+}
+.bn-acc .tfa input {
+	display: block;
+	margin-top: 7px;
+	width: 112px;
+	height: 38px;
+	padding: 0 11px;
+	border: 2px solid var(--sc-line);
+	border-radius: 9px;
+	font-size: 18px;
+	font-weight: 650;
+	font-variant-numeric: tabular-nums;
+	letter-spacing: 0.12em;
+}
+.bn-acc .bk {
+	display: grid;
+	grid-template-columns: repeat(2, max-content);
+	gap: 5px 8px;
+	width: fit-content;
+	margin-top: 7px;
+}
+.bn-acc .bk code {
+	min-width: 104px;
+	padding: 3px 9px;
+	border-radius: 6px;
+	background: var(--pl-n1);
+	font-size: 14px;
+	white-space: nowrap;
+}
+.bn-acc .bk[data-off] code {
+	color: var(--pl-n3);
+}
+.bn-acc .hp {
+	display: block;
+	margin-top: 6px;
+	font-size: 15px;
+}
+.bn-acc .log h3 + .hp {
+	min-height: 44px;
+}
+.bn-acc .log form > .nt.lnk {
+	align-self: center;
+	margin-top: 12px;
+}
+.bn-acc .qrc {
+	display: flex;
+	align-items: center;
+	gap: 14px;
+	padding: 12px;
+	font-size: 15px;
+}
+.bn-acc .qrz {
+	flex: none;
+	width: 168px;
+	border: 2px solid var(--pl-n2);
+	border-radius: 10px;
+}

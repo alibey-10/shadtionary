@@ -35,7 +35,7 @@ Use a lightbox when people want a **closer look at a picture** without leaving t
 - **News and blogs** — enlarge a map or a chart
 - **Documents** — look at a page without downloading it
 
-Avoid a lightbox when the content is mostly text or a form (use a dialog), when people compare pictures (use a grid), or when the picture is already large enough (leave it on the page). Do not change the picture by itself while someone is looking.
+Avoid a lightbox when the content is mostly text or a form (use a dialog), when people compare pictures (use an image gallery), or when the picture is already large enough (leave it on the page). Do not change the picture by itself while someone is looking.
 
 **Closing** should work with the x, the Escape key and a click on the dark area. **Arrow keys** should move to the photo before and after. **Loading** the photos next in line early makes it feel fast.
 

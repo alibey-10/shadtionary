@@ -1,0 +1,229 @@
+.bn-date .time {
+	display: grid;
+	gap: 8px;
+	width: 100%;
+	max-width: 300px;
+}
+.bn-date .time .fld {
+	font-size: 17px;
+}
+.bn-date .panel {
+	padding: 8px;
+}
+.bn-date .cols {
+	display: grid;
+	grid-template-columns: repeat(3, 1fr);
+	gap: 4px;
+	height: 192px;
+}
+.bn-date .cols > div {
+	display: flex;
+	flex-direction: column;
+	gap: 2px;
+}
+.bn-date .cols button {
+	height: 38px;
+	border-radius: 7px;
+	font-size: 16px;
+	font-weight: 550;
+}
+.bn-date .cols button:hover {
+	background: var(--pl-n1);
+}
+.bn-date .cols [aria-pressed="true"] {
+	background: var(--sc-solid);
+	color: var(--sc-on-solid);
+}
+.bn-date .panel .btn {
+	width: 100%;
+	margin-top: 6px;
+}
+.bn-date .trg {
+	width: 100%;
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	height: 42px;
+	padding: 0 12px;
+	border: 2px solid var(--sc-line);
+	border-radius: 9px;
+	font-size: 16px;
+	font-weight: 650;
+}
+.bn-date .cal {
+	margin-top: 7px;
+	padding: 10px 11px;
+	border-radius: 11px;
+	background: var(--pl-slab);
+	color: var(--pl-on-slab);
+}
+.bn-date .cal[data-shut] {
+	visibility: hidden;
+}
+.bn-date .cc {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	padding-left: 8px;
+	font-size: 17px;
+	font-weight: 700;
+}
+.bn-date .cc span {
+	display: flex;
+	gap: 4px;
+}
+.bn-date .wk,
+.bn-date .mg > div {
+	display: grid;
+	grid-template-columns: repeat(7, 1fr);
+	text-align: center;
+}
+.bn-date .wk {
+	margin: 4px 0 2px;
+	font-size: 14px;
+	opacity: 0.75;
+}
+.bn-date .mg {
+	height: 138px;
+	display: grid;
+	grid-auto-rows: 1fr;
+}
+.bn-date .mg button {
+	border-radius: 7px;
+	font-size: 15px;
+	font-weight: 550;
+}
+.bn-date .mg button:hover {
+	background: color-mix(in srgb, currentColor 16%, transparent);
+}
+.bn-date .mg button[aria-pressed="true"] {
+	background: var(--pl-a);
+	color: var(--pl-on-a);
+	font-weight: 750;
+}
+.bn-date .dp {
+	width: 316px;
+}
+.bn-date .trg {
+	background: var(--pl-paper);
+}
+.bn-date .cc button {
+	display: grid;
+	place-items: center;
+	width: 28px;
+	height: 26px;
+	border-radius: 6px;
+}
+.bn-date .cc path {
+	fill: none;
+	stroke: currentColor;
+	stroke-width: 2.2;
+}
+.bn-date .nat {
+	position: relative;
+	height: 46px;
+	font-size: 17px;
+	font-weight: 600;
+}
+.bn-date .nat span {
+	font-variant-numeric: tabular-nums;
+}
+/* The real field lies on top, unseen until somebody types in it. */
+.bn-date .nat input {
+	position: absolute;
+	inset: 0 44px 0 40px;
+	width: auto;
+	opacity: 0;
+}
+.bn-date .nat:focus-within input {
+	opacity: 1;
+}
+.bn-date .nat:focus-within span {
+	visibility: hidden;
+}
+.bn-date .nat input::-webkit-calendar-picker-indicator {
+	display: none;
+}
+.bn-date .nat button {
+	margin-left: auto;
+}
+.bn-date .bare > label {
+	display: block;
+	width: fit-content;
+	margin-bottom: 6px;
+}
+.bn-date .fld button {
+	display: grid;
+	place-items: center;
+	width: 28px;
+	height: 28px;
+	border-radius: 6px;
+}
+.bn-date .fld button:hover {
+	background: var(--pl-n1);
+}
+.bn-date .ts {
+	max-width: 400px;
+	padding: 18px;
+}
+.bn-date .dys {
+	display: grid;
+	grid-template-columns: repeat(5, 1fr);
+	gap: 6px;
+	margin: 13px 0 14px;
+	padding-bottom: 14px;
+	border-bottom: 2px solid var(--pl-n1);
+}
+.bn-date .dys button {
+	display: grid;
+	justify-items: center;
+	padding: 6px 0 7px;
+	border-radius: 9px;
+	font-size: 20px;
+	font-weight: 700;
+	line-height: 1.2;
+}
+.bn-date .dys small {
+	font-weight: 500;
+}
+.bn-date .dys button:hover {
+	background: var(--pl-n1);
+}
+.bn-date .dys [aria-pressed="true"] {
+	background: var(--sc-solid);
+	color: var(--sc-on-solid);
+}
+.bn-date .sl {
+	display: grid;
+	grid-template-columns: repeat(3, 1fr);
+	gap: 8px;
+	margin-bottom: 15px;
+}
+.bn-date .sl button {
+	height: 42px;
+	border: 2px solid var(--sc-line);
+	border-radius: 9px;
+	font-size: 16px;
+	font-weight: 650;
+	font-variant-numeric: tabular-nums;
+}
+.bn-date .sl button:hover {
+	background: var(--pl-n1);
+}
+.bn-date .sl button:disabled {
+	border-color: var(--pl-n1);
+	background: var(--pl-n1);
+	color: var(--pl-n4);
+	font-weight: 450;
+	text-decoration: line-through;
+	cursor: default;
+}
+.bn-date .sl [aria-pressed="true"] {
+	border-color: var(--pl-a);
+	background: var(--pl-a);
+	color: var(--pl-on-a);
+}
+.bn-date .ts .btn {
+	height: 42px;
+	font-size: 16px;
+}

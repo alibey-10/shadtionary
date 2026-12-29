@@ -1,0 +1,349 @@
+.bn-det .pg {
+	display: grid;
+	grid-template-columns: 84px 1fr;
+	gap: 12px;
+	width: 100%;
+	height: 356px;
+}
+.bn-det .th {
+	display: grid;
+	grid-template-rows: repeat(4, 1fr);
+	gap: 10px;
+	min-height: 0;
+}
+.bn-det .th button {
+	min-height: 0;
+	border: 2px solid var(--pl-n3);
+	border-radius: 9px;
+	overflow: hidden;
+}
+.bn-det .th button:hover {
+	border-color: var(--pl-n4);
+}
+.bn-det .th [aria-current] {
+	border: 4px solid var(--pl-a);
+}
+.bn-det .main {
+	position: relative;
+	min-height: 0;
+	overflow: hidden;
+}
+.bn-det .main > div {
+	height: 100%;
+}
+.bn-det .num {
+	position: absolute;
+	bottom: 14px;
+	left: 14px;
+	padding: 4px 12px;
+	border-radius: 14px;
+	background: var(--pl-slab);
+	color: var(--pl-on-slab);
+	font-size: 14px;
+	font-weight: 600;
+	outline: 2px solid var(--pl-n3);
+}
+.bn-det .ars {
+	position: absolute;
+	right: 12px;
+	bottom: 12px;
+	display: flex;
+	gap: 7px;
+}
+.bn-det .ars button {
+	display: grid;
+	place-items: center;
+	width: 40px;
+	height: 40px;
+	border: 2px solid var(--sc-line);
+	border-radius: 50%;
+	background: var(--pl-paper);
+}
+.bn-det .ars button:hover {
+	background: var(--pl-n1);
+}
+.bn-det .buy {
+	display: grid;
+	gap: 14px;
+	padding: 22px;
+}
+.bn-det .buy > b {
+	width: fit-content;
+	font-size: 34px;
+	font-weight: 780;
+	letter-spacing: -0.03em;
+	line-height: 1;
+}
+.bn-det .buy .rt {
+	gap: 7px;
+	font-weight: 600;
+}
+.bn-det .seg {
+	display: grid;
+	grid-template-columns: repeat(3, 1fr);
+	gap: 7px;
+}
+.bn-det .seg button {
+	height: 42px;
+	border: 2px solid var(--pl-n2);
+	border-radius: 9px;
+	font-weight: 650;
+}
+.bn-det .seg button:hover {
+	border-color: var(--pl-n3);
+}
+.bn-det .seg [aria-pressed="true"] {
+	border-color: var(--sc-solid);
+	background: var(--sc-solid);
+	color: var(--sc-on-solid);
+}
+.bn-det .act .qty,
+.bn-det .act .btn {
+	height: 46px;
+}
+.bn-det .act .btn {
+	flex: 1;
+	padding: 0 8px;
+	font-size: 16px;
+	font-variant-numeric: tabular-nums;
+}
+.bn-det .buy p {
+	gap: 7px;
+	width: fit-content;
+	font-weight: 600;
+}
+.bn-det .buy p svg {
+	color: var(--pl-a-text);
+}
+.bn-det .trust {
+	display: grid;
+	grid-template-columns: repeat(4, auto);
+	justify-content: space-between;
+	gap: 16px 20px;
+}
+.bn-det .trust > div {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	white-space: nowrap;
+}
+.bn-det .trust b {
+	font-size: 16px;
+}
+.bn-det .ic {
+	display: grid;
+	place-items: center;
+	width: 48px;
+	height: 48px;
+	border: 2px solid var(--sc-line);
+	border-radius: 50%;
+	background: var(--pl-paper);
+}
+.bn-det .swp {
+	width: 100%;
+	max-width: 272px;
+}
+.bn-det .swp .good {
+	height: 190px;
+	margin-bottom: 14px;
+	border-radius: 12px;
+}
+.bn-det .swp legend {
+	margin-bottom: 10px;
+	font-size: 17px;
+	font-weight: 700;
+}
+.bn-det .swp .fx {
+	gap: 14px;
+}
+.bn-det .swp label {
+	position: relative;
+	cursor: pointer;
+}
+.bn-det .swp input {
+	position: absolute;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+	opacity: 0;
+}
+.bn-det .swp label i {
+	display: block;
+	width: 46px;
+	height: 46px;
+	border: 2px solid var(--sc-line);
+	border-radius: 50%;
+}
+.bn-det .swp input:checked + i {
+	outline: 3px solid var(--pl-a);
+	outline-offset: 3px;
+}
+.bn-det .swp input:focus-visible + i {
+	outline: 3px solid var(--sc-line);
+	outline-offset: 3px;
+}
+.bn-det .swp [data-out] {
+	cursor: default;
+}
+.bn-det .swp [data-out] i {
+	border-color: var(--pl-n3);
+}
+.bn-det .swp [data-out]::after {
+	content: "";
+	position: absolute;
+	inset: 21px -3px;
+	height: 4px;
+	border: 1px solid var(--pl-n1);
+	background: var(--pl-ink);
+	rotate: -45deg;
+}
+.bn-det .sg {
+	overflow: hidden;
+}
+.bn-det .sg > .fx {
+	padding: 12px 14px 12px 20px;
+}
+.bn-det .un {
+	display: flex;
+	padding: 3px;
+	border-radius: 9px;
+	background: var(--pl-n1);
+}
+.bn-det .un button {
+	height: 28px;
+	padding: 0 13px;
+	border-radius: 6px;
+	font-weight: 600;
+}
+.bn-det .un [aria-pressed="true"] {
+	background: var(--sc-solid);
+	color: var(--sc-on-solid);
+}
+.bn-det table {
+	width: 100%;
+	border-collapse: collapse;
+	font-size: 16px;
+	font-variant-numeric: tabular-nums;
+}
+.bn-det :is(th, td) {
+	width: 25%;
+	height: 38px;
+	padding: 0 20px;
+	text-align: start;
+}
+.bn-det thead th {
+	height: 34px;
+	background: var(--pl-n1);
+	font-size: 14px;
+	font-weight: 600;
+}
+.bn-det tbody tr + tr {
+	border-top: 2px solid var(--pl-n1);
+}
+.bn-det tbody [data-on] {
+	background: var(--pl-at);
+}
+.bn-det tbody th button {
+	min-width: 26px;
+	font-weight: 750;
+	text-align: start;
+}
+.bn-det .sg > p {
+	width: fit-content;
+	padding: 11px 20px 13px;
+	font-size: 14px;
+}
+.bn-det .rv {
+	display: grid;
+	grid-template-columns: 262px 1fr;
+	padding: 22px 24px;
+	gap: 34px;
+}
+.bn-det .sum > .fx {
+	gap: 13px;
+	font-size: 16px;
+}
+.bn-det .sum > .fx b {
+	font-size: 58px;
+	font-weight: 800;
+	letter-spacing: -0.05em;
+	line-height: 1;
+}
+.bn-det .sum [role="group"] {
+	display: grid;
+	gap: 1px;
+	margin: 14px 0;
+}
+.bn-det .sum [role="group"] button {
+	display: grid;
+	grid-template-columns: 12px 1fr 24px;
+	align-items: center;
+	gap: 11px;
+	height: 26px;
+	padding: 0 6px;
+	margin: 0 -6px;
+	border-radius: 6px;
+	font-weight: 650;
+	text-align: start;
+}
+.bn-det .sum [role="group"] button:is(:hover, [aria-pressed="true"]) {
+	background: var(--pl-n1);
+}
+.bn-det .sum [role="group"] i {
+	display: block;
+	height: 9px;
+	border-radius: 5px;
+	background: var(--pl-n2);
+	overflow: hidden;
+}
+.bn-det .sum [role="group"] i i {
+	background: var(--pl-a);
+}
+.bn-det .sum small {
+	text-align: end;
+	font-weight: 500;
+}
+.bn-det .sum > .btn {
+	width: 100%;
+	height: 42px;
+}
+.bn-det .ls {
+	display: grid;
+	align-content: space-between;
+	gap: 14px;
+	min-height: 292px;
+}
+.bn-det .ls article + article {
+	padding-top: 18px;
+	border-top: 2px solid var(--pl-n1);
+}
+.bn-det .ls .fx > b {
+	font-size: 17px;
+}
+.bn-det .ls p {
+	margin: 7px 0 11px;
+	font-size: 16px;
+	line-height: 1.45;
+}
+.bn-det .ls .fx > b:first-child {
+	font-size: 15px;
+}
+.bn-det .own {
+	display: flex;
+	width: fit-content;
+	gap: 8px;
+	margin-bottom: 12px;
+}
+.bn-det .own span {
+	width: 84px;
+	height: 62px;
+	border-radius: 8px;
+	overflow: hidden;
+}
+.bn-det .buyer {
+	gap: 6px;
+	color: var(--pl-n4);
+}
+.bn-det .btn[aria-pressed="true"] {
+	background: var(--pl-at);
+}

@@ -1,0 +1,250 @@
+.bn-act .tb {
+	display: flex;
+	align-items: center;
+	gap: 6px;
+	width: auto;
+	padding: 7px;
+}
+.bn-act .tb .fx {
+	gap: 6px;
+}
+.bn-act .tb .ib {
+	width: 40px;
+	height: 40px;
+}
+.bn-act .bg .box {
+	gap: 0;
+	overflow: hidden;
+}
+.bn-act .bg button {
+	height: 42px;
+	padding: 0 17px;
+	font-weight: 650;
+}
+.bn-act .bg button:hover {
+	background: var(--pl-n1);
+}
+.bn-act .bg i {
+	align-self: stretch;
+	width: 2px;
+	background: var(--sc-line);
+}
+.bn-act .sb {
+	width: 280px;
+}
+.bn-act .two {
+	display: flex;
+	width: fit-content;
+	margin-left: auto;
+	border-radius: 10px;
+	background: var(--pl-a);
+	color: var(--pl-on-a);
+	overflow: hidden;
+}
+.bn-act .two button {
+	display: grid;
+	place-items: center;
+	height: 44px;
+	padding: 0 18px;
+	font-size: 16px;
+	font-weight: 650;
+}
+.bn-act .two button:last-child {
+	padding: 0 13px;
+}
+.bn-act .two button:hover {
+	background: var(--pl-a-hover);
+}
+.bn-act .two i {
+	width: 2px;
+	margin: 9px 0;
+	background: color-mix(in srgb, var(--pl-on-a) 55%, transparent);
+}
+.bn-act .sb .menu {
+	margin-top: 8px;
+}
+.bn-act [data-off] {
+	visibility: hidden;
+}
+.bn-act .bulk {
+	position: relative;
+	padding: 6px 8px 66px;
+}
+.bn-act .bulk .ck {
+	padding: 7px 12px;
+	border-radius: 8px;
+	gap: 13px;
+	font-weight: 600;
+}
+.bn-act .bulk .ck:has(:checked) {
+	background: var(--pl-at);
+}
+.bn-act .bulk .ck .gap {
+	font-weight: 450;
+}
+.bn-act .bulk .ck + .ck {
+	margin-top: 2px;
+}
+.bn-act .th {
+	width: 46px;
+	height: 30px;
+	border-radius: 5px;
+	overflow: hidden;
+}
+.bn-act .act {
+	position: absolute;
+	inset: auto 10px 10px;
+	display: flex;
+	align-items: center;
+	gap: 6px;
+	height: 48px;
+	padding: 0 8px 0 16px;
+	border-radius: 10px;
+	background: var(--pl-slab);
+	color: var(--pl-on-slab);
+}
+.bn-act .act button {
+	display: flex;
+	align-items: center;
+	gap: 7px;
+	height: 34px;
+	padding: 0 11px;
+	border-radius: 7px;
+	font-weight: 600;
+}
+.bn-act .act button:hover {
+	background: color-mix(in srgb, var(--pl-on-slab) 16%, transparent);
+}
+.bn-act .act .del,
+.bn-act .act .del:hover {
+	background: var(--pl-a);
+	color: var(--pl-on-a);
+}
+.bn-act .phone {
+	height: 390px;
+}
+.bn-act .phone:has(.fab) > .big {
+	padding: 50px 18px 8px;
+}
+.bn-act .phone:has(.fab) > p {
+	margin: 0 18px;
+	padding: 10px 0;
+	border-top: 2px solid var(--pl-n1);
+}
+.bn-act .fab,
+.bn-act .shade {
+	position: absolute;
+	right: 16px;
+	bottom: 18px;
+	width: 158px;
+	height: 52px;
+	border-radius: 26px;
+}
+.bn-act .fab {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	gap: 9px;
+	background: var(--pl-a);
+	color: var(--pl-on-a);
+	font-size: 16px;
+	font-weight: 650;
+}
+.bn-act .shade {
+	translate: 0 5px;
+	background: rgb(0 0 0 / 0.28);
+	filter: blur(6px);
+}
+.bn-act .keys {
+	display: grid;
+	gap: 13px;
+}
+.bn-act .keys > div {
+	display: grid;
+	grid-template-columns: 158px auto;
+	align-items: center;
+	font-size: 17px;
+	font-weight: 550;
+}
+.bn-act .keys .fx {
+	gap: 7px;
+}
+.bn-act kbd {
+	display: grid;
+	place-items: center;
+	min-width: 38px;
+	height: 38px;
+	padding: 0 11px;
+	border: 2px solid var(--sc-line);
+	border-bottom-width: 5px;
+	border-radius: 9px;
+	background: var(--pl-paper);
+	font: inherit;
+	font-weight: 700;
+}
+.bn-act .btns {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: center;
+	gap: 12px;
+	max-width: 420px;
+}
+.bn-act .btns .btn {
+	height: 42px;
+}
+.bn-act .btn.quiet {
+	border-color: transparent;
+	background: none;
+}
+.bn-act .btn.quiet:hover {
+	background: var(--pl-n2);
+}
+.bn-act .btn.solid {
+	min-width: 112px;
+	background: var(--sc-solid);
+	color: var(--sc-on-solid);
+}
+.bn-act .spin {
+	animation: act-turn 0.9s linear infinite;
+}
+@keyframes act-turn {
+	to {
+		rotate: 1turn;
+	}
+}
+.bn-act .tg {
+	display: flex;
+	gap: 4px;
+	width: auto;
+	padding: 5px;
+}
+.bn-act .tg button {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	height: 38px;
+	padding: 0 14px;
+	border-radius: 7px;
+	font-weight: 650;
+}
+.bn-act .tg button:hover {
+	background: var(--pl-n1);
+}
+.bn-act .tg [aria-pressed="true"],
+.bn-act .tg [aria-pressed="true"]:hover {
+	background: var(--sc-solid);
+	color: var(--sc-on-solid);
+}
+@media (prefers-reduced-motion: reduce) {
+	.bn-act .spin {
+		animation: none;
+	}
+}
+.bn-act .tgb {
+	display: flex;
+	gap: 12px;
+}
+.bn-act .tgb [aria-pressed="true"] {
+	border-color: var(--pl-a);
+	background: var(--pl-at);
+}

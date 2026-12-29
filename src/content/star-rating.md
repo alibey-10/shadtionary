@@ -28,7 +28,7 @@ Use a star rating when people need to **see or give an opinion at a glance**:
 - **Reviews** — above each person's text
 - **Feedback** — how was your lesson, your order, your call
 
-Avoid a star rating when you need to know why (ask for a few words too), when the answer is yes or no (use two buttons), or when almost nobody has rated yet. To choose one of a few named answers, use a radio group.
+Avoid a star rating when you need to know why (use a feedback form), when the answer is yes or no (use two buttons), or when almost nobody has rated yet. To choose one of a few named answers, use a radio group.
 
 **Color is not enough**: write the score next to the stars, because people who use a screen reader cannot see how many are filled. **When you ask for a rating**, let people change it before they send it.
 

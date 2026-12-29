@@ -52,9 +52,9 @@ describe("what the AI answers", () => {
 				"<img src=x onerror=alert(1)>",
 				"component:nope",
 				{ toString: () => "component:tabs" },
-				"missing:floating-action-button",
+				"missing:line-plot",
 			]),
-		).toEqual(["component:dialog", "missing:floating-action-button"]);
+		).toEqual(["component:dialog", "missing:line-plot"]);
 		expect(knownPicks("component:dialog")).toEqual([]);
 		expect(knownPicks([...items.keys()])).toHaveLength(3);
 	});
@@ -70,11 +70,12 @@ describe("what the AI answers", () => {
 	});
 
 	it("says when a word has no entry yet, with what comes near", () => {
-		const result = withPicks(search("zzzz"), [
-			"missing:floating-action-button",
+		const result = withPicks(search("zzzz"), ["missing:line-plot"]);
+		expect(result.missing?.names[0]).toBe("line plot");
+		expect(result.hits.map(({ item }) => item.slug)).toEqual([
+			"dot-plot",
+			"line-chart",
 		]);
-		expect(result.missing?.names[0]).toBe("floating action button");
-		expect(result.hits.map(({ item }) => item.slug)).toEqual(["button"]);
 		// What comes near can also be a style or a transition.
 		expect(slugs(["missing:dark-mode"])).toEqual(["circle-reveal"]);
 	});

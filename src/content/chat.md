@@ -32,7 +32,7 @@ Use a chat when people **write short messages back and forth**:
 - **Buying and selling** — agree on a price and a place
 - **Live events** — everyone writes while they watch
 
-Avoid a chat when people only send you one message (use a form with a textarea), when you show what happened in order (use a timeline), or when an answer has to be easy to find later (use a page or an FAQ section).
+Avoid a chat when people only send you one message (use a contact form), when you show what happened in order (use a timeline), or when an answer has to be easy to find later (use a page or an FAQ section).
 
 **New messages** should scroll into view only if you are already at the bottom, so nobody loses their place while reading. **While someone writes**, a small sign such as three dots shows that an answer is coming. **If a message is not sent**, keep it, say so and offer to try again.
 

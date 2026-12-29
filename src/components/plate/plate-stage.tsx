@@ -24,7 +24,7 @@ export type Quiz = {
 
 const never = () => () => {};
 /** True in the server's HTML and while React takes it over, then false. */
-const useServerHtml = () =>
+export const useServerHtml = () =>
 	React.useSyncExternalStore(
 		never,
 		() => false,

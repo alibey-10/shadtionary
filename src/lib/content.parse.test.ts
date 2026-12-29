@@ -100,7 +100,10 @@ it("links names once, never the entry's own, never inside links or code", () => 
 	expect(linkNames("a card, a card, `tabs`, multi-select", "select")).toBe(
 		"a [card](/content/card), a card, `tabs`, multi-select",
 	);
-	expect(linkNames("an alert dialog", "sheet")).toBe("an alert dialog");
+	expect(linkNames("an alert dialog", "sheet")).toBe(
+		"an [alert dialog](/content/alert-dialog)",
+	);
+	expect(linkNames("a chart dialogue", "sheet")).toBe("a chart dialogue");
 	expect(linkNames("use a checkbox or checkboxes", "switch")).toBe(
 		"use a [checkbox](/content/checkbox-group) or checkboxes",
 	);

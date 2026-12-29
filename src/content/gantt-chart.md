@@ -32,7 +32,7 @@ Use a Gantt chart when people need to see **which tasks run when, and what has t
 - **Events** — what has to be ready by which week
 - **Moves and renovations** — who comes when
 
-Avoid a Gantt chart when tasks have no dates (use a list or a board), when there are hundreds of small tasks (group them), or when you look back at what happened (use a timeline). Plans change, so it is only useful if someone keeps it up to date.
+Avoid a Gantt chart when tasks have no dates (use a task list or a kanban board), when there are hundreds of small tasks (group them), or when you look back at what happened (use a timeline). Plans change, so it is only useful if someone keeps it up to date.
 
 **Zoom** from days to weeks to months, so both the detail and the whole plan are readable. **The critical path** is the chain of tasks that decides the end date: if one of them is late, everything is late.
 

@@ -1,0 +1,244 @@
+.bn-goods .pc {
+	max-width: 312px;
+	overflow: hidden;
+}
+.bn-goods .pc .im {
+	position: relative;
+	height: 258px;
+	border-bottom: 2px solid var(--sc-line);
+}
+.bn-goods .pc .good {
+	height: 100%;
+	border-radius: 0;
+}
+.bn-goods .new {
+	position: absolute;
+	top: 12px;
+	left: 12px;
+	padding: 3px 11px;
+	border-radius: 7px;
+	background: var(--pl-slab);
+	color: var(--pl-on-slab);
+	font-size: 14px;
+	font-weight: 650;
+}
+.bn-goods .hrt {
+	position: absolute;
+	top: 10px;
+	right: 10px;
+	display: grid;
+	place-items: center;
+	width: 40px;
+	height: 40px;
+	border: 2px solid var(--sc-line);
+	border-radius: 50%;
+	background: var(--pl-paper);
+}
+.bn-goods :is(.hrt, .wl)[aria-pressed="true"] svg path {
+	fill: var(--pl-a);
+	stroke: var(--pl-a);
+}
+.bn-goods .pc .tx {
+	padding: 13px 16px 16px;
+	font-size: 16px;
+}
+.bn-goods .pc .tx b {
+	font-size: 19px;
+	letter-spacing: -0.01em;
+}
+.bn-goods .pc p {
+	gap: 7px;
+	width: fit-content;
+	margin: 3px 0 13px;
+	font-size: 15px;
+	font-weight: 600;
+}
+.bn-goods .pc p .dim {
+	font-weight: 450;
+}
+.bn-goods .pc .btn {
+	width: 100%;
+	height: 42px;
+	font-size: 16px;
+}
+.bn-goods .qv {
+	position: relative;
+	align-self: stretch;
+	display: grid;
+	place-items: center;
+	width: 100%;
+	min-height: 420px;
+	border-radius: 12px;
+	overflow: hidden;
+}
+.bn-goods .shelf {
+	position: absolute;
+	inset: 0;
+	display: grid;
+	grid-template-columns: repeat(3, 1fr);
+	gap: 10px;
+}
+.bn-goods .shelf .box {
+	display: flex;
+	flex-direction: column;
+	overflow: hidden;
+	text-align: start;
+}
+.bn-goods .shelf .good {
+	flex: 1;
+	min-height: 0;
+	border-radius: 0;
+}
+.bn-goods .shelf .box > span:last-child {
+	padding: 8px 12px 10px;
+}
+.bn-goods .shelf .box:hover b {
+	color: var(--pl-a-text);
+}
+.bn-goods .win {
+	position: relative;
+	display: grid;
+	grid-template-columns: 1fr 1.02fr;
+	width: calc(100% - 64px);
+	overflow: hidden;
+}
+.bn-goods .win .good {
+	height: 100%;
+	min-height: 290px;
+	border-radius: 0;
+	border-right: 2px solid var(--sc-line);
+}
+.bn-goods .win .tx {
+	position: relative;
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	padding: 26px 22px 20px;
+	font-size: 18px;
+}
+.bn-goods .win .ib {
+	position: absolute;
+	top: 8px;
+	right: 8px;
+}
+.bn-goods .win .big {
+	font-size: 26px;
+}
+.bn-goods .win .btn {
+	width: 100%;
+	height: 42px;
+	margin: auto 0 14px;
+	font-size: 16px;
+}
+.bn-goods .win .lk {
+	align-self: center;
+	font-size: 15px;
+}
+.bn-goods .seg {
+	display: flex;
+	gap: 7px;
+	margin: 16px 0;
+}
+.bn-goods .seg button {
+	width: 42px;
+	height: 40px;
+	border: 2px solid var(--pl-n2);
+	border-radius: 9px;
+	font-size: 16px;
+	font-weight: 650;
+}
+.bn-goods .seg button:hover {
+	border-color: var(--pl-n3);
+}
+.bn-goods .seg [aria-pressed="true"] {
+	border-color: var(--sc-solid);
+	background: var(--sc-solid);
+	color: var(--sc-on-solid);
+}
+.bn-goods .price {
+	width: fit-content;
+}
+.bn-goods .price p {
+	display: flex;
+	align-items: center;
+	gap: 14px;
+	margin-bottom: 5px;
+}
+.bn-goods .price b {
+	font-size: 74px;
+	font-weight: 800;
+	letter-spacing: -0.05em;
+	line-height: 1;
+}
+.bn-goods .price sup {
+	margin-right: 3px;
+	font-size: 0.5em;
+	line-height: 0;
+	vertical-align: 0.42em;
+}
+.bn-goods .price .was {
+	font-size: 27px;
+	font-weight: 550;
+}
+.bn-goods .off {
+	padding: 5px 12px;
+	border-radius: 8px;
+	background: var(--pl-at);
+	font-size: 17px;
+	font-weight: 700;
+}
+.bn-goods .row1 {
+	display: flex;
+	align-items: center;
+	gap: 18px;
+	padding: 12px 18px 12px 12px;
+	font-size: 16px;
+}
+.bn-goods .row1 .good {
+	flex: none;
+	width: 104px;
+	height: 104px;
+}
+.bn-goods .row1 b:first-child {
+	font-size: 18px;
+}
+.bn-goods .row1 p {
+	margin-bottom: 7px;
+}
+.bn-goods .wl {
+	height: 46px;
+	font-size: 17px;
+}
+.bn-goods .wl span:last-child {
+	padding-left: 11px;
+	border-left: 2px solid var(--pl-n2);
+	font-weight: 500;
+	font-variant-numeric: tabular-nums;
+}
+.bn-goods .rec .g {
+	display: grid;
+	grid-template-columns: repeat(4, 1fr);
+	gap: 12px;
+	margin-top: 14px;
+}
+.bn-goods .rec .box {
+	overflow: hidden;
+}
+.bn-goods .rec .good {
+	height: 178px;
+	border-radius: 0;
+	border-bottom: 2px solid var(--sc-line);
+}
+.bn-goods .rec .box > .fx {
+	padding: 10px 11px 12px 14px;
+	white-space: nowrap;
+}
+.bn-goods .rec .btn {
+	width: 40px;
+	padding: 0;
+}
+.bn-goods .rec .btn[aria-pressed="true"] {
+	border-color: var(--sc-solid);
+	background: var(--sc-solid);
+	color: var(--sc-on-solid);
+}

@@ -4,6 +4,7 @@ It helps people find the plan that fits them. Most have three plans and point ou
 
 ## Also known as
 
+- **Pricing** — what the link in the menu usually says
 - **Pricing section**
 - **Pricing plans**
 - **Pricing cards** — when each plan has a box of its own

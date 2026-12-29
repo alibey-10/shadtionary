@@ -29,7 +29,7 @@ Use a site header when every page needs **the same way home and around**:
 - **Documentation** — logo, search and a version switcher
 - **Shops** — logo, categories, search and cart
 
-Avoid a site header when the strip only holds the title of one screen (use an app bar), or when a side menu already holds the logo and the links (leave it out). Do not fill it with everything: one main button is enough.
+Avoid a site header when the strip only holds the title of one screen (use a page header), or when a side menu already holds the logo and the links (leave it out). Do not fill it with everything: one main button is enough.
 
 **A sticky header** stays in view while you scroll, so keep it short in height. **On phones** the logo and one or two buttons stay, and the links fold into a hamburger button.
 

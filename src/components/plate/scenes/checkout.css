@@ -1,0 +1,368 @@
+.bn-pay .good {
+	flex: none;
+	width: 72px;
+	height: 72px;
+}
+.bn-pay .red {
+	color: var(--pl-a-text);
+}
+.bn-pay .cart {
+	display: flex;
+	flex-direction: column;
+	min-height: 324px;
+	padding: 16px 22px 0;
+}
+.bn-pay .cart .ln {
+	gap: 16px;
+	padding: 13px 0;
+	border-bottom: 2px solid var(--pl-n1);
+	font-size: 16px;
+}
+.bn-pay .cart .hd {
+	align-items: baseline;
+}
+.bn-pay .cart .nm {
+	flex: 1;
+}
+.bn-pay .cart .pr {
+	min-width: 44px;
+	text-align: end;
+	font-variant-numeric: tabular-nums;
+}
+.bn-pay .cart .none {
+	flex: 1;
+	display: grid;
+	place-content: center;
+	justify-items: center;
+	gap: 12px;
+	font-size: 17px;
+}
+.bn-pay .cart .ft {
+	margin-top: auto;
+	padding: 14px 0;
+	font-size: 17px;
+}
+.bn-pay .cart .ft b {
+	margin-left: 8px;
+	font-size: 23px;
+	letter-spacing: -0.02em;
+}
+.bn-pay .cart .ft .btn {
+	height: 44px;
+	padding: 0 20px;
+	font-size: 16px;
+}
+.bn-pay .os {
+	display: flex;
+	flex-direction: column;
+	padding: 20px 24px 24px;
+}
+.bn-pay .os .ln {
+	gap: 14px;
+	padding: 12px 0;
+	border-bottom: 2px solid var(--pl-n1);
+	font-size: 16px;
+}
+.bn-pay .os dl {
+	display: grid;
+	gap: 12px;
+	margin: 0 0 20px;
+	padding-top: 16px;
+	font-size: 16px;
+	font-variant-numeric: tabular-nums;
+}
+.bn-pay .os dl div {
+	display: flex;
+	justify-content: space-between;
+	align-items: baseline;
+}
+.bn-pay .os .sum {
+	margin-top: 5px;
+	padding-top: 12px;
+	border-top: 2px solid var(--sc-line);
+	font-size: 18px;
+	font-weight: 700;
+}
+.bn-pay .os .sum dd {
+	font-size: 27px;
+	font-weight: 800;
+	letter-spacing: -0.03em;
+	line-height: 1.1;
+}
+.bn-pay .os .btn {
+	height: 46px;
+	font-size: 17px;
+}
+.bn-pay .t.mt {
+	place-items: stretch;
+}
+.bn-pay .shop {
+	position: relative;
+	min-height: 396px;
+}
+.bn-pay .shop .top {
+	position: absolute;
+	inset: 0 0 auto;
+	height: 60px;
+	padding: 0 14px;
+	border-radius: 12px;
+	background: var(--pl-paper);
+	border: 2px solid var(--sc-line);
+	font-size: 19px;
+}
+.bn-pay .mini {
+	position: absolute;
+	inset: 0;
+	display: flex;
+	flex-direction: column;
+	align-items: flex-end;
+	pointer-events: none;
+}
+.bn-pay .mini > * {
+	pointer-events: auto;
+}
+.bn-pay .mini .bg {
+	height: 40px;
+	margin: 10px 11px 0 0;
+	padding: 0 7px 0 13px;
+}
+.bn-pay .mini .bg span {
+	display: grid;
+	place-items: center;
+	min-width: 23px;
+	height: 23px;
+	border-radius: 12px;
+	background: var(--pl-a);
+	color: var(--pl-on-a);
+	font-size: 14px;
+}
+.bn-pay .mini .pan {
+	position: relative;
+	margin-top: 18px;
+	padding: 14px 16px 16px;
+}
+.bn-pay .mini .pan::before {
+	content: "";
+	position: absolute;
+	top: -9px;
+	right: 46px;
+	width: 15px;
+	height: 15px;
+	border: 2px solid var(--sc-line);
+	border-width: 2px 0 0 2px;
+	background: var(--pl-paper);
+	rotate: 45deg;
+}
+.bn-pay .mini .pan[data-shut] {
+	visibility: hidden;
+}
+.bn-pay .mini p:first-child {
+	width: fit-content;
+	gap: 8px;
+	margin-bottom: 6px;
+	font-size: 16px;
+	font-weight: 650;
+}
+.bn-pay .mini p:first-child svg {
+	color: var(--pl-a-text);
+}
+.bn-pay .mini .ln {
+	padding: 9px 0;
+	border-bottom: 2px solid var(--pl-n1);
+	font-size: 16px;
+}
+.bn-pay .mini .good {
+	width: 54px;
+	height: 54px;
+}
+.bn-pay .mini .st {
+	padding: 12px 0;
+	font-size: 17px;
+	font-weight: 650;
+}
+.bn-pay .mini .bt {
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+}
+.bn-pay .mini .bt .btn {
+	height: 42px;
+	font-size: 16px;
+}
+.bn-pay .promo > label,
+.bn-pay .xp > b {
+	display: block;
+	width: fit-content;
+	margin-bottom: 8px;
+	font-size: 17px;
+}
+.bn-pay .promo .fld,
+.bn-pay .promo .btn {
+	height: 46px;
+	font-size: 16px;
+}
+.bn-pay .promo .fld input {
+	text-transform: uppercase;
+}
+.bn-pay .promo .fld input::placeholder {
+	text-transform: none;
+}
+.bn-pay .promo [data-bad] {
+	border-color: var(--pl-a);
+}
+.bn-pay .promo .btn {
+	padding: 0 22px;
+}
+.bn-pay .blk {
+	border-color: var(--sc-solid);
+	background: var(--sc-solid);
+	color: var(--sc-on-solid);
+}
+.bn-pay .blk:hover {
+	background: var(--sc-solid);
+}
+.bn-pay .res {
+	height: 36px;
+	margin-top: 12px;
+}
+.bn-pay .cd {
+	gap: 7px;
+	height: 36px;
+	padding: 0 6px 0 12px;
+	border-radius: 8px;
+	background: var(--pl-at);
+}
+.bn-pay .cd button {
+	display: grid;
+	place-items: center;
+	width: 26px;
+	height: 26px;
+	margin-left: 3px;
+	border-radius: 6px;
+}
+.bn-pay .cd button:hover {
+	background: var(--pl-paper);
+}
+.bn-pay .xp .g {
+	display: grid;
+	grid-template-columns: repeat(3, 1fr);
+	gap: 9px;
+}
+.bn-pay .xp button {
+	height: 50px;
+	border-radius: 10px;
+	background: var(--sc-solid);
+	color: var(--sc-on-solid);
+	font-size: 17px;
+	font-weight: 700;
+	letter-spacing: -0.01em;
+}
+.bn-pay .xp button:hover {
+	background: color-mix(in srgb, var(--sc-solid) 86%, var(--pl-n3));
+}
+.bn-pay .xp p {
+	display: flex;
+	align-items: center;
+	gap: 14px;
+	margin-top: 16px;
+	color: var(--pl-n4);
+	white-space: nowrap;
+}
+.bn-pay .xp p::before,
+.bn-pay .xp p::after {
+	content: "";
+	flex: 1;
+	height: 2px;
+	background: var(--pl-n3);
+}
+.bn-pay .ck1 {
+	padding: 20px 24px 24px;
+}
+.bn-pay .ck1 > .big {
+	display: block;
+	width: fit-content;
+	margin: 18px 0 9px;
+	font-size: 20px;
+}
+.bn-pay .ck1 > .big:first-child {
+	margin-top: 0;
+}
+.bn-pay :is(.ck1, .pf) label:not(.way, .spd label) {
+	display: block;
+	width: fit-content;
+	margin-bottom: 4px;
+	font-size: 14px;
+	font-weight: 600;
+}
+.bn-pay .adr {
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	gap: 11px 14px;
+}
+.bn-pay .spd {
+	border: 2px solid var(--pl-n2);
+	border-radius: 10px;
+}
+.bn-pay .spd label {
+	display: flex;
+	align-items: center;
+	gap: 13px;
+	padding: 9px 15px;
+	font-weight: 450;
+	cursor: pointer;
+}
+.bn-pay .spd label + label {
+	border-top: 2px solid var(--pl-n2);
+}
+.bn-pay .pay {
+	margin: 18px 0;
+	padding-top: 16px;
+	border-top: 2px solid var(--pl-n1);
+}
+.bn-pay .pay .big {
+	font-size: 20px;
+}
+.bn-pay .ck1 > .btn {
+	width: 100%;
+	height: 46px;
+	font-size: 17px;
+}
+.bn-pay .pf {
+	overflow: hidden;
+}
+.bn-pay .pf > div {
+	border-bottom: 2px solid var(--pl-n2);
+}
+.bn-pay .way {
+	gap: 13px;
+	height: 58px;
+	padding: 0 20px;
+	font-size: 17px;
+	cursor: pointer;
+}
+.bn-pay .crd {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+	gap: 13px;
+	padding: 2px 20px 20px;
+}
+.bn-pay .crd .fld {
+	height: 44px;
+	font-size: 16px;
+	font-variant-numeric: tabular-nums;
+}
+.bn-pay .crd .two {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 13px;
+}
+.bn-pay .note {
+	min-height: 152px;
+	padding: 0 20px 18px 53px;
+	font-size: 16px;
+}
+.bn-pay .safe {
+	width: fit-content;
+	padding: 15px 20px;
+	gap: 9px;
+	color: var(--pl-n4);
+}

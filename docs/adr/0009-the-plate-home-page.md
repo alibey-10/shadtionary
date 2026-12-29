@@ -2,7 +2,7 @@
 
 ## Status
 
-Accepted — 2026-12-26, amended 2026-12-27 and 2026-12-28
+Accepted — 2026-12-26, amended 2026-12-27, 2026-12-28 and 2026-12-29
 
 ## Context
 
@@ -12,7 +12,8 @@ People come to Shadtionary because they can see a thing but do not know what it 
 
 Make the home page a **Plate**, like the labelled house in a printed visual dictionary:
 
-- **Scenes:** pages people know (shop, app, dashboard, booking form and so on) drawn as real markup, then a few that show variants of one thing (layouts, overlays, wind charts, season charts). Together they contain every entry, each named in the margin with a line to it.
+- **Scenes:** pages people know (shop, landing page) drawn as real markup, and boards that show components of one kind together (fields, overlays, errors, trend charts, diagrams). App UI is boards only: an app, a phone app and a dashboard were drawn at first, but they mixed kinds, and the dashboard repeated the charts. A booking form went the same way, since its parts are fields and dates; the rest of E-commerce is boards that follow the way of an order. Together they contain every entry, each named in the margin with a line to it.
+- **Page index:** the bar over the Plate shows one **Section** of pages at a time (E-commerce, Marketing, App UI, Charts) and unfolds to all of them. One row with every page was about 1,100px wide and grew with each new one. All links are in the server's HTML, also those of folded lines.
 - **Zoom:** clicking a part zooms into it and names its own parts, with roles from the article's Part/Role table. Around the part lies faint squared paper, so that it is plain that this is a close look. Every state has its own address.
 - **One drawing for everything:** the entry page is the same Plate locked to one component, and the small pictures on comparison and entry pages are **Cuts** of the same drawing.
 - **Styles and transitions** sit next to components in the site header, as equal things to look up. The home page had its own tabs for the three; they repeated the header links, so they were removed. `/?view=styles` and `/?view=transitions` still show one at a time, and are reached from `/styles` and `/transitions`. For the same reason the word list under the Plate holds only components and comparisons. It is grouped by what a component is for, because people who do not know the name cannot use an alphabet.
@@ -20,7 +21,7 @@ Make the home page a **Plate**, like the labelled house in a printed visual dict
 
 ## Consequences
 
-- New glossary terms: **Plate**, **Scene**, **Scene marks**, **Cut**, **Prompt**. ADR-0004 and ADR-0005 are amended.
+- New glossary terms: **Plate**, **Scene**, **Section**, **Page index**, **Scene marks**, **Cut**, **Prompt**. ADR-0004 and ADR-0005 are amended.
 - A new entry needs a place in a Scene instead of a thumbnail and an anatomy diagram.
 - `src/components/thumbnails` and `src/components/evilcharts` stay in the repository, but no page may import them: they bring in 300 kB of chart code. A test guards this.
 - Cuts are made in the browser, so without JavaScript the comparison pages are text only.

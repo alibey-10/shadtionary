@@ -29,7 +29,7 @@ Use tabs when a few parts belong together but people **need only one at a time**
 - **Records in an app** — Overview, Activity, Files
 - **Code samples** — the same command for npm, pnpm and bun
 
-Avoid tabs when people need to see two parts at once (show them side by side), when there are more than about six (use a select or a menu at the side), or when each part is a page of its own (use a navigation bar). Do not put tabs inside tabs.
+Avoid tabs when people need to see two parts at once (show them side by side), when there are more than about six (use a select or a sidebar), or when each part is a page of its own (use a navigation bar). Do not put tabs inside tabs.
 
 **Short names** of one or two words keep the row on one line. **At the side** they work well for settings with many parts. **Work that is not saved** should not be lost when someone changes tab.
 
