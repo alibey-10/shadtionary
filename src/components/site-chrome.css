@@ -817,6 +817,98 @@
 	background: var(--pl-a-hover);
 	color: var(--pl-on-a);
 }
+/* A few joined choices, one of them chosen: a fieldset of radios in labels, or
+   buttons or links that say so with aria. What is chosen lies a little above the
+   track: flat, with a hairline around it and a soft shadow. */
+.pseg {
+	--chosen: var(--pl-paper);
+	--lift:
+		0 0 0 0.5px rgb(23 22 17 / 0.07), 0 1px 1.5px rgb(23 22 17 / 0.1),
+		0 2px 5px rgb(23 22 17 / 0.07);
+	position: relative;
+	display: flex;
+	height: 42px;
+	padding: 3px;
+	border: 1px solid var(--pl-line);
+	border-radius: 11px;
+	background: var(--pl-n1);
+}
+/* Paper is darker than the track in the dark. A shadow hardly shows there, so
+   the hairline is light. */
+.dark .pseg {
+	--chosen: var(--pl-active-bg);
+	--lift:
+		0 0 0 0.5px rgb(255 246 222 / 0.1), 0 1px 2px rgb(0 0 0 / 0.3),
+		0 2px 5px rgb(0 0 0 / 0.18);
+}
+.pseg > :is(label, button, a) {
+	position: relative;
+	display: grid;
+	place-items: center;
+	padding: 0 14px;
+	border-radius: 8px;
+	font-size: var(--pl-text-md);
+	font-weight: var(--pl-weight-label);
+	color: var(--pl-n4);
+	white-space: nowrap;
+	cursor: pointer;
+	transition: color 0.15s ease;
+}
+/* :where() lets the colors of what is chosen win. */
+.pseg > :where(label, button, a):hover {
+	color: var(--pl-ink);
+}
+.pseg
+	> :is(
+		:has(:checked),
+		[aria-selected="true"],
+		[aria-pressed="true"],
+		[aria-current="page"],
+		[aria-current="true"]
+	) {
+	background: var(--chosen);
+	color: var(--pl-ink);
+	box-shadow: var(--lift);
+}
+.pseg > :is(:focus-visible, :has(:focus-visible)) {
+	outline: 3px solid var(--pl-a);
+	outline-offset: 2px;
+}
+/* One field for all, which slides to what is chosen, with the spring of the page
+   index. Where a browser cannot do that, each choice has its own, above. */
+@supports (left: anchor(left)) and (anchor-scope: --pseg) {
+	.pseg {
+		anchor-scope: --pseg;
+	}
+	.pseg
+		> :is(
+			:has(:checked),
+			[aria-selected="true"],
+			[aria-pressed="true"],
+			[aria-current="page"],
+			[aria-current="true"]
+		) {
+		anchor-name: --pseg;
+		background: none;
+		box-shadow: none;
+	}
+	.pseg::before {
+		content: "";
+		position: absolute;
+		position-anchor: --pseg;
+		inset: 3px anchor(right) 3px anchor(left);
+		border-radius: 8px;
+		background: var(--chosen);
+		box-shadow: var(--lift);
+		transition:
+			left 0.4s cubic-bezier(0.3, 0.45, 0.15, 1),
+			right 0.4s cubic-bezier(0.3, 0.45, 0.15, 1);
+	}
+	/* The keyboard does not wait. */
+	.pseg:has(:focus-visible)::before {
+		transition: none;
+	}
+}
 .lost-buttons .pbtn {
 	min-height: 44px;
 }
@@ -860,6 +952,8 @@
 	height: 22px;
 }
 @media (prefers-reduced-motion: reduce) {
+	.pseg::before,
+	.pseg > :is(label, button, a),
 	.pbtn {
 		transition: none;
 	}
@@ -867,6 +961,24 @@
 
 /* Forced colors ----------------------------------------------------------- */
 @media (forced-colors: active) {
+	.pseg::before {
+		display: none;
+	}
+	.pseg
+		> :is(
+			:has(:checked),
+			[aria-selected="true"],
+			[aria-pressed="true"],
+			[aria-current="page"],
+			[aria-current="true"]
+		) {
+		forced-color-adjust: none;
+		background: Highlight;
+		color: HighlightText;
+	}
+	.pseg > :is(:focus-visible, :has(:focus-visible)) {
+		outline-color: Highlight;
+	}
 	.sitehead-logo path {
 		fill: CanvasText;
 	}

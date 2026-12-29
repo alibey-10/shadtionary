@@ -148,6 +148,7 @@ export function MotionGallery({
 				</search>
 				{items.some((item) => item.pagePrompt) ? (
 					<UseSwitch
+						className="pseg"
 						legend="Prompts for"
 						labels={USE_LABELS}
 						use={use}
