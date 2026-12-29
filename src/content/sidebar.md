@@ -6,7 +6,6 @@ Use it when an app has several areas that people switch between all day. It sits
 
 - **Side navigation**
 - **Side nav**
-- **Sidenav**
 - **Left menu** — only when it is on the left; a sidebar can be on the right too
 - **Sheet** — a different thing: a panel that slides over the page for a moment
 

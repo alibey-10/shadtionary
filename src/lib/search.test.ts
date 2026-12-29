@@ -370,6 +370,7 @@ const descriptions: Record<"component" | "style" | "transition", string[][]> = {
 		["how to show a date range", "date-picker"],
 		["grid where each day is a square", "calendar"],
 		["column that sticks when you scroll", "data-table"],
+		["bell curve", "histogram"],
 		["menu with icons at the bottom of an iphone app", "bottom-navigation"],
 		["tiny popup with the name of an icon", "tooltip"],
 		["expandable list of questions", "accordion"],
@@ -645,6 +646,24 @@ describe("search", () => {
 		});
 		expect(slugs("dissolve", "transition")).toContain("crossfade");
 		expect(slugs("combination chart")[0]).toBe("combo-chart");
+		for (const [query, slug] of [
+			["theme river", "stream-graph"],
+			["ThemeRiver", "stream-graph"],
+			["to-do list", "task-list"],
+			["todo list", "task-list"],
+			["slope graph", "slope-chart"],
+			["slopegraph", "slope-chart"],
+			["bee swarm chart", "beeswarm-plot"],
+			["beeswarm chart", "beeswarm-plot"],
+			["side nav", "sidebar"],
+			["sidenav", "sidebar"],
+			["navbar", "navigation-bar"],
+			["nav bar", "navigation-bar"],
+			["inquiry form", "contact-form"],
+			["enquiry form", "contact-form"],
+		]) {
+			expect(slugs(query)[0], query).toBe(slug);
+		}
 	});
 
 	it("does not explain a match on the name itself", () => {

@@ -15,7 +15,7 @@ Circles leave gaps between them, so it uses space badly compared with a [Treemap
 | Part | Role |
 |------|------|
 | **Chart** (Root) | The whole drawing |
-| **Group** | Big circle around everything that belongs together |
+| **Group** | Big circle around the items of one group |
 | **Circle** | One item; bigger means a higher number |
 | **Label** | Name or number inside a circle |
 | **GroupLabel** | Name of the group |

@@ -15,7 +15,7 @@ It can show dozens of items and the groups they belong to, where a [Pie Chart](/
 | Part | Role |
 |------|------|
 | **Chart** (Root) | The whole rectangle, which stands for the total |
-| **Group** | Rectangles that belong together |
+| **Group** | Rectangles of the same kind, side by side |
 | **Node** (Leaf) | One item; bigger means a larger share |
 | **TileLabel** | Name and number inside a rectangle |
 | **Breadcrumb** | Path back up after you zoom in on a group |

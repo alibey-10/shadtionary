@@ -6,7 +6,7 @@ Use it for something every visitor should know this week. News about what a pers
 
 - **Promo bar**
 - **Top banner**
-- **Hello bar**
+- **Hello bar** — after the tool of that name
 - **Notification bar** — also used for alerts inside an app
 - **Announcement banner**
 

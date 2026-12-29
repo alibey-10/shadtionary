@@ -5,7 +5,7 @@ Use it for two to six actions on a phone. The desktop version of the same idea i
 ## Also known as
 
 - **Action menu sheet**
-- **IOS action sheet**
+- **iOS action sheet**
 - **Options sheet**
 - **Bottom menu**
 - **Bottom sheet** — a different name for any panel that comes from the bottom, see [Drawer](/content/drawer)

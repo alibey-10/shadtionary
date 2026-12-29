@@ -30,7 +30,7 @@ Use an event calendar when people **see and plan their time**:
 - **Clubs and schools** — what is on this month
 - **Shifts** — who works when
 
-Avoid an event calendar when people only pick a date (use a date picker), when work runs for weeks (use a gantt chart), or for things that already happened (use a timeline).
+Avoid an event calendar when people only pick a date (use a date picker), when work runs for weeks (use a Gantt chart), or for things that already happened (use a timeline).
 
 **Two at the same time** stand side by side, each half as wide. **On a phone**, a list for one day works better than a week. **Dragging** an edge makes an event longer, but a form must do that too.
 

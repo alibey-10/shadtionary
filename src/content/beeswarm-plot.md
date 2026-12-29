@@ -5,7 +5,6 @@ You see every item and the overall shape at the same time: the swarm is thick wh
 ## Also known as
 
 - **Swarm plot**
-- **Bee swarm chart**
 - **Beeswarm chart**
 - **Jitter plot** — a simpler version that moves the dots aside at random
 

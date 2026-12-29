@@ -31,7 +31,7 @@ Use a menubar when a tool has **more commands than fit in a toolbar**:
 
 Avoid a menubar when a site only has pages (use a navigation bar), when there are fewer than about ten commands (use a dropdown menu), or on phones (use a hamburger menu).
 
-**Once one menu is open**, moving to the next word opens that one, without another click. **Show the shortcuts**, since this is where people learn them. **Grey out** what cannot be used now, but do not remove it.
+**Once one menu is open**, moving to the next word opens that one, without another click. **Show the shortcuts**, since this is where people learn them. **Gray out** what cannot be used now, but do not remove it.
 
 ## In a prompt
 

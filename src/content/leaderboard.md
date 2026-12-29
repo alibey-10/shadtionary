@@ -15,7 +15,7 @@ It pushes those near the top and discourages those at the bottom. Always show pe
 
 | Part | Role |
 |------|------|
-| **Title** | What counts, such as most flights |
+| **Title** | What counts, such as most points |
 | **Period switch** | This week, this month or all time |
 | **Podium** | The first three, higher than the rest |
 | **Top score** | Points of the winner |

@@ -7,7 +7,7 @@ Use it when most people want the same action, but not everyone. If no choice is 
 - **Button with dropdown**
 - **Combo button**
 - **Dropdown button**
-- **Menu button** — opens a menu wherever you click
+- **Menu button** — different: opens a menu wherever you click; see [Dropdown Menu](/content/dropdown-menu)
 
 ## Component Anatomy
 

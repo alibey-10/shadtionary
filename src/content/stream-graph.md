@@ -5,7 +5,6 @@ It shows the rise and fall of many things at once and looks like a river. As no 
 ## Also known as
 
 - **Streamgraph**
-- **Theme river**
 - **Stream chart**
 - **ThemeRiver**
 

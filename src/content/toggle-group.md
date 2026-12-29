@@ -6,7 +6,7 @@ Some groups allow one pick, others several. It changes how something looks or wo
 
 - **Segmented control** — the name in Apple's guidelines
 - **Segmented button** — the name in Material Design 3, now replaced by the connected button group
-- **Button group** — different: in shadcn/ui, joined buttons that each run an action and do not stay pressed
+- **Button group** — different: in shadcn/ui, joined buttons that each run an action and do not stay pressed; see [Button Group](/content/button-group)
 - **Toggle button group**
 
 ## Component Anatomy

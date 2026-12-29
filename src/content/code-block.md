@@ -30,7 +30,7 @@ Use a code block when people **read code or copy it**:
 - **AI chats** — the answer, ready to copy
 - **Error reports** — what the computer said
 
-Avoid a code block when people should write code themselves (use a textarea), when it is one word in a sentence, or for a quote (use a card).
+Avoid a code block when people should write code themselves (use a textarea), when it is one word in a sentence, or for a quote (use a pull quote).
 
 **Long lines scroll** sideways and do not wrap, unless people ask for it. **Line numbers and $ signs** must not end up in the copied text. **Colors** need enough contrast on their background.
 

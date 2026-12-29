@@ -30,7 +30,7 @@ Use a profile page when people **want to know who someone is**:
 - **Marketplaces** — reviews and what they sell
 - **Communities** — answers and badges
 
-Avoid a profile page when a quick look is enough (use a hover card), when it is about your own choices (use a settings page), or for a team on a company website (use a card for each person).
+Avoid a profile page when a quick look is enough (use a hover card), when it is about your own choices (use a settings page), or for a team on a company website (use a team section).
 
 **Your own profile** has Edit where others see Follow. **Without a picture**, show the first letters of the name. **Private things** such as the email stay hidden unless people share them.
 

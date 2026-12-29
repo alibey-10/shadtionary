@@ -7,7 +7,7 @@ Use it when people have a question you cannot foresee. If all you want is their 
 - **Contact us form**
 - **Get in touch form**
 - **Contact section**
-- **Enquiry form**
+- **Inquiry form**
 - **Contact page**
 
 ## Component Anatomy

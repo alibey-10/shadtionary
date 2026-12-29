@@ -6,7 +6,7 @@ Use it next to the [Product Gallery](/content/product-gallery), where it can be 
 
 - **Add-to-cart section**
 - **Buy buttons**
-- **Sticky add to cart**
+- **Sticky add to cart** — when it stays in view as you scroll
 - **Product info panel**
 - **Product form**
 - **Purchase panel**
@@ -34,7 +34,7 @@ Use a buy box when **a page sells one thing**:
 
 Avoid a buy box when people choose between plans (use a pricing table), when many products stand next to each other (use a product card), or when there is nothing to buy yet (use a newsletter signup).
 
-**One main button** and nothing next to it that looks as strong. **Say what is missing**: "Choose a size" helps more than a grey button. **On a phone** the button can stay at the bottom of the screen while people scroll.
+**One main button** and nothing next to it that looks as strong. **Say what is missing**: "Choose a size" helps more than a gray button. **On a phone** the button can stay at the bottom of the screen while people scroll.
 
 ## In a prompt
 

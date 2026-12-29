@@ -1,4 +1,4 @@
-A category grid is a set of pictures with names that lead to the main groups of products in a shop, such as kites, reels and tails.
+A category grid is a set of pictures with names that lead to the main groups of products in a shop.
 
 Use it near the top of the home page, where people do not know yet what you sell. After a click they see [Product Cards](/content/product-card).
 

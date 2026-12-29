@@ -32,7 +32,7 @@ Use product recommendations when **another product helps with this one**:
 - **The cart** — small things that are easily forgotten
 - **Sold-out pages** — what to buy instead
 
-Avoid product recommendations when the row is the main content of the page (use a product card), when it shows pictures of one product (use a carousel), or during payment, where they only distract.
+Avoid product recommendations when the row is the main content of the page (use a product card), when it shows pictures of one product (use a product gallery), or during payment, where they only distract.
 
 **Say the reason** in the heading: "Goes well with your Kestrel" beats "More products". **Four to eight** are enough. **Leave out** what is already in the cart.
 

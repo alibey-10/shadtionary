@@ -29,7 +29,7 @@ Use a member list when people **share something and may do different things in i
 - **Projects** — add someone for a while
 - **Billing** — how many places are paid for
 
-Avoid a member list when you only show who is there (use an avatar group), when you introduce the team to visitors (use a card), or for hundreds of people with many details (use a data table).
+Avoid a member list when you only show who is there (use an avatar group), when you introduce the team to visitors (use a team section), or for hundreds of people with many details (use a data table).
 
 **Say what a role may do** where it is chosen, not on a help page. **The last admin** cannot be removed. **Invited people** are in the list too, so that nobody is asked twice.
 

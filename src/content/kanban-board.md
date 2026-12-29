@@ -6,7 +6,7 @@ Use it to see at a glance where everything stands. When the dates matter more th
 
 - **Kanban**
 - **Task board**
-- **Trello board**
+- **Trello board** — after the app that made it popular
 - **Board view**
 - **Scrum board** — a kanban board for one sprint
 - **Agile board**
@@ -31,7 +31,7 @@ Use a kanban board when work **goes through the same stages**:
 - **Sales** — from first call to signed
 - **Home projects** — to do, doing, done
 
-Avoid a kanban board when the order in time matters (use a gantt chart), when people compare many details (use a data table), or for a private list of small things (use a task list).
+Avoid a kanban board when the order in time matters (use a Gantt chart), when people compare many details (use a data table), or for a private list of small things (use a task list).
 
 **Three to six columns** fit on a screen. **Limit "Doing"**, so that things get finished before new ones start. **Dragging needs another way**, such as a menu with "Move to", for people without a mouse.
 

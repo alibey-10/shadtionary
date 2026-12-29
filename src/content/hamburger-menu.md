@@ -31,7 +31,7 @@ Use a hamburger menu when there are **more links than a small screen can hold**:
 - **News sites** — all topics, next to the few that are always in sight
 - **Apps** — settings, help and other things you need less often
 
-Avoid a hamburger menu when there is room to show the links, as on a computer, or when an app has only three to five main pages (use a row of tabs at the bottom). People use links less when they cannot see them.
+Avoid a hamburger menu when there is room to show the links, as on a computer, or when an app has only three to five main pages (use a bottom navigation). People use links less when they cannot see them.
 
 **The word "Menu"** next to the lines makes it easier to understand. **When it is open**, the lines often turn into an x that closes it. **The most important link**, such as "Sign in" or the cart, can stay outside the menu.
 

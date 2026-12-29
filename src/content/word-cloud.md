@@ -6,7 +6,7 @@ It is fun to look at and hard to read exactly: long words look more important th
 
 - **Tag cloud**
 - **Text cloud**
-- **Wordle**
+- **Wordle** — after an early website for it, not the word game
 - **Weighted list** — the plain term for the version made of links
 
 ## Component Anatomy

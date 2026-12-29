@@ -29,7 +29,7 @@ Use a session expired message when people **were logged out while they were away
 - **Tabs left open** — opened again on the next morning
 - **Changed passwords** — every other device has to log in again
 
-Avoid a session expired message when you can keep people logged in without a risk, when they may not see the page at all (use access denied), or when the connection is gone (use an offline banner).
+Avoid a session expired message when you can keep people logged in without a risk, when they may not see the page at all (use an access denied message), or when the connection is gone (use an offline banner).
 
 **Keep what was typed**: losing a long text is worse than logging in. **Warn a minute before** with a button to stay. **Come back to the same page**, not to the start.
 

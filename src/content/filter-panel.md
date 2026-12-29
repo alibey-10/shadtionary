@@ -17,7 +17,7 @@ Use it when a list is too long to look through and people know what matters to t
 |------|------|
 | **Title** | Says that these are the filters |
 | **Clear button** | Takes all filters away at once |
-| **Group** | Choices about one thing, such as the wind |
+| **Group** | Choices about one thing, such as the size |
 | **Option** | One choice with a box to tick |
 | **Count** | How many results that choice would leave |
 | **Range** | Slider for the lowest or highest price |

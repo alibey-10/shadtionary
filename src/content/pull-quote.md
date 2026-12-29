@@ -4,7 +4,7 @@ Use it once or twice in a long text. The words of a happy customer on a page tha
 
 ## Also known as
 
-- **Blockquote**
+- **Blockquote** — strictly, a longer quote from another text
 - **Quote block**
 - **Large quote**
 - **Callout quote**
@@ -27,7 +27,7 @@ Use a pull quote when **one sentence is worth stopping for**:
 - **Case studies** — the customer in one sentence
 - **Essays** — the main thought
 
-Avoid a pull quote when the text is short, when it is a warning or a tip (use an alert), or when it is a review with stars (use testimonials).
+Avoid a pull quote when the text is short, when it is a warning or a tip (use an alert), or when it is a review with stars (use product reviews).
 
 **One sentence, under 25 words.** **It repeats the text**, so hide it from screen readers if the same words come again a line later. **Do not change the words** of the person you quote.
 

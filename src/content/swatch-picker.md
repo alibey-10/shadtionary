@@ -1,6 +1,6 @@
 A swatch picker is a row of small color dots or fabric samples. You click one to choose that version of a product.
 
-Use it when people choose by looking. Below it is a [Radio Group](/content/radio-group), as only one can be chosen.
+Use it when people choose by looking. It works like a [Radio Group](/content/radio-group), as only one can be chosen.
 
 ## Also known as
 

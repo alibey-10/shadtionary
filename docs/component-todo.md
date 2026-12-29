@@ -40,7 +40,7 @@ A component on pages of two sections counts in both.
 - Navigation: Navigation Bar, Sidebar, Menubar, Wizard, Stepper, Bottom Navigation, Tabs, Command Palette, Breadcrumb, Pagination, Tree View, Hamburger Menu
 - Overlays: Dialog, Alert Dialog, Hover Card, Dropdown Menu, Sheet, Context Menu, Tooltip, Drawer, Popover, Product Tour, Action Sheet
 - Feedback: Alert, Notification Center, Skeleton, Badge, Toast, Progress Bar, Spinner, Empty State
-- Errors: Error Page, Field Error, Error State, Offline Banner, Maintenance Page, Crash Screen, Error Summary, Access Denied, Session Expired
+- Errors: Error Page, Field Error, Error State, Offline Banner, Maintenance Page, Crash Screen, Error Summary, Access Denied Message, Session Expired Message
 - Data: Data Table, Kanban Board, Event Calendar, Member List, Task List, KPI Card, Onboarding Checklist, Timeline, Description List, List, Leaderboard
 - Layout: App Shell, Page Header, Resizable Panels, Accordion, List-Detail Layout, Card, Divider, Scrollbar
 - Content: Video Player, Lightbox, Audio Player, Before/After Slider, Image Gallery, Chat, Code Block, Map, Reasoning Steps, Comment Thread, Node Editor

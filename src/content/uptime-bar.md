@@ -15,7 +15,7 @@ You find it on status pages, where people check if the problem is on their side.
 
 | Part | Role |
 |------|------|
-| **Chart** (Root) | All services with their bars |
+| **Chart** (Root) | The whole chart, with all services and their bars |
 | **Service** | Name of what is being watched |
 | **Uptime** | Share of the time it was working |
 | **Track** | All days in a row |

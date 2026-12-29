@@ -9,8 +9,7 @@ Big areas catch the eye even when few people live there. Color shares or average
 - **Shaded map**
 - **Geo chart**
 - **Colored map**
-- **Heat map of a country** — what many people call it
-- **A [Heatmap](/content/heatmap) is a grid**
+- **Heat map of a country** — what many people call it; a [Heatmap](/content/heatmap) is a grid
 
 ## Component Anatomy
 
@@ -27,8 +26,8 @@ Big areas catch the eye even when few people live there. Color shares or average
 Use a choropleth map when **where it happens is the point**:
 
 - **Elections** — who won which area
-- **Visitors** — which countries they come from
-- **Health** — how many people are ill, by region
+- **Visitors** — how many per million people in each country
+- **Health** — what share of people are ill, by region
 - **Homes** — what rent costs across a city
 
 Avoid a choropleth map when people should find a place (use a map), when you compare totals (use a bubble map or a bar chart), or when the areas are too small to see, such as cities on a world map.

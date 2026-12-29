@@ -312,7 +312,7 @@
 	{
 		"slug": "maintenance-page",
 		"title": "Maintenance Page",
-		"group": "sections",
+		"group": "messages",
 		"description": "A maintenance page is the page people see while a site is down on purpose.",
 		"alsoCalled": [
 			"down for maintenance page",
@@ -323,7 +323,7 @@
 	},
 	{
 		"slug": "session-expired",
-		"title": "Session Expired",
+		"title": "Session Expired Message",
 		"group": "messages",
 		"description": "A session expired message tells people that they were logged out after some time, and lets them log in again where they are.",
 		"alsoCalled": [
@@ -335,7 +335,7 @@
 	},
 	{
 		"slug": "access-denied",
-		"title": "Access Denied",
+		"title": "Access Denied Message",
 		"group": "messages",
 		"description": "An access denied message says that something exists, but that you may not open it.",
 		"alsoCalled": [
@@ -600,7 +600,7 @@
 	{
 		"slug": "error-page",
 		"title": "Error Page",
-		"group": "sections",
+		"group": "messages",
 		"description": "An error page is the page people see when a link leads nowhere or the site is broken, with a way back.",
 		"alsoCalled": ["404 page", "not found page", "page not found"],
 		"tags": []
@@ -671,7 +671,7 @@
 		"title": "Task List",
 		"group": "content",
 		"description": "A task list is a list of things to do, each with a box to tick when it is done.",
-		"alsoCalled": ["to-do list", "todo list", "checklist", "issue list"],
+		"alsoCalled": ["to-do list", "checklist", "issue list"],
 		"tags": []
 	},
 	{
@@ -895,7 +895,7 @@
 	{
 		"slug": "kbd",
 		"title": "Keyboard Key",
-		"group": "forms",
+		"group": "content",
 		"description": "A keyboard key is a small box around a letter or sign that looks like the key you should press.",
 		"alsoCalled": ["kbd", "keycap", "keyboard shortcut"],
 		"tags": ["<kbd />"]
@@ -919,7 +919,7 @@
 	{
 		"slug": "floating-action-button",
 		"title": "Floating Action Button",
-		"group": "menus",
+		"group": "forms",
 		"description": "A floating action button is a round button that stays above the page in one corner, for the one thing people do most on that screen.",
 		"alsoCalled": ["FAB", "floating button", "round plus button"],
 		"tags": []
@@ -945,7 +945,7 @@
 		"title": "Sidebar",
 		"group": "menus",
 		"description": "A sidebar is a column of links down the side of an app that stays in place while you work.",
-		"alsoCalled": ["side navigation", "side nav", "sidenav", "left menu"],
+		"alsoCalled": ["side navigation", "side nav", "left menu"],
 		"tags": ["<aside />"]
 	},
 	{
@@ -1484,7 +1484,7 @@
 		"title": "Beeswarm Plot",
 		"group": "charts",
 		"description": "A beeswarm plot is a cloud with one dot for each item on a single scale, where dots that would overlap move aside.",
-		"alsoCalled": ["swarm plot", "bee swarm chart", "beeswarm chart"],
+		"alsoCalled": ["swarm plot", "beeswarm chart"],
 		"tags": []
 	},
 	{
@@ -1636,7 +1636,7 @@
 		"title": "Stream Graph",
 		"group": "charts",
 		"description": "A stream graph is a set of wavy bands around a middle line that grow and shrink over time.",
-		"alsoCalled": ["streamgraph", "theme river", "stream chart", "ThemeRiver"],
+		"alsoCalled": ["streamgraph", "stream chart", "ThemeRiver"],
 		"tags": []
 	},
 	{
@@ -1684,7 +1684,7 @@
 		"title": "Slope Chart",
 		"group": "charts",
 		"description": "A slope chart is a pair of columns joined by lines, one for before and one for after.",
-		"alsoCalled": ["slope graph", "before-and-after chart", "slopegraph"],
+		"alsoCalled": ["slopegraph", "before-and-after chart"],
 		"tags": []
 	},
 	{
@@ -1784,7 +1784,7 @@
 		"title": "Navigation Bar",
 		"group": "menus",
 		"description": "A navigation bar is the row of links to the main parts of a site, usually across the top. On phones it often folds into a hamburger menu.",
-		"alsoCalled": ["navbar", "nav bar", "main menu", "top nav"],
+		"alsoCalled": ["navbar", "main menu", "top nav"],
 		"tags": ["<nav />"]
 	},
 	{

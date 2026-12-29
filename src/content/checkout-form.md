@@ -6,7 +6,7 @@ Use it after the [Shopping Cart](/content/shopping-cart). It can be one page, as
 
 - **Checkout page**
 - **One-page checkout**
-- **Guest checkout**
+- **Guest checkout** — when you need no account
 - **Checkout screen**
 - **Order form**
 
@@ -16,7 +16,7 @@ Use it after the [Shopping Cart](/content/shopping-cart). It can be one page, as
 |------|------|
 | **Section title** | Names one part of the form |
 | **Email field** | Where the confirmation goes |
-| **Address fields** | Name, street, town and postcode |
+| **Address fields** | Name, street, city and ZIP code |
 | **Delivery options** | How fast it comes and what that costs |
 | **Payment section** | How you pay, folded once it is filled in |
 | **Pay button** | Says the amount and sends the order |

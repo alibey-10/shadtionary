@@ -31,7 +31,7 @@ Use a polar area chart when **your categories go around in a circle**:
 
 Avoid a polar area chart when slices should add up to a whole (use a pie chart), when the names have no natural circle (use a bar chart), or when values are close together.
 
-**Match the area**, not the length, or long slices look far too big. **Different from a pie chart**: there, the angle changes and the length stays the same.
+**Match the area**, not the length, or long slices look far too big. **Different from a pie chart**: there, the angle changes and the length stays the same. **Different from a [Radar Chart](/content/radar-chart)**: there, lines join the points around the middle into one shape.
 
 ## In a prompt
 

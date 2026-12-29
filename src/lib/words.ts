@@ -111,10 +111,13 @@ export const lowerName = (title: string) =>
 const PLURAL =
 	/^(Tabs|Testimonials|Resizable Panels|Share Buttons|Social Links|Job Openings|Filter Chips|Search Suggestions|Image Hotspots|Product Recommendations|Product Reviews|Trust Badges|Radio Cards|Reasoning Steps)$/;
 
+/** Uncountable names that take no "a" in a sentence, while still singular. */
+const UNCOUNTABLE = /^(Circle Packing|Express Checkout|Pagination)$/;
+
 /** "Input OTP" as it reads inside a sentence: "an input OTP". */
 export function inSentence(title: string) {
 	const words = lowerName(title);
-	if (PLURAL.test(title)) return words;
+	if (PLURAL.test(title) || UNCOUNTABLE.test(title)) return words;
 	// Said letter by letter: "an eff-ay-cue".
 	return `${/^([aeiou]|FAQ)/i.test(words) ? "an" : "a"} ${words}`;
 }
@@ -141,9 +144,12 @@ export function clueFor(word: Word) {
 
 /** Whether a part is one you can see, and not just the component itself. */
 const isVisible = ({ name, role }: Part) =>
-	!/^(Root|Field|FieldSet)$|(Provider|Portal|Positioner|Viewport|Anchor|Spacer|Def)$/.test(
+	!/^(Root|FieldSet)$|(Provider|Portal|Positioner|Viewport|Anchor|Spacer|Def)$/.test(
 		name,
-	) && !/^(The whole|Invisible|Holds) |^Top part with|together$/.test(role);
+	) &&
+	!/^(The whole|Invisible|Holds) |^Keeps the label,|^Top part with|together$/.test(
+		role,
+	);
 
 const CHARTS =
 	/-(chart|plot|diagram|graph)$|heatmap|^(cohort-grid|sparkline|bar-list|distribution-bar|histogram|treemap|flowchart|choropleth-map|bubble-map|parallel-coordinates|population-pyramid|circle-packing|word-cloud|uptime-bar)$/;
@@ -181,6 +187,7 @@ const KEYBOARD = new Set([
 	"combobox",
 	"command-palette",
 	"comment-thread",
+	"comparison-table",
 	"contact-form",
 	"context-menu",
 	"cookie-banner",
@@ -233,6 +240,7 @@ const KEYBOARD = new Set([
 	"order-history",
 	"order-summary",
 	"order-tracker",
+	"page-header",
 	"pagination",
 	"password-field",
 	"password-reset",

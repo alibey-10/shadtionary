@@ -49,6 +49,27 @@ describe("every component", () => {
 		}
 	});
 
+	it("names the parts you can see in the prompt, not what holds them", () => {
+		const ask = (slug: string) =>
+			promptFor(words.find((w) => w.slug === slug) ?? words[0]);
+		expect(ask("inline-edit")).toContain("- Field: ");
+		expect(ask("time-picker")).toContain("- Field: ");
+		expect(ask("order-summary")).toContain("- Subtotal: ");
+		expect(ask("circle-packing")).toContain("- Group: ");
+		expect(ask("kbd")).toContain("- Plus sign: ");
+		expect(ask("toolbar")).toContain("- Group: ");
+		expect(ask("integrations-section")).toContain("- Connection text: ");
+		expect(ask("footer")).toContain("- Link group: ");
+		expect(ask("text-field")).not.toContain("- Field: ");
+		expect(ask("popover")).not.toContain("- Popover: ");
+		expect(ask("chart-card")).not.toContain("- Card: ");
+		expect(ask("bullet-chart")).not.toContain("- Chart: ");
+		expect(ask("uptime-bar")).not.toContain("- Chart: ");
+		expect(ask("marquee")).not.toContain("- Marquee: ");
+		for (const word of words)
+			expect(promptFor(word), word.slug).not.toContain(": it message");
+	});
+
 	it("has a prompt that is ready to paste", () => {
 		for (const word of words) {
 			const [first = "", second, ...rest] = promptFor(word).split("\n");
@@ -59,7 +80,7 @@ describe("every component", () => {
 			);
 			const ask = rest.pop() ?? "";
 			expect(first, word.slug).toMatch(
-				/^Add (a (?!FAQ)[^aeiouAEIOU]|an ([aeiou]|FAQ)|tabs|testimonials|resizable panels|share buttons|social links|job openings|filter chips|search suggestions|image hotspots|product recommendations|product reviews|trust badges|radio cards|reasoning steps).* to this page: (a|an|one|it|the) .+\.$/,
+				/^Add (a (?!FAQ)[^aeiouAEIOU]|an ([aeiou]|FAQ)|tabs|testimonials|resizable panels|share buttons|social links|job openings|filter chips|search suggestions|image hotspots|product recommendations|product reviews|trust badges|radio cards|reasoning steps|circle packing|express checkout|pagination).* to this page: (a|an|one|it|the) .+\.$/,
 			);
 			expect(second).toBe("Its parts:");
 			expect(rest.length, word.slug).toBeGreaterThanOrEqual(2);
@@ -89,6 +110,7 @@ describe("every component", () => {
 		expect(lineFor("dialog")).toEqual([`Make it ${keyboard}`]);
 		expect(lineFor("tabs")).toEqual([`Make them ${keyboard}`]);
 		expect(lineFor("bar-chart")).toEqual(["Make it accessible."]);
+		expect(lineFor("circle-packing")).toEqual(["Make it accessible."]);
 		expect(lineFor("testimonials")).toEqual(["Make them accessible."]);
 	});
 });
@@ -101,6 +123,9 @@ describe("words", () => {
 		expect(inSentence("Gantt Chart")).toBe("a Gantt chart");
 		expect(inSentence("Tabs")).toBe("tabs");
 		expect(inSentence("Testimonials")).toBe("testimonials");
+		expect(inSentence("Circle Packing")).toBe("circle packing");
+		expect(inSentence("Express Checkout")).toBe("express checkout");
+		expect(inSentence("Pagination")).toBe("pagination");
 		expect(inSentence("FAQ Section")).toBe("an FAQ section");
 		expect(inSentence("CTA Section")).toBe("a CTA section");
 	});

@@ -5,7 +5,6 @@ Use it for work that one person or a small team ticks off. When tasks go through
 ## Also known as
 
 - **To-do list**
-- **Todo list**
 - **Checklist**
 - **Issue list**
 - **Tasks view**

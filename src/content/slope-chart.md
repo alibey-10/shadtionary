@@ -4,9 +4,8 @@ With only two moments there is nothing else to look at, so the change stands out
 
 ## Also known as
 
-- **Slope graph**
-- **Before-and-after chart**
 - **Slopegraph**
+- **Before-and-after chart**
 
 ## Component Anatomy
 

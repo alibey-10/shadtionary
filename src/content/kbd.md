@@ -16,7 +16,7 @@ Use it wherever you name a key, so that nobody types the word "Enter". It only s
 |------|------|
 | **Key** | Box with a raised edge, like a real key |
 | **Symbol** | Letter or sign on the key, such as ⌘ |
-| **Plus sign** | Joins keys that are pressed together |
+| **Plus sign** | Joins keys that you press at the same time |
 | **Label** | Says what the shortcut does |
 
 ## Common use cases

@@ -33,7 +33,7 @@ Use a number field when **people count something small**:
 
 Avoid a number field when the number is only a name, such as a phone or card number (use a text field), when it can be anything between two ends (use a slider), or when there are three choices (use a toggle group).
 
-**Let people type it, too**: nobody clicks forty times. **At the end, the button goes grey**, and a note says why. **Make both buttons big** enough for a thumb. Apple calls it a stepper, which here means the row of steps in a form.
+**Let people type it, too**: nobody clicks forty times. **At the end, the button goes gray**, and a note says why. **Make both buttons big** enough for a thumb. Apple calls it a stepper, which here means the row of steps in a form.
 
 ## In a prompt
 

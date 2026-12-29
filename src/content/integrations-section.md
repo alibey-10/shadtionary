@@ -16,7 +16,7 @@ Use it to answer "Does it work with what I already have?". Logos of customers ar
 |------|------|
 | **App logo** | Tells which app it is at a glance |
 | **App name** | Written next to the logo |
-| **Connection text** | What the two do together |
+| **Connection text** | What you can do with both |
 | **Link to all** | Leads to the full list |
 
 ## Common use cases

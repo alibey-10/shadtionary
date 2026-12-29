@@ -14,7 +14,7 @@ The number answers "how much?", and the chart answers "how did we get there?". U
 
 | Part | Role |
 |------|------|
-| **Card** (Root) | The box around everything |
+| **Card** (Root) | The whole box around everything |
 | **Header** | Top row with the title and the controls |
 | **Title** | What the chart shows |
 | **PeriodSwitch** | Buttons to pick the time span, such as month or year |

@@ -12,7 +12,7 @@ It says the same as a [Gauge Chart](/content/gauge-chart) in a fraction of the s
 
 | Part | Role |
 |------|------|
-| **Chart** (Root) | One or more rows |
+| **Chart** (Root) | The whole chart, in one or more rows |
 | **Label** | What is measured |
 | **Bar** | The number so far |
 | **Target** | Short line across for the goal |

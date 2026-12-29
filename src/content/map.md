@@ -29,7 +29,7 @@ Use a map when people ask **where something is**:
 - **Holiday homes** — the area and prices
 - **Deliveries** — where the parcel is now
 
-Avoid a map when only the address matters (use a card), when you show numbers for countries (use a bar chart), or when people choose from a list of cities (use a combobox).
+Avoid a map when only the address matters (use a card), when you show numbers for countries (use a choropleth map), or when people choose from a list of cities (use a combobox).
 
 **Scrolling the page** must not zoom the map by accident. **List the places too**, for people who cannot use the map. **Load it late**: maps are heavy, and a still picture can stand in.
 

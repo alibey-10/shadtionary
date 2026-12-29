@@ -15,7 +15,7 @@ Use it for what people do again and again. Rare commands belong in a [Menubar](/
 |------|------|
 | **Tool button** | One tool, shown as an icon |
 | **Active tool** | The tool in use now, filled in |
-| **Group** | Tools that belong together |
+| **Group** | Tools of one kind, side by side |
 | **Separator** | Thin line between two groups |
 | **Undo button** | Takes back the last step |
 

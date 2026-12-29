@@ -9,7 +9,7 @@ Use it for one [Text Field](/content/text-field), select or checkbox. In a long 
 - **Form error**
 - **Input error**
 - **Error text**
-- **Helper text** — the hint that stands there before
+- **Helper text** — different: the hint that stands there before anything is wrong
 
 ## Component Anatomy
 

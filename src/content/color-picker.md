@@ -1,6 +1,6 @@
 A color picker is a panel for choosing a color: a field of shades, a strip with all hues and a box for the exact code.
 
-Use it when any color is allowed. If only a few are, a row of dots is faster, and that is a [Radio Group](/content/radio-group) in disguise.
+Use it when any color is allowed. If only a few are, a row of dots is faster, and that is a [Swatch Picker](/content/swatch-picker).
 
 ## Also known as
 
@@ -29,7 +29,7 @@ Use a color picker when people **may choose any color they like**:
 - **Charts** — tell lines and bars apart
 - **Labels and calendars** — give each one its own color
 
-Avoid a color picker when there are only a few colors (use a radio group), when people pick a look for the whole app (use a select), or for a product's colors (use a radio group).
+Avoid a color picker when there are only a few colors, such as for a product (use a swatch picker), or when people pick a look for the whole app (use a select).
 
 **Brand colors come first**, as swatches, because nobody finds them again by hand. **Accept every code**, with or without the #. **Warn about contrast** if text will stand on the color.
 

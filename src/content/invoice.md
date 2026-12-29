@@ -7,7 +7,7 @@ Use it when the buyer needs it for the taxes or for their company. For looking o
 - **Bill**
 - **Billing statement**
 - **Tax invoice**
-- **Receipt**
+- **Receipt** — strictly, what you get after paying
 - **Sales invoice**
 
 ## Component Anatomy

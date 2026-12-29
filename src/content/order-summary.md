@@ -16,7 +16,7 @@ Use it next to the cart and on every step of the checkout, so that the total is 
 |------|------|
 | **Title** | Says that this is your order |
 | **Product line** | One product, small, to check again |
-| **Subtotal** | All products together |
+| **Subtotal** | What the products cost, before the rest |
 | **Discount** | What a code or a sale takes off |
 | **Delivery** | What it costs to send |
 | **Tax** | The tax on top, or how much is included |

@@ -1,6 +1,6 @@
 A sunburst chart is a set of rings around a middle, where each ring splits the one inside it into smaller parts. It shows a whole, its groups and their parts at once.
 
-Read it from the inside out: the longer an arc, the bigger the share. Unlike a [Treemap](/content/treemap), it shows the levels clearly, but thin outer pieces have no room for a name.
+Read it from the inside out: the wider the angle of a piece, the bigger its share. Pieces further out look longer, so compare them only within one ring. Unlike a [Treemap](/content/treemap), it shows the levels clearly, but thin outer pieces have no room for a name.
 
 ## Also known as
 
@@ -17,7 +17,7 @@ Read it from the inside out: the longer an arc, the bigger the share. Unlike a [
 | **Chart** (Root) | The whole chart |
 | **InnerRing** | The groups at the top level |
 | **OuterRing** | Every group split into its parts |
-| **Sector** | One piece; longer means a larger share |
+| **Sector** | One piece; a wider angle means a larger share |
 | **CenterLabel** | The total, or the way back after zooming in |
 | **Label** | Name and share of the piece you point at |
 | **Legend** | Which color stands for which group |
