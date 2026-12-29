@@ -67,39 +67,6 @@
 .gbar .gplay {
 	min-width: 112px;
 }
-/* The prompt switch, as tall as the search. */
-.gbar fieldset {
-	display: flex;
-	height: 42px;
-	padding: 3px;
-	border: 1px solid var(--pl-line);
-	border-radius: 11px;
-	background: var(--pl-n1);
-}
-.gbar label {
-	position: relative;
-	display: grid;
-	place-items: center;
-	padding: 0 14px;
-	border-radius: 8px;
-	font-size: var(--pl-text-md);
-	font-weight: var(--pl-weight-label);
-	color: var(--pl-n4);
-	white-space: nowrap;
-	cursor: pointer;
-}
-.gbar label:hover {
-	color: var(--pl-ink);
-}
-.gbar label:has(:checked) {
-	background: var(--pl-paper);
-	color: var(--pl-ink);
-	box-shadow: var(--pl-shadow-sm);
-}
-.gbar label:has(:focus-visible) {
-	outline: 3px solid var(--pl-a);
-	outline-offset: 2px;
-}
 .gfind {
 	flex: 1;
 	min-width: 0;
@@ -383,15 +350,11 @@
 
 /* High contrast themes drop backgrounds, and with them what is selected. */
 @media (forced-colors: active) {
-	.gbar .pbtn[aria-pressed="true"],
-	.gbar label:has(:checked) {
+	.gbar .pbtn[aria-pressed="true"] {
 		forced-color-adjust: none;
 		background: Highlight;
 		border-color: Highlight;
 		color: HighlightText;
-	}
-	.gbar label:has(:focus-visible) {
-		outline-color: Highlight;
 	}
 	.gcard[data-target="true"] {
 		outline-color: Highlight;

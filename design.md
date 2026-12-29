@@ -28,6 +28,8 @@ The bar over the whole Plate: `src/components/plate/page-index.tsx`, its places 
 
 - **Folded:** one 42px line (46px below 1000px) with the section's name, a mark, and its pages. The bar hugs the name and is as wide as its line, up to 822px. A longer line (App UI) scrolls sideways, starts with the current page in the middle, and fades at an end that has more behind it.
 - **Open:** always 822px wide, so from the longest section only the height changes. All sections share six columns for their pages; the seventh page starts a second line. The number is `COLUMNS` in `page-index.tsx` and `6n + 1` in the stylesheet. The Plate behind it goes to 28% opacity and does not react; a click on it closes the bar. The bar lies over the page and pushes nothing down.
+- **Only the current page has volume, and only here.** The clay belongs to this bar on the home page; everything else uses the segmented control below. The tab is soft white clay in a shallow tray, lit from above; the names, the other pages and the bar stay flat, and orange stays with the mark. The bar ends 3px beyond the tab, so the volume is shading inside it, with one short shadow. Its colors are the `--ix-*` variables in `page-index.css`, for light and dark. It gives a little when pressed, but never bounces.
+- **Corners run parallel:** 14px for the tab and the fields under the mouse, 17px for the line, 18px for the folded bar and 22px for the open one. The last two are also in `page-index-fold.ts`.
 - **Below 1000px:** the bar is as wide as the screen, up to 640px, and its line scrolls sideways; open, each section has three columns under its name. This width is in both `page-index.css` and `page-index-fold.ts`.
 - **Place:** in the middle from 860px, else at the left, like the title.
 - **At rest the stylesheet alone places it.** Then the server's HTML is right before any script runs, and fonts and resizing need no script. The script only moves things between the two resting places, with one critically damped spring (no overshoot), and removes everything it set.
@@ -36,6 +38,15 @@ The bar over the whole Plate: `src/components/plate/page-index.tsx`, its places 
 - **Names answer like pages.** All four names can be clicked, so they look alike: grey at rest, ink on a grey field under the mouse. Only the current one is ink at rest, on its grey line and with the mark.
 - **Resting mouse:** after opening, nothing lights up until the mouse moves, and a second click on the same spot only closes.
 - The current section's name is a button with `aria-expanded`; everything else is a link. No menu roles.
+
+## Segmented control
+
+A few joined choices with one chosen, such as `Web page / Video` over the styles. It is the class `.pseg` in `site-chrome.css`, next to `.pbtn`. Use it wherever the site needs one, and do not draw another; a page may only change its height and place.
+
+- **What goes in it:** a `fieldset` of radios in labels, or buttons or links. The chosen one is found by `:checked`, `aria-selected`, `aria-pressed` or `aria-current`.
+- **A sense of depth, no more:** what is chosen is flat, with a hairline and a soft shadow, and lighter than its track in both themes. No gradient, no shading inside, nothing that gives when pressed.
+- **It slides** to a new choice like the tab in the page index. The keyboard and reduced motion get there at once, and so does a browser that cannot animate anchor positions.
+- **Not in the drawings:** tabs and switches inside the Plate belong to the illustration.
 
 ## Boards
 

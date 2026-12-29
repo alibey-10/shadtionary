@@ -17,15 +17,17 @@ export function UseSwitch({
 	labels,
 	use,
 	onUse,
+	className,
 }: {
 	legend: string;
 	labels: Record<PromptUse, string>;
 	use: PromptUse;
 	onUse: (use: PromptUse) => void;
+	className?: string;
 }) {
 	const name = React.useId();
 	return (
-		<fieldset>
+		<fieldset className={className}>
 			<legend className="sr-only">{legend}</legend>
 			{USES.map((u) => (
 				<label key={u}>
