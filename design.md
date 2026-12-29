@@ -39,6 +39,16 @@ The bar over the whole Plate: `src/components/plate/page-index.tsx`, its places 
 - **Resting mouse:** after opening, nothing lights up until the mouse moves, and a second click on the same spot only closes.
 - The current section's name is a button with `aria-expanded`; everything else is a link. No menu roles.
 
+## Browser window
+
+Every page on the Plate stands in a browser window: `src/components/plate/browser-chrome.tsx` and `.css`. It has to be known at a glance and then forgotten.
+
+- **Only what everyone knows:** three window buttons in their usual colors, one tab with the site's icon and the page's name, back, forward and reload, the address. Nothing in it can be clicked, and it is hidden from screen readers.
+- **Unlike the drawing:** the window has soft hairlines, its own three tones (`--bw-*`) and a shadow. The ink outlines belong to what is on the page. Red, yellow and green are used nowhere else.
+- **Edge to edge:** the page fills the window, without a rim around it or an outline of its own.
+- **Larger below 860px,** where the page is drawn at a third of its size.
+- **Not in the Scene:** it leaves when a part is opened, and small pictures of a component never have it.
+
 ## Segmented control
 
 A few joined choices with one chosen, such as `Web page / Video` over the styles. It is the class `.pseg` in `site-chrome.css`, next to `.pbtn`. Use it wherever the site needs one, and do not draw another; a page may only change its height and place.

@@ -10,9 +10,92 @@
 	gap: 24px;
 	height: var(--header-h);
 	padding: 0 28px;
-	border-bottom: 1px solid var(--pl-line);
-	background: var(--pl-field);
 	color: var(--pl-ink);
+}
+/* An open menu needs a solid header to hang from. */
+.sitehead:has(.sitehead-sheet:not([hidden])) {
+	background: var(--pl-field);
+}
+
+/* Frosted glass behind the header: thick at the top, and thinner all the way
+   down, so it has no edge anywhere. Each layer blurs what the ones before it
+   left, and ends higher up. The last one is only the color of the glass. They
+   are measured from the bottom, so a taller sheet ends just as softly. */
+.siteglass {
+	position: fixed;
+	inset: 0 0 auto;
+	/* Above the page, below the bars that stick to the header. */
+	z-index: 5;
+	height: calc(var(--header-h) + var(--header-fade));
+	pointer-events: none;
+}
+.siteglass i {
+	position: absolute;
+	inset: 0;
+	backdrop-filter: blur(var(--blur));
+	mask-image: linear-gradient(
+		to top,
+		transparent calc(var(--header-fade) * var(--clear)),
+		#000 calc(var(--header-fade) * var(--full))
+	);
+}
+.siteglass i:nth-child(1) {
+	--blur: 1px;
+	--clear: 0;
+	--full: 1;
+}
+.siteglass i:nth-child(2) {
+	--blur: 2px;
+	--clear: 0.4;
+	--full: 1.6;
+}
+.siteglass i:nth-child(3) {
+	--blur: 5px;
+	--clear: 0.85;
+	--full: 2.3;
+}
+.siteglass i:nth-child(4) {
+	--blur: 12px;
+	--clear: 1.4;
+	--full: 3.4;
+}
+.siteglass i:nth-child(5) {
+	backdrop-filter: none;
+	background: var(--glass);
+	mask-image: linear-gradient(
+		to top,
+		transparent,
+		rgb(0 0 0 / 0.14) calc(var(--header-fade) * 0.45),
+		rgb(0 0 0 / 0.42) var(--header-fade),
+		rgb(0 0 0 / 0.78) calc(var(--header-fade) * 1.55),
+		#000 calc(var(--header-fade) * 2)
+	);
+}
+/* A bar that sticks to the header brings one sheet for the two of them. */
+:is(.gbar, .mstick) > .siteglass {
+	position: absolute;
+	inset: calc(var(--header-h) * -1) 0 calc(var(--header-fade) * -1);
+	z-index: -1;
+	height: auto;
+}
+:is(.gbar, .mstick):not([data-stuck]) > .siteglass,
+html:has([data-stuck]) .siteglass:not([data-stuck] > *) {
+	display: none;
+}
+/* At the very top nothing is under the glass, so the fade would only dim what
+   the page begins with. Without this, it is too short to reach that. */
+@supports (animation-timeline: scroll()) {
+	.siteglass i {
+		opacity: 0;
+		animation: siteglass-in linear both;
+		animation-timeline: scroll(root);
+		animation-range: 0 48px;
+	}
+}
+@keyframes siteglass-in {
+	to {
+		opacity: 1;
+	}
 }
 .sitehead-skip {
 	position: absolute;
@@ -52,7 +135,8 @@
 	border-bottom: 2px solid transparent;
 	font-size: var(--pl-text-md);
 	font-weight: var(--pl-weight-label);
-	color: var(--pl-n4);
+	/* Readable on the glass, whatever is under it. */
+	color: var(--pl-ink-soft);
 	white-space: nowrap;
 }
 .sitehead-nav a:hover {
@@ -80,7 +164,7 @@
 	display: inline-flex;
 	align-items: center;
 	gap: 8px;
-	height: 40px;
+	height: 36px;
 	padding: 0 12px;
 	margin-right: 4px;
 	border: 1px solid var(--pl-line-strong);
@@ -107,8 +191,8 @@
 .sitehead-icon {
 	display: grid;
 	place-items: center;
-	width: 40px;
-	height: 40px;
+	width: 36px;
+	height: 36px;
 	border-radius: 10px;
 }
 .sitehead-icon svg {
@@ -188,7 +272,7 @@
 	display: flex;
 	align-items: center;
 	gap: 10px;
-	height: 40px;
+	height: 36px;
 	padding: 0 8px 0 13px;
 	border: 1px solid var(--pl-line-strong);
 	border-radius: 10px;
@@ -242,8 +326,8 @@
 	right: 1px;
 	display: grid;
 	place-items: center;
-	width: 38px;
-	height: 38px;
+	width: 34px;
+	height: 34px;
 	border-radius: 9px;
 }
 .finder-clear svg {

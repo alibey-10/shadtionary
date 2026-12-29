@@ -1,0 +1,175 @@
+/* The browser window around a page. Its lines are soft and it casts a shadow:
+   the ink outlines belong to what is drawn on the page. */
+.pl-page {
+	--bw-strip: #d9d5c7;
+	--bw-bar: #f5f3eb;
+	--bw-field: #ffffff;
+	--bw-line: #cfcbbd;
+	--bw-edge: #aca898;
+	border: 1px solid var(--bw-edge);
+	border-radius: 14px;
+	background: var(--pl-paper);
+}
+.dark .pl-page {
+	--bw-strip: #25231d;
+	--bw-bar: #3a372f;
+	--bw-field: #24221c;
+	--bw-line: #4a473d;
+	--bw-edge: #5a5649;
+}
+.stage:not([data-open]) .pl-page {
+	box-shadow: 0 1px 4px rgb(23 22 17 / 0.1);
+}
+/* At rest the whole page fits, so nothing but its shadow goes past the stage. */
+@container stage (width >= 860px) {
+	.stage:not([data-open], [data-moving]) :is(.pl-view, .pl-world) {
+		overflow: visible;
+	}
+	.stage:not([data-open]) .pl-page {
+		box-shadow:
+			0 26px 44px -22px rgb(23 22 17 / 0.34),
+			0 4px 14px rgb(23 22 17 / 0.09);
+	}
+	.dark .stage:not([data-open]) .pl-page {
+		box-shadow:
+			0 26px 44px -18px rgb(0 0 0 / 0.8),
+			0 4px 14px rgb(0 0 0 / 0.4);
+	}
+}
+/* The window has the outline, so the page needs none. */
+.pl-page > .sc {
+	border: 0;
+	border-radius: 0 0 13px 13px;
+}
+/* Close up there is no window. */
+.stage[data-close] .pl-page {
+	border-color: transparent;
+	border-radius: 0;
+}
+
+.bw {
+	border-radius: 13px 13px 0 0;
+	overflow: hidden;
+	background: var(--bw-strip);
+	color: var(--pl-n4);
+	letter-spacing: 0;
+	white-space: nowrap;
+}
+.bw svg {
+	flex: none;
+}
+.bw-tabs {
+	display: flex;
+	align-items: center;
+	height: 46px;
+	padding: 9px 18px 0;
+}
+.bw-lights {
+	display: flex;
+	gap: 9px;
+	margin-right: 28px;
+}
+.bw-lights i {
+	width: 14px;
+	height: 14px;
+	border-radius: 50%;
+	background: #ff5f57;
+	box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.14);
+}
+.bw-lights i:nth-child(2) {
+	background: #febc2e;
+}
+.bw-lights i:nth-child(3) {
+	background: #28c840;
+}
+/* One piece with the toolbar below it, into which it curves out. */
+.bw-tab {
+	position: relative;
+	display: flex;
+	align-items: center;
+	gap: 9px;
+	width: 252px;
+	height: 37px;
+	margin-right: 18px;
+	padding: 0 13px;
+	border-radius: 11px 11px 0 0;
+	background: var(--bw-bar);
+	font-size: 14.5px;
+	font-weight: var(--pl-weight-label);
+	color: var(--pl-ink);
+}
+.bw-tab::before,
+.bw-tab::after {
+	content: "";
+	position: absolute;
+	bottom: 0;
+	right: 100%;
+	width: 11px;
+	height: 11px;
+	background: radial-gradient(
+		circle at 0 0,
+		transparent 10.5px,
+		var(--bw-bar) 11px
+	);
+}
+.bw-tab::after {
+	right: auto;
+	left: 100%;
+	scale: -1 1;
+}
+.bw-tab span {
+	flex: 1;
+	min-width: 0;
+	overflow: hidden;
+	text-overflow: ellipsis;
+}
+.bw-tab > svg:last-child {
+	color: var(--pl-n4);
+}
+.bw-kite {
+	fill: var(--pl-a);
+}
+.bw-spar {
+	fill: none;
+	stroke: var(--bw-bar);
+	stroke-width: 1.1;
+}
+.bw-tools {
+	display: flex;
+	align-items: center;
+	gap: 17px;
+	height: 52px;
+	padding: 0 16px 0 18px;
+	border-bottom: 1px solid var(--bw-line);
+	background: var(--bw-bar);
+}
+.bw-off {
+	opacity: 0.4;
+}
+.bw-address {
+	flex: 1;
+	min-width: 0;
+	display: flex;
+	align-items: center;
+	gap: 9px;
+	height: 36px;
+	padding: 0 13px 0 14px;
+	border: 1px solid var(--bw-line);
+	border-radius: 18px;
+	background: var(--bw-field);
+	font-size: 15.5px;
+	font-weight: var(--pl-weight-text);
+}
+.bw-address span {
+	flex: 1;
+}
+.bw-address b {
+	font-weight: var(--pl-weight-label);
+	color: var(--pl-ink);
+}
+/* The page is drawn at a third of its size there. */
+@container stage (width < 860px) {
+	.bw {
+		zoom: 1.6;
+	}
+}
