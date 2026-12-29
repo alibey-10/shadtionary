@@ -16,7 +16,7 @@ const zero = () => ({
 	open: 0,
 	/** How far the current line is from the bar (0) to its columns (1). */
 	spread: 0,
-	// How far the white tab is behind: in the bar, in the columns (across and
+	// How far the clay tab is behind: in the bar, in the columns (across and
 	// down), in width.
 	bar: 0,
 	column: 0,
@@ -281,7 +281,7 @@ export class PageFold {
 		bar.style.width = `${now.w}px`;
 		bar.style.height = `${now.h}px`;
 		bar.style.transform = `translate(${now.x}px,0)`;
-		bar.style.borderRadius = `${12 + 4 * now.open}px`;
+		bar.style.borderRadius = `${18 + 4 * now.open}px`;
 		this.el(".ix-sheet").style.transform =
 			`translate(${4 * now.open - 4}px,${now.y}px)`;
 		const back = 1 - now.spread;
