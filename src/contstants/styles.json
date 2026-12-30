@@ -270,7 +270,7 @@
 			"aka": "Sleek tech, sci-fi interface, high-tech",
 			"desc": "Dark, smooth surfaces with thin glowing seams and precise rings, like the inside of a concept car.",
 			"prompt": "futuristic design, dark brushed metal surfaces, thin glowing blue seams, slowly turning precision rings, sleek light sweeps",
-			"pagePrompt": "Restyle this page to look futuristic: smooth graphite surfaces, thin lines of pale blue light along the edges, precise rings and arcs, wide type and slow sweeps of light."
+			"pagePrompt": "Restyle this page to look futuristic: smooth graphite panels, thin lines of pale blue light in the seams, a precise metal dial with slow arcs of light, and thin, wide type."
 		},
 		{
 			"slug": "chrome",
@@ -350,7 +350,7 @@
 			"aka": "Noise gradient, grainy texture",
 			"desc": "Smooth, shifting color gradients with a layer of fine noise on top. The grain makes digital art feel printed and tactile.",
 			"prompt": "grainy gradient background, warm colors, subtle film grain texture",
-			"pagePrompt": "Restyle this page with grainy gradients: warm orange, pink and purple that blend smoothly behind the sections, fine noise on top like film grain, and large simple type."
+			"pagePrompt": "Restyle this page with grainy gradients: warm orange, pink and purple that blend behind the sections, shadows that break up into fine grain, and large simple type."
 		},
 		{
 			"slug": "duo",
@@ -878,9 +878,9 @@
 			"base": 6,
 			"name": "Industrial",
 			"aka": "Factory look, warehouse style, urban loft",
-			"desc": "A factory that nobody tried to hide: bare concrete, dark steel, bolts, stencil letters and warning stripes.",
-			"prompt": "industrial style, bare concrete wall, dark steel beam with bolts, riveted steel plates swinging from a crane hook, hazard stripes, stencil lettering, hard side light",
-			"pagePrompt": "Restyle this page as industrial: bare concrete and dark steel with one safety yellow, bolted beams, riveted plates, a hazard stripe, square buttons and condensed stencil headings."
+			"desc": "A factory that nobody tried to hide: poured concrete, bolted steel, grid windows, stencil letters and one warning color.",
+			"prompt": "industrial style, poured concrete wall with seams and water stains, rusty bolted steel beam, riveted steel plates swinging from a striped crane hook, steel grid window with hazy daylight, worn stencil lettering",
+			"pagePrompt": "Restyle this page as industrial: poured concrete, a bolted steel beam on top, steel grid windows, riveted plates as buttons, worn stencil headings and one safety yellow."
 		},
 		{
 			"slug": "aero",

@@ -14,6 +14,7 @@ const css = [
 	"style-preview-screens.css",
 	"style-preview-crafts.css",
 	"style-preview-aesthetics.css",
+	"style-preview-surfaces.css",
 ]
 	.map((file) =>
 		readFileSync(

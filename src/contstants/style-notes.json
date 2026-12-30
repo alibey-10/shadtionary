@@ -3231,11 +3231,11 @@
 		"signs": [
 			{
 				"name": "Bare concrete",
-				"text": "Grey walls with seams and small holes"
+				"text": "Grey walls with seams, small holes and water stains"
 			},
 			{
 				"name": "Steel",
-				"text": "Beams, plates, bolts and rivets"
+				"text": "Beams, grid windows, plates, bolts and rivets"
 			},
 			{
 				"name": "Stencil type",
