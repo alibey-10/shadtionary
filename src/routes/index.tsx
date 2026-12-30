@@ -1,12 +1,18 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { Home } from "@/components/plate/home";
 import { parseHomeSearch } from "@/components/plate/links";
+import { motionPlate } from "@/components/plate/motion-plate-loader";
 import { canonicalOrigin } from "@/lib/seo-middleware";
 import { loadWords } from "@/lib/words.functions";
 
 export const Route = createFileRoute("/")({
 	component: Home,
 	validateSearch: parseHomeSearch,
+	// Here and not in the loader, which only runs for the first view of this
+	// page. The old page stays until the new one can be drawn as a whole.
+	beforeLoad: async ({ search }) => {
+		if (search.view) await motionPlate.load().catch(() => {});
+	},
 	loader: async ({ location }) => {
 		const { view, page, item, at } = parseHomeSearch(location.search);
 		const { sceneFor, SCENES } = await import("@/components/plate/scenes");

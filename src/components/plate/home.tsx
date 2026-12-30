@@ -4,6 +4,7 @@ import { Arrow } from "@/components/arrow";
 import { Synonyms } from "@/components/synonyms";
 import { akaOf, titleOf, toWord } from "@/lib/words";
 import { guessSearch, type HomeSearch } from "./links";
+import { motionPlate } from "./motion-plate-loader";
 import { PageIndex, pageSearch } from "./page-index";
 import { PlateStage } from "./plate-stage";
 import { canQuiz } from "./quiz";
@@ -12,9 +13,16 @@ import { namesOn, pageName, SCENES, sceneFor, sceneOf } from "./scenes";
 import { WordHeader, WordNames } from "./word-header";
 import { WordIndex } from "./word-index";
 
-const MotionPlate = React.lazy(() =>
-	import("./motion-plate").then((m) => ({ default: m.MotionPlate })),
-);
+// Its styles come with the page itself: loaded with its code, they would be
+// missing from the server's HTML, and the first paint would have no layout.
+import "./motion-plate.css";
+import "./motion-prompt.css";
+
+function MotionView(props: React.ComponentProps<typeof motionPlate.Lazy>) {
+	// Settled once, as switching from one to the other would start it over.
+	const [View] = React.useState(() => motionPlate.loaded ?? motionPlate.Lazy);
+	return <View {...props} />;
+}
 
 const FIRST_MOTION = {
 	styles: "iso",
@@ -271,7 +279,7 @@ export function Home() {
 				</div>
 				{view ? (
 					<React.Suspense fallback={null}>
-						<MotionPlate
+						<MotionView
 							key={view}
 							kind={view}
 							slug={search.item ?? FIRST_MOTION[view]}
