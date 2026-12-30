@@ -1,0 +1,174 @@
+/* The background of the Styles page's header (style-sky.tsx). It stays out of the
+   words' way: kites beside the title, strings below the text, and paper that
+   fades out before either. */
+.ghead:has(.sky) {
+	/* The title's size, which decides how much room there is beside it. */
+	--title: clamp(36px, 4.6vw, 66px);
+	--kite: clamp(76px, 11vw, 164px);
+	/* From the middle of the page to the middle of a kite. */
+	--away: calc(var(--title) * 7.2 + var(--kite) * 0.56);
+	--kite-top: calc(var(--above) - 28px);
+	/* Up to the middle of the button, which is 48px high. */
+	--hold: calc(var(--below) + 24px);
+	position: relative;
+	isolation: isolate;
+	border-bottom-color: transparent;
+}
+.sky {
+	--ink: var(--pl-n3);
+	position: absolute;
+	inset: 0 -28px -1px;
+	z-index: -1;
+	overflow: hidden;
+	border-bottom: 1px solid var(--pl-line);
+	pointer-events: none;
+}
+.sky-side {
+	position: absolute;
+	inset: 0 50% 0 0;
+}
+.sky-side[data-side="made"] {
+	inset: 0 0 0 50%;
+}
+
+/* Drafting paper under the drawing, printed dots under the finished kite. */
+.sky-side::before {
+	content: "";
+	position: absolute;
+	inset: 0;
+	background:
+		linear-gradient(var(--pl-grid) 1px, transparent 1px) 0 -1px / 24px 24px,
+		linear-gradient(90deg, var(--pl-grid) 1px, transparent 1px) -1px 0 / 24px
+		24px;
+	/* Gone where the title starts, and soft below the site's own header. */
+	--fade: linear-gradient(transparent, #000 72px);
+	mask:
+		linear-gradient(90deg, #000, transparent calc(100% - var(--title) * 7.2)),
+		var(--fade);
+	mask-composite: intersect;
+}
+.sky-side[data-side="made"]::before {
+	background:
+		radial-gradient(var(--pl-n2) 1.3px, transparent 1.8px) right top / 12px 12px;
+	mask:
+		linear-gradient(-90deg, #000, transparent calc(100% - var(--title) * 7.2)),
+		var(--fade);
+	mask-composite: intersect;
+}
+
+.sky-kite {
+	position: absolute;
+	top: var(--kite-top);
+	right: calc(var(--away) - var(--kite) / 2);
+	width: var(--kite);
+	overflow: visible;
+	fill: none;
+	stroke: var(--ink);
+	stroke-width: 1.4;
+	stroke-linecap: round;
+	stroke-linejoin: round;
+}
+[data-side="made"] > .sky-kite {
+	right: auto;
+	left: calc(var(--away) - var(--kite) / 2);
+}
+/* Around the cross, where the string is tied. */
+.sky-tilt {
+	transform-origin: 0 -14px;
+	transform: rotate(-14deg);
+	transition: transform 0.6s cubic-bezier(0.3, 0.45, 0.15, 1);
+}
+[data-side="made"] .sky-tilt {
+	transform: rotate(14deg);
+}
+/* A pull on the strings. */
+.ghead:has(.gflip:is(:hover, :focus-visible)) {
+	& .sky-tilt {
+		transform: rotate(-5deg);
+	}
+	& [data-side="made"] .sky-tilt {
+		transform: rotate(5deg);
+	}
+}
+
+.sky-line {
+	position: absolute;
+	/* The cross is 70 of 224 down in the kite's picture, which is 1.6 as tall as wide. */
+	top: calc(var(--kite-top) + var(--kite) * 0.5);
+	right: 90px;
+	bottom: var(--hold);
+	width: calc(var(--away) - 90px);
+	height: calc(100% - var(--hold) - var(--kite-top) - var(--kite) * 0.5);
+	fill: none;
+	stroke: var(--ink);
+}
+[data-side="made"] > .sky-line {
+	right: auto;
+	left: 90px;
+	transform: scaleX(-1);
+}
+.sky-line path {
+	vector-effect: non-scaling-stroke;
+	stroke-width: 1.25;
+}
+
+.sky-guide {
+	stroke-width: 0.8;
+	stroke-dasharray: 5 3 1 3;
+}
+.sky-size {
+	stroke-width: 0.8;
+}
+.sky-spar {
+	stroke-width: 1;
+}
+.sky-kite circle {
+	fill: var(--pl-field);
+	stroke-width: 1.2;
+}
+.sky-panel {
+	stroke: none;
+	fill: var(--pl-paper);
+}
+.sky-panel.p1 {
+	fill: var(--pl-am);
+}
+.sky-panel.p4 {
+	fill: var(--pl-at);
+}
+#sky-dots circle {
+	fill: var(--pl-am);
+	stroke: none;
+}
+#sky-hatch path {
+	stroke: var(--pl-n3);
+	stroke-width: 1.2;
+}
+[data-side="made"] .sky-bow {
+	fill: var(--pl-at);
+}
+
+@media (max-width: 859px) {
+	.sky {
+		inset-inline: -16px;
+	}
+}
+/* The title needs the whole width, so only the paper is left. */
+@media (max-width: 759px) {
+	.sky :is(.sky-kite, .sky-line) {
+		display: none;
+	}
+	.sky-side::before {
+		/* Beside the title only: the text below it is as wide as the screen. */
+		--fade: linear-gradient(transparent, #000 48px, transparent 136px);
+		mask-image: linear-gradient(90deg, #000, transparent 76px), var(--fade);
+	}
+	.sky-side[data-side="made"]::before {
+		mask-image: linear-gradient(-90deg, #000, transparent 76px), var(--fade);
+	}
+}
+@media (prefers-reduced-motion: reduce) {
+	.sky-tilt {
+		transition: none;
+	}
+}

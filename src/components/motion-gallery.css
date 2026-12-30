@@ -3,117 +3,80 @@
 	background: var(--pl-field);
 	padding: 0 28px 96px;
 }
+/* Read from top to bottom: the title, what to do here, and the one orange thing. */
 .ghead {
-	display: grid;
-	grid-template-columns: 1fr auto;
-	gap: 10px 32px;
-	align-items: end;
-	padding: 36px 0 22px;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	text-align: center;
+	/* The background of Styles is placed by these too. */
+	--above: 84px;
+	--below: 76px;
+	padding: var(--above) 0 var(--below);
+	border-bottom: 1px solid var(--pl-line);
 }
 .ghead h1 {
-	grid-column: 1 / -1;
-	font-size: clamp(32px, 3.6vw, 52px);
+	font-size: clamp(36px, 4.6vw, 66px);
 	line-height: 1;
 	font-weight: var(--pl-weight-title);
 	font-stretch: 92%;
-	letter-spacing: -0.025em;
+	letter-spacing: -0.03em;
 	color: var(--pl-ink);
 	text-wrap: balance;
 }
+.ghead h2,
 .ghead p {
-	max-width: 62ch;
+	max-width: 58ch;
+	margin-top: 16px;
 	font-size: var(--pl-text-xl);
 	line-height: 1.48;
 	font-weight: var(--pl-weight-text);
 	color: var(--pl-ink-soft);
-	text-wrap: pretty;
+	text-wrap: balance;
 }
-.gal .pbtn {
-	background: var(--pl-paper);
-	color: var(--pl-ink);
-	border: 1.5px solid var(--pl-line-strong);
-	font-weight: var(--pl-weight-label);
-	box-shadow: var(--pl-shadow-sm);
+.gflip {
+	gap: 11px;
+	min-height: 48px;
+	margin-top: 24px;
+	padding: 8px 20px 8px 16px;
+	border-radius: 12px;
+	font-size: var(--pl-text-lg);
 }
-.gal .pbtn:hover {
-	border-color: var(--pl-line-hover);
-	background: var(--pl-n1);
+.gdeck {
+	width: 26px;
+	height: 20px;
+	overflow: visible;
+}
+.gdeck rect {
+	fill: var(--pl-a);
+	stroke: currentColor;
+	stroke-width: 1.6;
+	transform-origin: 13px 20px;
+	transition:
+		transform 0.3s cubic-bezier(0.3, 0.45, 0.15, 1),
+		fill 0.15s;
+}
+.gdeck rect:nth-child(1) {
+	transform: translateX(-3px) rotate(-16deg);
+}
+.gdeck rect:nth-child(2) {
+	transform: translateX(3px) rotate(16deg);
+}
+.gdeck rect:nth-child(3) {
+	fill: currentColor;
+}
+.gflip:hover .gdeck rect:not(:nth-child(3)) {
+	fill: var(--pl-a-hover);
+}
+.gflip:is(:hover, :focus-visible) .gdeck rect:nth-child(1) {
+	transform: translateX(-5px) rotate(-28deg);
+}
+.gflip:is(:hover, :focus-visible) .gdeck rect:nth-child(2) {
+	transform: translateX(5px) rotate(28deg);
 }
 .gal :is(a, button):focus-visible {
 	outline: 3px solid var(--pl-a);
 	outline-offset: 2px;
-}
-
-/* Search, the prompt switch and playback, always at hand */
-.gbar {
-	position: sticky;
-	top: var(--header-h);
-	z-index: 10;
-	display: flex;
-	gap: 8px;
-	margin: 0 -28px;
-	/* Close to the header's own row, so the two read as one. */
-	padding: 4px 28px 10px;
-}
-.gbar .pbtn {
-	gap: 7px;
-}
-.gbar .pbtn[aria-pressed="true"] {
-	background: var(--pl-active-bg);
-	border-color: var(--pl-active-border);
-	color: var(--pl-active-fg);
-}
-.gbar .gplay {
-	min-width: 112px;
-}
-.gfind {
-	flex: 1;
-	min-width: 0;
-	max-width: 460px;
-	margin-right: auto;
-	display: flex;
-	align-items: center;
-	gap: 10px;
-	height: 42px;
-	padding-left: 12px;
-	border: 1.5px solid var(--pl-line-strong);
-	border-radius: 10px;
-	background: var(--pl-paper);
-	box-shadow: var(--pl-shadow-sm);
-}
-.gfind:focus-within {
-	outline: 3px solid var(--pl-a);
-	outline-offset: 2px;
-}
-.gfind svg {
-	flex: none;
-}
-.gfind input {
-	flex: 1;
-	min-width: 0;
-	height: 100%;
-	font-size: var(--pl-text-lg);
-	outline: none;
-}
-.gfind input::placeholder {
-	color: var(--pl-n4);
-	opacity: 1;
-}
-.gcount {
-	font-size: var(--pl-text-md);
-	color: var(--pl-n4);
-	white-space: nowrap;
-	padding-right: 4px;
-}
-.gfind button {
-	display: grid;
-	place-items: center;
-	width: 40px;
-	height: 40px;
-	border-radius: 8px;
-}
-.gfind button:hover {
-	background: var(--pl-n1);
 }
 
 .ggroup {
@@ -121,21 +84,14 @@
 	grid-template-columns: 210px minmax(0, 1fr);
 	gap: 24px 36px;
 	padding: 36px 0 24px;
-	scroll-margin-top: calc(var(--header-h) + 65px);
+	scroll-margin-top: calc(var(--header-h) + 12px);
 }
 .ggroup + .ggroup {
 	border-top: 1px solid var(--pl-line);
 }
-.ggroup[data-empty] {
-	grid-template-columns: minmax(0, 1fr);
-}
-.ggroup[data-empty] p {
-	font-size: var(--pl-text-xl);
-	color: var(--pl-ink);
-}
 .gname {
 	position: sticky;
-	top: calc(var(--header-h) + 95px);
+	top: calc(var(--header-h) + 32px);
 	align-self: start;
 }
 .gname h2 {
@@ -159,7 +115,7 @@
 	grid-template-columns: repeat(auto-fill, minmax(min(330px, 100%), 1fr));
 	column-gap: 28px;
 }
-/* Cards in a row line up their names, texts and prompts. */
+/* Cards in a row line up their names, texts and full-page buttons. */
 .gcard {
 	display: grid;
 	grid-row: span 6;
@@ -168,7 +124,7 @@
 	margin-bottom: 44px;
 	font-size: var(--pl-text-md);
 	line-height: 1.48;
-	scroll-margin-top: calc(var(--header-h) + 95px);
+	scroll-margin-top: calc(var(--header-h) + 32px);
 }
 .gcard[data-target="true"] {
 	outline: 3px solid var(--pl-a);
@@ -234,51 +190,40 @@
 }
 .gcard .gdesc {
 	grid-row: 4;
+	align-self: start;
 	margin-top: 8px;
 	font-size: var(--pl-text-md);
 	line-height: 1.48;
 	font-weight: var(--pl-weight-text);
 	color: var(--pl-ink-soft);
+	text-wrap: wrap;
+	display: -webkit-box;
+	-webkit-box-orient: vertical;
+	-webkit-line-clamp: 2;
+	line-clamp: 2;
+	overflow: hidden;
 }
 .gcard .gbuilt {
 	grid-row: 5;
+	align-self: start;
 	margin-top: 6px;
 	font-size: var(--pl-text-xs);
 	line-height: 1.4;
 	color: var(--pl-n4);
 }
-.gcard .mprompt {
+.gcard .gmore {
 	grid-row: 6;
-	margin-top: 14px;
-	gap: 12px;
-	padding: 14px;
+	justify-self: end;
+	align-self: end;
+	margin-top: 10px;
 }
-.gcard .mprompt .pbtn {
-	min-height: 36px;
-	margin-top: auto;
-	padding: 4px 14px;
-	font-size: var(--pl-text-sm);
-	font-weight: var(--pl-weight-label);
-	background: var(--pl-paper);
-	color: var(--pl-ink);
-	border: 1.5px solid var(--pl-line-strong);
-	box-shadow: var(--pl-shadow-sm);
+.gcard .gmore svg {
+	flex: none;
+	width: 15px;
+	transition: transform 0.15s;
 }
-.gcard .mprompt .pbtn:hover {
-	background: var(--pl-a);
-	border-color: var(--pl-a);
-	color: var(--pl-on-a);
-}
-.gname a {
-	font-weight: var(--pl-weight-strong);
-	color: var(--pl-ink);
-	text-decoration: underline;
-	text-decoration-color: var(--pl-a);
-	text-decoration-thickness: 3px;
-	text-underline-offset: 4px;
-}
-.gname .pbtn {
-	margin-top: 16px;
+.gcard .gmore:is(:hover, :focus-visible) svg {
+	transform: translateX(2px);
 }
 
 @media (max-width: 1159px) {
@@ -294,72 +239,43 @@
 		margin-top: 4px;
 	}
 }
+/* Align the ghost button's arrow with the card's right edge. */
+@media (min-width: 860px) {
+	.gcard .gmore {
+		margin-right: -12px;
+	}
+}
 @media (max-width: 859px) {
 	.gal {
 		padding: 0 16px 72px;
 	}
 	.ghead {
-		grid-template-columns: 1fr;
-		justify-items: start;
-		gap: 14px;
-		padding: 24px 0 18px;
+		--above: 48px;
+		--below: 44px;
 	}
-	.gbar {
-		margin: 0 -16px;
-		padding: 4px 16px 10px;
+	.ghead h2,
+	.ghead p {
+		margin-top: 12px;
 	}
-}
-/* No room beside the search: the switch gets a low row of its own, and what is
-   scrolled to has to clear that too. */
-@media (max-width: 759px) {
-	.gbar:has(fieldset) {
-		flex-wrap: wrap;
-		row-gap: 6px;
-		padding-block: 4px 8px;
-	}
-	/* Leaves the search what the two buttons do not need. */
-	.gbar:has(fieldset) .gfind {
-		flex-basis: 0;
-	}
-	.gbar fieldset {
-		order: 1;
-		flex: 0 0 100%;
-		height: 38px;
-	}
-	.gbar label {
-		flex: 1;
-	}
-	.gbar:has(fieldset) ~ .ggroup {
-		scroll-margin-top: calc(var(--header-h) + 105px);
-	}
-	.gbar:has(fieldset) ~ .ggroup .gcard {
-		scroll-margin-top: calc(var(--header-h) + 135px);
+	.gflip {
+		margin-top: 20px;
 	}
 }
 @media (max-width: 599px) {
-	.gwide {
-		position: absolute;
-		width: 1px;
-		height: 1px;
-		overflow: hidden;
-		clip-path: inset(50%);
-	}
-	.gbar .pbtn {
-		padding: 6px 11px;
-	}
-	.gbar .gplay {
-		min-width: 0;
+	.gflip {
+		width: 100%;
 	}
 }
 
-/* High contrast themes drop backgrounds, and with them what is selected. */
-@media (forced-colors: active) {
-	.gbar .pbtn[aria-pressed="true"] {
-		forced-color-adjust: none;
-		background: Highlight;
-		border-color: Highlight;
-		color: HighlightText;
+@media (prefers-reduced-motion: reduce) {
+	.gdeck rect,
+	.gcard .gmore svg {
+		transition: none;
 	}
+}
+
+/* High contrast themes drop backgrounds, so outline the targeted card. */
+@media (forced-colors: active) {
 	.gcard[data-target="true"] {
 		outline-color: Highlight;
 	}
