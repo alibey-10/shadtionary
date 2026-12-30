@@ -4,14 +4,14 @@ import { componentTitle, descriptionOf, titleOf } from "@/lib/words";
 import type { HomeSearch } from "./links";
 import { pageName, SCENES, sceneFor, sceneOf } from "./scenes";
 
-const HOME = "Web UI Visual Dictionary: Components & Styles · Shadtionary";
+const HOME = "Web UI Visual Dictionary: Components & Styles - Shadtionary";
 
 const itemIn = <T extends { slug: string }>(list: T[], slug?: string) =>
 	list.find((it) => it.slug === slug);
 
 /** What the browser's tab, history and bookmarks call a view of the home page. */
 export function titleFor({ view, page, item, at, quiz }: HomeSearch) {
-	const named = (title: string) => `${title} · Shadtionary`;
+	const named = (title: string) => `${title} - Shadtionary`;
 	if (quiz && !view && !item) {
 		const scene = SCENES.find((s) => s.id === page) ?? SCENES[0];
 		return named(`Guess the names on the ${pageName(scene)}`);

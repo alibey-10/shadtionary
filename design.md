@@ -4,6 +4,10 @@ Layout contracts we do not want to drift by mistake.
 
 Global styling — palette tokens, typography scale, spacing variables, and responsive breakpoints — lives in `src/styles.css` and the component stylesheets (`src/components/plate/plate.css`, `src/components/entry/entry.css`). Do not duplicate those values here; refer to the stylesheets as the source of truth.
 
+## Hard rules
+
+- Page titles (`<title>` and `og:title`) use a hyphen with spaces (` - `) between the page name and `Shadtionary`. Never use a dot (`·`, `•`, or `.`) as that divider, on any route, title helper, or 404/error state.
+
 ## Shared component header and fold
 
 The zoomed-in component view on the home Plate (`/?item={slug}`) and the full entry page (`/content/{slug}`) share the exact same header and below-Plate names bar via `WordHeader` and `WordNames` (`src/components/plate/word-header.tsx`).

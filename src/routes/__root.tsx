@@ -31,7 +31,7 @@ export const Route = createRootRoute({
 		const lost = matches.some(
 			(m) => m.status === "notFound" || m.globalNotFound,
 		);
-		const title = lost ? "There is no page here · Shadtionary" : "Shadtionary";
+		const title = lost ? "There is no page here - Shadtionary" : "Shadtionary";
 		const ogImageUrl = `${origin}/og-image.png`;
 
 		return {

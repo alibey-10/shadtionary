@@ -2,7 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { MotionGallery } from "@/components/motion-gallery";
 import transitionsData from "@/contstants/transitions.json";
 
-const title = "26 Web UI Transitions: Live Previews & Prompts · Shadtionary";
+const title = "26 Web UI Transitions: Live Previews & Prompts - Shadtionary";
 const description =
 	"26 web transitions by name, each with a live example and a prompt to copy: crossfade, shared element, circle reveal and more.";
 

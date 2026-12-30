@@ -79,7 +79,7 @@ describe("labelled pages", () => {
 	it("are called a page once", () => {
 		expect(SCENES.map(pageName).filter((n) => /page page/.test(n))).toEqual([]);
 		expect(titleFor({ page: "landing" })).toBe(
-			"Landing page with every part named · Shadtionary",
+			"Landing page with every part named - Shadtionary",
 		);
 		expect(titleFor({ page: "actions" })).toContain("Actions page with");
 	});
