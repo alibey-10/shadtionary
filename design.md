@@ -64,6 +64,18 @@ The picture on a [Style page](#style-page-and-transition-page) and in the quick 
 - **Edge to edge:** the picture fills the window, without a rim around it or an outline of its own.
 - **Only there:** the small pictures of other styles have none.
 
+## Buttons
+
+The classes `.pbtn` (with `.solid`, `.ghost` and `.small`) in `site-chrome.css`, and the split `Copy prompt` in `prompt-button.css`. Their colors and shadows are the `--pl-btn*` and `--pl-float*` variables in `styles.css`, for light and dark. A page may change their size and place, never these.
+
+- **Primary, `.solid`, floats:** a flat orange face with a lit upper edge, close above the page. All its depth is in the shadow, so it is not clay, which belongs to the current page. It rises 1px when pointed at and goes down when pressed, and does not change its color. Only the two halves of `Copy prompt` get darker, to tell which one it is.
+- **The shadow is short:** it ends about 10px below the button. In the dark it is black, never an orange glow.
+- **Secondary is oat:** a step darker than the page, with a fine line and a lit upper edge. It is never white.
+- **The same oat** is on every other quiet button outside the drawings: GitHub, back to the top, and `Copy` in the prompt panel.
+- **The search field is sunk in, not raised:** the same warm paper, with a dark upper edge, shade under it and light on its lower edge (`--pl-well*`). So it can be told from the buttons beside it without being white. In the dark it is not sunk in: a flat, soft fill a little lighter than the page, without an edge, shade or light. Do not add any; shade on black only looks heavy.
+- **The search field is short until it is used:** the lens and `Describe it`, nothing else. `/` and `⌘K` lead to it, but no key is drawn in it: that would be a second icon in a small box. When it gets the focus it widens to the left to 440px, or to the room there is, and the rest of the placeholder comes after the first words, which do not move. Its right edge stays, so nothing beside it shifts. With words in it, it stays wide. On a phone it widens over the logo while the search covers the page. With reduced motion it is wide at once.
+- **While you type it stays warm:** one orange edge, an orange lens and cursor, and no second outline. In the light it has a soft halo, in the dark only a fine line. The panel below is warm paper too (`--pl-pop*`), a step lighter than the page, with its quieter half a step darker.
+
 ## Segmented control
 
 A few joined choices with one chosen, such as `Slow / Normal / Fast` on a [Transition page](#style-page-and-transition-page). It is the class `.pseg` in `site-chrome.css`, next to `.pbtn`. Use it wherever the site needs one, and do not draw another; a page may only change its height and place.

@@ -72,9 +72,6 @@
 .gdeck rect:nth-child(3) {
 	fill: currentColor;
 }
-.gflip:hover .gdeck rect:not(:nth-child(3)) {
-	fill: var(--pl-a-hover);
-}
 .gflip:is(:hover, :focus-visible) .gdeck rect:nth-child(1) {
 	transform: translateX(-5px) rotate(-28deg);
 }

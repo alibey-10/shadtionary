@@ -5,7 +5,30 @@
 	border-radius: 10px;
 	background: var(--pl-a);
 	color: var(--pl-on-a);
-	box-shadow: var(--pl-shadow-sm);
+	box-shadow: var(--pl-float);
+	transition:
+		box-shadow 0.16s,
+		translate 0.16s cubic-bezier(0.3, 0.45, 0.15, 1);
+}
+/* By its two halves, as the panel is inside it too. */
+.prompt-split:has(> button:hover) {
+	box-shadow: var(--pl-float-hover);
+	translate: 0 -1px;
+}
+.prompt-split:has(> button:active) {
+	box-shadow: var(--pl-float-down);
+	translate: 0 1px;
+	transition-duration: 0.05s;
+}
+/* The lit edge, and room for the pointer while the button rises. */
+.prompt-split > button {
+	position: relative;
+	box-shadow: inset 0 1px 0 var(--pl-float-edge);
+}
+.prompt-split > button::after {
+	content: "";
+	position: absolute;
+	inset: -2px 0;
 }
 .prompt-split-copy {
 	display: inline-flex;
@@ -48,7 +71,6 @@
 .prompt-split-toggle:focus-visible {
 	outline: 3px solid var(--pl-a);
 	outline-offset: 2px;
-	position: relative;
 	z-index: 1;
 }
 @media (min-width: 860px) {
@@ -105,9 +127,10 @@
 }
 .prompt-panel-copy {
 	padding: 3px 10px 3px 8px;
-	border: 1px solid var(--pl-line-strong);
+	border: 1px solid var(--pl-btn-line);
 	border-radius: 7px;
-	background: var(--pl-paper);
+	background: var(--pl-btn);
+	box-shadow: var(--pl-btn-lift);
 	color: var(--pl-ink);
 	font-size: var(--pl-text-xs);
 	font-weight: var(--pl-weight-label);
@@ -124,8 +147,11 @@
 	flex: none;
 }
 .prompt-panel-copy:hover {
-	border-color: var(--pl-line-hover);
-	background: var(--pl-n1);
+	border-color: var(--pl-btn-line-hover);
+	background: var(--pl-btn-hover);
+}
+.prompt-panel-copy:active {
+	box-shadow: var(--pl-btn-down);
 }
 .prompt-panel-text {
 	font-size: var(--pl-text-md);
@@ -135,6 +161,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+	.prompt-split,
 	.prompt-split-copy,
 	.prompt-split-toggle,
 	.prompt-split-toggle svg,

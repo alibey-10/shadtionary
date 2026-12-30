@@ -327,18 +327,7 @@
 	gap: 8px;
 }
 .answers .pbtn {
-	background: var(--pl-paper);
 	font-weight: var(--pl-weight-strong);
-}
-.answers .pbtn:hover {
-	background: var(--pl-n1);
-}
-.answers .pbtn.solid {
-	background: var(--pl-a);
-	font-weight: var(--pl-weight-strong);
-}
-.answers .pbtn.solid:hover {
-	background: var(--pl-a-hover);
 }
 .answers .pbtn[aria-disabled] {
 	background: none;
