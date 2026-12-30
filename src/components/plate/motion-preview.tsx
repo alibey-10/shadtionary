@@ -10,6 +10,8 @@ import {
 import stylesData from "@/contstants/styles.json";
 import transitionsData from "@/contstants/transitions.json";
 import "@/components/style-preview/style-preview.css";
+import "@/components/style-preview/style-preview-screens.css";
+import "@/components/style-preview/style-preview-crafts.css";
 import "@/components/style-preview/style-preview-aesthetics.css";
 import "@/components/transition-preview/transition-preview.css";
 import "./motion-preview.css";

@@ -1059,3 +1059,1083 @@
 	mix-blend-mode: multiply;
 	opacity: 0.4;
 }
+
+/* ---------- More eras & movements ---------- */
+.sty.s-construct {
+	--display: "Sty Poster", Impact, sans-serif;
+	--bg: #ece0c6;
+	--ink: #17130f;
+	--accent: #17130f;
+	--on: #f6ecd6;
+	--logo: #c9211e;
+	--r: 0;
+	--k1: #f6ecd6;
+	--k2: #17130f;
+	--k3: #17130f;
+	--k4: #f6ecd6;
+	--ks: #17130f;
+	--kw: 2.4;
+	font-weight: 600;
+}
+.sty.s-construct .sh-logo {
+	font-weight: 400;
+}
+.sty.s-construct .sh-copy {
+	top: 82px;
+	left: 18px;
+	transform: rotate(-8deg);
+	transform-origin: 0 50%;
+}
+.sty.s-construct .sh-title {
+	font-size: 33px;
+	font-weight: 400;
+	line-height: 1.06;
+	letter-spacing: -0.02em;
+	text-transform: uppercase;
+}
+.sty.s-construct .sh-line + .sh-line {
+	width: fit-content;
+	margin-left: -40px;
+	padding: 1px 11px 1px 40px;
+	background: #c9211e;
+	color: #fff6e4;
+}
+.sty.s-construct .sh-text {
+	width: 206px;
+	margin-top: 10px;
+}
+.sty.s-construct .sh-acts {
+	margin-top: 12px;
+}
+.sty.s-construct .sh-btn.alt {
+	background: #ece0c6;
+	box-shadow: inset 0 0 0 2.4px #17130f;
+}
+.sty.s-construct .beam {
+	animation-name: ms-beam;
+	animation-timing-function: cubic-bezier(0.2, 0.9, 0.25, 1);
+}
+.sty.s-construct .beam.late {
+	animation-name: ms-beam-late;
+}
+@keyframes ms-beam {
+	0% {
+		transform: translate(26px, -20px);
+	}
+	18%,
+	88% {
+		transform: none;
+	}
+	100% {
+		transform: translate(26px, -20px);
+	}
+}
+@keyframes ms-beam-late {
+	0%,
+	8% {
+		transform: translate(-22px, 17px);
+	}
+	28%,
+	88% {
+		transform: none;
+	}
+	100% {
+		transform: translate(-22px, 17px);
+	}
+}
+.sty.s-construct .k-tail {
+	stroke: #f6ecd6;
+}
+.sty.s-construct .k-bow {
+	fill: #f6ecd6;
+}
+.sty.s-construct .k-line {
+	display: none;
+}
+.sty.s-construct .sh-art {
+	transform: scale(0.94);
+}
+
+.sty.s-stijl {
+	--display: "Sty Geometric", Futura, sans-serif;
+	--text: var(--display);
+	--bg: #fbfaf4;
+	--ink: #111;
+	--accent: #111;
+	--logo: #111;
+	--r: 0;
+	font-size: 11.5px;
+	line-height: 1.35;
+}
+.sty.s-stijl .sh-nav {
+	top: 8px;
+}
+.sty.s-stijl .sh-logo svg {
+	width: 9px;
+	height: 9px;
+	background: #1747a6;
+	fill: none;
+}
+.sty.s-stijl .sh-copy {
+	top: 58px;
+}
+.sty.s-stijl .sh-title {
+	font-size: 42px;
+	font-weight: 800;
+	line-height: 0.94;
+}
+.sty.s-stijl .sh-btn {
+	border: 3px solid #111;
+	padding: 5.5px 10px;
+	background: #e3261b;
+	color: #fff;
+}
+.sty.s-stijl .sh-btn.alt {
+	background: #fff;
+	color: #111;
+	box-shadow: none;
+}
+.sty.s-stijl .sh-art {
+	right: 9px;
+	top: 40px;
+	transform: scale(0.84);
+}
+.sty.s-stijl .k {
+	animation-name: ms-lift;
+	animation-direction: alternate;
+	animation-duration: 3s;
+}
+@keyframes ms-lift {
+	0%,
+	20% {
+		transform: translateY(4px);
+	}
+	80%,
+	100% {
+		transform: translateY(-3px);
+	}
+}
+.sty.s-stijl .fields path {
+	animation-name: ms-field;
+	animation-timing-function: steps(1);
+}
+.sty.s-stijl .fields path:nth-child(2n) {
+	animation-direction: reverse;
+}
+@keyframes ms-field {
+	0%,
+	34%,
+	100% {
+		opacity: 1;
+	}
+	18% {
+		opacity: 0;
+	}
+}
+
+.sty.s-op {
+	--display: "Helvetica Neue", Helvetica, Arial, sans-serif;
+	--bg: #fff;
+	--ink: #000;
+	--accent: #000;
+	--r: 99px;
+	--k1: url(#sty-ray-a);
+	--k2: url(#sty-ray-b);
+	--k3: url(#sty-ray-b);
+	--k4: url(#sty-ray-a);
+	--ks: #000;
+	--kw: 3;
+}
+.sty.s-op .sh-title {
+	font-size: 42px;
+	letter-spacing: -0.055em;
+}
+.sty.s-op .sh-art {
+	right: 10px;
+	top: 40px;
+	transform: scale(0.9);
+}
+.sty.s-op .gap {
+	fill: #fff;
+	stroke: #fff;
+	stroke-width: 15;
+	stroke-linejoin: round;
+}
+.sty.s-op .gap.thin {
+	fill: none;
+	stroke-width: 28;
+	stroke-linecap: round;
+}
+.sty.s-op .k-bow {
+	fill: #000;
+}
+.sty.s-op .k-line {
+	display: none;
+}
+.sty.s-op .swell {
+	transform-origin: 360px 136px;
+	animation-name: ms-swell;
+	animation-direction: alternate;
+	--m: 0.8;
+}
+@keyframes ms-swell {
+	from {
+		transform: scale(1) rotate(-3deg);
+	}
+	to {
+		transform: scale(1.22) rotate(6deg);
+	}
+}
+
+.sty.s-surreal {
+	--display: "Sty Serif", Georgia, serif;
+	--text: "Sty Serif", Georgia, serif;
+	--bg: #cfd9c6;
+	--ink: #2f2430;
+	--accent: #5a2f22;
+	--on: #fff3dc;
+	--logo: #b3402a;
+	--r: 1px;
+	--k1: #b3402a;
+	--ks: #3a2a2a;
+	--kw: 1;
+	font-size: 13px;
+	font-weight: 700;
+	line-height: 1.25;
+}
+.sty.s-surreal .sh-nav {
+	font-size: 11px;
+	font-weight: 700;
+}
+.sty.s-surreal .sh-logo {
+	font-size: 16px;
+}
+.sty.s-surreal .sh-copy {
+	top: 60px;
+}
+.sty.s-surreal .sh-title {
+	font-size: 46px;
+	font-weight: 600;
+	line-height: 0.94;
+	letter-spacing: -0.035em;
+}
+.sty.s-surreal .sh-text {
+	width: 216px;
+}
+.sty.s-surreal .sh-btn {
+	font-size: 12px;
+	padding-block: 6.5px;
+}
+.sty.s-surreal .k {
+	animation-duration: 6s;
+	filter: drop-shadow(0 0 0.6px rgb(40 20 20 / 0.7));
+}
+.sty.s-surreal .sh-art {
+	right: 8px;
+	top: 34px;
+	transform: scale(0.88);
+	transform-origin: 70% 0;
+}
+.sty.s-surreal .passing {
+	animation-name: ms-drift;
+	animation-direction: alternate;
+}
+.sty.s-surreal .adrift {
+	animation-name: ms-bob;
+	animation-direction: alternate;
+	--m: 0.6;
+}
+
+.sty.s-impress {
+	--display: "Sty Edo", Georgia, serif;
+	--bg: #e2def0;
+	--ink: #262a5c;
+	--accent: #3a3f8c;
+	--on: #fff8ee;
+	--logo: #d9512c;
+	--r: 14px 11px 15px 10px;
+	font-weight: 600;
+}
+.sty.s-impress .brushed {
+	fill: none;
+	stroke-width: 5;
+	stroke-linecap: round;
+}
+.sty.s-impress .k.brushed {
+	stroke-width: 4.2;
+}
+.sty.s-impress .shimmer {
+	animation-name: ms-shimmer;
+	animation-direction: alternate;
+	--m: 0.4;
+}
+@keyframes ms-shimmer {
+	from {
+		transform: translateX(-2px);
+	}
+	to {
+		transform: translateX(2px);
+	}
+}
+.sty.s-impress .sh-logo {
+	font-weight: 400;
+}
+.sty.s-impress .sh-nav {
+	color: #1c2050;
+	font-weight: 700;
+}
+.sty.s-impress .sh-title {
+	font-size: 40px;
+	font-weight: 400;
+	line-height: 1.02;
+	letter-spacing: -0.02em;
+}
+.sty.s-impress .sh-copy {
+	top: 62px;
+}
+.sty.s-impress .sh-btn.alt {
+	background: #fbf3ee;
+	box-shadow: none;
+}
+
+.sty.s-point {
+	--display: "Sty Folk", Georgia, serif;
+	--bg: #fdf3da;
+	--ink: #24307c;
+	--accent: #24307c;
+	--on: #fff6dc;
+	--logo: #d93a2c;
+	--r: 99px;
+	font-weight: 600;
+}
+.sty.s-point .dotted {
+	fill: none;
+	stroke-width: 4.5;
+	stroke-linecap: round;
+}
+.sty.s-point .k.dotted {
+	stroke-width: 3.8;
+}
+.sty.s-point .shimmer {
+	animation-name: ms-shimmer;
+	animation-direction: alternate;
+	--m: 0.3;
+}
+.sty.s-point .sh-nav {
+	left: 16px;
+	right: 16px;
+	top: 10px;
+	height: 24px;
+	padding: 0 10px;
+	border-radius: 99px;
+	background: #fdf3da;
+}
+.sty.s-point .sh-logo {
+	font-weight: 400;
+}
+.sty.s-point .sh-copy {
+	top: 60px;
+}
+.sty.s-point .sh-title {
+	font-size: 39px;
+	font-weight: 400;
+	line-height: 1.02;
+	letter-spacing: -0.02em;
+}
+.sty.s-point .sh-btn.alt {
+	background: #fdf3da;
+}
+
+/* ---------- More moods & aesthetics ---------- */
+.sty.s-aero {
+	--display: "Sty Clear", "Segoe UI", sans-serif;
+	--bg: #7fd0f7;
+	--ink: #063a6b;
+	--accent: #3f9e14;
+	--logo: #ff8a1a;
+	--r: 99px;
+	--k1: url(#sty-candy-a);
+	--k2: url(#sty-candy-b);
+	--k3: url(#sty-candy-b);
+	--k4: url(#sty-candy-a);
+	--ks: #fff;
+	--kw: 2.4;
+	font-weight: 600;
+}
+.sty.s-aero .sh-nav {
+	left: 12px;
+	right: 12px;
+	top: 8px;
+	height: 28px;
+	padding: 0 14px;
+	border-radius: 8px;
+	background: linear-gradient(
+		rgb(255 255 255 / 0.85),
+		rgb(255 255 255 / 0.5) 49%,
+		rgb(190 232 255 / 0.55) 51%,
+		rgb(255 255 255 / 0.75)
+	);
+	box-shadow:
+		inset 0 0 0 1px rgb(255 255 255 / 0.9),
+		0 0 0 1px rgb(6 58 107 / 0.35),
+		0 3px 7px rgb(6 58 107 / 0.3);
+}
+.sty.s-aero .sh-copy {
+	top: 60px;
+}
+.sty.s-aero .sh-title {
+	font-size: 40px;
+	font-weight: 700;
+	letter-spacing: -0.04em;
+	color: #fff;
+	text-shadow:
+		0 1px 2px rgb(4 60 120 / 0.9),
+		0 0 12px rgb(4 80 160 / 0.7);
+}
+.sty.s-aero .sh-btn {
+	padding: 9px 15px;
+	background:
+		linear-gradient(rgb(255 255 255 / 0.75), rgb(255 255 255 / 0.2)) 50% 1.5px /
+		90% 45% no-repeat,
+		linear-gradient(#5fb52a, #2f7d0a 52%, #57b01c);
+	text-shadow: 0 1px 2px rgb(10 50 0 / 0.8);
+	box-shadow:
+		inset 0 0 0 1px rgb(255 255 255 / 0.45),
+		0 0 0 1px #2a6d0c,
+		0 3px 6px rgb(6 58 107 / 0.45);
+}
+.sty.s-aero .sh-btn.alt {
+	color: #063a6b;
+	text-shadow: 0 1px 0 rgb(255 255 255 / 0.8);
+	background:
+		linear-gradient(#fff, rgb(255 255 255 / 0.35)) 50% 1.5px / 90% 45% no-repeat,
+		linear-gradient(#c9ecff, #79c7f3 52%, #c5efff);
+	box-shadow:
+		inset 0 0 0 1px rgb(255 255 255 / 0.8),
+		0 0 0 1px #2b7fb8,
+		0 3px 6px rgb(6 58 107 / 0.35);
+}
+.sty.s-aero .k {
+	filter: drop-shadow(0 5px 5px rgb(6 58 107 / 0.35));
+}
+.sty.s-aero .gel {
+	fill: #fff;
+	opacity: 0.42;
+}
+.sty.s-aero .k-bow {
+	fill: #ff8a1a;
+	stroke: #fff;
+	stroke-width: 1;
+}
+.sty.s-aero .sh-art {
+	right: 18px;
+	top: 36px;
+	transform: scale(0.88);
+}
+.sty.s-aero .bubble {
+	animation-name: ms-bob;
+	animation-direction: alternate;
+	animation-delay: calc(var(--i) * -0.9s);
+	--m: 0.6;
+}
+
+.sty.s-luxe {
+	--display: "Sty Thin", Georgia, serif;
+	--bg: #0d0c0b;
+	--ink: #eee7da;
+	--accent: #d8bf94;
+	--on: #17130c;
+	--logo: #d8bf94;
+	--r: 0;
+	--k1: url(#sty-satin);
+	--k2: url(#sty-satin-b);
+	--k3: url(#sty-satin-b);
+	--k4: url(#sty-satin);
+	--ks: rgb(216 191 148 / 0.5);
+	--kw: 0.7;
+	font-weight: 400;
+	background: radial-gradient(circle at 82% 44%, #24201b, #0d0c0b 46%);
+}
+.sty.s-luxe .sh-nav {
+	font-weight: 400;
+	font-size: 8.5px;
+	letter-spacing: 0.03em;
+}
+.sty.s-luxe .sh-logo {
+	font-weight: 400;
+	font-size: 14px;
+	letter-spacing: 0.06em;
+}
+.sty.s-luxe .sh-copy {
+	top: 74px;
+}
+.sty.s-luxe .sh-title {
+	font-size: 42px;
+	font-weight: 400;
+	line-height: 1.02;
+	letter-spacing: 0;
+}
+.sty.s-luxe .sh-text {
+	margin-top: 14px;
+	color: #b3aa9b;
+}
+.sty.s-luxe .sh-acts {
+	gap: 16px;
+	margin-top: 18px;
+}
+.sty.s-luxe .sh-btn {
+	font-weight: 600;
+	font-size: 9.5px;
+	background: linear-gradient(100deg, #b99a68, #efdcb8 48%, #c3a472);
+}
+.sty.s-luxe .sh-btn.alt {
+	padding-inline: 0;
+	background: linear-gradient(#d8bf94, #d8bf94) 0 82% / 100% 0.7px no-repeat;
+	color: #eee7da;
+	box-shadow: none;
+	font-weight: 400;
+}
+.sty.s-luxe .k {
+	animation-duration: 9s;
+}
+.sty.s-luxe .k-edge {
+	stroke: #b99a68;
+	stroke-width: 1;
+}
+.sty.s-luxe .k-bow {
+	fill: #d8bf94;
+	scale: 0.7;
+}
+.sty.s-luxe .k-line {
+	stroke-width: 0.5;
+}
+.sty.s-luxe .glimmer {
+	fill: none;
+	stroke: #fff6df;
+	stroke-width: 1.7;
+	stroke-linecap: round;
+	stroke-dasharray: 0.16 0.84;
+	filter: drop-shadow(0 0 3px #f3dfb8);
+	animation-name: ms-glimmer;
+	animation-timing-function: linear;
+}
+@keyframes ms-glimmer {
+	to {
+		stroke-dashoffset: -1;
+	}
+}
+
+.sty.s-solar {
+	--display: "Sty Organic", Georgia, serif;
+	--bg: #fdf3c9;
+	--ink: #1f4a30;
+	--accent: #2f7d43;
+	--on: #fffdf0;
+	--logo: #e0a52c;
+	--r: 99px 99px 99px 12px;
+	--k1: url(#sty-cells);
+	--k2: #ffcf4a;
+	--k3: #ffcf4a;
+	--k4: url(#sty-cells);
+	--ks: #fffdf4;
+	--kw: 2.2;
+	font-weight: 600;
+}
+.sty.s-solar .sh-title {
+	font-size: 43px;
+	font-weight: 700;
+	line-height: 0.98;
+	letter-spacing: -0.02em;
+}
+.sty.s-solar .sh-logo {
+	font-size: 14px;
+}
+.sty.s-solar .sh-copy {
+	top: 58px;
+}
+.sty.s-solar .sh-btn {
+	padding: 8px 14px;
+}
+.sty.s-solar .sh-btn.alt {
+	background: #fffdf0;
+	box-shadow: inset 0 0 0 1.3px #2f7d43;
+}
+.sty.s-solar .sh-art {
+	right: 8px;
+	top: 32px;
+	transform: scale(0.8);
+	transform-origin: 60% 0;
+}
+.sty.s-solar .k {
+	filter: drop-shadow(0 3px 3px rgb(31 74 48 / 0.35));
+}
+.sty.s-solar .k-bow {
+	fill: #e8794a;
+}
+.sty.s-solar .k-tail {
+	stroke: #2f7d43;
+}
+.sty.s-solar .k-line {
+	display: none;
+}
+.sty.s-solar .mill {
+	animation-name: ms-spin;
+	animation-timing-function: linear;
+	--m: 0.8;
+}
+
+.sty.s-noir {
+	--display: "Sty Didone", Georgia, serif;
+	--text: Georgia, "Times New Roman", serif;
+	--bg: #0a0a0a;
+	--ink: #f4f4f4;
+	--accent: #f4f4f4;
+	--on: #0a0a0a;
+	--r: 0;
+	--k1: #fff;
+	--k2: #4d4d4d;
+	--k3: #8f8f8f;
+	--k4: #151515;
+	--ks: #0a0a0a;
+	--kw: 1.4;
+}
+.sty.s-noir .blind {
+	position: absolute;
+	inset: 0 0 0 238px;
+	background:
+		linear-gradient(90deg, #0a0a0a, transparent 26%),
+		radial-gradient(circle at 60% 45%, transparent 40%, rgb(0 0 0 / 0.65)),
+		repeating-linear-gradient(
+			-9deg,
+			#1b1b1b 0 7px,
+			#6b6b6b 8px,
+			#d6d6d6 10px 17px,
+			#6b6b6b 19px,
+			#1b1b1b 20px
+		);
+	animation-name: ms-blind;
+	animation-direction: alternate;
+}
+@keyframes ms-blind {
+	from {
+		background-position:
+			0 0,
+			0 0,
+			0 0;
+		filter: brightness(0.86);
+	}
+	to {
+		filter: brightness(1.04);
+	}
+}
+.sty.s-noir .sh-nav {
+	font-size: 9.5px;
+	left: 0;
+	right: 0;
+	top: 0;
+	height: 36px;
+	padding: 0 22px;
+	background: #0a0a0a;
+}
+.sty.s-noir .sh-logo {
+	font-weight: 900;
+	font-size: 14px;
+}
+.sty.s-noir .sh-copy {
+	top: 58px;
+}
+.sty.s-noir .sh-title {
+	font-size: 42px;
+	font-weight: 900;
+	font-style: italic;
+	line-height: 1;
+	letter-spacing: -0.025em;
+	text-shadow:
+		2px 2px 0 #0a0a0a,
+		4px 4px 0 #555;
+}
+.sty.s-noir .sh-btn.alt {
+	box-shadow: inset 0 0 0 1px #bdbdbd;
+}
+.sty.s-noir .sh-art {
+	right: 26px;
+	top: 32px;
+	transform: scale(0.76);
+}
+.sty.s-noir .k-edge {
+	stroke: #fff;
+	stroke-width: 1.8;
+}
+.sty.s-noir .k-tail {
+	stroke: #fff;
+	stroke-width: 2.6;
+	paint-order: stroke;
+}
+.sty.s-noir .k-bow {
+	fill: #fff;
+	stroke: #0a0a0a;
+	stroke-width: 1.4;
+}
+.sty.s-noir .k-line {
+	display: none;
+}
+.sty.s-noir .drizzle {
+	position: absolute;
+	inset: 0;
+	pointer-events: none;
+	background: repeating-linear-gradient(
+		101deg,
+		transparent 0 23px,
+		rgb(255 255 255 / 0.12) 23px 23.7px,
+		transparent 23.7px 41px
+	);
+	mask-image: linear-gradient(90deg, transparent 50%, #000 66%);
+	animation-name: ms-drizzle;
+	animation-timing-function: linear;
+	--m: 0.1;
+}
+@keyframes ms-drizzle {
+	to {
+		background-position: 41px 0;
+	}
+}
+
+.sty.s-zine {
+	--display: "Arial Black", Impact, sans-serif;
+	--text: "Courier New", Courier, monospace;
+	--bg: #ff4fa0;
+	--ink: #0c0c0c;
+	--accent: #0c0c0c;
+	--r: 0;
+	--k1: #0c0c0c;
+	--k2: url(#sty-toner);
+	--k3: url(#sty-toner);
+	--k4: #0c0c0c;
+	--ks: #0c0c0c;
+	--kw: 3;
+	font-weight: 700;
+}
+.sty.s-zine .sh-nav {
+	font-size: 9.5px;
+	font-weight: 700;
+}
+.sty.s-zine .sh-logo {
+	padding: 4px 7px;
+	background: #0c0c0c;
+	color: #fff;
+	font-weight: 900;
+	rotate: -2deg;
+	--logo: #ff4fa0;
+}
+.sty.s-zine .sh-copy {
+	left: 18px;
+	top: 52px;
+}
+.sty.s-zine .sh-title {
+	font-size: 28px;
+	font-weight: 900;
+	letter-spacing: 0;
+}
+.sty.s-zine .sh-run > .sh-line {
+	margin-bottom: 5px;
+}
+.sty.s-zine .sh-word + .sh-word {
+	margin-left: 5px;
+}
+.sty.s-zine .sh-word + .sh-word::before {
+	content: none;
+}
+.sty.s-zine .sh-l {
+	display: inline-block;
+	margin-right: 1px;
+	padding: 3px 3px 4px;
+	background: #fff;
+	rotate: -4deg;
+	animation-name: ms-boil;
+	animation-timing-function: steps(1);
+	animation-delay: calc(var(--i) * -0.23s);
+}
+.sty.s-zine .sh-l:nth-child(2n) {
+	background: #0c0c0c;
+	color: #fff;
+	font-family: "Times New Roman", serif;
+	font-size: 34px;
+	line-height: 0.8;
+	rotate: 3deg;
+}
+.sty.s-zine .sh-l:nth-child(3n) {
+	background: #fff;
+	color: #0c0c0c;
+	font-family: "Courier New", monospace;
+	font-size: 33px;
+	line-height: 0.8;
+	clip-path: polygon(6% 0, 100% 5%, 95% 100%, 0 94%);
+}
+.sty.s-zine .sh-l:nth-child(4n) {
+	background: #e8ff3a;
+	color: #0c0c0c;
+	font-family: "Sty Slab", serif;
+	font-size: 25px;
+	rotate: -2deg;
+}
+.sty.s-zine .sh-text {
+	width: fit-content;
+	max-width: 232px;
+	margin-top: 7px;
+	padding: 5px 8px;
+	background: #fff;
+	font-size: 10px;
+	line-height: 1.35;
+	transform: rotate(-1.2deg);
+	clip-path: polygon(
+		0 4%,
+		30% 0,
+		62% 5%,
+		100% 1%,
+		99% 96%,
+		55% 100%,
+		20% 95%,
+		1% 100%
+	);
+}
+.sty.s-zine .sh-acts {
+	margin-top: 11px;
+}
+.sty.s-zine .sh-btn {
+	rotate: -1.6deg;
+}
+.sty.s-zine .sh-btn.alt {
+	background: #e8ff3a;
+	box-shadow: none;
+	rotate: 1.8deg;
+}
+.sty.s-zine .cutout {
+	fill: #fff;
+}
+.sty.s-zine .k-line {
+	display: none;
+}
+.sty.s-zine .k {
+	animation-name: ms-boil;
+	animation-direction: normal;
+	animation-timing-function: steps(1);
+	animation-duration: 1.1s;
+}
+.sty.s-zine .k-tail {
+	stroke: #fff;
+	stroke-width: 4;
+}
+.sty.s-zine .k-bow {
+	fill: #e8ff3a;
+	stroke: #0c0c0c;
+	stroke-width: 1.2;
+}
+.sty.s-zine .sh-art {
+	right: 8px;
+	top: 34px;
+	transform: scale(0.82);
+}
+.sty.s-zine .marker path {
+	stroke: #e8ff3a;
+	stroke-width: 3.6;
+}
+.sty.s-zine .marker path + path {
+	stroke: #0c0c0c;
+	stroke-width: 3;
+}
+.sty.s-zine .noise {
+	mix-blend-mode: multiply;
+	opacity: 0.2;
+}
+
+.sty.s-japandi {
+	--display: "Sty Geometric", ui-sans-serif, sans-serif;
+	--text: var(--display);
+	--bg: #ece3d3;
+	--ink: #3a342d;
+	--accent: #5f6650;
+	--on: #fbf7ee;
+	--logo: #b5694a;
+	--r: 3px;
+	--k1: #c58a6a;
+	--k2: #f6efe0;
+	--k3: #8b937a;
+	--k4: #e2cfae;
+	--ks: #4c4238;
+	--kw: 1.1;
+	font-size: 11.5px;
+	font-weight: 400;
+	line-height: 1.4;
+}
+.sty.s-japandi .slats {
+	right: 0;
+	top: 42px;
+	bottom: 17px;
+	width: 124px;
+	background:
+		linear-gradient(rgb(255 240 210 / 0.3), rgb(90 60 20 / 0.14)),
+		repeating-linear-gradient(
+			90deg,
+			#8c6a42 0 1.6px,
+			#d9b98c 1.6px 3px,
+			#cda878 3px 9.4px,
+			#b78f5e 9.4px 10.4px
+		);
+}
+.sty.s-japandi .window {
+	left: -20px;
+	top: -30px;
+	width: 520px;
+	height: 330px;
+	background:
+		linear-gradient(
+			90deg,
+			transparent 47%,
+			rgb(90 70 40 / 0.1) 47% 50%,
+			transparent 50%
+		)
+		0 0 / 150px 100%,
+		linear-gradient(90deg, rgb(255 250 232 / 0.42) 0 74%, transparent 74%) 0 0 /
+		150px 100%;
+	transform: skewX(-24deg);
+	mask-image: linear-gradient(90deg, transparent 40%, #000 66%);
+	mix-blend-mode: soft-light;
+	animation-name: ms-daydrift;
+	animation-direction: alternate;
+}
+@keyframes ms-daydrift {
+	from {
+		transform: translateX(-14px) skewX(-24deg);
+	}
+	to {
+		transform: translateX(22px) skewX(-24deg);
+	}
+}
+.sty.s-japandi .sh-nav {
+	font-weight: 500;
+	font-size: 9.5px;
+}
+.sty.s-japandi .sh-logo {
+	font-weight: 500;
+	font-size: 13.5px;
+}
+.sty.s-japandi .sh-copy {
+	top: 72px;
+}
+.sty.s-japandi .sh-title {
+	font-size: 38px;
+	font-weight: 400;
+	line-height: 1.02;
+	letter-spacing: -0.035em;
+}
+.sty.s-japandi .sh-btn {
+	font-weight: 500;
+	font-size: 10.5px;
+}
+.sty.s-japandi .sh-btn.alt {
+	box-shadow: inset 0 0 0 0.8px #3a342d;
+}
+.sty.s-japandi .sh-art {
+	right: 2px;
+	top: 34px;
+	transform: scale(0.8);
+	transform-origin: 76% 0;
+}
+.sty.s-japandi .k {
+	animation-duration: 8s;
+	filter: drop-shadow(0 4px 4px rgb(70 45 10 / 0.35));
+}
+.sty.s-japandi .k-line {
+	display: none;
+}
+.sty.s-japandi .k-bow {
+	fill: #f6efe0;
+}
+.sty.s-japandi .twig {
+	transform-origin: 287px 190px;
+	animation-name: ms-lilt;
+	animation-direction: alternate;
+}
+@keyframes ms-lilt {
+	from {
+		transform: rotate(-1.4deg);
+	}
+	to {
+		transform: rotate(1.4deg);
+	}
+}
+
+.sty.s-coquette {
+	--display: "Sty Script", cursive;
+	--text: Georgia, "Times New Roman", serif;
+	--bg: #fde3eb;
+	--ink: #7a2645;
+	--accent: #b8406b;
+	--on: #fff;
+	--logo: #e8759a;
+	--r: 99px;
+	--k1: url(#sty-silk);
+	--k2: #fff6f9;
+	--k3: #fff6f9;
+	--k4: url(#sty-silk);
+	--ks: #d9658c;
+	--kw: 1.6;
+}
+.sty.s-coquette .sh-nav {
+	top: 8px;
+	font-size: 9.5px;
+}
+.sty.s-coquette .sh-logo {
+	font-weight: 400;
+	font-size: 18px;
+}
+.sty.s-coquette .sh-copy {
+	top: 64px;
+}
+.sty.s-coquette .sh-title {
+	font-size: 49px;
+	font-weight: 400;
+	line-height: 0.92;
+	letter-spacing: -0.01em;
+}
+.sty.s-coquette .sh-text {
+	margin-top: 13px;
+}
+.sty.s-coquette .sh-btn {
+	padding: 8px 14px;
+	box-shadow:
+		inset 0 0 0 2px #b8406b,
+		inset 0 0 0 2.8px #ffc7d8;
+}
+.sty.s-coquette .sh-btn.alt {
+	background: #fff;
+	box-shadow:
+		inset 0 0 0 1px #e8759a,
+		inset 0 0 0 3px #fff,
+		inset 0 0 0 3.6px #f3b6c8;
+}
+.sty.s-coquette .sh-art {
+	right: 14px;
+	top: 52px;
+	transform: scale(0.74);
+}
+.sty.s-coquette .pearls {
+	fill: none;
+	stroke: #fff;
+	stroke-width: 4;
+	stroke-linecap: round;
+	stroke-dasharray: 0 5.4;
+	filter: drop-shadow(0 0.7px 0.5px rgb(150 40 80 / 0.8));
+}
+.sty.s-coquette .string {
+	fill: none;
+	stroke: #fff;
+	stroke-width: 5;
+	stroke-linecap: round;
+	stroke-dasharray: 0 6;
+	filter: drop-shadow(0 0.8px 0.6px rgb(150 40 80 / 0.6));
+}
+.sty.s-coquette .nod {
+	animation-name: ms-lilt;
+	--m: 0.5;
+}

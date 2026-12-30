@@ -18,16 +18,24 @@ All are licensed under the SIL Open Font License 1.1 (the text is in `../OFL.txt
 | `fell.woff2` | IM Fell | Igino Marini |
 | `fredoka.woff2` | Fredoka | The Fredoka Project Authors |
 | `gochi.woff2` | Gochi Hand | Huerta Tipográfica |
+| `istok.woff2` | Istok Web | Andrey V. Panov |
+| `italiana.woff2` | Italiana | Santiago Orozco |
 | `jost.woff2` | Jost | The Jost Project Authors |
 | `limelight.woff2` | Limelight | Sorkin Type Co |
+| `londrina.woff2` | Londrina Solid | The Londrina Solid Authors |
 | `michroma.woff2` | Michroma | The Michroma Project Authors |
+| `parisienne.woff2` | Parisienne | Brian J. Bonislawsky DBA Astigmatic |
+| `philosopher.woff2` | Philosopher | The Philosopher Project Authors |
 | `pirata.woff2` | Pirata One | Rodrigo Fuenzalida, Nicolas Massi |
 | `pixelify.woff2` | Pixelify Sans | The Pixelify Sans Project Authors |
 | `playfair.woff2` | Playfair Display | The Playfair Display Project Authors |
 | `press-start.woff2` | Press Start 2P | The Press Start 2P Project Authors |
+| `roboto.woff2` | Roboto | The Roboto Project Authors |
+| `russo.woff2` | Russo One | Jovanny Lemonad |
 | `rye.woff2` | Rye | Sorkin Type Co |
 | `sedgwick.woff2` | Sedgwick Ave Display | The Sedgwick Ave Project Authors |
 | `shrikhand.woff2` | Shrikhand | Jonny Pinhorn |
+| `syne.woff2` | Syne | The Syne Project Authors |
 | `tilt-neon.woff2` | Tilt Neon | The Tilt Project Authors |
 | `vast.woff2` | Vast Shadow | Sorkin Type Co |
 | `vt323.woff2` | VT323 | The VT323 Project Authors |

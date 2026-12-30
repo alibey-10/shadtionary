@@ -1,5 +1,7 @@
 import type * as React from "react";
 import { AESTHETICS } from "./style-art-aesthetics";
+import { CRAFTS } from "./style-art-crafts";
+import { SCREENS } from "./style-art-screens";
 import { DITHER_H, DITHER_W } from "./style-dither";
 import {
 	BOW,
@@ -1409,5 +1411,7 @@ export const STYLE_ART: Record<string, Art> = {
 			</Kite>
 		),
 	},
+	...SCREENS,
+	...CRAFTS,
 	...AESTHETICS,
 };
