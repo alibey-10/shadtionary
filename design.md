@@ -55,12 +55,20 @@ Every page on the Plate stands in a browser window: `src/components/plate/browse
 
 ## Segmented control
 
-A few joined choices with one chosen, such as `Web page / Video` over the styles. It is the class `.pseg` in `site-chrome.css`, next to `.pbtn`. Use it wherever the site needs one, and do not draw another; a page may only change its height and place.
+A few joined choices with one chosen, such as `Web page / Video`. No page has one at the moment. It is the class `.pseg` in `site-chrome.css`, next to `.pbtn`. Use it wherever the site needs one, and do not draw another; a page may only change its height and place.
 
 - **What goes in it:** a `fieldset` of radios in labels, or buttons or links. The chosen one is found by `:checked`, `aria-selected`, `aria-pressed` or `aria-current`.
 - **A sense of depth, no more:** what is chosen is flat, with a hairline and a soft shadow, and lighter than its track in both themes. No gradient, no shading inside, nothing that gives when pressed.
 - **It slides** to a new choice like the tab in the page index. The keyboard and reduced motion get there at once, and so does a browser that cannot animate anchor positions.
 - **Not in the drawings:** tabs and switches inside the Plate belong to the illustration.
+
+## Lists of styles and transitions
+
+`/styles` and `/transitions` are one component: `src/components/motion-gallery.tsx`.
+
+- **One primary button:** `Flip through {kind}`, the only orange button at rest, centered under the title and the introduction. It opens the view with one at a time.
+- **Cards link to the full page** with a `Closer look` ghost button in the bottom-right corner. Descriptions clamp to two lines to keep the gap above the button tight; the full description and prompts live on the page of the style or transition, not on the card.
+- **Behind the header of Styles** (`style-sky.tsx`): the kite of the style hero, as a bare drawing at the left and dressed at the right, each panel in another style. The button holds both strings. Nothing lies behind words: kites stay beside the title, strings below the text, and the paper fades out before the title. It is still, except for a small pull when the button is pointed at. Its kite keeps to pale tints, so the button is the only full orange. Below 760px only the paper is left.
 
 ## Style hero
 

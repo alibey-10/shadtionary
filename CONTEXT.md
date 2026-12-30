@@ -99,11 +99,11 @@ The one hero section that every **Style preview** shows (`src/components/style-p
 _Avoid_: A drawing of its own for one style, other copy for one style
 
 **Style prompt**:
-The short, copyable phrase on a **Style card** that a reader pastes into an AI animation or video tool.
+The short phrase that a reader copies from a style's own page (or the one-at-a-time view) and pastes into an AI animation or video tool.
 _Avoid_: Description, caption
 
 **Style card**:
-One Style on the `/styles` page: **Style preview**, name, "Also called" names, description and **Style prompt**. Grouped by category.
+One Style on the `/styles` page: **Style preview**, name, "Also called" names, description and a button in the bottom-right corner that opens the style's full page. The **Style prompt** lives on that full page, not on the card. Grouped by category.
 _Avoid_: Entry card, listing card
 
 **Transition**:

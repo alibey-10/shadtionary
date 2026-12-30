@@ -3,8 +3,9 @@ import { MotionGallery } from "@/components/motion-gallery";
 import stylesData from "@/contstants/styles.json";
 import { motionUrlSlug } from "@/lib/motion-urls";
 
-const title = `${stylesData.styles.length} UI & Motion Visual Styles (Live Previews) - Shadtionary`;
-const description = `${stylesData.styles.length} visual styles by name, each with a live example and a prompt to copy: glassmorphism, risograph, isometric, neon and more.`;
+const title = `${stylesData.styles.length} Visual Styles Built for AI Agents - Shadtionary`;
+const description =
+	"Browse curated visual styles built for AI agents and vibe coders. No design skills needed, just copy, prompt, and ship polished UIs in seconds.";
 
 function normalizeOrigin(rawOrigin: string) {
 	try {
@@ -58,7 +59,7 @@ function StylesIndex() {
 	return (
 		<MotionGallery
 			kind="styles"
-			intro="The look you have in mind probably has a name. Find it here, then copy a prompt that asks an AI tool for it, for your web page or for a video."
+			intro="Give your AI coding agent clear design direction, no Figma or design skills needed. Copy, paste, and build better-looking apps fast."
 		/>
 	);
 }
