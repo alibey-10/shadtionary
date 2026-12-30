@@ -6,9 +6,11 @@
 	--bw-field: #ffffff;
 	--bw-line: #cfcbbd;
 	--bw-edge: #aca898;
+	overflow: hidden;
 	border: 1px solid var(--bw-edge);
 	border-radius: 14px;
 	background: var(--pl-paper);
+	background-clip: padding-box;
 	box-shadow:
 		0 26px 44px -22px rgb(23 22 17 / 0.34),
 		0 4px 14px rgb(23 22 17 / 0.09);
@@ -25,7 +27,6 @@
 }
 
 .bw {
-	border-radius: 13px 13px 0 0;
 	overflow: hidden;
 	background: var(--bw-strip);
 	color: var(--pl-n4);

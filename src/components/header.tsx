@@ -183,10 +183,10 @@ export function Header() {
 				<Link to="/" className="sitehead-logo" aria-label="Shadtionary home">
 					<LogoFull />
 				</Link>
-				<SiteSearch />
 				<div className="sitehead-nav">
 					<SiteNav current={current} />
 				</div>
+				<SiteSearch />
 				<div className="sitehead-tools">
 					<HeaderTools />
 				</div>

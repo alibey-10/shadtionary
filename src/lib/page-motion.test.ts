@@ -11,6 +11,7 @@ const at = (
 	return {
 		pathname: url.pathname,
 		search: Object.fromEntries(url.searchParams),
+		hash: url.hash.slice(1),
 		state: { __TSR_index: index, turn },
 	};
 };
@@ -42,10 +43,20 @@ describe("motionBetween", () => {
 		expect(undo("/content/dialog", "/")?.motion).toBe("forward");
 	});
 
-	it("switches between sections in either direction", () => {
-		expect(go("/", "/styles")?.motion).toBe("switch");
-		expect(undo("/", "/styles")?.motion).toBe("switch");
-		expect(go("/styles/duotone", "/comparison")?.motion).toBe("switch");
+	it("slides between main sections in header order", () => {
+		expect(go("/", "/styles")?.motion).toBe("forward");
+		expect(go("/styles", "/transitions")?.motion).toBe("forward");
+		expect(go("/transitions", "/comparison")?.motion).toBe("forward");
+		expect(go("/styles/duotone", "/comparison")?.motion).toBe("forward");
+
+		expect(go("/comparison", "/transitions")?.motion).toBe("back");
+		expect(go("/transitions", "/styles")?.motion).toBe("back");
+		expect(go("/styles", "/")?.motion).toBe("back");
+		expect(go("/comparison/drawer-vs-sheet", "/styles")?.motion).toBe("back");
+
+		expect(undo("/", "/styles")?.motion).toBe("back");
+		expect(undo("/comparison", "/styles")?.motion).toBe("forward");
+		expect(go("/styles", "/missing")?.motion).toBe("switch");
 	});
 
 	it("turns the pages of a row both ways", () => {
@@ -77,6 +88,43 @@ describe("motionBetween", () => {
 			go("/transitions/push", "/transitions/quick-view?item=push")?.shot,
 		).toBe("transitions:push");
 		expect(go("/styles/duotone", "/styles")?.shot).toBeUndefined();
+	});
+
+	it("zooms between a list page and its quick view", () => {
+		expect(go("/styles", "/styles/quick-view")).toEqual({
+			motion: "forward",
+			shot: "styles:flat",
+			anyInList: true,
+		});
+		expect(undo("/styles", "/styles/quick-view")).toEqual({
+			motion: "back",
+			shot: "styles:flat",
+			anyInList: true,
+		});
+		expect(go("/transitions", "/transitions/quick-view")).toEqual({
+			motion: "forward",
+			shot: "transitions:crossfade",
+			anyInList: true,
+		});
+		expect(go("/styles/quick-view", "/styles")).toEqual({
+			motion: "back",
+			shot: "styles:flat",
+			anyInList: true,
+		});
+		expect(go("/styles/quick-view?item=duotone", "/styles#duotone")).toEqual({
+			motion: "back",
+			shot: "styles:duotone",
+			anyInList: true,
+		});
+		expect(undo("/styles/quick-view?item=duotone", "/styles#duotone")).toEqual({
+			motion: "forward",
+			shot: "styles:duotone",
+			anyInList: true,
+		});
+		expect(go("/styles/quick-view?item=duotone", "/styles")).toEqual({
+			motion: "back",
+			shot: undefined,
+		});
 	});
 });
 
