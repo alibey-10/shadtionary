@@ -580,6 +580,10 @@ const descriptions: Record<"component" | "style" | "transition", string[][]> = {
 		["ransom note letters", "zine"],
 		["japanese and scandinavian", "japandi"],
 		["pink bows and lace", "coquette"],
+		["industrial style", "indus"],
+		["old factory look", "indus"],
+		["concrete and steel", "indus"],
+		["hazard stripes", "indus"],
 	],
 	transition: [
 		["page slides over the other", "slide-over"],

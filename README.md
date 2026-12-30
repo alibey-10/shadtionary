@@ -70,7 +70,7 @@ The components are drawn on 29 pages in four sections:
   <tr>
     <td width="50%" valign="top">
       <a href="https://shadtionary.com/styles"><img alt="Six styles: Memphis, Neo-brutalism, Pop art comic, Paper cutout, Isometric and Wireframe hologram" src="docs/readme/styles.webp"></a>
-      <p><b>96 visual styles</b><br>Each one moves, with one prompt for a web page and one for a video.</p>
+      <p><b>97 visual styles</b><br>Each one moves, with one prompt for a web page and one for a video.</p>
     </td>
     <td width="50%" valign="top">
       <a href="https://shadtionary.com/transitions"><img alt="Six transitions, each caught halfway: Push, Slide over, Sheet, Pop, Origin-aware scale and Cube" src="docs/readme/transitions.webp"></a>

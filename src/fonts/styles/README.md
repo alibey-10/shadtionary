@@ -34,6 +34,7 @@ All are licensed under the SIL Open Font License 1.1 (the text is in `../OFL.txt
 | `russo.woff2` | Russo One | Jovanny Lemonad |
 | `rye.woff2` | Rye | Sorkin Type Co |
 | `sedgwick.woff2` | Sedgwick Ave Display | The Sedgwick Ave Project Authors |
+| `shoulders.woff2` | Big Shoulders Stencil | The Big Shoulders Project Authors |
 | `shrikhand.woff2` | Shrikhand | Jonny Pinhorn |
 | `syne.woff2` | Syne | The Syne Project Authors |
 | `tilt-neon.woff2` | Tilt Neon | The Tilt Project Authors |

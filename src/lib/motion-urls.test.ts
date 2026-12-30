@@ -10,12 +10,12 @@ import {
 } from "./motion-urls";
 
 describe("motion-urls", () => {
-	it("produces unique descriptive slugs for all 96 styles", () => {
-		expect(stylesData.styles).toHaveLength(96);
+	it("produces unique descriptive slugs for all 97 styles", () => {
+		expect(stylesData.styles).toHaveLength(97);
 		const slugs = stylesData.styles.map((item) =>
 			motionUrlSlug("styles", item),
 		);
-		expect(new Set(slugs).size).toBe(96);
+		expect(new Set(slugs).size).toBe(97);
 
 		expect(
 			motionUrlSlug("styles", { slug: "glass", name: "Glassmorphism" }),
