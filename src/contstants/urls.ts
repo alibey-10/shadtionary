@@ -1,4 +1,4 @@
-const githubRepo = "https://github.com/ali-hussein-dev/shadtionary";
+const githubRepo = "https://github.com/alibey-10/shadtionary";
 const githubBranch = "main";
 
 export const urls = {

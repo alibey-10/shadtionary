@@ -77,9 +77,9 @@ export function motionPageTitle(
 ): string {
 	const label = kind === "styles" ? "Style" : "Transition";
 	const candidates = [
-		`${item.name} ${label}: Live Preview & Prompt · Shadtionary`,
-		`${item.name} ${label}: Live Preview · Shadtionary`,
-		`${item.name} ${label} · Shadtionary`,
+		`${item.name} ${label}: Live Preview & Prompt - Shadtionary`,
+		`${item.name} ${label}: Live Preview - Shadtionary`,
+		`${item.name} ${label} - Shadtionary`,
 	];
 	return (
 		candidates.find((candidate) => candidate.length <= 60) ??

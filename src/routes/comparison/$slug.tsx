@@ -6,31 +6,31 @@ import { canonicalOrigin } from "@/lib/seo-middleware";
 
 const COMPARISON_TITLES: Record<string, string> = {
 	"dropdown-menu-vs-select":
-		"Dropdown Menu vs Select: Actions vs Choices · Shadtionary",
-	"drawer-vs-sheet": "Drawer vs Sheet: Bottom vs Side Panel · Shadtionary",
+		"Dropdown Menu vs Select: Actions vs Choices - Shadtionary",
+	"drawer-vs-sheet": "Drawer vs Sheet: Bottom vs Side Panel - Shadtionary",
 	"logo-cloud-vs-marquee":
-		"Logo Cloud vs Marquee: Static vs Scrolling · Shadtionary",
+		"Logo Cloud vs Marquee: Static vs Scrolling - Shadtionary",
 	"site-header-vs-navigation-bar":
-		"Site Header vs Navigation Bar: Key Differences · Shadtionary",
+		"Site Header vs Navigation Bar: Key Differences - Shadtionary",
 	"tooltip-vs-popover-vs-hover-card":
-		"Tooltip vs Popover vs Hover Card (UI Guide) · Shadtionary",
+		"Tooltip vs Popover vs Hover Card (UI Guide) - Shadtionary",
 	"combobox-vs-select":
-		"Combobox vs Select: Searchable vs Fixed List · Shadtionary",
-	"tabs-vs-toggle-group": "Tabs vs Toggle Group: Views vs Modes · Shadtionary",
-	"stepper-vs-wizard": "Stepper vs Wizard: Progress vs Flow · Shadtionary",
+		"Combobox vs Select: Searchable vs Fixed List - Shadtionary",
+	"tabs-vs-toggle-group": "Tabs vs Toggle Group: Views vs Modes - Shadtionary",
+	"stepper-vs-wizard": "Stepper vs Wizard: Progress vs Flow - Shadtionary",
 	"bar-chart-vs-histogram":
-		"Bar Chart vs Histogram: Categories vs Ranges · Shadtionary",
-	"alert-vs-dialog": "Alert vs Dialog: Inline Notice vs Modal · Shadtionary",
+		"Bar Chart vs Histogram: Categories vs Ranges - Shadtionary",
+	"alert-vs-dialog": "Alert vs Dialog: Inline Notice vs Modal - Shadtionary",
 	"date-input-vs-date-picker":
-		"Date Input vs Date Picker: Typed vs Calendar · Shadtionary",
+		"Date Input vs Date Picker: Typed vs Calendar - Shadtionary",
 	"checkbox-vs-switch":
-		"Checkbox vs Switch: Submit vs Instant Toggle · Shadtionary",
+		"Checkbox vs Switch: Submit vs Instant Toggle - Shadtionary",
 	"bento-grid-vs-masonry-layout":
-		"Bento Grid vs Masonry Layout: Key Differences · Shadtionary",
+		"Bento Grid vs Masonry Layout: Key Differences - Shadtionary",
 	"split-layout-vs-zigzag-layout":
-		"Split vs Zigzag Layout: Key Differences · Shadtionary",
+		"Split vs Zigzag Layout: Key Differences - Shadtionary",
 	"full-bleed-vs-split-layout":
-		"Full-bleed vs Split Layout: When to Use Each · Shadtionary",
+		"Full-bleed vs Split Layout: When to Use Each - Shadtionary",
 };
 
 export const Route = createFileRoute("/comparison/$slug")({
@@ -50,10 +50,10 @@ export const Route = createFileRoute("/comparison/$slug")({
 		if (!comparison) return {};
 		const origin = canonicalOrigin(match.context.origin);
 		const url = `${origin}/comparison/${comparison.slug}`;
-		const fallback = `${comparison.title}: Key Differences · Shadtionary`;
+		const fallback = `${comparison.title}: Key Differences - Shadtionary`;
 		const title =
 			COMPARISON_TITLES[comparison.slug] ??
-			(fallback.length <= 60 ? fallback : `${comparison.title} · Shadtionary`);
+			(fallback.length <= 60 ? fallback : `${comparison.title} - Shadtionary`);
 		const raw = comparison.description.replace(/\s*\n\s*/g, " ").trim();
 		const description =
 			raw.length <= 114

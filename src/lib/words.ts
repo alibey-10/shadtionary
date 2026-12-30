@@ -27,22 +27,22 @@ export function componentTitle(slug: string) {
 	const clean = titleOf(slug);
 	if (raw !== clean) {
 		return pick([
-			`${raw} UI: Parts & Uses · Shadtionary`,
-			`${raw} UI · Shadtionary`,
+			`${raw} UI: Parts & Uses - Shadtionary`,
+			`${raw} UI - Shadtionary`,
 		]);
 	}
 	if (CHARTS.test(slug) || LAYOUT_OR_SECTION.test(slug)) {
 		const base = /Section$/.test(clean) ? clean : `${clean} UI`;
 		return pick([
-			`${base}: Anatomy & When to Use · Shadtionary`,
-			`${base}: Parts & Examples · Shadtionary`,
-			`${base} · Shadtionary`,
+			`${base}: Anatomy & When to Use - Shadtionary`,
+			`${base}: Parts & Examples - Shadtionary`,
+			`${base} - Shadtionary`,
 		]);
 	}
 	return pick([
-		`${clean} UI Component: Parts & Uses · Shadtionary`,
-		`${clean} UI Component: Examples · Shadtionary`,
-		`${clean} UI Component · Shadtionary`,
+		`${clean} UI Component: Parts & Uses - Shadtionary`,
+		`${clean} UI Component: Examples - Shadtionary`,
+		`${clean} UI Component - Shadtionary`,
 	]);
 }
 

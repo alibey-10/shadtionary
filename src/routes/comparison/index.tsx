@@ -3,7 +3,7 @@ import { ComparisonIndex } from "@/components/entry/comparison-pages";
 import comparisons from "@/contstants/comparisons.json";
 import { canonicalOrigin } from "@/lib/seo-middleware";
 
-const title = "UI Component Comparisons: Side-by-Side Guide · Shadtionary";
+const title = "UI Component Comparisons: Side-by-Side Guide - Shadtionary";
 const description =
 	"Drawer or sheet? Dropdown menu or select? See UI components that look alike side by side, and find out which one you mean.";
 
