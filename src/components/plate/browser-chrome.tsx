@@ -12,11 +12,10 @@ import { HugeiconsIcon } from "@hugeicons/react";
 import "./browser-chrome.css";
 
 /**
- * The top of the browser window that a page on the Plate is shown in: a tab
- * with its name, and its address. A picture, like the page below it, but not
- * part of the Scene. See "Browser window" in design.md.
+ * The top of the browser window around the picture on a Style page: a tab with
+ * its name, and its address. See "Browser window" in design.md.
  */
-export function BrowserChrome({ name, path }: { name: string; path: string }) {
+export function BrowserChrome({ name }: { name: string }) {
 	return (
 		<div className="bw" aria-hidden="true">
 			<div className="bw-tabs">
@@ -49,7 +48,6 @@ export function BrowserChrome({ name, path }: { name: string; path: string }) {
 					<HugeiconsIcon icon={SquareLock02Icon} size={15} strokeWidth={2.2} />
 					<span>
 						<b>updraft.example</b>
-						{path ? `/${path}` : null}
 					</span>
 					<HugeiconsIcon icon={StarIcon} size={17} strokeWidth={2} />
 				</div>

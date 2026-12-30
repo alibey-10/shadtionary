@@ -32,8 +32,6 @@ import "./shop.css";
 export type Scene = {
 	id: string;
 	name: string;
-	/** In the address bar over it, after the site's name; its id if left out. */
-	path?: string;
 	/**
 	 * Entry slugs named in each margin, from top to bottom, which is also the
 	 * order for the Tab key. The scene marks them with `data-p`.
@@ -48,7 +46,7 @@ export type Scene = {
 };
 
 function scene(
-	it: Pick<Scene, "id" | "name" | "path" | "left" | "right">,
+	it: Pick<Scene, "id" | "name" | "left" | "right">,
 	get: () => Promise<ComponentType>,
 ): Scene {
 	let loading: Promise<ComponentType> | undefined;
@@ -80,7 +78,6 @@ export const SCENES: Scene[] = [
 		{
 			id: "shop",
 			name: "Shop",
-			path: "kites/kestrel",
 			left: [
 				"alert",
 				"navigation-menu",
@@ -105,7 +102,6 @@ export const SCENES: Scene[] = [
 		{
 			id: "landing",
 			name: "Landing page",
-			path: "",
 			left: [
 				"hero",
 				"stats-section",

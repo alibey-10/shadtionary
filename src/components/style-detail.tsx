@@ -93,7 +93,7 @@ export function StyleDetail({
 				    not belong in what a search engine quotes. */}
 				<div className="sdet-shot" data-nosnippet="">
 					<div className="bw-window">
-						<BrowserChrome name={item.name} path="" />
+						<BrowserChrome name={item.name} />
 						<MotionPreview kind="styles" slug={slug} />
 					</div>
 				</div>

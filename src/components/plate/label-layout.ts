@@ -75,9 +75,10 @@ export function fitView(
 		);
 	}
 	if (!part) {
-		const margin = Math.max(196, Math.min(240, W * 0.165));
+		// Holds the longest names; their width is limited in the stylesheet.
+		const margin = Math.max(180, Math.min(214, W * 0.148));
 		if (!H) {
-			const s = Math.min(1, (W - margin * 2) / page.w);
+			const s = Math.min(1.05, (W - margin * 2) / page.w);
 			const h = Math.ceil(page.h * s + 24);
 			return mid(W, h, s, { x: 0, y: 0, ...page });
 		}
