@@ -115,57 +115,13 @@
 	grid-template-columns: repeat(auto-fill, minmax(min(330px, 100%), 1fr));
 	column-gap: 24px;
 }
-/* Cards in a row line up their names and texts. Their depth is in lifted.css. */
-.gcard {
-	--gcard-bg-hover: var(--pl-paper);
-	--shot-line: var(--pl-line);
-	--lift-hover:
-		0 0 0 0.5px rgb(23 22 17 / 0.12), 0 2px 4px rgb(23 22 17 / 0.09),
-		0 10px 24px rgb(23 22 17 / 0.09);
-	position: relative;
-	isolation: isolate;
-	display: grid;
-	grid-row: span 5;
-	grid-template-rows: subgrid;
-	row-gap: 0;
-	margin-bottom: 24px;
-	padding: 8px 8px 16px;
-	font-size: var(--pl-text-md);
-	line-height: 1.48;
-	scroll-margin-top: calc(var(--header-h) + 32px);
-	transition:
-		background-color 0.18s ease,
-		box-shadow 0.18s ease;
-}
-.dark .gcard {
-	--gcard-bg-hover: #2a2822;
-	--shot-line: rgb(255 246 222 / 0.12);
-	--lift-hover:
-		0 0 0 1px rgb(255 246 222 / 0.18), 0 2px 5px rgb(0 0 0 / 0.45),
-		0 12px 28px rgb(0 0 0 / 0.45);
-}
-.gcard > :not(.gshot) {
-	padding-inline: 8px;
-}
-.gcard[data-target="true"],
-.gcard:has(> h3 a:focus-visible) {
-	outline: 3px solid var(--pl-a);
-	outline-offset: 3px;
-}
-.gcard:has(> h3 a:hover) {
-	background: var(--gcard-bg-hover);
-	box-shadow: var(--lift-hover);
-}
-.gcard .mprev {
+/* What is on a card (lifted-card.css) of a style or transition. */
+.lcard .mprev {
 	border: 1px solid var(--shot-line);
 	border-radius: 10px;
 	background: var(--pl-paper);
 }
-.gshot {
-	grid-row: 1;
-	position: relative;
-}
-.gshot button {
+.lcard-shot > button {
 	position: absolute;
 	left: 10px;
 	bottom: 10px;
@@ -180,54 +136,24 @@
 	box-shadow: var(--pl-shadow-sm);
 }
 /* The hero in a style preview has its own buttons at the left. */
-.gshot:has(.sty) button {
+.lcard-shot:has(.sty) > button {
 	left: auto;
 	right: 10px;
 }
-.gshot button:hover {
+.lcard-shot > button:hover {
 	border-color: var(--pl-line-hover);
 	background: var(--pl-n1);
 }
-.gcard h3 {
-	grid-row: 2;
-	margin-top: 12px;
-	font-size: 20px;
-	line-height: 1.15;
-	font-weight: var(--pl-weight-title);
-	letter-spacing: -0.015em;
-	color: var(--pl-ink);
-}
-.gcard h3 a {
-	transition: color 0.15s ease;
-}
-.gcard h3 a::after {
-	content: "";
-	position: absolute;
-	inset: 0;
-	z-index: 1;
-	border-radius: inherit;
-}
-.gcard h3 a:hover {
-	color: var(--pl-a-text);
-}
-.gcard h3 a:focus-visible {
-	outline: none;
-}
-.gcard p {
-	text-wrap: pretty;
-}
-.gcard .gaka {
-	grid-row: 3;
+.lcard .gaka {
 	margin-top: 6px;
 	align-self: start;
 }
-.gcard .gaka .syn-chip {
+.lcard .gaka .syn-chip {
 	padding: 1.5px 7px;
 	font-size: var(--pl-text-xs);
 	line-height: 1.35;
 }
-.gcard .gdesc {
-	grid-row: 4;
+.lcard .gdesc {
 	align-self: start;
 	margin-top: 8px;
 	font-size: var(--pl-text-md);
@@ -241,15 +167,6 @@
 	line-clamp: 2;
 	overflow: hidden;
 }
-.gcard .gbuilt {
-	grid-row: 5;
-	align-self: start;
-	margin-top: 6px;
-	font-size: var(--pl-text-xs);
-	line-height: 1.4;
-	color: var(--pl-n4);
-}
-
 @media (max-width: 1159px) {
 	.ggroup {
 		grid-template-columns: minmax(0, 1fr);
@@ -286,17 +203,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-	.gdeck rect,
-	.gcard,
-	.gcard h3 a {
+	.gdeck rect {
 		transition: none;
-	}
-}
-
-/* High contrast themes drop backgrounds, so outline the targeted card. */
-@media (forced-colors: active) {
-	.gcard[data-target="true"],
-	.gcard:has(> h3 a:focus-visible) {
-		outline-color: Highlight;
 	}
 }

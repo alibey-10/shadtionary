@@ -1,0 +1,301 @@
+/* The background of the Comparisons page's header (comparison-sky.tsx). Everything
+   is placed from the middle of the page in units of the title's size, so it keeps
+   clear of the words at every width. */
+.ghead:has(.csky) {
+	--title: clamp(36px, 4.6vw, 66px);
+	--u: calc(var(--title) / 66);
+	--above: calc(118 * var(--u));
+	--below: calc(128 * var(--u));
+	position: relative;
+	isolation: isolate;
+	border-bottom-color: transparent;
+}
+.csky {
+	--line: color-mix(in oklab, var(--pl-ink) 72%, var(--pl-field));
+	position: absolute;
+	inset: 0 -28px -1px;
+	z-index: -1;
+	overflow: hidden;
+	border-bottom: 1px solid var(--pl-line);
+}
+/* The paper of the Plate, gone where the words are. */
+.csky::before {
+	content: "";
+	position: absolute;
+	inset: 0;
+	background:
+		linear-gradient(var(--pl-grid) 1px, transparent 1px) 50% 0 / 24px 24px,
+		linear-gradient(90deg, var(--pl-grid) 1px, transparent 1px) 50% 0 / 24px
+		24px;
+	mask:
+		linear-gradient(
+			90deg,
+			#000,
+			transparent calc(50% - 330 * var(--u)) calc(50% + 330 * var(--u)),
+			#000
+		),
+		linear-gradient(transparent, #000 40%);
+	mask-composite: intersect;
+}
+
+.csky-item {
+	/* --x: from the middle to its near edge; --y: from the top; --r: its tilt. */
+	position: absolute;
+	top: calc(var(--y) * var(--u));
+	width: calc(var(--w) * var(--u));
+	rotate: calc(var(--r) * 1deg);
+	transition:
+		opacity 0.25s ease,
+		translate 0.35s cubic-bezier(0.3, 0.45, 0.15, 1),
+		rotate 0.35s cubic-bezier(0.3, 0.45, 0.15, 1);
+}
+.csky-item[data-side="left"] {
+	right: calc(50% + var(--x) * var(--u));
+}
+.csky-item[data-side="right"] {
+	left: calc(50% + var(--x) * var(--u));
+	rotate: calc(var(--r) * -1deg);
+}
+.csky-item[data-item="list"] {
+	--x: 466;
+	--y: 52;
+	--r: -4;
+}
+.csky-item[data-item="tabs"] {
+	--x: 226;
+	--y: 34;
+	--r: 2;
+}
+.csky-item[data-item="bubble"] {
+	--x: 262;
+	--y: 214;
+	--r: 3;
+}
+.csky-item[data-item="check"] {
+	--x: 486;
+	--y: 278;
+	--r: 2;
+}
+/* Only where there is room for it. */
+.csky-item[data-item="panel"] {
+	--x: 716;
+	--y: 84;
+	--r: 4;
+	display: none;
+}
+.csky[data-over="true"] .csky-item[data-on="false"] {
+	opacity: 0.35;
+}
+.csky-item[data-on="true"] {
+	rotate: 0deg;
+	translate: 0 calc(-4 * var(--u));
+}
+.csky-item > span {
+	display: block;
+	margin-top: calc(7 * var(--u));
+	font-size: max(11px, calc(13 * var(--u)));
+	line-height: 1.2;
+	font-weight: var(--pl-weight-label);
+	text-align: center;
+	white-space: nowrap;
+	color: var(--pl-n4);
+	transition: color 0.15s;
+}
+.csky-item[data-on="true"] > span {
+	color: var(--pl-a-text);
+}
+
+/* The drawings: ink on paper, like those on the Plate. */
+.csky svg {
+	display: block;
+	width: 100%;
+	overflow: visible;
+	fill: none;
+	stroke: none;
+	stroke-linecap: round;
+	stroke-linejoin: round;
+}
+.csky text {
+	font-size: 14px;
+	font-weight: var(--pl-weight-label);
+	fill: var(--pl-ink);
+}
+.csky .box {
+	fill: var(--pl-paper);
+	stroke: var(--line);
+	stroke-width: 1.6;
+}
+.csky .solid {
+	fill: var(--line);
+}
+.csky .row {
+	fill: var(--pl-n1);
+}
+.csky .rule {
+	stroke: var(--pl-n2);
+	stroke-width: 1.4;
+}
+.csky .bars {
+	stroke: var(--pl-n2);
+	stroke-width: 4;
+}
+.csky .grip {
+	stroke: var(--pl-n3);
+	stroke-width: 3;
+}
+.csky .veil {
+	fill: var(--pl-n1);
+}
+.csky .mark {
+	stroke: var(--line);
+	stroke-width: 1.7;
+}
+.csky .dots {
+	stroke: var(--pl-field);
+	stroke-width: 4;
+}
+.csky :is(text.soft, .soft text) {
+	fill: var(--pl-n4);
+}
+.csky text.on {
+	fill: var(--pl-field);
+}
+.csky path.on {
+	stroke: var(--pl-field);
+	stroke-width: 1.8;
+}
+.csky :is(.call, .pick) ~ .on {
+	stroke: #fff;
+}
+.csky .hand {
+	fill: var(--pl-paper);
+	stroke: var(--line);
+	stroke-width: 1.5;
+}
+/* What tells it from its twin */
+.csky .call,
+.csky .pick {
+	fill: var(--pl-a);
+}
+.csky text.hot {
+	fill: var(--pl-a-text);
+}
+.csky :is(.tick, .line) {
+	stroke: var(--pl-a);
+	stroke-width: 2.4;
+}
+.csky .tock {
+	stroke: #fff;
+	stroke-width: 2.4;
+	stroke-dasharray: 1;
+}
+.csky .knob {
+	fill: #fff;
+}
+
+/* Pointed at, both of a pair show what they do. */
+.csky :is(.row, .tick, .line, .pick, .knob, .pop, .rise, .slide, .track) {
+	transition:
+		transform 0.35s cubic-bezier(0.3, 0.45, 0.15, 1),
+		fill 0.25s;
+}
+[data-item="list"][data-on="true"] :is(.row, .tick) {
+	transform: translateY(33px);
+}
+[data-item="tabs"][data-on="true"] .line {
+	transform: translateX(66px);
+}
+[data-item="tabs"][data-on="true"] .pick {
+	transform: translateX(57px);
+}
+@keyframes csky-pop {
+	from {
+		opacity: 0;
+		transform: translateY(8px) scale(0.9);
+	}
+}
+.csky .pop {
+	transform-box: fill-box;
+	transform-origin: 50% 100%;
+}
+[data-item="bubble"][data-on="true"] .pop {
+	animation: csky-pop 0.35s cubic-bezier(0.3, 0.45, 0.15, 1);
+}
+@keyframes csky-tock {
+	from {
+		stroke-dashoffset: 1;
+	}
+}
+[data-item="check"][data-on="true"] .tock {
+	animation: csky-tock 0.35s ease-out;
+}
+[data-item="check"][data-on="true"] .knob {
+	transform: translateX(-19px);
+}
+[data-item="check"][data-on="true"] .track {
+	fill: var(--pl-n3);
+}
+@keyframes csky-rise {
+	from {
+		transform: translateY(80px);
+	}
+}
+@keyframes csky-slide {
+	from {
+		transform: translateX(76px);
+	}
+}
+[data-item="panel"][data-on="true"] .rise {
+	animation: csky-rise 0.45s cubic-bezier(0.3, 0.45, 0.15, 1);
+}
+[data-item="panel"][data-on="true"] .slide {
+	animation: csky-slide 0.45s cubic-bezier(0.3, 0.45, 0.15, 1);
+}
+
+@media (min-width: 1840px) {
+	.csky-item[data-item="panel"] {
+		display: block;
+	}
+}
+/* The text below the title does not get smaller with it. */
+@media (min-width: 760px) and (max-width: 1159px) {
+	.csky-item[data-item="bubble"] {
+		display: none;
+	}
+}
+@media (max-width: 859px) {
+	.csky {
+		inset-inline: -16px;
+	}
+}
+/* The words need the whole width, so one pair stands below them. */
+@media (max-width: 759px) {
+	.ghead:has(.csky) {
+		--u: 0.92px;
+		--above: 48px;
+		--below: 176px;
+	}
+	.csky-item:not([data-item="bubble"]) {
+		display: none;
+	}
+	.csky-item[data-item="bubble"] {
+		--x: 14;
+		top: auto;
+		bottom: 28px;
+	}
+	.csky::before {
+		mask: linear-gradient(transparent 40%, #000);
+	}
+}
+@media (prefers-reduced-motion: reduce) {
+	.ghead .csky .csky-item,
+	.ghead .csky .csky-item * {
+		animation: none;
+		transition: none;
+	}
+}
+@media (forced-colors: active) {
+	.csky-item {
+		display: none;
+	}
+}

@@ -202,6 +202,7 @@ export function Cut({
 	slug,
 	part,
 	page: asked,
+	whole,
 	most = 1.5,
 	least,
 	className = "",
@@ -210,6 +211,8 @@ export function Cut({
 	part?: string;
 	/** Show it in place on its page, with everything else dimmed. */
 	page?: boolean;
+	/** Never show it in place on its page, however thin a line it makes. */
+	whole?: boolean;
 	/** The largest scale. */
 	most?: number;
 	/**
@@ -268,7 +271,7 @@ export function Cut({
 		const draw = () => {
 			const owner = find(slug);
 			picture = owner ? cut(owner, slug, part, asked) : null;
-			if (owner && picture && !part && !asked) {
+			if (owner && picture && !part && !asked && !whole) {
 				const { w, h } = picture.target;
 				const { clientWidth: W, clientHeight: H } = box;
 				page =
@@ -306,7 +309,7 @@ export function Cut({
 			sized.disconnect();
 			box.replaceChildren();
 		};
-	}, [find, slug, part, asked, most, least]);
+	}, [find, slug, part, asked, whole, most, least]);
 
 	return (
 		<div

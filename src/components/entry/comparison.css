@@ -1,59 +1,38 @@
 /*
- * Comparison pages, on top of entry.css. The pictures are real markup, so the
- * text around them is styled by class and never by tag.
+ * Comparison pages, on top of entry.css, lifted-card.css and, for the list,
+ * motion-gallery.css. The pictures are real markup, so the text around them is
+ * styled by class and never by tag.
  */
-.cmp-head {
-	padding-top: 32px;
-}
-.cmp-head h1 {
-	font-size: clamp(32px, 3.6vw, 52px);
-	line-height: 1.02;
-	font-weight: var(--pl-weight-title);
-	letter-spacing: -0.03em;
-}
-.cmp-page-head {
-	display: grid;
-	gap: 12px;
-	padding-top: 14px;
-	padding-bottom: 8px;
-}
-.cmp-page-head h1 {
-	font-size: clamp(32px, 3.6vw, 52px);
-	line-height: 1.02;
-	font-weight: var(--pl-weight-title);
-	letter-spacing: -0.03em;
-	text-wrap: balance;
-	color: var(--pl-ink);
-}
-.cmp-intro {
-	display: grid;
-	gap: 12px;
-	max-width: 68ch;
-	font-size: var(--pl-text-xl);
-	line-height: 1.5;
-	font-weight: var(--pl-weight-text);
-	color: var(--pl-ink-soft);
-	text-wrap: pretty;
-}
 .cmp-vs {
 	font-style: normal;
 	font-weight: var(--pl-weight-text);
 	color: var(--pl-n4);
 }
 
-/* On the list: one frame, one line between the things that differ. */
+/* The pictures lie on the color of the page, set into the lighter card. */
+.lcard-shot .cut {
+	background: var(--pl-field);
+}
+
+/* A card in a list: one frame, one line between the things that differ. */
+.cmp-card {
+	--parts: 3;
+}
+.cmp-card[data-lines="false"] {
+	--parts: 2;
+}
 .cmp-frame {
 	display: flex;
-	gap: 2px;
-	height: 290px;
-	border: 1.5px solid var(--pl-line-strong);
-	border-radius: 14px;
-	background: var(--pl-line);
+	height: clamp(210px, 19vw, 340px);
+	border: 1px solid var(--shot-line);
+	border-radius: 10px;
 	overflow: hidden;
-	box-shadow: var(--pl-shadow-sm);
 }
 .cmp-frame .cut {
 	flex: var(--share, 5);
+}
+.cmp-frame .cut + .cut {
+	border-left: 1px solid var(--shot-line);
 }
 .cmp-frame .cmp-wide {
 	--share: 2;
@@ -61,68 +40,145 @@
 .cmp-frame[data-layout="rows"] {
 	flex-direction: column;
 }
-
-.cmp-all {
-	display: grid;
-	grid-template-columns: repeat(auto-fill, minmax(min(100%, 520px), 1fr));
-	gap: 48px 32px;
-	padding-block: 40px 72px;
+.cmp-frame[data-layout="rows"] .cut + .cut {
+	border-top: 1px solid var(--shot-line);
+	border-left: 0;
 }
-.cmp-name {
-	font-size: clamp(22px, 2vw, 28px);
-	line-height: 1.1;
-	font-weight: var(--pl-weight-title);
-	letter-spacing: -0.02em;
+.cmp-lines {
+	display: grid;
+	grid-template-columns: auto minmax(0, 1fr);
+	gap: 4px 14px;
+	align-content: start;
+	margin-top: 8px;
+	font-size: var(--pl-text-md);
+	line-height: 1.48;
+}
+.cmp-lines > div {
+	display: grid;
+	grid-column: 1 / -1;
+	grid-template-columns: subgrid;
+}
+.cmp-lines dt {
+	font-weight: var(--pl-weight-strong);
 	color: var(--pl-ink);
 }
-.cmp-all .cmp-name {
-	margin: 16px 0 8px;
+.cmp-lines dd {
+	font-weight: var(--pl-weight-text);
+	color: var(--pl-ink-soft);
+	text-wrap: pretty;
 }
-.cmp-all a:hover > .cmp-name {
+
+.ggroup > .cmp-all {
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+/* Three pictures need the room of two cards, and then each has its line below it. */
+.cmp-all > [data-of="3"] {
+	grid-column: 1 / -1;
+}
+@media (min-width: 760px) {
+	[data-of="3"] > .cmp-lines {
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+	}
+	[data-of="3"] > .cmp-lines > div {
+		display: block;
+		grid-column: auto;
+	}
+}
+
+/* The page of a comparison is one column: the name, the difference in a sentence,
+   a card for each thing, and an article whose columns are in line with them. */
+.cmp-top {
+	padding-block: 32px 28px;
+}
+.cmp-id {
+	display: grid;
+	justify-items: center;
+	text-align: center;
+}
+.cmp-id > h1 {
+	font-size: clamp(36px, 4.4vw, 64px);
+	line-height: 1.02;
+	font-weight: var(--pl-weight-title);
+	letter-spacing: -0.03em;
+	text-wrap: balance;
+}
+.cmp-id > p {
+	max-width: 62ch;
+	margin-top: 16px;
+	font-size: var(--pl-text-xl);
+	line-height: 1.5;
+	font-weight: var(--pl-weight-text);
+	color: var(--pl-ink-soft);
+	text-wrap: balance;
+}
+.cmp-id > p strong {
+	font-weight: var(--pl-weight-strong);
+	color: var(--pl-ink);
+}
+.cmp-subjects {
+	display: grid;
+	grid-template-columns: repeat(var(--cmp-cols, 2), minmax(0, 1fr));
+	column-gap: 24px;
+	margin-top: 36px;
+}
+.cmp-subjects > .lcard {
+	--parts: 4;
+}
+.cmp-subjects .cut {
+	height: clamp(220px, 23vw, 330px);
+	border: 1px solid var(--shot-line);
+	border-radius: 10px;
+}
+.cmp-body[data-cols="3"] .cmp-subjects .cut {
+	height: clamp(200px, 19vw, 270px);
+}
+.cmp-subjects .lcard-shot {
+	grid-row: 1;
+}
+/* The name, and at the other end of its line where the card leads. */
+.cmp-subjects :is(.lcard-name, .cmp-parts) {
+	grid-area: 2 / 1;
+	margin-top: 14px;
+}
+.cmp-subjects .lcard-name {
+	font-size: 24px;
+}
+.cmp-parts {
+	display: flex;
+	align-items: center;
+	justify-self: end;
+	gap: 6px;
+	font-size: var(--pl-text-md);
+	font-weight: var(--pl-weight-label);
+	color: var(--pl-n4);
+}
+.lcard:has(> .lcard-name a:hover) > .cmp-parts {
 	color: var(--pl-a-text);
 }
 .cmp-line {
-	display: block;
-	font-size: var(--pl-text-md);
+	margin-top: 6px;
+	font-size: var(--pl-text-lg);
 	line-height: 1.48;
 	font-weight: var(--pl-weight-text);
 	color: var(--pl-ink-soft);
 	text-wrap: pretty;
 }
-.cmp-line b {
-	font-weight: var(--pl-weight-strong);
-	color: var(--pl-ink);
-}
-.cmp-inline-aka {
-	font-size: var(--pl-text-sm);
-	font-weight: var(--pl-weight-text);
-	color: var(--pl-n4);
+.cmp-aka {
+	margin-top: 10px;
 }
 
-/* On its own page: one editorial grid, equal columns, shared baselines. */
 .cmp-section {
-	padding-block: 40px 44px;
+	display: grid;
+	gap: 22px;
+	padding: 36px 0 44px;
 	border-top: 1px solid var(--pl-line);
 }
-.cmp-visual {
-	padding-block: 28px 44px;
-	border-top: 0;
+.cmp-section > .ent-title {
+	max-width: none;
 }
-.cmp-section-title {
-	font-size: clamp(22px, 1.8vw, 26px);
-	line-height: 1.15;
-	font-weight: var(--pl-weight-title);
-	letter-spacing: -0.02em;
-	margin-bottom: 22px;
-	color: var(--pl-ink);
-}
-.cmp-section-body {
+.cmp-know {
 	display: grid;
-	gap: 18px;
-	align-content: start;
-}
-.cmp-section-body > p,
-.cmp-section-body .ent-list {
+	gap: 14px;
 	max-width: 68ch;
 	font-size: var(--pl-text-lg);
 	line-height: 1.55;
@@ -130,45 +186,20 @@
 	color: var(--pl-ink-soft);
 	text-wrap: pretty;
 }
-.cmp-names {
-	display: grid;
-	grid-template-columns: repeat(var(--cmp-cols, 2), minmax(0, 1fr));
-	gap: 28px;
+
+/* The sections have lines between them, so what is in them has none at its ends. */
+.cmp .ent-rows {
+	border-top: 0;
 }
-.cmp-names > li {
-	display: grid;
-	grid-row: span 5;
-	grid-template-rows: subgrid;
-	row-gap: 0;
-}
-.cmp-names .cut {
-	height: clamp(210px, 21vw, 270px);
-	border: 1px solid var(--pl-line-strong);
-	border-radius: 12px;
-}
-.cmp-body[data-cols="3"] .cmp-names .cut {
-	height: clamp(190px, 18vw, 240px);
-}
-.cmp-names .cmp-name {
-	margin-top: 16px;
-}
-.cmp-aka-slot {
-	margin-top: 8px;
-	align-self: start;
-}
-.cmp-names .cmp-line {
-	margin-top: 10px;
-}
-.cmp-card-foot {
-	margin-top: 16px;
-	align-self: end;
+.cmp .ent-rows > div:last-child {
+	padding-bottom: 0;
+	border-bottom: 0;
 }
 
 .ent-table {
 	width: 100%;
 	table-layout: fixed;
 	border-collapse: collapse;
-	border-bottom: 1px solid var(--pl-line);
 }
 .ent-table :is(th, td) {
 	padding: 14px 24px 14px 0;
@@ -211,90 +242,113 @@
 	width: 19%;
 }
 
+.ent-table tbody tr:last-child :is(th, td) {
+	padding-bottom: 0;
+}
+
 .cmp-uses {
 	display: grid;
 	grid-template-columns: repeat(var(--cmp-cols, 2), minmax(0, 1fr));
-	gap: 32px 28px;
+	gap: 32px 24px;
 }
-.cmp-use-col {
+/* What each is good for starts on one line, also if the text above it wraps. */
+.cmp-use {
 	display: grid;
-	gap: 12px;
-	align-content: start;
+	grid-row: span 3;
+	grid-template-rows: subgrid;
+	row-gap: 0;
 }
-.cmp-use-title {
+.cmp-use > h3 {
 	font-size: 18px;
 	line-height: 1.2;
 	font-weight: var(--pl-weight-title);
 	letter-spacing: -0.015em;
-	color: var(--pl-ink);
 }
-.cmp-use-col > p {
+.cmp-use > p {
+	margin-top: 8px;
 	font-size: var(--pl-text-md);
 	line-height: 1.5;
 	color: var(--pl-ink-soft);
 }
-.cmp-use-col > p strong {
+.cmp-use > p strong {
 	color: var(--pl-ink);
 	font-weight: var(--pl-weight-strong);
 }
-.cmp-uses .ent-rows > div {
+.cmp-use > .ent-rows {
+	margin-top: 4px;
+}
+.cmp-use > .ent-rows > div {
 	grid-template-columns: minmax(0, 1fr);
-	gap: 3px;
-	padding: 13px 0;
 }
 
-@media (min-width: 760px) {
-	.cmp-use-col > p {
-		min-height: 3em;
-	}
+.cmp-more {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) auto;
+	gap: 20px 24px;
+	align-items: baseline;
+	padding: 36px 0 28px;
+	border-top: 1px solid var(--pl-line);
+}
+.cmp-more .ent-title {
+	max-width: none;
+}
+.cmp-more > ul {
+	grid-column: 1 / -1;
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	column-gap: 24px;
+}
+.cmp-more .cmp-frame {
+	height: 200px;
 }
 
-@media (max-width: 759px) {
-	.cmp-names,
-	.cmp-uses {
-		grid-template-columns: minmax(0, 1fr);
-		gap: 32px;
+/* Beside a long name there is only room for the arrow. */
+@media (max-width: 1199px) {
+	.cmp-parts > span {
+		display: none;
 	}
-	.cmp-names > li {
-		grid-row: auto;
-		grid-template-rows: auto;
+}
+@media (max-width: 859px) {
+	.cmp-top {
+		padding-block: 8px 12px;
 	}
-	.cmp-names .cut {
-		height: 210px;
+	.cmp-id > p {
+		margin-top: 12px;
+	}
+	.cmp-subjects {
+		margin-top: 26px;
 	}
 	.cmp-section {
-		padding-block: 30px 34px;
+		padding: 26px 0 38px;
 	}
-	.cmp-visual {
-		padding-block: 20px 34px;
+	.cmp-more > ul {
+		grid-template-columns: minmax(0, 1fr);
 	}
 }
-
-@media (max-width: 699px) {
-	.cmp-head {
-		padding-top: 22px;
-	}
-	.cmp-page-head {
-		padding-top: 10px;
-	}
-	.cmp-all {
-		padding-block: 28px 48px;
-		gap: 36px;
+@media (max-width: 759px) {
+	.ggroup > .cmp-all,
+	.cmp-subjects,
+	.cmp-uses {
+		grid-template-columns: minmax(0, 1fr);
 	}
 	.cmp-frame {
 		height: 220px;
 	}
 	.cmp-frame[data-layout="rows"] {
-		height: 320px;
-	}
-	.cmp-frame .cmp-wide {
-		--share: 3;
+		height: 280px;
 	}
 	/* Three do not fit next to each other. */
 	.cmp-frame:has(> :nth-child(3)) {
 		flex-direction: column;
-		height: 500px;
+		height: 440px;
 	}
+	.cmp-frame:has(> :nth-child(3)) .cut + .cut {
+		border-top: 1px solid var(--shot-line);
+		border-left: 0;
+	}
+}
+
+@media (max-width: 699px) {
 	.ent-table,
 	.ent-table tbody {
 		display: block;
@@ -312,8 +366,7 @@
 	.ent-table thead tr {
 		border-bottom: 1px solid var(--pl-line-strong);
 	}
-	.ent-table :is(th, td),
-	.ent-table thead th {
+	.ent-table :is(thead, tbody) tr :is(th, td) {
 		width: auto;
 		padding: 0;
 		border-bottom: 0;
@@ -357,17 +410,17 @@
 /* Pictures are drawn by the script; the text says it all without them. */
 @media (scripting: none) {
 	.cmp-frame,
-	.cmp-names .cut {
+	.cmp-subjects .cut {
 		display: none;
 	}
 }
 @media (forced-colors: active) {
+	.cmp-section,
+	.cmp-more,
 	.cmp-frame,
-	.cmp-names .cut,
-	.ent-table,
+	.cmp-subjects .cut,
 	.ent-table thead th,
-	.ent-table tbody tr,
-	.cmp-section {
+	.ent-table tbody tr {
 		border-color: CanvasText;
 	}
 }
