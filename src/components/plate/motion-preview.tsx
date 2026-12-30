@@ -10,6 +10,7 @@ import {
 import stylesData from "@/contstants/styles.json";
 import transitionsData from "@/contstants/transitions.json";
 import "@/components/style-preview/style-preview.css";
+import "@/components/style-preview/style-preview-aesthetics.css";
 import "@/components/transition-preview/transition-preview.css";
 import "./motion-preview.css";
 
@@ -33,8 +34,8 @@ export const MOTION: Record<
 		one: "style",
 		categories: stylesData.categories,
 		items: stylesData.styles,
-		left: ["graphic", "depth", "drawn"],
-		right: ["texture", "retro", "typeui"],
+		left: ["graphic", "depth", "drawn", "eras"],
+		right: ["texture", "retro", "mood", "typeui"],
 		first: "iso",
 	},
 	transitions: {

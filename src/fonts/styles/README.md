@@ -1,0 +1,35 @@
+# Typefaces of the style previews
+
+Used only by the style previews; the `@font-face` rules are in
+`src/components/style-preview/style-preview.css`. Each file holds
+the printable ASCII characters and nothing else, as served by Google Fonts
+(`&text=`). If the hero's words ever need more, download the file again with them.
+
+All are licensed under the SIL Open Font License 1.1 (the text is in `../OFL.txt`):
+
+| File | Typeface | Copyright |
+| --- | --- | --- |
+| `bagel.woff2` | Bagel Fat One | The Bagel Fat Project Authors |
+| `bangers.woff2` | Bangers | The Bangers Project Authors |
+| `berkshire.woff2` | Berkshire Swash | Brian J. Bonislawsky DBA Astigmatic |
+| `chakra.woff2` | Chakra Petch | The Chakra Petch Project Authors |
+| `cormorant.woff2` | Cormorant Garamond | The Cormorant Project Authors |
+| `elsie.woff2` | Elsie Swash Caps | Alejandro Inler |
+| `fell.woff2` | IM Fell | Igino Marini |
+| `fredoka.woff2` | Fredoka | The Fredoka Project Authors |
+| `gochi.woff2` | Gochi Hand | Huerta Tipográfica |
+| `jost.woff2` | Jost | The Jost Project Authors |
+| `limelight.woff2` | Limelight | Sorkin Type Co |
+| `michroma.woff2` | Michroma | The Michroma Project Authors |
+| `pirata.woff2` | Pirata One | Rodrigo Fuenzalida, Nicolas Massi |
+| `pixelify.woff2` | Pixelify Sans | The Pixelify Sans Project Authors |
+| `playfair.woff2` | Playfair Display | The Playfair Display Project Authors |
+| `press-start.woff2` | Press Start 2P | The Press Start 2P Project Authors |
+| `rye.woff2` | Rye | Sorkin Type Co |
+| `sedgwick.woff2` | Sedgwick Ave Display | The Sedgwick Ave Project Authors |
+| `shrikhand.woff2` | Shrikhand | Jonny Pinhorn |
+| `tilt-neon.woff2` | Tilt Neon | The Tilt Project Authors |
+| `vast.woff2` | Vast Shadow | Sorkin Type Co |
+| `vt323.woff2` | VT323 | The VT323 Project Authors |
+| `yeseva.woff2` | Yeseva One | The Yeseva One Project Authors |
+| `zen.woff2` | Zen Antique | The Zen Antique Project Authors |

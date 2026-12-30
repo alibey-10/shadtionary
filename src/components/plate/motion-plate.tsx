@@ -153,7 +153,12 @@ export function MotionPlate({
 		document.fonts?.ready.then(draw);
 		const ro = new ResizeObserver(draw);
 		ro.observe(el);
-		return () => ro.disconnect();
+		// The example stays in view while the names scroll past it.
+		window.addEventListener("scroll", draw, { passive: true });
+		return () => {
+			ro.disconnect();
+			window.removeEventListener("scroll", draw);
+		};
 	}, [item.slug, kind]);
 
 	const column = (ids: string[], side: "left" | "right") => (

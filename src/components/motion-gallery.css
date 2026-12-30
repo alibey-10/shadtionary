@@ -195,6 +195,11 @@
 	background: var(--pl-paper);
 	box-shadow: var(--pl-shadow-sm);
 }
+/* The hero in a style preview has its own buttons at the left. */
+.gshot:has(.sty) button {
+	left: auto;
+	right: 10px;
+}
 .gshot button:hover {
 	border-color: var(--pl-line-hover);
 	background: var(--pl-n1);
