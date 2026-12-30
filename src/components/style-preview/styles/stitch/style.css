@@ -1,0 +1,125 @@
+.sty.s-stitch {
+	--display: "Sty Rounded", ui-rounded, sans-serif;
+	--text: var(--display);
+	--bg: #e6dac1;
+	--ink: #40352a;
+	--accent: #b83239;
+	--on: #fff9ec;
+	--r: 7px;
+	--k1: url(#sty-thread-red);
+	--k2: url(#sty-thread-gold);
+	--k3: url(#sty-thread-blue);
+	--k4: url(#sty-thread-teal);
+	--ks: #40352a;
+	--kw: 1.6;
+	background:
+		repeating-linear-gradient(
+			90deg,
+			rgb(120 95 55 / 0.16) 0 1px,
+			transparent 1px 3px
+		),
+		repeating-linear-gradient(rgb(255 255 255 / 0.4) 0 1px, transparent 1px 3px),
+		#e6dac1;
+}
+.sty.s-stitch .sh-title {
+	font-size: 42px;
+	font-weight: 700;
+	line-height: 1.02;
+	letter-spacing: 0;
+	color: transparent;
+	background: repeating-linear-gradient(
+		104deg,
+		#b83239 0 1.1px,
+		#e2686a 1.1px 1.9px,
+		#96232c 1.9px 2.6px
+	);
+	-webkit-background-clip: text;
+	background-clip: text;
+	filter: drop-shadow(0 1px 0.4px rgb(60 30 10 / 0.6));
+}
+.sty.s-stitch .sh-line + .sh-line {
+	color: transparent;
+	background: repeating-linear-gradient(
+		76deg,
+		#235a85 0 1.1px,
+		#5f9fca 1.1px 1.9px,
+		#194769 1.9px 2.6px
+	);
+	-webkit-background-clip: text;
+	background-clip: text;
+}
+.sty.s-stitch .sh-copy {
+	top: 62px;
+}
+.sty.s-stitch .sh-text {
+	font-weight: 600;
+}
+.sty.s-stitch .running {
+	fill: none;
+	stroke: #b83239;
+	stroke-width: 1.8;
+	stroke-dasharray: 6 4;
+	stroke-linecap: round;
+}
+.sty.s-stitch .sh-btn {
+	padding: 9px 14px;
+	font-weight: 600;
+	outline: 1.3px dashed #ffd9c9;
+	outline-offset: -4px;
+	box-shadow: 0 1.5px 2.5px rgb(60 30 10 / 0.5);
+}
+.sty.s-stitch .sh-btn.alt {
+	background: #f7f1e2;
+	outline-color: #235a85;
+	box-shadow: 0 1.5px 2.5px rgb(60 30 10 / 0.4);
+}
+.sty.s-stitch .sh-art {
+	right: 20px;
+	top: 38px;
+	transform: scale(0.82);
+}
+.sty.s-stitch .k {
+	animation: none;
+	filter: drop-shadow(0 1.2px 0.8px rgb(60 30 10 / 0.5));
+}
+.sty.s-stitch :is(.k-edge, .k-spar) {
+	stroke: #fff3d6;
+	stroke-width: 2.6;
+	stroke-dasharray: 0.026 0.008;
+}
+.sty.s-stitch .k-spar {
+	stroke-dasharray: 0.034 0.01;
+	stroke-width: 2;
+}
+.sty.s-stitch .k-line {
+	display: none;
+}
+.sty.s-stitch .k-tail {
+	stroke: #b83239;
+	stroke-width: 2.6;
+	stroke-dasharray: 0.09 0.035;
+}
+.sty.s-stitch .needle {
+	position: absolute;
+	left: 236px;
+	top: 28px;
+	width: 38px;
+	overflow: visible;
+	filter: drop-shadow(0 3px 2px rgb(60 30 10 / 0.4));
+	animation-name: ms-sew;
+}
+@keyframes ms-sew {
+	0%,
+	100% {
+		transform: translate(26px, 1px) rotate(-2deg);
+	}
+	25% {
+		transform: translate(12px, 5px) rotate(6deg);
+	}
+	50% {
+		transform: translate(0, 0) rotate(-7deg);
+	}
+	75% {
+		transform: translate(12px, -4px) rotate(4deg);
+	}
+}

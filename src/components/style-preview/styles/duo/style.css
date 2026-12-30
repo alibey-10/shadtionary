@@ -1,0 +1,42 @@
+.sty.s-duo {
+	--ink: #ff6b73;
+	--accent: #ff6b73;
+	--on: #1c1754;
+	--bg: #1c1754;
+	--r: 0;
+	--k1: #ff6b73;
+	--k2: #1c1754;
+	--k3: #1c1754;
+	--k4: #ff6b73;
+	--ks: #1c1754;
+}
+.sty.s-duo .photo {
+	position: absolute;
+	inset: 0 0 0 250px;
+	overflow: hidden;
+}
+.sty.s-duo .beach {
+	left: -262px;
+	width: 500px;
+	filter: url(#sty-duo);
+	animation-name: ms-pan;
+	animation-direction: alternate;
+}
+.sty.s-duo .sh-link:nth-child(n + 3) {
+	color: #1c1754;
+}
+.sty.s-duo .sh-nav > :nth-child(3) {
+	color: #ffd9d3;
+}
+.sty.s-duo .sh-nav > :nth-child(n + 2) {
+	color: #ff6b73;
+	padding: 4px 0;
+}
+.sty.s-duo .sh-nav {
+	right: 226px;
+	gap: 10px;
+	font-size: 8.5px;
+}
+.sty.s-duo .sh-title {
+	font-size: 38px;
+}

@@ -1,0 +1,53 @@
+.sty.s-seventies {
+	--display: "Sty Groovy", Georgia, serif;
+	--bg: #f6e3bd;
+	--ink: #5a2a16;
+	--accent: #c9431f;
+	--on: #fff3d9;
+	--r: 99px;
+	--k1: #c9431f;
+	--k2: #f4b63c;
+	--k3: #f4b63c;
+	--k4: #7a3b1f;
+	--ks: #5a2a16;
+	--kw: 2;
+}
+.sty.s-seventies .sh-copy {
+	top: 62px;
+}
+.sty.s-seventies .sh-title {
+	font-size: 38px;
+	font-weight: 400;
+	line-height: 0.98;
+	letter-spacing: -0.02em;
+	color: #c9431f;
+	text-shadow:
+		1.5px 1.5px 0 #f6e3bd,
+		3px 3px 0 #f4b63c;
+}
+.sty.s-seventies .sh-logo {
+	font-weight: 400;
+	font-size: 14px;
+}
+.sty.s-seventies .sh-text {
+	font-weight: 600;
+}
+.sty.s-seventies .stripe {
+	animation-name: ms-stripe;
+	animation-direction: alternate;
+	transform-origin: 356px 257px;
+}
+@keyframes ms-stripe {
+	from {
+		transform: scaleY(0.96);
+	}
+	to {
+		transform: scaleY(1.03);
+	}
+}
+.sty.s-seventies .k {
+	scale: 0.86;
+}
+.sty.s-seventies :is(.k-spar, .k-edge) {
+	stroke: #fff3d9;
+}

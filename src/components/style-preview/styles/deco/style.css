@@ -1,0 +1,68 @@
+.sty.s-deco {
+	--display: "Sty Marquee", Georgia, serif;
+	--bg: #0e1717;
+	--ink: #f1e3bd;
+	--accent: #d9ad55;
+	--on: #0e1717;
+	--r: 0;
+	--k1: #d9ad55;
+	--k2: #12403a;
+	--k3: #12403a;
+	--k4: #f3dc9b;
+	--ks: #f3dc9b;
+	--kw: 1.8;
+}
+.sty.s-deco .sh-nav {
+	left: 34px;
+	right: 34px;
+	top: 20px;
+}
+.sty.s-deco .sh-logo {
+	font-weight: 400;
+}
+.sty.s-deco .sh-copy {
+	left: 34px;
+	top: 66px;
+}
+.sty.s-deco .sh-title {
+	font-size: 35px;
+	font-weight: 400;
+	line-height: 1.06;
+	letter-spacing: 0;
+	color: transparent;
+	background: linear-gradient(#fbe7a8, #c8963e 60%, #f1d07c) 0 0 / 100% 37px;
+	-webkit-background-clip: text;
+	background-clip: text;
+}
+.sty.s-deco .sh-btn.alt {
+	color: #f3dc9b;
+	box-shadow:
+		inset 0 0 0 1px #d9ad55,
+		inset 0 0 0 3px #0e1717,
+		inset 0 0 0 3.6px #d9ad55;
+}
+.sty.s-deco .sh-art {
+	right: 10px;
+	top: 38px;
+	transform: scale(0.86);
+}
+.sty.s-deco .k-line {
+	display: none;
+}
+.sty.s-deco .fan path {
+	stroke-dasharray: 1;
+	animation-name: ms-fan;
+	animation-timing-function: cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+@keyframes ms-fan {
+	0% {
+		stroke-dashoffset: 1;
+	}
+	35%,
+	88% {
+		stroke-dashoffset: 0;
+	}
+	100% {
+		stroke-dashoffset: -1;
+	}
+}

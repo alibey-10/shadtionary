@@ -1,0 +1,58 @@
+.sty.s-corp {
+	--display: "Sty Geometric", ui-rounded, sans-serif;
+	--text: var(--display);
+	--bg: #fff8f0;
+	--ink: #2a1f66;
+	--accent: #5b4be0;
+	--logo: #ff6b4a;
+	--r: 99px;
+	--k1: #ffb52e;
+	--k2: #ff6b4a;
+	--k3: #5b4be0;
+	--k4: #ffb52e;
+	--ks: #2a1f66;
+	--kw: 3;
+	font-size: 11.5px;
+	line-height: 1.35;
+}
+.sty.s-corp .sh-title {
+	font-size: 42px;
+	font-weight: 700;
+	line-height: 0.96;
+}
+.sty.s-corp .sh-btn {
+	padding: 8px 14px;
+}
+.sty.s-corp .sh-btn.alt {
+	background: #ffdccb;
+	box-shadow: none;
+}
+.sty.s-corp :is(.k-spar, .k-edge, .k-line) {
+	display: none;
+}
+.sty.s-corp .sh-art {
+	right: 12px;
+	top: 38px;
+	transform: scale(0.62);
+	transform-origin: 100% 0;
+}
+.sty.s-corp .wire {
+	fill: none;
+	stroke: #2a1f66;
+	stroke-width: 2;
+}
+.sty.s-corp .runner {
+	transform-box: fill-box;
+	transform-origin: 60% 100%;
+	animation-name: ms-lope;
+	animation-direction: alternate;
+	--m: 0.4;
+}
+@keyframes ms-lope {
+	from {
+		transform: translateY(1px) rotate(-1deg);
+	}
+	to {
+		transform: translateY(-1px) rotate(1deg);
+	}
+}

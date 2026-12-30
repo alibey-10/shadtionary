@@ -1,0 +1,233 @@
+.sty.s-indus {
+	--display: "Sty Stencil", Impact, sans-serif;
+	--text: "Helvetica Neue", Helvetica, Arial, sans-serif;
+	--bg: #aaa69e;
+	--ink: #191b1c;
+	--accent: #f7b90f;
+	--on: #191b1c;
+	--r: 1px;
+}
+/* Poured concrete: cloudy, with fine pits, and lighter near the window. */
+.sty.s-indus .cast {
+	inset: 0;
+	background:
+		radial-gradient(ellipse at 62% 46%, rgb(255 250 236 / 0.5), transparent 58%),
+		linear-gradient(100deg, rgb(24 24 26 / 0.26), transparent 30%),
+		url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='912' height='514'><filter id='c' x='0' y='0' width='100%' height='100%' color-interpolation-filters='sRGB'><feTurbulence type='fractalNoise' baseFrequency='.006 .009' numOctaves='4' seed='8' result='a'/><feColorMatrix in='a' values='.42 0 0 0 .5  .42 0 0 0 .487  .42 0 0 0 .46  0 0 0 0 1' result='cloud'/><feTurbulence type='fractalNoise' baseFrequency='.5' numOctaves='3' seed='3'/><feColorMatrix values='0 0 0 0 .1  0 0 0 0 .1  0 0 0 0 .1  .55 0 0 0 -.2' result='sand'/><feTurbulence type='fractalNoise' baseFrequency='.05' numOctaves='2' seed='21'/><feColorMatrix values='0 0 0 0 .16  0 0 0 0 .15  0 0 0 0 .14  0 16 0 0 -12.6' result='pits'/><feMerge><feMergeNode in='cloud'/><feMergeNode in='sand'/><feMergeNode in='pits'/></feMerge></filter><rect width='912' height='514' filter='url(%23c)'/></svg>")
+		0 0 / 100% 100%;
+}
+/* Where water ran down from the beam for years. */
+.sty.s-indus .damp {
+	inset: 38px 0 0;
+	background:
+		url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='912' height='438'><filter id='d' x='0' y='0' width='100%' height='100%' color-interpolation-filters='sRGB'><feTurbulence type='fractalNoise' baseFrequency='.03 .0022' numOctaves='3' seed='14'/><feColorMatrix values='0 0 0 0 .2  0 0 0 0 .17  0 0 0 0 .13  3.4 0 0 0 -1.72'/></filter><rect width='912' height='438' filter='url(%23d)'/></svg>")
+		0 0 / 100% 100%;
+	mask-image: linear-gradient(#000, rgb(0 0 0 / 0.5) 34%, transparent 78%);
+	opacity: 0.55;
+}
+.sty.s-indus .joint {
+	fill: none;
+	stroke: rgb(28 28 28 / 0.6);
+	stroke-width: 1.3;
+}
+.sty.s-indus .joint .lit {
+	stroke: rgb(255 252 244 / 0.55);
+	stroke-width: 0.8;
+}
+/* An I-beam from the side: two flanges, and the web in their shade. */
+.sty.s-indus .beam {
+	inset: 0 0 auto;
+	height: 43px;
+	background:
+		url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='912' height='86'><filter id='m' x='0' y='0' width='100%' height='100%' color-interpolation-filters='sRGB'><feTurbulence type='fractalNoise' baseFrequency='.02 .06' numOctaves='5' seed='5'/><feColorMatrix values='0 0 0 0 .62  0 0 0 0 .36  0 0 0 0 .2  2.6 0 0 0 -1.32'/></filter><rect width='912' height='86' filter='url(%23m)' opacity='.5'/></svg>")
+		0 0 / 100% 100%,
+		linear-gradient(
+			#8b9499 0 0.8px,
+			#50575c 0.8px 5px,
+			#0c0e0f 5px 6px,
+			#1b1f21 6px,
+			#33393d 13px,
+			#2b3034 34px,
+			#939ca1 34.5px 35.5px,
+			#565e63 35.5px,
+			#3b4246 41.5px,
+			#0e1011 41.5px
+		);
+	box-shadow: 0 7px 12px rgb(16 17 18 / 0.55);
+}
+.sty.s-indus .bolts {
+	fill: #98a2a7;
+}
+/* Daylight that spills over the frame. */
+.sty.s-indus .haze {
+	inset: 34px -30px 0 230px;
+	background: radial-gradient(
+		ellipse at 52% 42%,
+		rgb(255 247 222 / 0.42),
+		transparent 66%
+	);
+	mix-blend-mode: soft-light;
+	pointer-events: none;
+}
+.sty.s-indus .sh-nav {
+	top: 9px;
+	color: #f1efe9;
+}
+.sty.s-indus .sh-logo {
+	font-size: 16px;
+	font-weight: 800;
+	letter-spacing: 0.03em;
+	text-transform: uppercase;
+}
+.sty.s-indus .sh-copy {
+	top: 55px;
+}
+/* Sprayed through a stencil: soft at the edge, and worn since. */
+.sty.s-indus .sh-title {
+	font-size: 51px;
+	line-height: 0.88;
+	letter-spacing: 0.005em;
+	text-transform: uppercase;
+	width: 264px;
+	text-shadow: 0 0 2.5px rgb(25 27 28 / 0.45);
+	mask:
+		url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='520' height='200'><filter id='w' x='0' y='0' width='100%' height='100%'><feTurbulence type='fractalNoise' baseFrequency='.16 .2' numOctaves='4' seed='9'/><feColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  -9 0 0 0 7.1'/></filter><rect width='520' height='200' filter='url(%23w)'/></svg>")
+		0 0 / 264px 100px;
+}
+.sty.s-indus .sh-text {
+	margin-top: 13px;
+	font-weight: 600;
+}
+.sty.s-indus .sh-acts {
+	margin-top: 14px;
+}
+/* Enameled plates, each held by two screws. */
+.sty.s-indus .sh-btn {
+	padding: 9.5px 19px;
+	background:
+		radial-gradient(
+			circle at 9px 50%,
+			#fff8 0.7px,
+			#3a2c05 1px 2px,
+			#0000 2.3px
+		),
+		radial-gradient(
+			circle at calc(100% - 9px) 50%,
+			#fff8 0.7px,
+			#3a2c05 1px 2px,
+			#0000 2.3px
+		),
+		linear-gradient(#ffd23c, #f3b30b 55%, #dd9a06);
+	box-shadow:
+		inset 0 1px 0 rgb(255 255 255 / 0.65),
+		inset 0 -1.5px 0 rgb(90 55 0 / 0.45),
+		0 0 0 1.2px #17191a,
+		0 3px 5px 1px rgb(16 17 18 / 0.5);
+}
+.sty.s-indus .sh-btn.alt {
+	background:
+		radial-gradient(
+			circle at 9px 50%,
+			#fff9 0.7px,
+			#0b0c0d 1px 2px,
+			#0000 2.3px
+		),
+		radial-gradient(
+			circle at calc(100% - 9px) 50%,
+			#fff9 0.7px,
+			#0b0c0d 1px 2px,
+			#0000 2.3px
+		),
+		linear-gradient(#50585d, #353b3f 55%, #282d30);
+	color: #f6f4ef;
+	box-shadow:
+		inset 0 1px 0 rgb(255 255 255 / 0.32),
+		inset 0 -1.5px 0 rgb(0 0 0 / 0.45),
+		0 0 0 1.2px #17191a,
+		0 3px 5px 1px rgb(16 17 18 / 0.5);
+}
+.sty.s-indus .sh-art {
+	right: 17px;
+	top: 36px;
+}
+/* The whole load hangs from the beam and swings around that point. */
+.sty.s-indus .rig {
+	transform-origin: 98px 4px;
+	animation-name: ms-crane;
+	animation-direction: alternate;
+	filter: drop-shadow(4px 5px 4px rgb(16 18 20 / 0.28));
+	--m: 0.6;
+}
+@keyframes ms-crane {
+	from {
+		transform: rotate(3deg);
+	}
+	to {
+		transform: rotate(-3deg);
+	}
+}
+.sty.s-indus .hook {
+	fill: none;
+	stroke: #1b1e20;
+	stroke-width: 3.6;
+	stroke-linecap: round;
+}
+.sty.s-indus .chain {
+	fill: none;
+	stroke: #1f2325;
+	stroke-width: 1.5;
+	stroke-linecap: round;
+}
+.sty.s-indus .tag {
+	fill: url(#sty-enamel);
+	stroke: #17191a;
+	stroke-width: 1.1;
+	stroke-linejoin: round;
+}
+.sty.s-indus .tag circle {
+	fill: #7b858a;
+}
+.sty.s-indus :is(.spar, .rail) {
+	fill: none;
+	stroke: #0f1112;
+	stroke-width: 7;
+	stroke-linejoin: round;
+	stroke-linecap: round;
+}
+.sty.s-indus .rail {
+	stroke-width: 8;
+}
+.sty.s-indus :is(.spar, .rail).face {
+	stroke: #3f474c;
+	stroke-width: 5;
+}
+.sty.s-indus .rail.face {
+	stroke: url(#sty-rail);
+	stroke-width: 6;
+}
+.sty.s-indus .gleam {
+	fill: none;
+	stroke: #b9c3c8;
+	stroke-width: 0.8;
+	stroke-linecap: round;
+}
+.sty.s-indus .rivets {
+	fill: #cfd6d9;
+	stroke: #0f1112;
+	stroke-width: 0.6;
+}
+.sty.s-indus .gusset {
+	fill: #596268;
+	stroke: #0f1112;
+	stroke-width: 1.2;
+	stroke-linejoin: round;
+}
+.sty.s-indus .worn {
+	fill: #6a3d1a;
+	opacity: 0.85;
+}
+.sty.s-indus .load {
+	fill: #2a2206;
+	font: 800 17px var(--display);
+	opacity: 0.85;
+}

@@ -1,0 +1,73 @@
+.sty.s-ukiyo {
+	--display: "Sty Edo", Georgia, serif;
+	--bg: #efe2c4;
+	--ink: #1d2b4f;
+	--accent: #1d2b4f;
+	--on: #fbf5e4;
+	--logo: #fbf5e4;
+	--r: 2px;
+	--k1: #c93a2b;
+	--k2: #fbf5e4;
+	--k3: #fbf5e4;
+	--k4: #c93a2b;
+	--ks: #1d2b4f;
+	--kw: 2.4;
+}
+.sty.s-ukiyo .sh-nav {
+	color: #fbf5e4;
+}
+.sty.s-ukiyo .sh-logo {
+	font-weight: 400;
+}
+.sty.s-ukiyo .sh-copy {
+	top: 58px;
+	left: 50px;
+}
+.sty.s-ukiyo .sh-title {
+	font-size: 36px;
+	font-weight: 400;
+	line-height: 1.04;
+	letter-spacing: -0.02em;
+}
+.sty.s-ukiyo .sh-text {
+	margin-top: 9px;
+	font-weight: 600;
+}
+.sty.s-ukiyo .sh-acts {
+	margin-top: 12px;
+}
+.sty.s-ukiyo .sh-btn.alt {
+	background: #fbf5e4;
+}
+.sty.s-ukiyo .sh-art {
+	right: 2px;
+	top: 26px;
+	transform: scale(0.82);
+}
+.sty.s-ukiyo .seal {
+	position: absolute;
+	left: 20px;
+	top: 62px;
+	width: 21px;
+}
+.sty.s-ukiyo .wave {
+	animation-name: ms-wave;
+	animation-direction: alternate;
+}
+.sty.s-ukiyo .wave.back {
+	animation-direction: alternate-reverse;
+	--m: 0.7;
+}
+@keyframes ms-wave {
+	from {
+		transform: translate(-7px, 3px);
+	}
+	to {
+		transform: translate(7px, -3px);
+	}
+}
+.sty.s-ukiyo .noise {
+	mix-blend-mode: multiply;
+	opacity: 0.16;
+	animation: none;
+}

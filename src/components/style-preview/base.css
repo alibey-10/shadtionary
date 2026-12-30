@@ -1,0 +1,642 @@
+/*
+ * What the styles of the Styles page share: the typefaces, the hero section
+ * (`style-hero.tsx`) laid out plainly, and the rules and movements that more
+ * than one style uses. A style dresses the hero in `styles/{slug}/style.css`,
+ * which has to come after this file.
+ * Every selector is scoped to `.sty` (the preview stage) and every keyframe is
+ * prefixed with `ms-` so nothing leaks into the rest of the site.
+ * Colors are fixed on purpose: they depict a page, not site chrome.
+ * Textures are still pictures and only whole layers move, with `transform`,
+ * because a filter that changes is drawn again for every frame.
+ */
+/* Only what the hero needs: ASCII letters, in the typefaces the styles call
+   for (src/fonts/styles/README.md). Each loads when a style that uses it shows. */
+@font-face {
+	font-family: "Sty Rounded";
+	src: url("../../fonts/styles/fredoka.woff2") format("woff2");
+	font-weight: 400 700;
+	font-display: swap;
+}
+@font-face {
+	font-family: "Sty Pixel";
+	src: url("../../fonts/styles/press-start.woff2") format("woff2");
+	font-display: swap;
+}
+@font-face {
+	font-family: "Sty Bitmap";
+	src: url("../../fonts/styles/pixelify.woff2") format("woff2");
+	font-weight: 400 700;
+	font-display: swap;
+}
+@font-face {
+	font-family: "Sty Comic";
+	src: url("../../fonts/styles/bangers.woff2") format("woff2");
+	font-display: swap;
+}
+@font-face {
+	font-family: "Sty Geometric";
+	src: url("../../fonts/styles/jost.woff2") format("woff2");
+	font-weight: 400 900;
+	font-display: swap;
+}
+@font-face {
+	font-family: "Sty Tube";
+	src: url("../../fonts/styles/tilt-neon.woff2") format("woff2");
+	font-display: swap;
+}
+@font-face {
+	font-family: "Sty Hand";
+	src: url("../../fonts/styles/gochi.woff2") format("woff2");
+	font-display: swap;
+}
+@font-face {
+	font-family: "Sty Serif";
+	src: url("../../fonts/styles/cormorant.woff2") format("woff2");
+	font-weight: 500 700;
+	font-display: swap;
+}
+@font-face {
+	font-family: "Sty Wide";
+	src: url("../../fonts/styles/michroma.woff2") format("woff2");
+	font-display: swap;
+}
+@font-face {
+	font-family: "Sty Screen";
+	src: url("../../fonts/styles/vt323.woff2") format("woff2");
+	font-display: swap;
+}
+@font-face {
+	font-family: "Sty Didone";
+	src: url("../../fonts/styles/playfair.woff2") format("woff2");
+	font-weight: 400 900;
+	font-display: swap;
+}
+@font-face {
+	font-family: "Sty Fat";
+	src: url("../../fonts/styles/bagel.woff2") format("woff2");
+	font-display: swap;
+}
+@font-face {
+	font-family: "Sty Tag";
+	src: url("../../fonts/styles/sedgwick.woff2") format("woff2");
+	font-display: swap;
+}
+@font-face {
+	font-family: "Sty Tech";
+	src: url("../../fonts/styles/chakra.woff2") format("woff2");
+	font-weight: 700;
+	font-display: swap;
+}
+@font-face {
+	font-family: "Sty Groovy";
+	src: url("../../fonts/styles/shrikhand.woff2") format("woff2");
+	font-display: swap;
+}
+@font-face {
+	font-family: "Sty Marquee";
+	src: url("../../fonts/styles/limelight.woff2") format("woff2");
+	font-display: swap;
+}
+@font-face {
+	font-family: "Sty Swash";
+	src: url("../../fonts/styles/elsie.woff2") format("woff2");
+	font-weight: 900;
+	font-display: swap;
+}
+@font-face {
+	font-family: "Sty Slab";
+	src: url("../../fonts/styles/vast.woff2") format("woff2");
+	font-display: swap;
+}
+@font-face {
+	font-family: "Sty Edo";
+	src: url("../../fonts/styles/zen.woff2") format("woff2");
+	font-display: swap;
+}
+@font-face {
+	font-family: "Sty Blackletter";
+	src: url("../../fonts/styles/pirata.woff2") format("woff2");
+	font-display: swap;
+}
+@font-face {
+	font-family: "Sty Storybook";
+	src: url("../../fonts/styles/berkshire.woff2") format("woff2");
+	font-display: swap;
+}
+@font-face {
+	font-family: "Sty Book";
+	src: url("../../fonts/styles/fell.woff2") format("woff2");
+	font-display: swap;
+}
+@font-face {
+	font-family: "Sty Folk";
+	src: url("../../fonts/styles/yeseva.woff2") format("woff2");
+	font-display: swap;
+}
+@font-face {
+	font-family: "Sty Saloon";
+	src: url("../../fonts/styles/rye.woff2") format("woff2");
+	font-display: swap;
+}
+@font-face {
+	font-family: "Sty Interface";
+	src: url("../../fonts/styles/roboto.woff2") format("woff2");
+	font-weight: 400 900;
+	font-display: swap;
+}
+@font-face {
+	font-family: "Sty Rave";
+	src: url("../../fonts/styles/syne.woff2") format("woff2");
+	font-weight: 400 800;
+	font-display: swap;
+}
+@font-face {
+	font-family: "Sty Clear";
+	src: url("../../fonts/styles/istok.woff2") format("woff2");
+	font-weight: 700;
+	font-display: swap;
+}
+@font-face {
+	font-family: "Sty Thin";
+	src: url("../../fonts/styles/italiana.woff2") format("woff2");
+	font-display: swap;
+}
+@font-face {
+	font-family: "Sty Poster";
+	src: url("../../fonts/styles/russo.woff2") format("woff2");
+	font-display: swap;
+}
+@font-face {
+	font-family: "Sty Carved";
+	src: url("../../fonts/styles/londrina.woff2") format("woff2");
+	font-weight: 900;
+	font-display: swap;
+}
+@font-face {
+	font-family: "Sty Script";
+	src: url("../../fonts/styles/parisienne.woff2") format("woff2");
+	font-display: swap;
+}
+@font-face {
+	font-family: "Sty Organic";
+	src: url("../../fonts/styles/philosopher.woff2") format("woff2");
+	font-weight: 700;
+	font-display: swap;
+}
+@font-face {
+	font-family: "Sty Stencil";
+	src: url("../../fonts/styles/shoulders.woff2") format("woff2");
+	font-weight: 800;
+	font-display: swap;
+}
+/* ---------- The hero, before any style ---------- */
+.sty {
+	--mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+	--display: var(--font-sans);
+	--text: var(--font-sans);
+	--ink: #16181d;
+	--bg: #fff;
+	--accent: var(--ink);
+	--on: #fff;
+	--r: 6px;
+	--k1: var(--accent);
+	--k2: var(--on);
+	--k3: var(--on);
+	--k4: var(--accent);
+	--ks: var(--ink);
+	--kw: 2;
+	position: relative;
+	aspect-ratio: 16 / 9;
+	overflow: hidden;
+	isolation: isolate;
+	background: var(--bg);
+	color: var(--ink);
+	font: 500 10.5px / 1.45 var(--text);
+	text-align: left;
+}
+.sty *,
+.sty *::before,
+.sty *::after {
+	animation-duration: calc(var(--base) * var(--m, 1));
+	animation-iteration-count: infinite;
+	animation-fill-mode: both;
+	animation-timing-function: ease-in-out;
+}
+.sty i,
+.sty .sheet {
+	position: absolute;
+	display: block;
+}
+.sty .sheet {
+	inset: 0;
+	width: 100%;
+	height: 100%;
+}
+.sty .none {
+	position: absolute;
+	width: 0;
+	height: 0;
+}
+.sty .sh {
+	position: absolute;
+	inset: 0;
+}
+.sty .sh-nav {
+	position: absolute;
+	left: 22px;
+	right: 22px;
+	top: 12px;
+	height: 22px;
+	display: flex;
+	align-items: center;
+	gap: 15px;
+	font-size: 9px;
+	font-weight: 600;
+	line-height: 1;
+	white-space: nowrap;
+}
+.sty .sh-logo {
+	display: flex;
+	align-items: center;
+	gap: 5px;
+	margin-right: auto;
+	font: 700 12.5px / 1 var(--display);
+}
+.sty .sh-logo svg {
+	width: 10px;
+	height: 12px;
+	fill: var(--logo, var(--accent));
+}
+.sty .sh-copy {
+	position: absolute;
+	left: 22px;
+	top: 68px;
+	width: 240px;
+}
+.sty :is(.sh-title, .sh-run, .sh-line, .sh-text) {
+	display: block;
+}
+.sty .sh-title {
+	font: 800 39px / 1 var(--display);
+	letter-spacing: -0.03em;
+	white-space: nowrap;
+}
+.sty .sh-word + .sh-word::before {
+	content: " ";
+	white-space: pre;
+}
+.sty .sh-text {
+	width: 212px;
+	margin-top: 12px;
+	text-wrap: balance;
+}
+.sty .sh-acts {
+	display: flex;
+	gap: 8px;
+	margin-top: 16px;
+}
+.sty .sh-btn {
+	padding: 7.5px 12px;
+	border-radius: var(--r);
+	background: var(--accent);
+	color: var(--on);
+	font-size: 10px;
+	font-weight: 700;
+	line-height: 1.1;
+	white-space: nowrap;
+}
+.sty .sh-btn.alt {
+	background: none;
+	color: var(--ink);
+	box-shadow: inset 0 0 0 1.2px currentColor;
+}
+.sty .sh-art {
+	position: absolute;
+	right: 14px;
+	top: 40px;
+	width: 172px;
+	height: 206px;
+}
+.sty .sh-art > svg {
+	position: absolute;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+	overflow: visible;
+}
+.sty .k {
+	transform-origin: 74% 100%;
+	animation-name: ms-fly;
+	animation-direction: alternate;
+	animation-duration: 3.2s;
+}
+@keyframes ms-fly {
+	from {
+		transform: translate(-3px, 4px) rotate(-3deg);
+	}
+	to {
+		transform: translate(3px, -5px) rotate(3deg);
+	}
+}
+.sty .k1 {
+	fill: var(--k1);
+}
+.sty .k2 {
+	fill: var(--k2);
+}
+.sty .k3 {
+	fill: var(--k3);
+}
+.sty .k4 {
+	fill: var(--k4);
+}
+.sty :is(.k-line, .k-tail, .k-spar, .k-edge) {
+	fill: none;
+	stroke: var(--ks);
+	stroke-width: var(--kw);
+	stroke-linejoin: round;
+	stroke-linecap: round;
+}
+.sty .k-line {
+	stroke-width: 1;
+}
+.sty .k-bow {
+	fill: var(--k1);
+}
+.sty .noise {
+	inset: -50%;
+	background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+	opacity: 0.4;
+	mix-blend-mode: overlay;
+	pointer-events: none;
+	animation-name: ms-noise;
+	animation-timing-function: steps(1);
+	animation-duration: 0.5s;
+}
+@keyframes ms-noise {
+	25% {
+		transform: translate(-5%, 3%);
+	}
+	50% {
+		transform: translate(4%, -6%);
+	}
+	75% {
+		transform: translate(-3%, -2%);
+	}
+}
+/* Something handmade, put back a little differently for every frame. */
+@keyframes ms-boil {
+	0% {
+		translate: 0 0;
+		rotate: 0deg;
+	}
+	33% {
+		translate: 0.7px -0.7px;
+		rotate: 0.6deg;
+	}
+	66% {
+		translate: -0.7px 0.5px;
+		rotate: -0.5deg;
+	}
+}
+@keyframes ms-spin {
+	to {
+		transform: rotate(360deg);
+	}
+}
+@keyframes ms-bob {
+	from {
+		transform: translateY(4px);
+	}
+	to {
+		transform: translateY(-6px);
+	}
+}
+/* A line that draws itself, waits, and leaves the way it came. */
+@keyframes ms-draw {
+	0% {
+		stroke-dashoffset: 1;
+	}
+	35%,
+	86% {
+		stroke-dashoffset: 0;
+	}
+	100% {
+		stroke-dashoffset: -1;
+	}
+}
+@keyframes ms-note {
+	0%,
+	34% {
+		opacity: 0;
+	}
+	46%,
+	86% {
+		opacity: 1;
+	}
+	96%,
+	100% {
+		opacity: 0;
+	}
+}
+@keyframes ms-flicker {
+	0%,
+	18%,
+	22%,
+	72%,
+	74%,
+	100% {
+		opacity: 1;
+	}
+	20%,
+	73% {
+		opacity: 0.45;
+	}
+}
+
+/* ---------- Movements that several styles use ---------- */
+@keyframes ms-drift {
+	from {
+		transform: translateX(-16px);
+	}
+	to {
+		transform: translateX(12px);
+	}
+}
+@keyframes ms-pulse {
+	0%,
+	20% {
+		transform: scale(0.92);
+	}
+	80%,
+	100% {
+		transform: scale(1);
+	}
+}
+@keyframes ms-float {
+	from {
+		transform: translateY(3px) rotate(-5deg);
+	}
+	to {
+		transform: translateY(-4px) rotate(9deg);
+	}
+}
+@keyframes ms-pan {
+	from {
+		transform: scale(1.08) translateX(-9px);
+	}
+	to {
+		transform: scale(1.08) translateX(12px);
+	}
+}
+@keyframes ms-nod {
+	from {
+		transform: rotate(-14deg);
+	}
+	to {
+		transform: rotate(14deg);
+	}
+}
+@keyframes ms-lilt {
+	from {
+		transform: rotate(-1.4deg);
+	}
+	to {
+		transform: rotate(1.4deg);
+	}
+}
+@keyframes ms-stem {
+	0% {
+		stroke-dashoffset: 1;
+	}
+	40%,
+	100% {
+		stroke-dashoffset: 0;
+	}
+}
+@keyframes ms-shimmer {
+	from {
+		transform: translateX(-2px);
+	}
+	to {
+		transform: translateX(2px);
+	}
+}
+
+/* ---------- Pieces that several styles draw ---------- */
+.sty .scan {
+	position: absolute;
+	inset: 0;
+	pointer-events: none;
+	background: repeating-linear-gradient(
+		rgb(94 242 255 / 0.07) 0 1px,
+		transparent 1px 3px
+	);
+}
+.sty .guide {
+	fill: none;
+	stroke: #b9b9b9;
+	stroke-width: 0.8;
+	stroke-dasharray: 6 3 1 3;
+}
+.sty .notes {
+	animation-name: ms-note;
+}
+.sty .notes path {
+	fill: none;
+	stroke: #8a8a8a;
+	stroke-width: 0.7;
+}
+.sty .notes text {
+	font: 7px var(--mono);
+	fill: #555;
+}
+.sty .nod {
+	transform-box: fill-box;
+	transform-origin: center;
+	animation-name: ms-nod;
+	animation-direction: alternate;
+}
+.sty .nod.back {
+	animation-direction: alternate-reverse;
+}
+/* What moves is a box around the drawing, and it also casts the shadow: Safari
+   cuts a drawing off at its own edges when the filter is on the `svg` itself. */
+.sty :is(div.k, .rig) {
+	position: absolute;
+	inset: 0;
+}
+.sty :is(div.k, .rig) > svg {
+	position: absolute;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+	overflow: visible;
+	animation: none;
+}
+
+/* ---------- Rules for more than one style ---------- */
+.sty:is(.s-iso, .s-toon) .k {
+	animation-name: ms-bob;
+	animation-duration: calc(var(--base) * 0.6);
+}
+.sty:is(.s-clay, .s-stop) :is(.k-spar, .k-edge) {
+	display: none;
+}
+.sty:is(.s-clay, .s-stop) .k1 {
+	stroke: var(--k1);
+}
+.sty:is(.s-clay, .s-stop) .k2 {
+	stroke: var(--k2);
+}
+.sty:is(.s-clay, .s-stop) .k3 {
+	stroke: var(--k3);
+}
+.sty:is(.s-clay, .s-stop) .k4 {
+	stroke: var(--k4);
+}
+.sty:is(.s-line, .s-tech, .s-bp) :is(.k-p, .k-bow) {
+	fill: none;
+}
+.sty:is(.s-line, .s-tech, .s-bp) .k-bow {
+	stroke: var(--ks);
+	stroke-width: var(--kw);
+	stroke-linejoin: round;
+	animation-name: ms-note;
+}
+.sty:is(.s-line, .s-tech, .s-bp) :is(.k-line, .k-tail, .k-spar, .k-edge) {
+	/* A round end would show as a dot before the line starts. */
+	stroke-linecap: butt;
+	stroke-dasharray: 1;
+	animation-name: ms-draw;
+	animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1);
+}
+.sty:is(.s-tech, .s-bp) .k {
+	animation: none;
+}
+/* Room for the measurements, clear of the navigation. */
+.sty:is(.s-tech, .s-bp) .sh-art {
+	transform: scale(0.92);
+	transform-origin: 60% 100%;
+}
+.sty:is(.s-tech, .s-bp) .sh-nav {
+	font-size: 8px;
+	font-weight: 500;
+}
+.sty:is(.s-editorial, .s-serial) .sh-nav {
+	right: 218px;
+	gap: 10px;
+	font-size: 8.5px;
+}
+.sty:is(.s-voxel, .s-aero) .drift {
+	animation-name: ms-drift;
+	animation-direction: alternate;
+	--m: 2;
+}
+.sty:is(.s-voxel, .s-aero) .drift.late {
+	animation-direction: alternate-reverse;
+}
+.sty:is(.s-aurora, .s-grain) .sh-title {
+	font-weight: 600;
+	font-size: 41px;
+}

@@ -1,5 +1,7 @@
 import type * as React from "react";
 
+import { EDGE, KiteShape } from "./style-kite";
+
 /**
  * What a style adds to the shared hero: layers behind and in front of the page,
  * and its own drawing of the kite where new colors are not enough. A style that
@@ -162,7 +164,7 @@ export const Flower = ({
 	</g>
 );
 
-const round = (n: number) => Number(n.toFixed(1));
+export const round = (n: number) => Number(n.toFixed(1));
 
 /** A point on a circle; 0 degrees is at the top. */
 export const at = (x: number, y: number, r: number, degrees: number) => {
@@ -170,17 +172,81 @@ export const at = (x: number, y: number, r: number, degrees: number) => {
 	return [round(x + r * Math.cos(a)), round(y + r * Math.sin(a))];
 };
 
-/** The outline of a gear around 0 0, with a hole in the middle. */
-export function gear(r: number, teeth: number) {
-	const step = 360 / teeth;
-	const points = Array.from({ length: teeth }, (_, i) =>
-		[
-			[r * 0.82, 0],
-			[r, 0.14],
-			[r, 0.42],
-			[r * 0.82, 0.56],
-		].map(([radius, part]) => at(0, 0, radius, (i + part) * step).join(" ")),
-	).flat();
-	const hole = round(r * 0.3);
-	return `M${points.join("L")}ZM${hole} 0A${hole} ${hole} 0 1 0 ${-hole} 0A${hole} ${hole} 0 1 0 ${hole} 0Z`;
+/** A box seen from the isometric angle; x and y are the middle of its top. */
+export function Box({
+	x,
+	y,
+	w,
+	h,
+	fill,
+}: {
+	x: number;
+	y: number;
+	w: number;
+	h: number;
+	fill: [top: string, left: string, right: string];
+}) {
+	const d = w * 0.577;
+	return (
+		<g transform={`translate(${x} ${y})`} strokeLinejoin="round">
+			<path d={`M0 ${-d}L${w} 0L0 ${d}L${-w} 0Z`} fill={fill[0]} />
+			<path d={`M${-w} 0L0 ${d}V${d + h}L${-w} ${h}Z`} fill={fill[1]} />
+			<path d={`M0 ${d}L${w} 0V${h}L0 ${d + h}Z`} fill={fill[2]} />
+		</g>
+	);
+}
+
+/** Puts a flat drawing upright on the side of an isometric room. */
+export const ISO_WALL = "matrix(.866 -.5 0 1 0 0)";
+
+/** The kite as a thick board, seen from the isometric angle. */
+export function IsoKite({ depth, side }: { depth: number; side: string }) {
+	return (
+		<>
+			{Array.from({ length: depth }, (_, i) => (
+				<path
+					// biome-ignore lint/suspicious/noArrayIndexKey: static list
+					key={i}
+					d={EDGE}
+					fill={side}
+					stroke={side}
+					className="k-side"
+					transform={`translate(${-0.866 * (depth - i)} ${-0.5 * (depth - i)}) ${ISO_WALL}`}
+				/>
+			))}
+			<g transform={ISO_WALL}>
+				<KiteShape />
+			</g>
+		</>
+	);
+}
+
+/** Colors for a `Box`: its top, its left side and its right side. */
+export const cubes: Record<string, [string, string, string]> = {
+	indigo: ["#c7d2fe", "#818cf8", "#4f46e5"],
+	mint: ["#a7f3d0", "#34d399", "#0f9f75"],
+	peach: ["#fde0c5", "#efb68c", "#dd9a68"],
+	lilac: ["#ded7fb", "#bdb2f0", "#9f92df"],
+};
+
+/** One touch of the brush: where, its color, how long and which way it leans. */
+export type Mark = {
+	x: number;
+	y: number;
+	ink: string;
+	long: number;
+	lean: number;
+};
+
+/** Collects marks of one color into one path. */
+export function paint(marks: Mark[]) {
+	const paths = new Map<string, string>();
+	for (const { x, y, ink, long, lean } of marks) {
+		const [dx, dy] = [Math.cos(lean) * long, Math.sin(lean) * long];
+		paths.set(
+			ink,
+			`${paths.get(ink) ?? ""}M${x.toFixed(0)} ${y.toFixed(0)}${long ? `l${dx.toFixed(0)} ${dy.toFixed(0)}` : "h0"}`,
+		);
+	}
+	return [...paths];
 }

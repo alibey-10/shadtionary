@@ -1,0 +1,147 @@
+.sty.s-bento {
+	--bg: #e9eaee;
+	--ink: #15161a;
+	--accent: #15161a;
+	--r: 9px;
+	--k1: #fff;
+	--k2: #ffd0bd;
+	--k3: #ffd0bd;
+	--k4: #fff;
+	--ks: #7d2411;
+	--kw: 2;
+}
+.sty.s-bento .box {
+	border-radius: 15px;
+	background: #fff;
+	animation-name: ms-settle;
+	animation-timing-function: cubic-bezier(0.2, 0.9, 0.25, 1);
+	animation-delay: calc(var(--i) * 0.07s);
+}
+@keyframes ms-settle {
+	0% {
+		transform: scale(0.95);
+	}
+	12%,
+	90% {
+		transform: scale(1);
+	}
+	100% {
+		transform: scale(0.95);
+	}
+}
+.sty.s-bento .top {
+	inset: 9px 9px auto;
+	height: 30px;
+}
+.sty.s-bento .head {
+	left: 9px;
+	top: 46px;
+	width: 271px;
+	height: 106px;
+}
+.sty.s-bento .text {
+	left: 9px;
+	top: 159px;
+	width: 168px;
+	height: 89px;
+	background: #cfe0ff;
+}
+.sty.s-bento .keys {
+	left: 184px;
+	top: 159px;
+	width: 96px;
+	height: 89px;
+	background: #d9f26b;
+}
+.sty.s-bento .pic {
+	left: 287px;
+	top: 46px;
+	width: 160px;
+	height: 143px;
+	background: #ff6a3d;
+}
+.sty.s-bento .sun {
+	left: 287px;
+	top: 196px;
+	width: 65px;
+	height: 52px;
+	background: #ffc62e;
+}
+.sty.s-bento .wind {
+	left: 359px;
+	top: 196px;
+	width: 88px;
+	height: 52px;
+	background: #0f3b2e;
+}
+.sty.s-bento .sh-nav {
+	top: 13px;
+}
+.sty.s-bento .sh-copy {
+	inset: 0;
+	width: auto;
+}
+.sty.s-bento .sh-title {
+	position: absolute;
+	left: 23px;
+	top: 60px;
+	font-size: 40px;
+	letter-spacing: -0.045em;
+}
+.sty.s-bento .sh-text {
+	position: absolute;
+	left: 21px;
+	top: 169px;
+	width: 146px;
+	margin: 0;
+	font-weight: 600;
+	line-height: 1.4;
+}
+.sty.s-bento .sh-acts {
+	position: absolute;
+	left: 191px;
+	top: 167px;
+	width: 82px;
+	flex-direction: column;
+	gap: 6px;
+	margin: 0;
+}
+.sty.s-bento .sh-btn {
+	padding: 10px 0;
+	font-size: 9.5px;
+	text-align: center;
+}
+.sty.s-bento .sh-btn.alt {
+	padding: 10.5px 0;
+}
+.sty.s-bento .sh-art {
+	right: 8px;
+	top: 49px;
+	transform: scale(0.67);
+	transform-origin: 82% 0;
+}
+.sty.s-bento .k-line {
+	display: none;
+}
+.sty.s-bento .sunny {
+	transform-origin: 319.5px 221px;
+	animation-name: ms-spin;
+	animation-timing-function: linear;
+	--m: 2;
+}
+.sty.s-bento .gust {
+	animation-name: ms-gust;
+	animation-direction: alternate;
+	--m: 0.4;
+}
+.sty.s-bento .gust.late {
+	animation-direction: alternate-reverse;
+}
+@keyframes ms-gust {
+	from {
+		transform: translateX(-3px);
+	}
+	to {
+		transform: translateX(3px);
+	}
+}

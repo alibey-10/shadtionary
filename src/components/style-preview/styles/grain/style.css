@@ -1,0 +1,59 @@
+.sty.s-grain {
+	--ink: #fff8ef;
+	--accent: #fff3df;
+	--on: #6b1450;
+	--r: 99px;
+	--k1: url(#sty-warm-a);
+	--k2: url(#sty-warm-b);
+	--k3: url(#sty-warm-c);
+	--k4: url(#sty-warm-d);
+	--ks: #fff3df;
+	--bg: #5d1a6e;
+}
+.sty.s-grain .wash {
+	inset: 0;
+	background:
+		linear-gradient(rgb(90 14 80 / 0.62), transparent 26%),
+		radial-gradient(ellipse at 100% 30%, #ff8a4a, transparent 52%),
+		radial-gradient(ellipse at 58% 6%, #ef3f6e, transparent 58%),
+		linear-gradient(120deg, #3f1467, #7c1f74 46%, #d5345f);
+}
+.sty.s-grain .glow {
+	left: 170px;
+	top: -30px;
+	width: 360px;
+	height: 320px;
+	background: radial-gradient(
+		closest-side,
+		rgb(255 150 80 / 0.75),
+		transparent
+	);
+	animation-name: ms-breathe;
+	animation-direction: alternate;
+	--m: 0.6;
+}
+@keyframes ms-breathe {
+	from {
+		transform: scale(0.92);
+		opacity: 0.55;
+	}
+	to {
+		transform: scale(1.08);
+		opacity: 1;
+	}
+}
+/* The grain itself: grey, coarse enough to see on a card, and still, as in print. */
+.sty.s-grain .film {
+	inset: 0;
+	background:
+		url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='228' height='228'><filter id='g' x='0' y='0' width='100%' height='100%' color-interpolation-filters='sRGB'><feTurbulence type='fractalNoise' baseFrequency='.95' numOctaves='2' seed='7' stitchTiles='stitch'/><feColorMatrix values='2.6 0 0 0 -.8  2.6 0 0 0 -.8  2.6 0 0 0 -.8  0 0 0 0 1'/></filter><rect width='228' height='228' filter='url(%23g)'/></svg>")
+		0 0 / 152px 152px;
+	mix-blend-mode: overlay;
+	opacity: 0.34;
+}
+.sty.s-grain :is(.k-spar, .k-edge) {
+	display: none;
+}
+.sty.s-grain div.k {
+	filter: drop-shadow(0 6px 8px rgb(74 15 82 / 0.4));
+}

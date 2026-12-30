@@ -1,0 +1,160 @@
+.sty.s-futur {
+	--display: "Sty Wide", sans-serif;
+	--ink: #eef7fd;
+	--accent: #d6f2ff;
+	--on: #0c141d;
+	--r: 3px;
+	--k1: url(#sty-hull-a);
+	--k2: url(#sty-hull-b);
+	--k3: url(#sty-hull-c);
+	--k4: url(#sty-hull-d);
+	--ks: #c9efff;
+	--kw: 1.1;
+	--bg: #0b0f15;
+}
+.sty.s-futur .gap {
+	fill: none;
+	stroke: #8adbff;
+	stroke-width: 1.1;
+	filter: drop-shadow(0 0 3px #4fc3ff) drop-shadow(0 0 7px #2a9be0);
+}
+.sty.s-futur .hair {
+	fill: none;
+	stroke: rgb(169 228 255 / 0.28);
+	stroke-width: 0.6;
+}
+/* A short, bright stretch of the light that runs along the edge. */
+.sty.s-futur .seam {
+	left: 0;
+	top: 39px;
+	width: 90px;
+	height: 2px;
+	background: linear-gradient(90deg, transparent, #fff, transparent);
+	animation-name: ms-seam;
+	animation-direction: alternate;
+}
+@keyframes ms-seam {
+	from {
+		transform: translateX(-40px);
+	}
+	to {
+		transform: translateX(130px);
+	}
+}
+.sty.s-futur .dial {
+	position: absolute;
+	left: 266px;
+	top: 49px;
+	width: 178px;
+	height: 178px;
+	border-radius: 50%;
+	box-shadow: 0 12px 30px rgb(0 0 0 / 0.7);
+}
+.sty.s-futur .dial > * {
+	position: absolute;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+	border-radius: 50%;
+}
+/* Turned metal catches the light in four places. */
+.sty.s-futur .bezel {
+	background: conic-gradient(
+		from 20deg,
+		#1c242d,
+		#c3d0da 8%,
+		#3a4652 16%,
+		#141a21 30%,
+		#8493a0 44%,
+		#28323c 54%,
+		#10151b 68%,
+		#a5b4c0 80%,
+		#26303a 90%,
+		#1c242d
+	);
+}
+.sty.s-futur .edge {
+	fill: none;
+	stroke: #05080b;
+	stroke-width: 1.6;
+}
+.sty.s-futur .marks {
+	stroke: #a9c4d6;
+	stroke-width: 0.7;
+	opacity: 0.75;
+}
+.sty.s-futur .hairline {
+	fill: none;
+	stroke: rgb(169 228 255 / 0.25);
+	stroke-width: 0.6;
+}
+/* Light that travels inside the ring, brightest at its head. */
+.sty.s-futur .arc {
+	background: conic-gradient(
+		transparent 52%,
+		#37a9ee 80%,
+		#e6f8ff 99%,
+		transparent
+	);
+	mask: radial-gradient(
+		closest-side,
+		transparent 71.5%,
+		#000 72.5% 74.5%,
+		transparent 75.5%
+	);
+	animation-name: ms-spin;
+	animation-timing-function: linear;
+	--m: 2;
+}
+.sty.s-futur .arc.back {
+	background: conic-gradient(transparent 78%, #a9e4ff 99%, transparent);
+	mask: radial-gradient(
+		closest-side,
+		transparent 60.8%,
+		#000 61.4% 62.4%,
+		transparent 63%
+	);
+	animation-direction: reverse;
+	--m: 3;
+}
+.sty.s-futur .sh-nav {
+	top: 10px;
+}
+.sty.s-futur .sh-copy {
+	top: 72px;
+}
+.sty.s-futur .sh-title {
+	font-size: 27px;
+	font-weight: 400;
+	line-height: 1.16;
+	letter-spacing: -0.05em;
+}
+.sty.s-futur .sh-logo {
+	font-size: 10px;
+	font-weight: 400;
+}
+.sty.s-futur .sh-text {
+	color: #b9cad9;
+}
+.sty.s-futur .sh-btn {
+	background: linear-gradient(#fff, #bfe9ff);
+	box-shadow: 0 0 16px rgb(90 195 255 / 0.5);
+}
+.sty.s-futur .sh-btn.alt {
+	background: rgb(169 228 255 / 0.07);
+	box-shadow: inset 0 0 0 1px rgb(169 228 255 / 0.6);
+}
+.sty.s-futur .sh-art {
+	right: 29px;
+	top: 50px;
+}
+.sty.s-futur div.k {
+	filter: drop-shadow(0 0 4px rgb(90 195 255 / 0.55))
+		drop-shadow(0 9px 8px rgb(0 0 0 / 0.6));
+}
+.sty.s-futur .k-line {
+	display: none;
+}
+.sty.s-futur .k-bow {
+	fill: #9fb3c3;
+}

@@ -1,0 +1,47 @@
+.sty.s-midc {
+	--display: "Sty Geometric", Futura, sans-serif;
+	--text: var(--display);
+	--bg: #f6ead2;
+	--ink: #3b2a20;
+	--accent: #b9431c;
+	--on: #fff6e4;
+	--r: 14px 5px;
+	--k1: #d9572b;
+	--k2: #f6ead2;
+	--k3: #3b2a20;
+	--k4: #d9572b;
+	--kw: 1.6;
+	font-size: 11.5px;
+	line-height: 1.35;
+}
+.sty.s-midc .sh-title {
+	font-size: 42px;
+	font-weight: 600;
+	line-height: 0.94;
+	letter-spacing: -0.035em;
+}
+.sty.s-midc .k-edge {
+	display: none;
+}
+.sty.s-midc .lean {
+	transform-box: fill-box;
+	transform-origin: center;
+	animation-name: ms-lean;
+	animation-direction: alternate;
+}
+.sty.s-midc .lean.back {
+	animation-direction: alternate-reverse;
+}
+@keyframes ms-lean {
+	from {
+		transform: rotate(-3deg);
+	}
+	to {
+		transform: rotate(4deg);
+	}
+}
+.sty.s-midc .atom {
+	animation-name: ms-spin;
+	animation-timing-function: linear;
+	--m: 3;
+}

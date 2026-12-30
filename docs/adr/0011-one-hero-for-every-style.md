@@ -13,9 +13,13 @@ Every Style preview was its own small drawing: a bouncing ball, a cube, a card t
 All styles (97 on 2026-12-30) show the same **Style hero**: the same navigation, headline, text, two buttons and kite. Only the style differs.
 
 - **The page** is `StyleHero` (`src/components/style-preview/style-hero.tsx`). Its words come from the kite school on the Landing scene.
-- **The look** is `style-preview.css`. The first part lays the hero out plainly with variables (`--ink`, `--accent`, `--k1` to `--k4` for the kite). After that, each style sets the variables and adds its own rules under `.sty.s-{slug}`.
-- **The rules and drawings are split** so no file grows too long. Eras & movements and Moods & aesthetics are in `style-preview-aesthetics.css` and `style-art-aesthetics.tsx`. Styles made on a screen (Bento UI, Glitch, Voxel art) are in `style-preview-screens.css` and `style-art-screens.tsx`, and styles made by hand (Linocut, Mosaic, Embroidery) in `style-preview-crafts.css` and `style-art-crafts.tsx`. Styles that are a material or a light (Industrial, Glassmorphism, Liquid chrome, Holographic foil, Grainy gradient, Aurora gradient, Glossy 3D, Futuristic) are in `style-preview-surfaces.css` and `style-art-surfaces.tsx`. `style-art.tsx` puts all drawings together. Shared pieces, such as the beach and the gears, are in `style-parts.tsx`; `style-voxel.ts` draws the cubes of Voxel art.
-- **The drawings** that CSS cannot do are in `style-art.tsx`: layers behind (`back`) and in front (`front`) of the page, and another drawing of the kite (`kite`). They cannot change the words.
+- **The plain hero** is `base.css`: the typefaces, the layout with variables (`--ink`, `--accent`, `--k1` to `--k4` for the kite), and the rules and movements that more than one style uses. It loads before every style, because a style wins over it by coming later.
+- **Each style is a folder**, `src/components/style-preview/styles/{slug}/`, named by the `slug` in `styles.json` (Industrial is `indus`). A change to one style opens only that folder, and work on two styles does not meet in one file.
+  - `style.css` sets the variables and adds the style's own rules under `.sty.s-{slug}`, with the movements that only it uses.
+  - `art.tsx` is there only for what CSS cannot draw. It exports `art`: layers behind (`back`) and in front (`front`) of the page, and another drawing of the kite (`kite`). They cannot change the words.
+  - A style with a larger piece of code has it next to these: `dither/draw.ts`, `voxel/voxels.ts`.
+- **Folders are found, not listed.** `style-css.ts` loads every `style.css` and `style-art.ts` every `art.tsx`, so a new folder needs no import. All of them load together with the preview; nothing that a route file imports may import them.
+- **What several styles draw** (the beach, a flower, the isometric box) is in `style-parts.tsx`, and the kite itself in `style-kite.tsx`. A helper of one style stays in its folder until a second style needs it.
 - **Typefaces** the prompts ask for (pixel, handwritten, rounded) are in `src/fonts/styles`, cut down to ASCII. Each loads only when a style that uses it is shown.
 - `styles.json` no longer has `html` and `cls`.
 
@@ -23,5 +27,14 @@ All styles (97 on 2026-12-30) show the same **Style hero**: the same navigation,
 
 - Styles can be compared side by side, and the picture shows what the web page prompt does.
 - Changing the words of the hero changes every style; check them all, since some layouts are tight.
-- Adding a style needs a `styles.json` row, its `.sty.s-{slug}` rules and, if it needs drawings, a `STYLE_ART` entry. The tests fail if the rules are missing.
+- Until 2026-12-30 the rules and drawings were in five files each, one for every few categories. Styles changed category, and work on several styles met in the same files.
 - A still preview shows the moment 60% into `base`, so everything must be visible there.
+
+## Adding a style
+
+1. Add a row to `src/contstants/styles.json` and its notes to `src/contstants/style-notes.json`, both under a new `slug`.
+2. Add `styles/{slug}/style.css`, starting with `.sty.s-{slug} { … }`. Look in `base.css` first: a movement such as `ms-bob` or `ms-spin` may already be there.
+3. If CSS cannot draw it, add `styles/{slug}/art.tsx` with `export const art: Art = { … }`.
+4. A new `@keyframes` needs a name that no other style has, because all styles are on one page. When a second style needs it, move it to `base.css`.
+
+The tests fail when a style has no folder, a folder has no style, a `style.css` names another style, or a movement is missing or defined twice.

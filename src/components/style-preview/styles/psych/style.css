@@ -1,0 +1,77 @@
+.sty.s-psych {
+	--display: "Sty Fat", sans-serif;
+	--ink: #fff4d8;
+	--accent: #ffc21a;
+	--on: #2a0845;
+	--bg: #e5178f;
+	--r: 99px;
+	--k1: #ffc21a;
+	--k2: #12b5a0;
+	--k3: #ff5a1f;
+	--k4: #e5178f;
+	--ks: #2a0845;
+	--kw: 4;
+}
+.sty.s-psych .trip {
+	position: absolute;
+	inset: 0;
+	animation-name: ms-trip;
+	animation-timing-function: linear;
+}
+@keyframes ms-trip {
+	from {
+		filter: hue-rotate(0);
+	}
+	to {
+		filter: hue-rotate(360deg);
+	}
+}
+.sty.s-psych .sh-nav {
+	left: 14px;
+	right: 14px;
+	top: 10px;
+	height: 27px;
+	padding: 0 14px;
+	border-radius: 99px;
+	background: #2a0845;
+}
+.sty.s-psych .sh-logo {
+	font-weight: 400;
+}
+.sty.s-psych .sh-copy {
+	left: 14px;
+	top: 48px;
+	width: 262px;
+	height: 199px;
+	padding: 18px 20px;
+	border-radius: 58px 34px 66px 30px / 40px 60px 34px 62px;
+	background: #2a0845;
+}
+.sty.s-psych .sh-title {
+	font-size: 42px;
+	font-weight: 400;
+	line-height: 1.02;
+	letter-spacing: -0.01em;
+	color: #ffc21a;
+}
+.sty.s-psych .sh-l {
+	display: inline-block;
+	animation-name: ms-sway;
+	animation-direction: alternate;
+	animation-delay: calc(var(--i) * -0.3s);
+	--m: 0.3;
+}
+@keyframes ms-sway {
+	from {
+		transform: translateY(-3px) rotate(-5deg) scaleY(1.1);
+	}
+	to {
+		transform: translateY(3px) rotate(5deg) scaleY(0.94);
+	}
+}
+.sty.s-psych .sh-line + .sh-line {
+	color: #ff7ac4;
+}
+.sty.s-psych .sh-text {
+	font-weight: 600;
+}

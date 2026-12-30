@@ -1,0 +1,50 @@
+.sty.s-iso {
+	--ink: #26235c;
+	--accent: #4f46e5;
+	--k1: #a5b4fc;
+	--k2: #6ee7b7;
+	--k3: #6ee7b7;
+	--k4: #a5b4fc;
+	--ks: #4338ca;
+	--bg: #eef0ff;
+	background-image:
+		repeating-linear-gradient(
+			30deg,
+			transparent 0 17px,
+			rgb(99 102 241 / 0.13) 17px 18px
+		),
+		repeating-linear-gradient(
+			150deg,
+			transparent 0 17px,
+			rgb(99 102 241 / 0.13) 17px 18px
+		);
+}
+.sty.s-iso :is(.k-spar, .k-edge, .k-line) {
+	stroke-width: 1;
+}
+.sty.s-iso .k-line {
+	display: none;
+}
+.sty.s-iso .k-side {
+	stroke-width: 0.8;
+}
+.sty.s-iso .sh-acts {
+	gap: 13px;
+	padding-left: 4px;
+}
+.sty.s-iso .sh-btn {
+	border-radius: 5px;
+	box-shadow:
+		-1px 1px 0 #3730a3,
+		-2px 2px 0 #3730a3,
+		-3px 3px 0 #3730a3,
+		-4px 4px 0 #3730a3;
+}
+.sty.s-iso .sh-btn.alt {
+	background: #fff;
+	box-shadow:
+		-1px 1px 0 #a5b4fc,
+		-2px 2px 0 #a5b4fc,
+		-3px 3px 0 #a5b4fc,
+		-4px 4px 0 #a5b4fc;
+}

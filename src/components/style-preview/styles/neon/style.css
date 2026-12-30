@@ -1,0 +1,78 @@
+.sty.s-neon {
+	--display: "Sty Tube", ui-rounded, sans-serif;
+	--ink: #e9e2f7;
+	--accent: #ff2bd6;
+	--r: 99px;
+	background:
+		radial-gradient(circle at 76% 50%, rgb(34 211 238 / 0.2), transparent 45%),
+		radial-gradient(circle at 26% 42%, rgb(255 43 214 / 0.2), transparent 50%),
+		#0a0711;
+}
+.sty.s-neon .sh-title {
+	font-size: 42px;
+	font-weight: 400;
+	letter-spacing: 0;
+	color: #ffe9fb;
+	text-shadow:
+		0 0 2px #fff,
+		0 0 8px #ff2bd6,
+		0 0 18px #ff2bd6,
+		0 0 34px #ff2bd6;
+}
+.sty.s-neon .sh-line + .sh-line {
+	color: #e6fdff;
+	text-shadow:
+		0 0 2px #fff,
+		0 0 8px #22d3ee,
+		0 0 18px #22d3ee,
+		0 0 34px #22d3ee;
+	animation-name: ms-flicker;
+	animation-timing-function: linear;
+}
+.sty.s-neon .sh-logo {
+	font-weight: 400;
+	font-size: 14px;
+}
+.sty.s-neon .sh-btn {
+	background: none;
+	color: #ffd9f7;
+	box-shadow:
+		inset 0 0 0 1.6px #ff8bea,
+		inset 0 0 8px #ff2bd6,
+		0 0 10px #ff2bd6;
+}
+.sty.s-neon .sh-btn.alt {
+	color: #dffbff;
+	box-shadow:
+		inset 0 0 0 1.6px #8cecfb,
+		inset 0 0 6px rgb(34 211 238 / 0.7),
+		0 0 7px rgb(34 211 238 / 0.7);
+}
+.sty.s-neon .k-p {
+	fill: none;
+}
+.sty.s-neon .k-edge {
+	stroke: #ffd3f6;
+	stroke-width: 3;
+	filter: drop-shadow(0 0 3px #ff2bd6) drop-shadow(0 0 9px #ff2bd6);
+}
+.sty.s-neon :is(.k-spar, .k-tail) {
+	stroke: #d9fbff;
+	stroke-width: 2.4;
+	filter: drop-shadow(0 0 3px #22d3ee) drop-shadow(0 0 8px #22d3ee);
+}
+.sty.s-neon .k-bow {
+	fill: none;
+	stroke: #ffd3f6;
+	stroke-width: 1.8;
+	filter: drop-shadow(0 0 4px #ff2bd6);
+}
+.sty.s-neon .k-line {
+	stroke: #4a3a5c;
+}
+.sty.s-neon .k {
+	animation-name: ms-flicker;
+	animation-direction: normal;
+	animation-timing-function: linear;
+	animation-duration: 4.1s;
+}

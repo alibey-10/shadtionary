@@ -1,0 +1,80 @@
+.sty.s-stop {
+	--display: "Sty Rounded", ui-rounded, sans-serif;
+	--text: var(--display);
+	--ink: #4a2c17;
+	--bg: #ecdcc2;
+	--accent: #d9622b;
+	--on: #fff6e6;
+	--r: 11px 9px 12px 8px;
+	--k1: #e5762f;
+	--k2: #4d9c94;
+	--k3: #4d9c94;
+	--k4: #f0b440;
+	--ks: #8a5a34;
+	--kw: 3.5;
+}
+.sty.s-stop .table {
+	inset: auto 0 0;
+	height: 48px;
+	background:
+		linear-gradient(rgb(60 30 5 / 0.35), transparent 30%),
+		repeating-linear-gradient(
+			90deg,
+			#b98a5a 0 38px,
+			#a87b4e 38px 40px,
+			#c4956a 40px 92px,
+			#9c7044 92px 94px
+		);
+}
+.sty.s-stop .sh-title {
+	font-weight: 700;
+	letter-spacing: -0.01em;
+	text-shadow: 0 1.5px 1.5px rgb(70 35 5 / 0.35);
+}
+.sty.s-stop .sh-copy {
+	top: 52px;
+}
+.sty.s-stop :is(.sh-l, .sh-btn) {
+	display: inline-block;
+	animation-name: ms-boil;
+	animation-timing-function: steps(1);
+	animation-duration: 0.75s;
+	animation-delay: calc(var(--i, 0) * -0.31s);
+}
+.sty.s-stop .sh-btn {
+	padding: 9px 14px;
+	font-weight: 600;
+	box-shadow:
+		inset -2px -3px 3px rgb(80 20 0 / 0.3),
+		inset 2px 2px 3px rgb(255 255 255 / 0.4),
+		0 4px 5px rgb(60 30 5 / 0.4);
+}
+.sty.s-stop .sh-btn.alt {
+	background: #fff6e6;
+	--i: 1;
+	box-shadow:
+		inset -2px -3px 3px rgb(90 50 10 / 0.2),
+		0 4px 5px rgb(60 30 5 / 0.35);
+}
+.sty.s-stop .k-p {
+	stroke-width: 6;
+	stroke-linejoin: round;
+	filter: url(#sty-putty);
+}
+.sty.s-stop .k-bow {
+	stroke-width: 4;
+	stroke: var(--k1);
+	stroke-linejoin: round;
+}
+.sty.s-stop .k {
+	filter: drop-shadow(7px 9px 5px rgb(60 30 5 / 0.32));
+	animation-timing-function: steps(7);
+	animation-duration: 1.2s;
+}
+.sty.s-stop .fps {
+	position: absolute;
+	right: 12px;
+	bottom: 8px;
+	font: 600 8.5px var(--mono);
+	color: #3a2008;
+}

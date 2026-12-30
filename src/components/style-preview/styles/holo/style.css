@@ -1,0 +1,138 @@
+.sty.s-holo {
+	--ink: #15131f;
+	--accent: #15131f;
+	--r: 99px;
+	--bg: #e9ebf1;
+	--k1: none;
+	--k2: none;
+	--k3: none;
+	--k4: none;
+	--ks: #15131f;
+	--kw: 1.6;
+}
+/* The four panels of the kite as it hangs in the picture. */
+.sty.s-holo .p1 {
+	clip-path: polygon(113.5px 13.9px, 101.4px 62.4px, 56.8px 51.3px);
+}
+.sty.s-holo .p2 {
+	clip-path: polygon(113.5px 13.9px, 146px 73.5px, 101.4px 62.4px);
+}
+.sty.s-holo .p3 {
+	clip-path: polygon(56.8px 51.3px, 101.4px 62.4px, 83.5px 134.2px);
+}
+.sty.s-holo .p4 {
+	clip-path: polygon(146px 73.5px, 83.5px 134.2px, 101.4px 62.4px);
+}
+.sty.s-holo .silver {
+	inset: 0;
+	background: linear-gradient(
+		112deg,
+		#fbfbfd 30%,
+		#e3e6ee 46%,
+		#fdfdff 58%,
+		#d5d9e5 70%,
+		#f7f8fc 82%,
+		#d9dde8
+	);
+}
+/* Bands of color that bend with the foil, as in a film of oil. */
+.sty.s-holo .film {
+	position: absolute;
+	inset: 0;
+	overflow: hidden;
+	background:
+		url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='912' height='514'><filter id='h' x='0' y='0' width='100%' height='100%' color-interpolation-filters='sRGB'><feTurbulence type='fractalNoise' baseFrequency='.0026 .0042' numOctaves='2' seed='12'/><feColorMatrix values='2.6 0 0 0 -.8  2.6 0 0 0 -.8  2.6 0 0 0 -.8  0 0 0 0 1'/><feComponentTransfer><feFuncR type='table' tableValues='1 .72 .5 .55 .97 1 1 .74 .5 .55 .97 1 1 .72'/><feFuncG type='table' tableValues='.62 .66 .84 1 1 .8 .6 .66 .84 1 1 .8 .6 .66'/><feFuncB type='table' tableValues='.9 1 1 .88 .7 .68 .9 1 1 .88 .7 .68 .9 1'/></feComponentTransfer></filter><rect width='912' height='514' filter='url(%23h)'/></svg>")
+		0 0 / 100% 100%;
+	mix-blend-mode: multiply;
+	mask-image: linear-gradient(100deg, rgb(0 0 0 / 0.16) 26%, #000 74%);
+}
+/* The light that moves over it when it is tilted. */
+.sty.s-holo .sheen {
+	inset: -40% -60%;
+	background: repeating-linear-gradient(
+		112deg,
+		transparent 0 60px,
+		rgb(255 255 255 / 0.75) 92px,
+		transparent 112px 150px
+	);
+	animation-name: ms-foil;
+	animation-direction: alternate;
+}
+@keyframes ms-foil {
+	from {
+		transform: translateX(-70px);
+	}
+	to {
+		transform: translateX(70px);
+	}
+}
+.sty.s-holo .lines {
+	inset: 0;
+	background: repeating-linear-gradient(
+		72deg,
+		rgb(255 255 255 / 0.7) 0 0.7px,
+		transparent 0.7px 5px
+	);
+	mask-image: linear-gradient(100deg, transparent 46%, rgb(0 0 0 / 0.8));
+}
+/* Cut out as a sticker, with the white of the paper around it. */
+.sty.s-holo .sticker {
+	position: absolute;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+	overflow: visible;
+	fill: #fff;
+	stroke: #fff;
+	stroke-width: 13;
+	stroke-linejoin: round;
+	filter: drop-shadow(0 1px 1px rgb(50 30 110 / 0.35))
+		drop-shadow(0 8px 10px rgb(50 30 110 / 0.35));
+}
+.sty.s-holo .foil {
+	position: absolute;
+	inset: 0;
+}
+/* Rainbows around the middle of the kite, turning a little. */
+.sty.s-holo .foil i {
+	left: -18.6px;
+	top: -57.6px;
+	width: 240px;
+	height: 240px;
+	background:
+		repeating-conic-gradient(
+			rgb(255 255 255 / 0.55) 0 0.7deg,
+			transparent 1.1deg 4deg
+		),
+		repeating-conic-gradient(
+			from var(--from, 0deg),
+			#ff6fcf,
+			#9b7bff 16deg,
+			#48b8ff 32deg,
+			#4ff5d2 48deg,
+			#f3ff7a 64deg,
+			#ffb27d 78deg,
+			#ff6fcf 92deg
+		);
+	animation-name: ms-tilt;
+	animation-direction: alternate;
+	--m: 0.6;
+}
+.sty.s-holo :is(.p2, .p3) i {
+	--from: 40deg;
+	animation-direction: alternate-reverse;
+}
+@keyframes ms-tilt {
+	from {
+		transform: rotate(-22deg);
+	}
+	to {
+		transform: rotate(22deg);
+	}
+}
+.sty.s-holo .k-bow {
+	fill: #15131f;
+}
+.sty.s-holo .sh-btn.alt {
+	background: rgb(255 255 255 / 0.8);
+}

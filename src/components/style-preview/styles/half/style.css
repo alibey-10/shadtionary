@@ -1,0 +1,42 @@
+.sty.s-half {
+	--ink: #1b2a86;
+	--bg: #f7f2e6;
+	--accent: #1b2a86;
+	--on: #f7f2e6;
+	--r: 0;
+	--k1: #1b2a86;
+	--k2: #f7f2e6;
+	--k3: #f7f2e6;
+	--k4: #1b2a86;
+	--kw: 3;
+}
+.sty.s-half .ink {
+	stroke: #1b2a86;
+	stroke-linecap: round;
+	animation-name: ms-ink;
+	animation-direction: alternate;
+}
+.sty.s-half .ink.back {
+	animation-direction: alternate-reverse;
+}
+@keyframes ms-ink {
+	from {
+		stroke-width: calc(var(--w) * 0.8px);
+	}
+	to {
+		stroke-width: calc(var(--w) * 1.08px);
+	}
+}
+.sty.s-half .sh-title {
+	font-weight: 900;
+}
+.sty.s-half .k2,
+.sty.s-half .k3 {
+	fill: url(#sty-screen-light);
+}
+.sty.s-half .k4 {
+	fill: url(#sty-screen-dark);
+}
+.sty.s-half .sh-btn.alt {
+	background: #f7f2e6;
+}

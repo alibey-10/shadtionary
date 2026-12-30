@@ -1,0 +1,48 @@
+.sty.s-nouveau {
+	--display: "Sty Swash", Georgia, serif;
+	--bg: #eee3c6;
+	--ink: #43331a;
+	--accent: #5b6f3f;
+	--on: #fbf4df;
+	--logo: #b5562c;
+	--r: 99px 14px;
+	--k1: #c8622f;
+	--k2: #f1dfae;
+	--k3: #f1dfae;
+	--k4: #8f3f2a;
+	--ks: #43331a;
+	--kw: 2.6;
+}
+.sty.s-nouveau .sh-copy {
+	top: 56px;
+	left: 26px;
+}
+.sty.s-nouveau .sh-title {
+	font-size: 36px;
+	font-weight: 900;
+	line-height: 1.02;
+	letter-spacing: -0.02em;
+}
+.sty.s-nouveau .sh-logo {
+	font-weight: 900;
+	font-size: 14px;
+}
+.sty.s-nouveau .sh-text {
+	width: 206px;
+	font-weight: 600;
+}
+.sty.s-nouveau .sh-btn {
+	border: 1.6px solid #43331a;
+}
+.sty.s-nouveau .sh-btn.alt {
+	background: #eee3c6;
+	box-shadow: none;
+}
+.sty.s-nouveau .stems path {
+	stroke-dasharray: 1;
+	animation-name: ms-stem;
+	animation-timing-function: ease-out;
+}
+.sty.s-nouveau .sh-art {
+	transform: scale(0.88);
+}

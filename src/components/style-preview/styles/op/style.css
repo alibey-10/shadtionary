@@ -1,0 +1,53 @@
+.sty.s-op {
+	--display: "Helvetica Neue", Helvetica, Arial, sans-serif;
+	--bg: #fff;
+	--ink: #000;
+	--accent: #000;
+	--r: 99px;
+	--k1: url(#sty-ray-a);
+	--k2: url(#sty-ray-b);
+	--k3: url(#sty-ray-b);
+	--k4: url(#sty-ray-a);
+	--ks: #000;
+	--kw: 3;
+}
+.sty.s-op .sh-title {
+	font-size: 42px;
+	letter-spacing: -0.055em;
+}
+.sty.s-op .sh-art {
+	right: 10px;
+	top: 40px;
+	transform: scale(0.9);
+}
+.sty.s-op .gap {
+	fill: #fff;
+	stroke: #fff;
+	stroke-width: 15;
+	stroke-linejoin: round;
+}
+.sty.s-op .gap.thin {
+	fill: none;
+	stroke-width: 28;
+	stroke-linecap: round;
+}
+.sty.s-op .k-bow {
+	fill: #000;
+}
+.sty.s-op .k-line {
+	display: none;
+}
+.sty.s-op .swell {
+	transform-origin: 360px 136px;
+	animation-name: ms-swell;
+	animation-direction: alternate;
+	--m: 0.8;
+}
+@keyframes ms-swell {
+	from {
+		transform: scale(1) rotate(-3deg);
+	}
+	to {
+		transform: scale(1.22) rotate(6deg);
+	}
+}

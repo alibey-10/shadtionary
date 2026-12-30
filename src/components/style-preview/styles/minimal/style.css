@@ -1,0 +1,38 @@
+.sty.s-minimal {
+	--bg: #fafaf8;
+	--ink: #171717;
+	--accent: #171717;
+	--r: 99px;
+	--k2: #dedcd6;
+	--k3: #dedcd6;
+	--kw: 1.2;
+}
+.sty.s-minimal .sh-copy {
+	top: 86px;
+}
+.sty.s-minimal .sh-title {
+	font-size: 32px;
+	font-weight: 500;
+	line-height: 1.06;
+	letter-spacing: -0.04em;
+}
+.sty.s-minimal .sh-text {
+	color: #6a6a66;
+	margin-top: 14px;
+}
+.sty.s-minimal .sh-link {
+	color: #6a6a66;
+	font-weight: 500;
+}
+.sty.s-minimal .sh-btn.alt {
+	box-shadow: none;
+}
+.sty.s-minimal .sh-art {
+	transform: scale(0.6);
+}
+.sty.s-minimal .k {
+	animation-duration: 6s;
+}
+.sty.s-minimal :is(.k-spar, .k-edge, .k-bow, .k-line) {
+	display: none;
+}

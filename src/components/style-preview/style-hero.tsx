@@ -15,8 +15,8 @@ const ACTIONS = ["Book a lesson", "See prices"];
 /**
  * The one hero section that every style is shown on: the same navigation,
  * headline, text, buttons and kite, so that only the style differs. The style
- * dresses it in `style-preview.css`, and may put its own drawing of the kite,
- * and layers behind and in front of the page, in `style-art.tsx`.
+ * dresses it in `styles/{slug}/style.css`, and may put its own drawing of the
+ * kite, and layers behind and in front of the page, in `styles/{slug}/art.tsx`.
  */
 export function StyleHero({ slug }: { slug: string }) {
 	const { back, kite, front } = STYLE_ART[slug] ?? {};

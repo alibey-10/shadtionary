@@ -1,0 +1,115 @@
+.sty.s-noir {
+	--display: "Sty Didone", Georgia, serif;
+	--text: Georgia, "Times New Roman", serif;
+	--bg: #0a0a0a;
+	--ink: #f4f4f4;
+	--accent: #f4f4f4;
+	--on: #0a0a0a;
+	--r: 0;
+	--k1: #fff;
+	--k2: #4d4d4d;
+	--k3: #8f8f8f;
+	--k4: #151515;
+	--ks: #0a0a0a;
+	--kw: 1.4;
+}
+.sty.s-noir .blind {
+	position: absolute;
+	inset: 0 0 0 238px;
+	background:
+		linear-gradient(90deg, #0a0a0a, transparent 26%),
+		radial-gradient(circle at 60% 45%, transparent 40%, rgb(0 0 0 / 0.65)),
+		repeating-linear-gradient(
+			-9deg,
+			#1b1b1b 0 7px,
+			#6b6b6b 8px,
+			#d6d6d6 10px 17px,
+			#6b6b6b 19px,
+			#1b1b1b 20px
+		);
+	animation-name: ms-blind;
+	animation-direction: alternate;
+}
+@keyframes ms-blind {
+	from {
+		background-position:
+			0 0,
+			0 0,
+			0 0;
+		filter: brightness(0.86);
+	}
+	to {
+		filter: brightness(1.04);
+	}
+}
+.sty.s-noir .sh-nav {
+	font-size: 9.5px;
+	left: 0;
+	right: 0;
+	top: 0;
+	height: 36px;
+	padding: 0 22px;
+	background: #0a0a0a;
+}
+.sty.s-noir .sh-logo {
+	font-weight: 900;
+	font-size: 14px;
+}
+.sty.s-noir .sh-copy {
+	top: 58px;
+}
+.sty.s-noir .sh-title {
+	font-size: 42px;
+	font-weight: 900;
+	font-style: italic;
+	line-height: 1;
+	letter-spacing: -0.025em;
+	text-shadow:
+		2px 2px 0 #0a0a0a,
+		4px 4px 0 #555;
+}
+.sty.s-noir .sh-btn.alt {
+	box-shadow: inset 0 0 0 1px #bdbdbd;
+}
+.sty.s-noir .sh-art {
+	right: 26px;
+	top: 32px;
+	transform: scale(0.76);
+}
+.sty.s-noir .k-edge {
+	stroke: #fff;
+	stroke-width: 1.8;
+}
+.sty.s-noir .k-tail {
+	stroke: #fff;
+	stroke-width: 2.6;
+	paint-order: stroke;
+}
+.sty.s-noir .k-bow {
+	fill: #fff;
+	stroke: #0a0a0a;
+	stroke-width: 1.4;
+}
+.sty.s-noir .k-line {
+	display: none;
+}
+.sty.s-noir .drizzle {
+	position: absolute;
+	inset: 0;
+	pointer-events: none;
+	background: repeating-linear-gradient(
+		101deg,
+		transparent 0 23px,
+		rgb(255 255 255 / 0.12) 23px 23.7px,
+		transparent 23.7px 41px
+	);
+	mask-image: linear-gradient(90deg, transparent 50%, #000 66%);
+	animation-name: ms-drizzle;
+	animation-timing-function: linear;
+	--m: 0.1;
+}
+@keyframes ms-drizzle {
+	to {
+		background-position: 41px 0;
+	}
+}

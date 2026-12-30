@@ -1,0 +1,107 @@
+.sty.s-wire {
+	--ink: #c9fbff;
+	--accent: #5ef2ff;
+	--text: var(--mono);
+	--r: 0;
+	font-size: 8.6px;
+	line-height: 1.6;
+	background: radial-gradient(circle at 74% 55%, #07384f, #020b14 65%);
+}
+.sty.s-wire .sh-nav {
+	font-size: 8px;
+	font-weight: 500;
+}
+.sty.s-wire .sh-title {
+	font-weight: 500;
+	letter-spacing: -0.02em;
+	color: transparent;
+	-webkit-text-stroke: 1.1px #7df5ff;
+	filter: drop-shadow(0 0 4px rgb(94 242 255 / 0.8));
+}
+.sty.s-wire .sh-logo {
+	font: 600 11px var(--mono);
+}
+.sty.s-wire .sh-text {
+	width: 236px;
+}
+.sty.s-wire .sh-btn {
+	background: rgb(94 242 255 / 0.16);
+	color: #d8fdff;
+	font-size: 9px;
+	font-weight: 600;
+	box-shadow:
+		inset 0 0 0 1px #5ef2ff,
+		0 0 9px rgb(94 242 255 / 0.5);
+}
+.sty.s-wire .sh-btn.alt {
+	color: #9fe9f2;
+	box-shadow: inset 0 0 0 1px rgb(94 242 255 / 0.5);
+}
+.sty.s-wire .grid {
+	position: absolute;
+	left: -30%;
+	right: -30%;
+	top: 72%;
+	bottom: -50%;
+	background:
+		linear-gradient(rgb(94 242 255 / 0.4) 1px, transparent 1px) 0 0 / 24px 24px,
+		linear-gradient(90deg, rgb(94 242 255 / 0.4) 1px, transparent 1px) 0 0 /
+		24px 24px;
+	transform: perspective(220px) rotateX(62deg);
+	transform-origin: 50% 0;
+	opacity: 0.6;
+	animation-name: ms-roll;
+	animation-timing-function: linear;
+	animation-duration: 1.6s;
+}
+@keyframes ms-roll {
+	to {
+		background-position:
+			0 24px,
+			0 0;
+	}
+}
+.sty.s-wire .holo {
+	position: absolute;
+	inset: 0;
+	perspective: 460px;
+}
+.sty.s-wire .spin {
+	position: absolute;
+	inset: 0 30px 14px 22px;
+	transform-style: preserve-3d;
+	animation-name: ms-holo;
+	animation-timing-function: linear;
+}
+@keyframes ms-holo {
+	from {
+		transform: rotateX(-10deg) rotateY(-60deg);
+	}
+	to {
+		transform: rotateX(-10deg) rotateY(300deg);
+	}
+}
+.sty.s-wire .spin svg {
+	position: absolute;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+	overflow: visible;
+	fill: none;
+	stroke: #5ef2ff;
+	stroke-width: 1.2;
+}
+.sty.s-wire .skin {
+	fill: rgb(94 242 255 / 0.07);
+	stroke-width: 1.8;
+}
+.sty.s-wire .base {
+	left: 34px;
+	bottom: 2px;
+	width: 88px;
+	height: 18px;
+	border-radius: 50%;
+	border: 1px solid #5ef2ff;
+	background: radial-gradient(rgb(94 242 255 / 0.55), transparent 70%);
+	box-shadow: 0 0 12px rgb(94 242 255 / 0.6);
+}

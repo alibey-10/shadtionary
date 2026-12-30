@@ -1,0 +1,70 @@
+.sty.s-kin {
+	--ink: #f4f4f2;
+	--bg: #111214;
+	--accent: #ffd23f;
+	--on: #111214;
+	--k2: #f4f4f2;
+	--k3: #f4f4f2;
+	--ks: #ffd23f;
+	--r: 0;
+}
+.sty.s-kin .sh-copy {
+	left: 20px;
+	top: 40px;
+	width: 420px;
+}
+.sty.s-kin .sh-title {
+	font-size: 74px;
+	font-weight: 900;
+	line-height: 0.92;
+	letter-spacing: -0.045em;
+	font-stretch: 94%;
+}
+.sty.s-kin .sh-line {
+	overflow: hidden;
+	padding-bottom: 7px;
+	margin-bottom: -7px;
+}
+.sty.s-kin .sh-line + .sh-line {
+	color: #ffd23f;
+}
+.sty.s-kin .sh-l {
+	display: inline-block;
+	animation-name: ms-rise;
+	animation-timing-function: cubic-bezier(0.2, 0.8, 0.2, 1);
+	animation-delay: calc(var(--i) * 0.05s);
+}
+@keyframes ms-rise {
+	0% {
+		transform: translateY(110%);
+	}
+	16%,
+	84% {
+		transform: translateY(0);
+	}
+	96%,
+	100% {
+		transform: translateY(-115%);
+	}
+}
+.sty.s-kin .sh-text {
+	width: 200px;
+	margin-top: 16px;
+}
+.sty.s-kin .sh-acts {
+	position: absolute;
+	right: 0;
+	bottom: 2px;
+}
+.sty.s-kin .sh-art {
+	right: 20px;
+	top: 108px;
+	width: 58px;
+	height: 70px;
+}
+.sty.s-kin :is(.k-spar, .k-edge, .k-line) {
+	display: none;
+}
+.sty.s-kin .k-tail {
+	stroke-width: 4;
+}

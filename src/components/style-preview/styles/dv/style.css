@@ -1,0 +1,89 @@
+.sty.s-dv {
+	--ink: #14213d;
+	--bg: #fbfbfd;
+	--accent: #2563eb;
+	--k2: #cfdefc;
+	--k3: #cfdefc;
+	--ks: #14213d;
+	--kw: 4;
+}
+.sty.s-dv .chart {
+	position: absolute;
+	inset: 0;
+}
+.sty.s-dv .figure {
+	position: absolute;
+	left: 4px;
+	top: 0;
+	font-size: 8.5px;
+	font-weight: 600;
+	line-height: 1.2;
+	color: #4a5770;
+	animation-name: ms-note;
+}
+.sty.s-dv .figure b {
+	display: block;
+	font: 800 36px / 1 var(--display);
+	letter-spacing: -0.04em;
+	color: #2563eb;
+}
+.sty.s-dv .bars {
+	position: absolute;
+	inset: auto 0 6px;
+	height: 112px;
+	display: flex;
+	align-items: flex-end;
+	gap: 7px;
+	border-bottom: 1.5px solid #14213d;
+}
+.sty.s-dv .bars i {
+	position: static;
+	flex: 1;
+	border-radius: 2px 2px 0 0;
+	background: #bcd0f7;
+	transform-origin: 50% 100%;
+	animation-name: ms-grow;
+	animation-timing-function: cubic-bezier(0.2, 0.8, 0.2, 1);
+	animation-delay: calc(var(--i) * 0.1s);
+}
+.sty.s-dv .bars i:last-child {
+	background: #2563eb;
+}
+@keyframes ms-grow {
+	0% {
+		transform: scaleY(0);
+	}
+	20%,
+	88% {
+		transform: scaleY(1);
+	}
+	97%,
+	100% {
+		transform: scaleY(0);
+	}
+}
+.sty.s-dv .trend {
+	position: absolute;
+	left: 0;
+	bottom: 14px;
+	width: 172px;
+	overflow: visible;
+}
+.sty.s-dv .trend path {
+	fill: none;
+	stroke: #14213d;
+	stroke-width: 1.6;
+	stroke-linejoin: round;
+	stroke-dasharray: 1;
+	animation-name: ms-draw;
+}
+.sty.s-dv .k {
+	position: absolute;
+	right: -6px;
+	top: 14px;
+	width: 58px;
+	overflow: visible;
+}
+.sty.s-dv .k-line {
+	display: none;
+}

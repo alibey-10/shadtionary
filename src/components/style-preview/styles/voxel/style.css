@@ -1,0 +1,63 @@
+.sty.s-voxel {
+	--display: "Sty Bitmap", monospace;
+	--ink: #16324a;
+	--accent: #ff7a5c;
+	--on: #3a0d05;
+	--r: 0;
+	background: linear-gradient(#8fd4f7, #d9f1fb 78%);
+}
+.sty.s-voxel .sh-title {
+	font-size: 43px;
+	font-weight: 700;
+	line-height: 0.96;
+	letter-spacing: -0.02em;
+	color: #fff;
+	text-shadow:
+		1px 1px 0 #1d5a86,
+		2px 2px 0 #1d5a86,
+		3px 3px 0 #1d5a86,
+		4px 4px 0 #17486b,
+		5px 5px 0 #17486b;
+}
+.sty.s-voxel .sh-logo {
+	font-size: 15px;
+}
+.sty.s-voxel .sh-text {
+	margin-top: 15px;
+	font-weight: 600;
+}
+.sty.s-voxel .sh-acts {
+	gap: 14px;
+}
+.sty.s-voxel .sh-btn {
+	padding: 7px 11px;
+	box-shadow:
+		1px 1px 0 #c93d2b,
+		2px 2px 0 #c93d2b,
+		3px 3px 0 #c93d2b,
+		4px 4px 0 #a52f20;
+}
+.sty.s-voxel .sh-btn.alt {
+	background: #fff;
+	box-shadow:
+		1px 1px 0 #a9cadf,
+		2px 2px 0 #a9cadf,
+		3px 3px 0 #a9cadf,
+		4px 4px 0 #86b1cb;
+}
+.sty.s-voxel .k {
+	animation-name: ms-bob;
+	animation-duration: 2.4s;
+}
+.sty.s-voxel .drift {
+	animation-name: ms-block-drift;
+}
+/* Whole cubes, in the units of the drawing. */
+@keyframes ms-block-drift {
+	from {
+		transform: translate(-1px, -1px);
+	}
+	to {
+		transform: translate(1px, 1px);
+	}
+}

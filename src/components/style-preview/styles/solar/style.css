@@ -1,0 +1,58 @@
+.sty.s-solar {
+	--display: "Sty Organic", Georgia, serif;
+	--bg: #fdf3c9;
+	--ink: #1f4a30;
+	--accent: #2f7d43;
+	--on: #fffdf0;
+	--logo: #e0a52c;
+	--r: 99px 99px 99px 12px;
+	--k1: url(#sty-cells);
+	--k2: #ffcf4a;
+	--k3: #ffcf4a;
+	--k4: url(#sty-cells);
+	--ks: #fffdf4;
+	--kw: 2.2;
+	font-weight: 600;
+}
+.sty.s-solar .sh-title {
+	font-size: 43px;
+	font-weight: 700;
+	line-height: 0.98;
+	letter-spacing: -0.02em;
+}
+.sty.s-solar .sh-logo {
+	font-size: 14px;
+}
+.sty.s-solar .sh-copy {
+	top: 58px;
+}
+.sty.s-solar .sh-btn {
+	padding: 8px 14px;
+}
+.sty.s-solar .sh-btn.alt {
+	background: #fffdf0;
+	box-shadow: inset 0 0 0 1.3px #2f7d43;
+}
+.sty.s-solar .sh-art {
+	right: 8px;
+	top: 32px;
+	transform: scale(0.8);
+	transform-origin: 60% 0;
+}
+.sty.s-solar .k {
+	filter: drop-shadow(0 3px 3px rgb(31 74 48 / 0.35));
+}
+.sty.s-solar .k-bow {
+	fill: #e8794a;
+}
+.sty.s-solar .k-tail {
+	stroke: #2f7d43;
+}
+.sty.s-solar .k-line {
+	display: none;
+}
+.sty.s-solar .mill {
+	animation-name: ms-spin;
+	animation-timing-function: linear;
+	--m: 0.8;
+}

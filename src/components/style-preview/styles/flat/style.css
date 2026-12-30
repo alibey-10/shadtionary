@@ -1,0 +1,28 @@
+.sty.s-flat {
+	--bg: #ffd166;
+	--ink: #073b4c;
+	--accent: #d42f5c;
+	--r: 99px;
+	--k1: #ef476f;
+	--k2: #118ab2;
+	--k3: #118ab2;
+	--k4: #ef476f;
+	--ks: #073b4c;
+}
+.sty.s-flat :is(.k-spar, .k-edge) {
+	display: none;
+}
+.sty.s-flat .k2 {
+	fill: #fff;
+}
+.sty.s-flat .sh-btn.alt {
+	background: #fff;
+	box-shadow: none;
+}
+.sty.s-flat .drift {
+	animation-name: ms-drift;
+	animation-direction: alternate;
+}
+.sty.s-flat .late {
+	animation-direction: alternate-reverse;
+}

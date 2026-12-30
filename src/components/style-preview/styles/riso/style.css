@@ -1,0 +1,60 @@
+.sty.s-riso {
+	--ink: #1f4e8c;
+	--bg: #f4efe6;
+	--accent: #ff48b0;
+	--on: #123a70;
+	--r: 0;
+	--logo: #ff48b0;
+}
+.sty.s-riso .sh-title {
+	font-weight: 900;
+	font-size: 41px;
+	color: #ff48b0;
+	text-shadow: 2.5px 2px 0 rgb(0 120 191 / 0.8);
+	mix-blend-mode: multiply;
+}
+.sty.s-riso .sh-text {
+	font-weight: 600;
+}
+.sty.s-riso .sh-btn.alt {
+	background: #ffe24a;
+	box-shadow: none;
+}
+.sty.s-riso .k {
+	animation-name: none;
+}
+.sty.s-riso :is(.ink, .yellow) {
+	mix-blend-mode: multiply;
+}
+.sty.s-riso .yellow {
+	fill: #ffe24a;
+}
+.sty.s-riso .ink {
+	animation-name: ms-press1;
+	animation-timing-function: steps(1);
+	--m: 0.5;
+}
+.sty.s-riso .blue {
+	animation-name: ms-press2;
+}
+@keyframes ms-press1 {
+	33% {
+		translate: 1px -1px;
+	}
+	66% {
+		translate: -1px 0.6px;
+	}
+}
+@keyframes ms-press2 {
+	33% {
+		translate: -1px 1px;
+	}
+	66% {
+		translate: 1.2px 0;
+	}
+}
+.sty.s-riso .noise {
+	mix-blend-mode: multiply;
+	opacity: 0.16;
+	animation: none;
+}

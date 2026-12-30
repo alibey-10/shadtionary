@@ -1,0 +1,99 @@
+.sty.s-goo {
+	--display: "Sty Rounded", ui-rounded, sans-serif;
+	--text: var(--display);
+	--ink: #e8fbff;
+	--accent: #22d3ee;
+	--on: #07283a;
+	--bg: #0f1a33;
+	--k1: #ff7ab8;
+	--k2: #ffb35c;
+	--k3: #ffb35c;
+	--k4: #ff7ab8;
+	--ks: #ff7ab8;
+	--kw: 5;
+}
+.sty.s-goo .sh-title {
+	font-weight: 600;
+	letter-spacing: -0.01em;
+}
+.sty.s-goo .goo {
+	position: absolute;
+	inset: 0;
+	filter: url(#sty-goo);
+}
+.sty.s-goo .g {
+	border-radius: 50%;
+	background: #1f7fe0;
+	animation-name: ms-goo1;
+	animation-direction: alternate;
+}
+.sty.s-goo .pool {
+	left: 268px;
+	top: 52px;
+	width: 158px;
+	height: 158px;
+	animation-name: ms-pulse;
+}
+.sty.s-goo .g1 {
+	left: 262px;
+	top: 40px;
+	width: 50px;
+	height: 50px;
+}
+.sty.s-goo .g2 {
+	left: 392px;
+	top: 160px;
+	width: 58px;
+	height: 58px;
+	animation-direction: alternate-reverse;
+}
+.sty.s-goo .g3 {
+	left: 268px;
+	top: 206px;
+	width: 34px;
+	height: 34px;
+	--m: 0.8;
+}
+.sty.s-goo .g4 {
+	left: 300px;
+	top: 236px;
+	width: 190px;
+	height: 60px;
+}
+@keyframes ms-goo1 {
+	from {
+		transform: translate(16px, 12px);
+	}
+	to {
+		transform: translate(-12px, -10px);
+	}
+}
+.sty.s-goo .k {
+	filter: url(#sty-drip);
+}
+.sty.s-goo :is(.k-spar, .k-edge, .k-line) {
+	display: none;
+}
+.sty.s-goo .sh-btn {
+	padding: 10px 15px;
+	font-weight: 600;
+	border-radius: 24px 18px 22px 16px / 16px 20px 15px 21px;
+	animation-name: ms-drop;
+	animation-direction: alternate;
+	--m: 0.4;
+}
+.sty.s-goo .sh-btn.alt {
+	background: #21427c;
+	box-shadow: none;
+	animation-direction: alternate-reverse;
+}
+@keyframes ms-drop {
+	from {
+		border-radius: 24px 14px 22px 12px / 14px 20px 13px 21px;
+		transform: scale(0.98, 1.03);
+	}
+	to {
+		border-radius: 13px 24px 14px 23px / 21px 13px 20px 14px;
+		transform: scale(1.03, 0.97);
+	}
+}

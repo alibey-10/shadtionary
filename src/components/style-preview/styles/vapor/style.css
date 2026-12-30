@@ -1,0 +1,72 @@
+.sty.s-vapor {
+	--display: "Sty Wide", sans-serif;
+	--ink: #3c1a72;
+	--accent: #3c1a72;
+	--on: #c6fff6;
+	--logo: #ff4fb8;
+	--r: 0;
+	--k1: url(#sty-dream);
+	--k2: url(#sty-dream-b);
+	--k3: url(#sty-dream-b);
+	--k4: url(#sty-dream);
+	--ks: #fff;
+	--kw: 2;
+	background: linear-gradient(#a6e9f7, #d3c2ff 42%, #ffb3de 74%);
+}
+.sty.s-vapor .sh-title {
+	font-size: 26px;
+	font-weight: 700;
+	line-height: 1.16;
+	letter-spacing: -0.05em;
+	text-shadow:
+		2px 2px 0 #ff9fdc,
+		4px 4px 0 #8ffcf0;
+}
+.sty.s-vapor .sh-logo {
+	font-size: 10px;
+	font-weight: 400;
+}
+.sty.s-vapor .sh-text {
+	font-weight: 600;
+	margin-top: 14px;
+}
+.sty.s-vapor .sh-btn.alt {
+	background: #fff;
+	box-shadow: 3px 3px 0 #ff8ad8;
+}
+.sty.s-vapor .sh-btn {
+	box-shadow: 3px 3px 0 #5fe6dc;
+}
+.sty.s-vapor .sun {
+	left: 318px;
+	top: 62px;
+	width: 124px;
+	height: 124px;
+	border-radius: 50%;
+	background: linear-gradient(#fff7b8, #ff9ad5 78%);
+}
+.sty.s-vapor .tiles-floor {
+	position: absolute;
+	left: -50%;
+	right: -50%;
+	top: 196px;
+	height: 170px;
+	background:
+		conic-gradient(#fff 25%, #c58cf0 0 50%, #fff 0 75%, #c58cf0 0) 0 0 / 52px
+		52px;
+	transform: perspective(170px) rotateX(58deg);
+	transform-origin: 50% 0;
+	opacity: 0.75;
+	animation-name: ms-tiles;
+	animation-timing-function: linear;
+	--m: 0.6;
+}
+@keyframes ms-tiles {
+	to {
+		background-position: 0 52px;
+	}
+}
+.sty.s-vapor .sheet {
+	animation-name: ms-bob;
+	animation-direction: alternate;
+}

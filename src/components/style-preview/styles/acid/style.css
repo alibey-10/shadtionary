@@ -1,0 +1,106 @@
+.sty.s-acid {
+	--display: "Sty Rave", sans-serif;
+	--bg: #090a07;
+	--ink: #eef5dc;
+	--accent: #c8ff00;
+	--on: #0a0b05;
+	--r: 0;
+	--k1: #c8ff00;
+	--k2: #0b0c08;
+	--k3: #0b0c08;
+	--k4: #c8ff00;
+	--ks: #0b0c08;
+	--kw: 2.4;
+}
+.sty.s-acid .sh-title {
+	font-size: 29px;
+	font-weight: 800;
+	line-height: 1.46;
+	letter-spacing: -0.045em;
+	color: #c8ff00;
+}
+.sty.s-acid .sh-copy {
+	top: 62px;
+}
+.sty.s-acid .sh-logo {
+	font-weight: 800;
+}
+.sty.s-acid .sh-l {
+	display: inline-block;
+	transform-origin: 50% 62%;
+	animation-name: ms-stretch;
+	animation-direction: alternate;
+	animation-delay: calc(var(--i) * -0.42s);
+	--m: 0.8;
+}
+@keyframes ms-stretch {
+	from {
+		transform: scaleY(0.72) skewX(9deg);
+	}
+	to {
+		transform: scaleY(1.5) skewX(-9deg);
+	}
+}
+.sty.s-acid .sh-text {
+	margin-top: 9px;
+}
+.sty.s-acid .bent {
+	fill: none;
+	stroke: #c8ff00;
+	stroke-opacity: 0.42;
+	stroke-width: 0.8;
+	mask-image: linear-gradient(transparent 14%, #000 32%);
+}
+.sty.s-acid .thorn {
+	animation-name: ms-spin;
+	animation-timing-function: linear;
+	--m: 9;
+}
+.sty.s-acid .k {
+	scale: 0.7;
+	translate: 0 -12px;
+}
+.sty.s-acid .k-edge {
+	stroke-width: 6;
+}
+.sty.s-acid .k-line {
+	display: none;
+}
+.sty.s-acid .k-tail {
+	stroke: #c8ff00;
+}
+.sty.s-acid .sh-btn {
+	clip-path: polygon(7px 0, 100% 0, calc(100% - 7px) 100%, 0 100%);
+	padding-inline: 17px;
+}
+.sty.s-acid .sh-btn.alt {
+	background: linear-gradient(#fff, #9aa3ae 46%, #dfe4ea 54%, #b7bec8);
+	color: #0a0b05;
+	box-shadow: none;
+}
+.sty.s-acid .mark {
+	position: absolute;
+	font: 600 7px / 1 var(--mono);
+	color: #c8ff00;
+}
+.sty.s-acid .m1 {
+	right: 14px;
+	bottom: 28px;
+}
+.sty.s-acid .m2 {
+	left: 22px;
+	bottom: 12px;
+}
+.sty.s-acid .code {
+	right: 14px;
+	bottom: 12px;
+	width: 38px;
+	height: 12px;
+	background: repeating-linear-gradient(
+		90deg,
+		#c8ff00 0 1px,
+		transparent 1px 2.5px,
+		#c8ff00 2.5px 4.5px,
+		transparent 4.5px 6px
+	);
+}

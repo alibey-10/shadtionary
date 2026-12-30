@@ -1,0 +1,80 @@
+.sty.s-editorial {
+	--display: "Sty Didone", Georgia, serif;
+	--bg: #f7f4ee;
+	--ink: #14110f;
+	--accent: #14110f;
+	--on: #f7f4ee;
+	--r: 0;
+	--k1: #c4162a;
+	--k2: #f7f4ee;
+	--k3: #f7f4ee;
+	--k4: #c4162a;
+	--kw: 1.4;
+}
+.sty.s-editorial .sh-nav {
+	border-bottom: 1px solid #14110f;
+}
+.sty.s-editorial .sh-logo {
+	font-weight: 900;
+	font-size: 13px;
+}
+.sty.s-editorial .sh-copy {
+	top: 48px;
+	width: 236px;
+}
+.sty.s-editorial .sh-title {
+	font-size: 44px;
+	font-weight: 700;
+	line-height: 0.96;
+	letter-spacing: -0.035em;
+}
+.sty.s-editorial .sh-line + .sh-line {
+	font-style: italic;
+}
+.sty.s-editorial .sh-text {
+	width: 216px;
+	margin-top: 13px;
+	padding-top: 9px;
+	border-top: 1px solid #14110f;
+	font:
+		500 10.5px / 1.5 Georgia,
+		serif;
+}
+.sty.s-editorial .sh-text::first-letter {
+	float: left;
+	margin: 1px 3px 0 0;
+	font: 900 33px / 0.86 var(--display);
+}
+.sty.s-editorial .sh-btn.alt {
+	box-shadow: none;
+	text-decoration: underline;
+	text-underline-offset: 3px;
+}
+.sty.s-editorial .photo {
+	position: absolute;
+	inset: 0 0 0 256px;
+	overflow: hidden;
+}
+.sty.s-editorial .beach {
+	left: -262px;
+	width: 500px;
+	filter: saturate(0.85);
+	animation-name: ms-pan;
+	animation-direction: alternate;
+}
+.sty.s-editorial .issue,
+.sty.s-editorial .caption {
+	position: absolute;
+	font: 700 8px / 1 var(--text);
+	color: #fff;
+}
+.sty.s-editorial .issue {
+	right: 14px;
+	top: 15px;
+	font: 900 15px / 1 var(--display);
+}
+.sty.s-editorial .caption {
+	right: 14px;
+	bottom: 11px;
+	color: #14110f;
+}

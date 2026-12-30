@@ -1,0 +1,105 @@
+.sty.s-brut {
+	--bg: #fff;
+	--ink: #000;
+	--accent: #000;
+	--r: 0;
+	--k2: #fff;
+	--k3: #fff;
+	--kw: 4;
+	--text: var(--mono);
+	font-size: 9px;
+	line-height: 1.5;
+}
+.sty.s-brut .sh-nav {
+	left: 0;
+	right: 0;
+	top: 0;
+	height: 28px;
+	gap: 0;
+	border-bottom: 3px solid #000;
+}
+.sty.s-brut .sh-logo {
+	padding-left: 14px;
+	font-weight: 900;
+	font-size: 14px;
+	text-transform: uppercase;
+}
+.sty.s-brut .sh-link {
+	align-self: stretch;
+	display: grid;
+	place-items: center;
+	padding: 0 11px;
+	border-left: 3px solid #000;
+	color: #0000e6;
+	text-decoration: underline;
+}
+.sty.s-brut .sh-copy {
+	left: 14px;
+	top: 37px;
+	width: 280px;
+}
+.sty.s-brut .sh-title {
+	font-size: 67px;
+	font-weight: 900;
+	font-stretch: 62%;
+	line-height: 0.84;
+	letter-spacing: -0.045em;
+	text-transform: uppercase;
+}
+.sty.s-brut .sh-text {
+	width: 246px;
+}
+.sty.s-brut .sh-acts {
+	gap: 0;
+	margin-top: 11px;
+}
+.sty.s-brut .sh-btn {
+	padding: 8px 12px;
+	border: 3px solid #000;
+	font-size: 9.5px;
+	text-transform: uppercase;
+}
+.sty.s-brut .sh-btn.alt {
+	margin-left: -3px;
+	box-shadow: none;
+}
+.sty.s-brut .slab {
+	right: 0;
+	top: 28px;
+	bottom: 0;
+	width: 146px;
+	border-left: 3px solid #000;
+	background: #bdbdb8;
+	animation-name: ms-slab;
+	animation-timing-function: steps(1);
+}
+@keyframes ms-slab {
+	50% {
+		background: #000;
+	}
+}
+.sty.s-brut .sh-art {
+	right: -22px;
+	top: 44px;
+	transform: scale(0.9);
+}
+.sty.s-brut .k {
+	animation-name: ms-cut;
+	animation-direction: normal;
+	animation-timing-function: steps(1);
+	animation-duration: var(--base);
+}
+.sty.s-brut .k-edge {
+	stroke: #fff;
+	stroke-width: 9;
+	paint-order: stroke;
+}
+.sty.s-brut .k-line {
+	display: none;
+}
+@keyframes ms-cut {
+	50% {
+		transform: rotate(-24deg);
+		filter: invert(1);
+	}
+}

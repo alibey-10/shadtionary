@@ -1,0 +1,77 @@
+.sty.s-graf {
+	--display: "Sty Tag", cursive;
+	--ink: #fff;
+	--bg: #33363f;
+	--accent: #ffd319;
+	--on: #16161a;
+	--r: 3px;
+	--k1: #ff2e93;
+	--k2: #ffd319;
+	--k3: #ffd319;
+	--k4: #ff2e93;
+	--ks: #16161a;
+	--kw: 5;
+}
+.sty.s-graf .sh-logo {
+	font-size: 18px;
+	font-weight: 400;
+}
+.sty.s-graf .sh-copy {
+	top: 48px;
+}
+.sty.s-graf .sh-title {
+	font-size: 59px;
+	font-weight: 400;
+	line-height: 0.9;
+	letter-spacing: 0;
+	color: #ff5db0;
+	-webkit-text-stroke: 7px #16161a;
+	paint-order: stroke fill;
+	filter: drop-shadow(1.5px 0 0 #fff) drop-shadow(-1.5px 0 0 #fff)
+		drop-shadow(0 1.5px 0 #fff) drop-shadow(0 -1.5px 0 #fff);
+	transform: rotate(-3deg);
+	transform-origin: 0 50%;
+}
+.sty.s-graf .sh-line + .sh-line {
+	color: #2fe6d4;
+}
+.sty.s-graf .sh-text {
+	margin-top: 17px;
+	font-weight: 700;
+	text-shadow: 0 1px 2px #000;
+}
+.sty.s-graf .sh-btn {
+	rotate: -2deg;
+	box-shadow: 0 2px 3px rgb(0 0 0 / 0.5);
+}
+.sty.s-graf .sh-btn.alt {
+	background: #fff;
+	color: #16161a;
+	rotate: 1.5deg;
+	box-shadow: 0 2px 3px rgb(0 0 0 / 0.5);
+}
+.sty.s-graf .drips path {
+	stroke-width: 4;
+	stroke-linecap: round;
+	animation-name: ms-drip;
+	transform-origin: 0 100px;
+}
+.sty.s-graf .late path {
+	transform-origin: 0 160px;
+	animation-delay: 0.5s;
+}
+@keyframes ms-drip {
+	0% {
+		transform: scaleY(0.5);
+	}
+	60%,
+	100% {
+		transform: scaleY(1);
+	}
+}
+.sty.s-graf .k {
+	filter: drop-shadow(1.5px 0 0 #fff) drop-shadow(-1.5px 0 0 #fff);
+}
+.sty.s-graf .k-line {
+	display: none;
+}

@@ -1,0 +1,176 @@
+.sty.s-material {
+	--display: "Sty Interface", Roboto, sans-serif;
+	--text: var(--display);
+	--bg: #eceff1;
+	--ink: #212121;
+	--accent: #6200ee;
+	--r: 4px;
+	--k1: #ff5722;
+	--k2: #ffc107;
+	--k3: #ffc107;
+	--k4: #ff5722;
+	--ks: rgb(0 0 0 / 0.28);
+	--kw: 1.6;
+	font-weight: 400;
+}
+.sty.s-material .appbar {
+	inset: 0 0 auto;
+	height: 38px;
+	background: #6200ee;
+	box-shadow: 0 2px 5px rgb(0 0 0 / 0.4);
+}
+.sty.s-material .sh-nav {
+	top: 8px;
+	color: #fff;
+	font-weight: 500;
+	--logo: #fff;
+}
+.sty.s-material .card {
+	left: 12px;
+	top: 52px;
+	width: 250px;
+	height: 191px;
+	border-radius: 5px;
+	background: #fff;
+	box-shadow:
+		0 1px 2px rgb(0 0 0 / 0.26),
+		0 3px 8px rgb(0 0 0 / 0.18);
+}
+.sty.s-material .sh-copy {
+	left: 26px;
+	top: 68px;
+}
+.sty.s-material .sh-title {
+	font-size: 37px;
+	font-weight: 700;
+	letter-spacing: -0.025em;
+}
+.sty.s-material .sh-text {
+	color: #4c4c4c;
+}
+.sty.s-material .tray {
+	position: absolute;
+	left: 276px;
+	top: 52px;
+	width: 168px;
+	height: 191px;
+	border-radius: 5px;
+	overflow: hidden;
+	background: #3700b3;
+	box-shadow:
+		0 1px 2px rgb(0 0 0 / 0.26),
+		0 6px 14px rgb(0 0 0 / 0.3);
+}
+.sty.s-material .tray i {
+	box-shadow: 0 0 9px rgb(0 0 0 / 0.4);
+	animation-name: ms-sheet;
+	animation-direction: alternate;
+	animation-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+}
+.sty.s-material .s1 {
+	left: -40px;
+	top: 40px;
+	width: 260px;
+	height: 220px;
+	background: #6200ee;
+	rotate: -24deg;
+}
+.sty.s-material .s2 {
+	left: -30px;
+	top: 96px;
+	width: 260px;
+	height: 220px;
+	background: #00bfa5;
+	rotate: -24deg;
+	--m: 0.8;
+}
+.sty.s-material .s3 {
+	left: -40px;
+	top: 152px;
+	width: 260px;
+	height: 220px;
+	background: #018786;
+	rotate: 14deg;
+}
+@keyframes ms-sheet {
+	from {
+		transform: translateY(5px);
+	}
+	to {
+		transform: translateY(-5px);
+	}
+}
+.sty.s-material .sh-art {
+	right: 13px;
+	top: 51px;
+	transform: scale(0.84);
+	overflow: visible;
+}
+.sty.s-material .long {
+	fill: rgb(0 0 0 / 0.16);
+	display: none;
+}
+.sty.s-material .k-line {
+	display: none;
+}
+.sty.s-material .k {
+	filter: drop-shadow(0 6px 6px rgb(0 0 0 / 0.42));
+}
+.sty.s-material .k-tail {
+	stroke: #fff;
+	stroke-width: 2;
+}
+.sty.s-material .sh-btn {
+	padding: 9px 13px;
+	font-weight: 700;
+	background:
+		radial-gradient(
+			circle at 50% 50%,
+			rgb(255 255 255 / 0.22) 0 var(--spread),
+			transparent calc(var(--spread) + 1px)
+		),
+		#6200ee;
+	--spread: 0px;
+	box-shadow:
+		0 1px 2px rgb(0 0 0 / 0.35),
+		0 2px 5px rgb(0 0 0 / 0.25);
+	animation-name: ms-ripple;
+	animation-timing-function: ease-out;
+}
+@property --spread {
+	syntax: "<length>";
+	inherits: true;
+	initial-value: 0px;
+}
+@keyframes ms-ripple {
+	0%,
+	50% {
+		--spread: 0px;
+	}
+	60% {
+		--spread: 22px;
+	}
+	72%,
+	100% {
+		--spread: 60px;
+	}
+	100% {
+		--spread: 0px;
+	}
+}
+.sty.s-material .sh-btn.alt {
+	background: none;
+	color: #6200ee;
+	box-shadow: none;
+	animation: none;
+}
+.sty.s-material .fab {
+	position: absolute;
+	right: 24px;
+	bottom: 3px;
+	width: 34px;
+	border-radius: 50%;
+	box-shadow:
+		0 2px 4px rgb(0 0 0 / 0.35),
+		0 5px 11px rgb(0 0 0 / 0.32);
+}

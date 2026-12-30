@@ -1,0 +1,84 @@
+.sty.s-kawaii {
+	--display: "Sty Rounded", ui-rounded, sans-serif;
+	--text: var(--display);
+	--ink: #6b3f55;
+	--accent: #ff7fa8;
+	--on: #4f1c31;
+	--r: 99px;
+	--k1: #ffc2d8;
+	--k2: #fff0a8;
+	--k3: #b9f0dc;
+	--k4: #ffc2d8;
+	--ks: #6b3f55;
+	--kw: 3;
+	background: linear-gradient(#cdeeff, #ffe1ec 75%);
+}
+.sty.s-kawaii .sh-title {
+	font-weight: 700;
+	font-size: 40px;
+	letter-spacing: -0.01em;
+	color: #fff;
+	-webkit-text-stroke: 7px #6b3f55;
+	paint-order: stroke fill;
+}
+.sty.s-kawaii .sh-line + .sh-line {
+	color: #ffb3cd;
+}
+.sty.s-kawaii .sh-word {
+	letter-spacing: 0.02em;
+}
+.sty.s-kawaii .sh-btn {
+	border: 2.4px solid #6b3f55;
+	padding: 6px 13px;
+	font-weight: 600;
+}
+.sty.s-kawaii .sh-btn.alt {
+	background: #fff;
+	box-shadow: none;
+}
+.sty.s-kawaii .k-spar {
+	display: none;
+}
+.sty.s-kawaii .k-bow {
+	stroke: #6b3f55;
+	stroke-width: 2.2;
+	stroke-linejoin: round;
+	fill: #ff9dbd;
+}
+.sty.s-kawaii .face {
+	transform-box: fill-box;
+}
+.sty.s-kawaii .face circle {
+	transform-box: fill-box;
+	transform-origin: center;
+	animation-name: ms-wink;
+}
+@keyframes ms-wink {
+	0%,
+	78%,
+	86%,
+	100% {
+		transform: scaleY(1);
+	}
+	82% {
+		transform: scaleY(0.1);
+	}
+}
+.sty.s-kawaii .pop {
+	transform-box: fill-box;
+	transform-origin: center;
+	animation-name: ms-heart;
+	animation-direction: alternate;
+	--m: 0.4;
+}
+.sty.s-kawaii .pop.back {
+	animation-direction: alternate-reverse;
+}
+@keyframes ms-heart {
+	from {
+		transform: scale(0.85) rotate(-8deg);
+	}
+	to {
+		transform: scale(1.12) rotate(8deg);
+	}
+}

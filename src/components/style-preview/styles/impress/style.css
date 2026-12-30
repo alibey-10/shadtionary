@@ -1,0 +1,43 @@
+.sty.s-impress {
+	--display: "Sty Edo", Georgia, serif;
+	--bg: #e2def0;
+	--ink: #262a5c;
+	--accent: #3a3f8c;
+	--on: #fff8ee;
+	--logo: #d9512c;
+	--r: 14px 11px 15px 10px;
+	font-weight: 600;
+}
+.sty.s-impress .brushed {
+	fill: none;
+	stroke-width: 5;
+	stroke-linecap: round;
+}
+.sty.s-impress .k.brushed {
+	stroke-width: 4.2;
+}
+.sty.s-impress .shimmer {
+	animation-name: ms-shimmer;
+	animation-direction: alternate;
+	--m: 0.4;
+}
+.sty.s-impress .sh-logo {
+	font-weight: 400;
+}
+.sty.s-impress .sh-nav {
+	color: #1c2050;
+	font-weight: 700;
+}
+.sty.s-impress .sh-title {
+	font-size: 40px;
+	font-weight: 400;
+	line-height: 1.02;
+	letter-spacing: -0.02em;
+}
+.sty.s-impress .sh-copy {
+	top: 62px;
+}
+.sty.s-impress .sh-btn.alt {
+	background: #fbf3ee;
+	box-shadow: none;
+}

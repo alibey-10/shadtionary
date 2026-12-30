@@ -1,0 +1,51 @@
+.sty.s-paper {
+	--display: "Sty Rounded", ui-rounded, sans-serif;
+	--text: var(--display);
+	--bg: #cfe9ee;
+	--ink: #1f4a45;
+	--accent: #e8694a;
+	--on: #fff8ec;
+	--r: 9px;
+	--k1: #e8694a;
+	--k2: #fff3dc;
+	--k3: #ffd166;
+	--k4: #d4533a;
+	--ks: #fff8ec;
+}
+.sty.s-paper .sh-title {
+	font-weight: 600;
+	letter-spacing: -0.015em;
+}
+.sty.s-paper .sh-copy {
+	top: 56px;
+}
+.sty.s-paper .sheet.cut > *,
+.sty.s-paper .k > g > * {
+	filter: drop-shadow(0 1.5px 2px rgb(20 50 50 / 0.32));
+}
+.sty.s-paper :is(.k-spar, .k-edge) {
+	display: none;
+}
+.sty.s-paper .sh-btn {
+	box-shadow: 0 2px 3px rgb(20 50 50 / 0.35);
+	font-weight: 600;
+}
+.sty.s-paper .sh-btn.alt {
+	background: #fff8ec;
+	box-shadow: 0 2px 3px rgb(20 50 50 / 0.35);
+}
+.sty.s-paper .slide {
+	animation-name: ms-slide;
+	animation-direction: alternate;
+}
+.sty.s-paper .slide.back {
+	animation-direction: alternate-reverse;
+}
+@keyframes ms-slide {
+	from {
+		transform: translateX(-12px);
+	}
+	to {
+		transform: translateX(12px);
+	}
+}

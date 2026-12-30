@@ -1,0 +1,55 @@
+.sty.s-maxi {
+	--display: "Sty Didone", Georgia, serif;
+	--ink: #fff3d6;
+	--accent: #ffc531;
+	--on: #5c0b3a;
+	--bg: #8a1258;
+	--r: 99px;
+	--k1: url(#sty-lines);
+	--k2: #ffc531;
+	--k3: url(#sty-spots);
+	--k4: #e5273e;
+	--ks: #fff3d6;
+	--kw: 3;
+}
+.sty.s-maxi .sh-nav {
+	left: 12px;
+	right: 12px;
+	top: 6px;
+	height: 24px;
+	padding: 0 12px;
+	border-radius: 99px;
+	background: #5c0b3a;
+	border: 2px solid #ffc531;
+}
+.sty.s-maxi .sh-logo {
+	font-weight: 900;
+	font-style: italic;
+	font-size: 14px;
+}
+.sty.s-maxi .sh-copy {
+	left: 14px;
+	top: 52px;
+	width: 242px;
+	height: 191px;
+	padding: 17px 14px;
+	background: #0b5145;
+	border: 2.5px solid #ffc531;
+	outline: 1.5px solid #ffc531;
+	outline-offset: -7px;
+}
+.sty.s-maxi .sh-title {
+	font-size: 39px;
+	font-weight: 900;
+	font-style: italic;
+	letter-spacing: -0.03em;
+	color: #ffc531;
+	text-shadow: 2px 2px 0 #c2185b;
+}
+.sty.s-maxi .sh-text {
+	width: 206px;
+}
+.sty.s-maxi .sh-btn.alt {
+	background: #c2185b;
+	box-shadow: none;
+}

@@ -1,0 +1,108 @@
+.sty.s-japandi {
+	--display: "Sty Geometric", ui-sans-serif, sans-serif;
+	--text: var(--display);
+	--bg: #ece3d3;
+	--ink: #3a342d;
+	--accent: #5f6650;
+	--on: #fbf7ee;
+	--logo: #b5694a;
+	--r: 3px;
+	--k1: #c58a6a;
+	--k2: #f6efe0;
+	--k3: #8b937a;
+	--k4: #e2cfae;
+	--ks: #4c4238;
+	--kw: 1.1;
+	font-size: 11.5px;
+	font-weight: 400;
+	line-height: 1.4;
+}
+.sty.s-japandi .slats {
+	right: 0;
+	top: 42px;
+	bottom: 17px;
+	width: 124px;
+	background:
+		linear-gradient(rgb(255 240 210 / 0.3), rgb(90 60 20 / 0.14)),
+		repeating-linear-gradient(
+			90deg,
+			#8c6a42 0 1.6px,
+			#d9b98c 1.6px 3px,
+			#cda878 3px 9.4px,
+			#b78f5e 9.4px 10.4px
+		);
+}
+.sty.s-japandi .window {
+	left: -20px;
+	top: -30px;
+	width: 520px;
+	height: 330px;
+	background:
+		linear-gradient(
+			90deg,
+			transparent 47%,
+			rgb(90 70 40 / 0.1) 47% 50%,
+			transparent 50%
+		)
+		0 0 / 150px 100%,
+		linear-gradient(90deg, rgb(255 250 232 / 0.42) 0 74%, transparent 74%) 0 0 /
+		150px 100%;
+	transform: skewX(-24deg);
+	mask-image: linear-gradient(90deg, transparent 40%, #000 66%);
+	mix-blend-mode: soft-light;
+	animation-name: ms-daydrift;
+	animation-direction: alternate;
+}
+@keyframes ms-daydrift {
+	from {
+		transform: translateX(-14px) skewX(-24deg);
+	}
+	to {
+		transform: translateX(22px) skewX(-24deg);
+	}
+}
+.sty.s-japandi .sh-nav {
+	font-weight: 500;
+	font-size: 9.5px;
+}
+.sty.s-japandi .sh-logo {
+	font-weight: 500;
+	font-size: 13.5px;
+}
+.sty.s-japandi .sh-copy {
+	top: 72px;
+}
+.sty.s-japandi .sh-title {
+	font-size: 38px;
+	font-weight: 400;
+	line-height: 1.02;
+	letter-spacing: -0.035em;
+}
+.sty.s-japandi .sh-btn {
+	font-weight: 500;
+	font-size: 10.5px;
+}
+.sty.s-japandi .sh-btn.alt {
+	box-shadow: inset 0 0 0 0.8px #3a342d;
+}
+.sty.s-japandi .sh-art {
+	right: 2px;
+	top: 34px;
+	transform: scale(0.8);
+	transform-origin: 76% 0;
+}
+.sty.s-japandi .k {
+	animation-duration: 8s;
+	filter: drop-shadow(0 4px 4px rgb(70 45 10 / 0.35));
+}
+.sty.s-japandi .k-line {
+	display: none;
+}
+.sty.s-japandi .k-bow {
+	fill: #f6efe0;
+}
+.sty.s-japandi .twig {
+	transform-origin: 287px 190px;
+	animation-name: ms-lilt;
+	animation-direction: alternate;
+}
