@@ -2,9 +2,9 @@ import { createFileRoute } from "@tanstack/react-router";
 import { MotionGallery } from "@/components/motion-gallery";
 import transitionsData from "@/contstants/transitions.json";
 
-const title = "26 Web UI Transitions: Live Previews & Prompts - Shadtionary";
+const title = "Web UI Transitions: Names, Examples, Prompts - Shadtionary";
 const description =
-	"26 web transitions by name, each with a live example and a prompt to copy: crossfade, shared element, circle reveal and more.";
+	"Find the name of a page transition, watch it live, and copy a prompt: crossfade, push, shared element, circle reveal and more.";
 
 function normalizeOrigin(rawOrigin: string) {
 	try {
@@ -60,7 +60,7 @@ function TransitionsIndex() {
 	return (
 		<MotionGallery
 			kind="transitions"
-			intro="Ways for one page or view to turn into the next. Each example goes from the view before to the view after, then back again. Copy a prompt to ask an AI tool for one on your own page."
+			intro="Crossfade is. So are curtain and circle reveal. Watch each one, then copy a prompt that says what you mean."
 		/>
 	);
 }

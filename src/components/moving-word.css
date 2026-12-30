@@ -1,0 +1,99 @@
+/* A word that is replaced by the next one, each with the transition it names
+   (moving-word.tsx). All words lie in one place, as wide as the widest, so
+   nothing beside them moves. */
+.mword {
+	display: inline-grid;
+	overflow: hidden;
+	perspective: 500px;
+	vertical-align: bottom;
+	/* Room for what hangs below the line and for a word that pops. */
+	padding: 0.15em 0.12em 0.25em;
+	margin: -0.15em -0.12em -0.25em;
+	color: var(--pl-a-text);
+	text-align: left;
+}
+.mword > span {
+	--each: 2s;
+	grid-area: 1 / 1;
+	backface-visibility: hidden;
+	animation-name: var(--in), var(--out);
+	animation-duration: 0.7s;
+	animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1);
+	animation-delay:
+		calc(var(--i) * var(--each)), calc((var(--i) + 1) * var(--each));
+	/* Out of sight before it comes in, and after it went out. */
+	animation-fill-mode: both, forwards;
+}
+@keyframes mword-push-in {
+	from {
+		transform: translateX(125%);
+	}
+}
+@keyframes mword-push-out {
+	to {
+		transform: translateX(-125%);
+	}
+}
+@keyframes mword-flip-in {
+	from {
+		transform: rotateX(-180deg);
+	}
+}
+@keyframes mword-flip-out {
+	to {
+		transform: rotateX(180deg);
+	}
+}
+@keyframes mword-zoom-in {
+	from {
+		opacity: 0;
+		transform: scale(0.4);
+	}
+}
+@keyframes mword-zoom-out {
+	to {
+		opacity: 0;
+		transform: scale(1.6);
+	}
+}
+@keyframes mword-wipe-in {
+	from {
+		clip-path: inset(-20% 100% -20% 0);
+	}
+	to {
+		clip-path: inset(-20% 0 -20% 0);
+	}
+}
+@keyframes mword-wipe-out {
+	from {
+		clip-path: inset(-20% 0 -20% 0);
+	}
+	to {
+		clip-path: inset(-20% 0 -20% 100%);
+	}
+}
+@keyframes mword-pop-in {
+	0%,
+	25% {
+		opacity: 0;
+		transform: scale(0.5);
+	}
+	70% {
+		opacity: 1;
+		transform: scale(1.12);
+	}
+}
+@keyframes mword-pop-out {
+	30%,
+	100% {
+		opacity: 0;
+	}
+}
+@media (prefers-reduced-motion: reduce) {
+	.mword > span {
+		animation-name: none;
+	}
+	.mword > span + span {
+		display: none;
+	}
+}
