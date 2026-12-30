@@ -3,9 +3,8 @@ import { MotionGallery } from "@/components/motion-gallery";
 import stylesData from "@/contstants/styles.json";
 import { motionUrlSlug } from "@/lib/motion-urls";
 
-const title = `${stylesData.styles.length} Visual Styles Built for AI Agents - Shadtionary`;
-const description =
-	"Browse curated visual styles built for AI agents and vibe coders. No design skills needed, just copy, prompt, and ship polished UIs in seconds.";
+const title = "Visual Styles for Web UI, with Live Examples - Shadtionary";
+const description = `${stylesData.styles.length} named visual styles, from glassmorphism to brutalism. See each one live and copy a prompt for web or video.`;
 
 function normalizeOrigin(rawOrigin: string) {
 	try {
@@ -59,7 +58,7 @@ function StylesIndex() {
 	return (
 		<MotionGallery
 			kind="styles"
-			intro="Give your AI coding agent clear design direction, no Figma or design skills needed. Copy, paste, and build better-looking apps fast."
+			intro="Glassmorphism, brutalism, clay 3D. Only the look changes, so you can compare them, then copy a prompt."
 		/>
 	);
 }

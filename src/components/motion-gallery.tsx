@@ -2,6 +2,7 @@ import { PauseIcon, PlayIcon } from "@hugeicons/core-free-icons";
 import { HugeiconsIcon } from "@hugeicons/react";
 import { Link, useLocation } from "@tanstack/react-router";
 import * as React from "react";
+import { MovingWord } from "@/components/moving-word";
 import { MotionPreview, usePlayback } from "@/components/plate/motion-preview";
 import { MOTION, type MotionItem, type MotionKind, shotOf } from "@/lib/motion";
 import "@/components/plate/plate.css";
@@ -60,12 +61,17 @@ export function MotionGallery({
 		<div className="plate gal">
 			<header className="ghead">
 				{kind === "styles" ? <StyleSky /> : <TransitionSky />}
+				{kind === "transitions" ? (
+					<p className="gover">
+						Transitions that <MovingWord />
+					</p>
+				) : null}
 				<h1>
 					{kind === "styles"
-						? `${items.length} Visual Styles Built for AI Agents`
-						: `${items.length} web UI transitions, side by side`}
+						? `One page, ${items.length} visual styles`
+						: "“Make it smooth” is not a transition"}
 				</h1>
-				{kind === "styles" ? <h2>{intro}</h2> : <p>{intro}</p>}
+				<p>{intro}</p>
 				<Link to={`/${kind}/quick-view`} className="pbtn solid gflip">
 					<Deck />
 					Flip through {kind}

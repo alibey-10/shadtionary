@@ -10,16 +10,19 @@
 }
 .ghead:has(.tsky) {
 	/* The title's size, which decides how much room there is beside it. */
-	--title: clamp(36px, 4.6vw, 66px);
+	--title: clamp(36px, 4.3vw, 60px);
 	--view: clamp(88px, 11.4vw, 180px);
 	/* From the middle of the page to the middle of a view. */
-	--away: calc(var(--title) * 7.2 + var(--view) * 0.63);
+	--away: calc(var(--title) * 7.6 + var(--view) * 0.63);
 	--view-top: calc(var(--above) + var(--title) * 0.5);
 	/* Up to the middle of the button, which is 48px high. */
 	--hold: calc(var(--below) + 24px);
 	position: relative;
 	isolation: isolate;
 	border-bottom-color: transparent;
+}
+.ghead:has(.tsky) h1 {
+	font-size: var(--title);
 }
 .tsky {
 	--ink: var(--pl-n3);

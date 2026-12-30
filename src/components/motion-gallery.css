@@ -24,7 +24,6 @@
 	color: var(--pl-ink);
 	text-wrap: balance;
 }
-.ghead h2,
 .ghead p {
 	max-width: 58ch;
 	margin-top: 16px;
@@ -33,6 +32,14 @@
 	font-weight: var(--pl-weight-text);
 	color: var(--pl-ink-soft);
 	text-wrap: balance;
+}
+/* The topic, above a title that does not name it. */
+.ghead .gover {
+	margin: 0 0 14px;
+	font-size: 24px;
+	line-height: 1.2;
+	font-weight: var(--pl-weight-strong);
+	letter-spacing: -0.015em;
 }
 .gflip {
 	gap: 11px;
@@ -188,9 +195,12 @@
 		--above: 48px;
 		--below: 44px;
 	}
-	.ghead h2,
 	.ghead p {
 		margin-top: 12px;
+	}
+	.ghead .gover {
+		margin: 0 0 12px;
+		font-size: 20px;
 	}
 	.gflip {
 		margin-top: 20px;
