@@ -78,143 +78,25 @@
 	font-weight: var(--pl-weight-label);
 }
 .mname:focus-visible,
-.mbar button:focus-visible,
-.mtime input:focus-visible,
 .mall a:focus-visible {
 	outline: 3px solid var(--pl-a);
 	outline-offset: 2px;
 }
 
-/* The example and its controls, in one outline */
-.mframe {
-	container: bar / inline-size;
-	border: 1px solid var(--pl-line-strong);
-	border-radius: 14px;
-	overflow: hidden;
-	background: var(--pl-paper);
-	box-shadow: var(--pl-shadow-sm);
+.motion .mctl {
+	margin-top: -4px;
 }
-.mframe .mprev {
-	border: 0;
-	border-radius: 0;
-}
-.mbar {
-	display: flex;
-	align-items: center;
-	gap: 4px;
-	padding: 4px;
-	border-top: 1px solid var(--pl-line);
-}
-.mbar button {
-	display: inline-flex;
-	align-items: center;
-	gap: 7px;
-	min-height: 36px;
-	padding: 0 12px;
-	border-radius: 8px;
-	font-size: var(--pl-text-sm);
-	font-weight: var(--pl-weight-label);
-	color: var(--pl-n4);
-	white-space: nowrap;
-}
-.mbar button:first-child {
-	min-width: 92px;
-}
-.mbar button:hover {
-	color: var(--pl-ink);
-	background: var(--pl-n1);
-}
-.mbar button:focus-visible {
-	outline-offset: -3px;
-}
-.mbar button[aria-pressed="true"] {
-	background: var(--pl-active-bg);
-	color: var(--pl-active-fg);
-}
-.mbar .mslow {
-	display: block;
-	margin-left: auto;
-}
-.mtime {
-	flex: 1;
-	min-width: 0;
-	max-width: 420px;
-	margin: 0 auto;
-	padding: 0 8px;
-	display: flex;
-	align-items: center;
-	gap: 10px;
-	font-size: var(--pl-text-sm);
-	color: var(--pl-n4);
-}
-.mtime[data-at="before"] span:first-child,
-.mtime[data-at="after"] span:last-child {
-	color: var(--pl-ink);
-	text-decoration: underline;
-	text-decoration-color: var(--pl-a);
-	text-decoration-thickness: 3px;
-	text-underline-offset: 5px;
-}
-.mtime input {
-	--at: 0;
-	flex: 1;
-	min-width: 0;
-	height: 36px;
-	appearance: none;
-	background: none;
-	border-radius: 8px;
-	cursor: grab;
-}
-.mtime input:active {
-	cursor: grabbing;
-}
-.mtime input::-webkit-slider-runnable-track {
-	height: 4px;
-	border-radius: 2px;
-	background:
-		linear-gradient(var(--pl-a), var(--pl-a)) 0 0 / calc(var(--at) * 100%) 100%
-		no-repeat var(--pl-n2);
-}
-.mtime input::-moz-range-track {
-	height: 4px;
-	border-radius: 2px;
-	background:
-		linear-gradient(var(--pl-a), var(--pl-a)) 0 0 / calc(var(--at) * 100%) 100%
-		no-repeat var(--pl-n2);
-}
-.mtime input::-webkit-slider-thumb {
-	appearance: none;
-	width: 18px;
-	height: 18px;
-	margin-top: -7px;
-	border: 2px solid var(--pl-active-border);
-	border-radius: 50%;
-	background: var(--pl-a);
-}
-.mtime input::-moz-range-thumb {
-	box-sizing: border-box;
-	width: 18px;
-	height: 18px;
-	border: 2px solid var(--pl-active-border);
-	border-radius: 50%;
-	background: var(--pl-a);
-}
-
 /* What it is called, and the words to use */
 .mstick {
 	display: grid;
 	grid-template-columns: minmax(0, 1fr);
 }
 .mdetail {
-	background: var(--pl-paper);
-	border: 1px solid var(--pl-line);
-	border-radius: 12px;
 	padding: 14px 18px;
 	display: grid;
-	grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+	grid-template-columns: minmax(0, 1fr) auto;
 	gap: 14px 24px;
 	align-items: start;
-	box-shadow: var(--pl-shadow-sm);
 }
 .mdetail-info h2 {
 	font-size: clamp(22px, 2vw, 28px);
@@ -244,23 +126,36 @@
 	color: var(--pl-n4);
 	text-wrap: pretty;
 }
-.mdetail-prompt {
-	min-width: 0;
-}
-.motion .mdetail .mprompt {
-	border: 0;
-}
-.motion .mdetail .mprompt .pbtn.solid {
+.motion .mdetail .pbtn.solid {
 	background: var(--pl-a);
 	color: var(--pl-on-a);
 	border: 1.5px solid transparent;
 	box-shadow: var(--pl-shadow-sm);
 	font-weight: var(--pl-weight-strong);
 }
-.motion .mdetail .mprompt .pbtn.solid:hover {
+.motion .mdetail .pbtn.solid:hover {
 	background: var(--pl-a-hover);
 	border-color: transparent;
 	color: var(--pl-on-a);
+}
+/* In the corner of the card. A style has two prompts, in a split button. */
+.mdetail > :is(.pbtn, .prompt-split) {
+	align-self: end;
+	justify-self: end;
+}
+.mdetail .prompt-split {
+	border-radius: 10px;
+}
+.mdetail .prompt-split-copy {
+	min-height: 40px;
+	padding: 0 14px 0 16px;
+	border-radius: 10px 0 0 10px;
+	font-size: var(--pl-text-md);
+}
+.mdetail .prompt-split-toggle {
+	width: 38px;
+	min-height: 40px;
+	border-radius: 0 10px 10px 0;
 }
 .mall {
 	grid-area: all;
@@ -321,6 +216,7 @@
 		display: contents;
 	}
 	.mstick,
+	.motion .mctl,
 	.mdetail,
 	.mall {
 		flex: 0 0 100%;
@@ -373,68 +269,17 @@
 	.mdetail-info h2 {
 		font-size: 24px;
 	}
-	.motion .mwide {
-		position: absolute;
-		width: 1px;
-		height: 1px;
-		overflow: hidden;
-		clip-path: inset(50%);
-	}
-	.mbar button {
-		min-width: 40px;
-		min-height: 40px;
-	}
-	.mtime {
-		padding: 0 2px;
-		gap: 6px;
-	}
 }
-@media (min-width: 960px) and (max-width: 1239px) {
-	.mdetail {
-		grid-template-columns: 1fr;
-	}
-}
-/* The timeline needs the room more than the button labels do. */
-@container bar (max-width: 660px) {
-	.mbar:has(.mtime) button:not(:first-child) .mlabel {
-		position: absolute;
-		width: 1px;
-		height: 1px;
-		overflow: hidden;
-		clip-path: inset(50%);
-	}
-}
-@container bar (max-width: 480px) {
-	.mbar:has(.mtime) .mlabel {
-		position: absolute;
-		width: 1px;
-		height: 1px;
-		overflow: hidden;
-		clip-path: inset(50%);
-	}
-	.mbar:has(.mtime) button:not(.mslow) {
-		min-width: 40px;
-		justify-content: center;
-	}
-}
-
 /* High contrast themes drop backgrounds, and with them what is selected. */
 @media (forced-colors: active) {
 	.mname[aria-current],
-	.mbar button[aria-pressed="true"],
-	.motion .mdetail .mprompt .pbtn.solid {
+	.motion .mdetail .pbtn.solid {
 		forced-color-adjust: none;
 		background: Highlight;
 		color: HighlightText;
 	}
-	.motion .mdetail .mprompt .pbtn.solid {
+	.motion .mdetail .pbtn.solid {
 		border-color: Highlight;
-	}
-	.mtime input {
-		forced-color-adjust: none;
-		--pl-a: Highlight;
-		--pl-n2: GrayText;
-		--pl-ink: CanvasText;
 	}
 	.mink path {
 		stroke: CanvasText;

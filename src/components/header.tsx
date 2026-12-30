@@ -24,10 +24,7 @@ export const siteLinks = [
 type SiteTo = (typeof siteLinks)[number]["to"];
 
 /** Which header link is the current section, if any. */
-export function currentSiteLink(
-	pathname: string,
-	view?: string,
-): SiteTo | undefined {
+export function currentSiteLink(pathname: string): SiteTo | undefined {
 	const path = pathname.replace(/\/+$/, "") || "/";
 	if (path === "/styles" || path.startsWith("/styles/")) return "/styles";
 	if (path === "/transitions" || path.startsWith("/transitions/"))
@@ -35,8 +32,6 @@ export function currentSiteLink(
 	if (path === "/comparison" || path.startsWith("/comparison/"))
 		return "/comparison";
 	if (path === "/" || path.startsWith("/content/")) {
-		if (path === "/" && view === "styles") return "/styles";
-		if (path === "/" && view === "transitions") return "/transitions";
 		return "/";
 	}
 	return undefined;
@@ -127,8 +122,7 @@ function SiteNavLink({
 	onChoose?: () => void;
 	children: React.ReactNode;
 }) {
-	// Link writes aria-current from the path, which would mark Components on
-	// /?view=styles. Set it after, from the section rules.
+	// Link writes aria-current from the path. Set it after, from the section rules.
 	const props = useLinkProps({ to });
 	return (
 		<a
@@ -154,14 +148,7 @@ export function Header() {
 		select: ({ location, matches }) =>
 			matches.some((m) => m.status === "notFound" || m.globalNotFound)
 				? undefined
-				: currentSiteLink(
-						location.pathname,
-						location.pathname === "/" &&
-							(location.search.view === "styles" ||
-								location.search.view === "transitions")
-							? location.search.view
-							: undefined,
-					),
+				: currentSiteLink(location.pathname),
 	});
 
 	React.useEffect(() => {

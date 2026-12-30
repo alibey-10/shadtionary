@@ -144,3 +144,27 @@
 	font-weight: var(--pl-weight-label);
 	color: var(--pl-ink);
 }
+
+/* Around a picture that is scaled to its place: the window is drawn for a page
+   1120px wide. */
+.bw-fit {
+	min-width: 0;
+	container: shot / inline-size;
+}
+.bw-fit .bw-window > .mprev {
+	border: 0;
+	border-radius: 0 0 13px 13px;
+}
+.bw-fit .bw {
+	zoom: 0.72;
+}
+@container shot (width < 560px) {
+	.bw-fit .bw {
+		zoom: 0.62;
+	}
+}
+@container shot (width < 420px) {
+	.bw-fit .bw {
+		zoom: 0.54;
+	}
+}

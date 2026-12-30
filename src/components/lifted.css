@@ -1,0 +1,31 @@
+/* A card that lies slightly above the page, like the chosen choice in .pseg: flat
+   paper, a hairline rim and a soft shadow. The cards of the Styles and Transitions
+   pages, and what is said about a transition in the quick view. */
+.lifted {
+	--card-bg: var(--pl-paper);
+	--lift:
+		0 0 0 0.5px rgb(23 22 17 / 0.08), 0 1px 1.5px rgb(23 22 17 / 0.09),
+		0 3px 8px rgb(23 22 17 / 0.05);
+	border-radius: 18px;
+	background: var(--card-bg);
+	box-shadow: var(--lift);
+}
+/* Paper is nearly as dark as the page in the dark, and a shadow hardly shows
+   there. So the card itself is lighter, with a light hairline, and what lies on
+   it moves up a step too. */
+.dark .lifted {
+	--card-bg: #24221d;
+	--lift:
+		0 0 0 1px rgb(255 246 222 / 0.09), 0 1px 2px rgb(0 0 0 / 0.4),
+		0 4px 12px rgb(0 0 0 / 0.3);
+}
+.dark .lifted .syn-chip {
+	background: #37342b;
+	color: var(--pl-ink-soft);
+}
+/* High contrast themes drop backgrounds and shadows. */
+@media (forced-colors: active) {
+	.lifted {
+		border: 1px solid CanvasText;
+	}
+}

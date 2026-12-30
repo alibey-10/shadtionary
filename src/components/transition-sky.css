@@ -1,0 +1,190 @@
+/* The background of the Transitions page's header (transition-sky.tsx). Like that
+   of Styles it stays out of the words' way: the views beside the title, the
+   frames between them below its ends and beside the text. */
+
+/* 0 at rest, 1 when every frame has moved on to the place of the next. */
+@property --go {
+	syntax: "<number>";
+	inherits: true;
+	initial-value: 0;
+}
+.ghead:has(.tsky) {
+	/* The title's size, which decides how much room there is beside it. */
+	--title: clamp(36px, 4.6vw, 66px);
+	--view: clamp(88px, 11.4vw, 180px);
+	/* From the middle of the page to the middle of a view. */
+	--away: calc(var(--title) * 7.2 + var(--view) * 0.63);
+	--view-top: calc(var(--above) + var(--title) * 0.5);
+	/* Up to the middle of the button, which is 48px high. */
+	--hold: calc(var(--below) + 24px);
+	position: relative;
+	isolation: isolate;
+	border-bottom-color: transparent;
+}
+.tsky {
+	--ink: var(--pl-n3);
+	--go: 0;
+	position: absolute;
+	inset: 0 -28px -1px;
+	z-index: -1;
+	overflow: hidden;
+	border-bottom: 1px solid var(--pl-line);
+	pointer-events: none;
+	transition: --go 0.7s cubic-bezier(0.65, 0, 0.35, 1);
+}
+.ghead:has(.gflip:is(:hover, :focus-visible)) .tsky {
+	--go: 1;
+}
+
+/* From the middle of a view to the button, however far apart they are. */
+.tsky-way {
+	position: absolute;
+	top: var(--view-top);
+	right: calc(50% + 90px);
+	bottom: var(--hold);
+	width: calc(var(--away) - 90px);
+}
+.tsky-way[data-side="after"] {
+	right: auto;
+	left: calc(50% + 90px);
+}
+.tsky-line {
+	position: absolute;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+	overflow: visible;
+	fill: none;
+	stroke: var(--ink);
+	opacity: 0.7;
+}
+.tsky-line path {
+	vector-effect: non-scaling-stroke;
+	stroke-width: 1.25;
+	stroke-dasharray: 1.25 6;
+	stroke-linecap: round;
+}
+[data-side="after"] > .tsky-line {
+	transform: scaleX(-1);
+}
+
+/* A frame at --t of the way. It gets smaller toward the button, so that it never
+   comes near the text. */
+.tsky-frame,
+.tsky-view {
+	--t: 0;
+	--u: calc(1 - var(--t));
+	--x: calc(
+		18 *
+		var(--u) *
+		var(--u) *
+		var(--t) +
+		156 *
+		var(--u) *
+		var(--t) *
+		var(--t) +
+		100 *
+		var(--t) *
+		var(--t) *
+		var(--t)
+	);
+	--y: calc(
+		180 *
+		var(--u) *
+		var(--u) *
+		var(--t) +
+		300 *
+		var(--u) *
+		var(--t) *
+		var(--t) +
+		100 *
+		var(--t) *
+		var(--t) *
+		var(--t)
+	);
+	/* How much of the change is done: half of it on each side. */
+	--p: calc(var(--t) / 2);
+	position: absolute;
+	top: calc(var(--y) * 1%);
+	left: calc(var(--x) * 1%);
+	width: calc(var(--view) * var(--u) * (1 - 0.5 * var(--t)));
+	aspect-ratio: 16 / 9;
+	translate: -50% -50%;
+	border: 1.25px solid var(--ink);
+	border-radius: calc(2px + 8px * var(--u));
+	background: var(--pl-field);
+	overflow: hidden;
+}
+.tsky-frame {
+	--t: calc(var(--at) + (var(--to) - var(--at)) * var(--go));
+	/* Fainter toward the button, but solid, so that they cover each other. */
+	--faint: calc(70% - 25% * var(--t));
+	border-color: color-mix(in oklab, var(--ink) var(--faint), var(--pl-field));
+}
+[data-side="after"] > :is(.tsky-frame, .tsky-view) {
+	--p: calc(1 - var(--t) / 2);
+	left: auto;
+	right: calc(var(--x) * 1%);
+	translate: 50% -50%;
+}
+.tsky-view {
+	background: var(--pl-paper);
+}
+[data-side="after"] > .tsky-view {
+	background: color-mix(in oklab, var(--pl-a) 6%, var(--pl-paper));
+}
+/* What both views have: a small picture before, a large one after. */
+.tsky b {
+	position: absolute;
+	left: 6%;
+	top: calc(22% - 2% * var(--p));
+	width: calc(9% + 79% * var(--p));
+	height: calc(16% + 14% * var(--p));
+	border-radius: 2px;
+	background: var(--pl-am);
+}
+.tsky-frame b {
+	background: color-mix(in oklab, var(--pl-am) var(--faint), var(--pl-field));
+}
+.tsky-view svg {
+	position: absolute;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+	fill: none;
+	stroke: var(--pl-n2);
+	stroke-width: 3.2;
+}
+.tsky-view svg .strong {
+	stroke: var(--pl-n3);
+	stroke-width: 4.6;
+}
+.tsky-view svg :is(.thumb, circle) {
+	fill: var(--pl-n2);
+	stroke: none;
+}
+
+@media (max-width: 859px) {
+	.tsky {
+		inset-inline: -16px;
+	}
+}
+/* The words need the whole width, and so does the button on a phone. */
+@media (max-width: 759px) {
+	.tsky-way {
+		display: none;
+	}
+}
+@media (prefers-reduced-motion: reduce) {
+	.tsky {
+		transition: none;
+	}
+	.ghead:has(.gflip:is(:hover, :focus-visible)) .tsky {
+		--go: 0;
+	}
+}
+@media (forced-colors: active) {
+	.tsky-way {
+		display: none;
+	}
+}

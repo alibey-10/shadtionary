@@ -7,16 +7,13 @@ describe("currentSiteLink", () => {
 		expect(currentSiteLink("/content/dialog")).toBe("/");
 	});
 
-	it("marks Styles and Transitions from the home view", () => {
-		expect(currentSiteLink("/", "styles")).toBe("/styles");
-		expect(currentSiteLink("/", "transitions")).toBe("/transitions");
-	});
-
 	it("marks the listing pages, motion details, and a comparison", () => {
 		expect(currentSiteLink("/styles")).toBe("/styles");
 		expect(currentSiteLink("/styles/glassmorphism")).toBe("/styles");
 		expect(currentSiteLink("/transitions")).toBe("/transitions");
 		expect(currentSiteLink("/transitions/crossfade")).toBe("/transitions");
+		expect(currentSiteLink("/styles/quick-view")).toBe("/styles");
+		expect(currentSiteLink("/transitions/quick-view")).toBe("/transitions");
 		expect(currentSiteLink("/comparison")).toBe("/comparison");
 		expect(currentSiteLink("/comparison/dialog-vs-alert")).toBe("/comparison");
 	});

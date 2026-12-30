@@ -1,14 +1,14 @@
-import {
-	ArrowReloadHorizontalIcon,
-	PauseIcon,
-	PlayIcon,
-} from "@hugeicons/core-free-icons";
-import { HugeiconsIcon } from "@hugeicons/react";
 import { Link } from "@tanstack/react-router";
 import * as React from "react";
+import { CopyButton } from "@/components/copy-button";
+import { MotionControls, useSpeed } from "@/components/motion-controls";
+import { PromptButton, promptsOf } from "@/components/prompt-button";
 import { BarGlass } from "@/components/site-glass";
 import { Synonyms } from "@/components/synonyms";
 import { splitAka } from "@/lib/words";
+import "@/components/lifted.css";
+import { BrowserChrome } from "./browser-chrome";
+import "./clay-rim.css";
 import "./motion-plate.css";
 import {
 	firstOf,
@@ -16,19 +16,8 @@ import {
 	MOTION,
 	type MotionKind,
 	MotionPreview,
-	progress,
-	restart,
-	scrub,
 	usePlayback,
 } from "./motion-preview";
-import {
-	CopyPrompt,
-	MotionPrompt,
-	type PromptUse,
-	UseSwitch,
-} from "./motion-prompt";
-
-export { firstOf, type MotionKind, MotionPreview };
 
 /** How long the pointer rests on a name before it counts as looking at it. */
 const REST = 130;
@@ -36,11 +25,6 @@ const REST = 130;
 const REST_AFTER_CLICK = 500;
 /** Browsers cap how often the URL may change, so it follows with a delay. */
 const URL_DELAY = 500;
-
-const USE_LABELS = {
-	page: "For a web page",
-	video: "For a video or animation",
-};
 
 export function MotionPlate({
 	kind,
@@ -55,8 +39,8 @@ export function MotionPlate({
 	const set = MOTION[kind];
 	const [shown, setShown] = React.useState(slug);
 	const item = itemFor(kind, shown);
-	const { paused, setPaused, slow, setSlow, rate } = usePlayback();
-	const [use, setUse] = React.useState<PromptUse>("page");
+	const { paused, setPaused } = usePlayback();
+	const tempo = useSpeed();
 	const root = React.useRef<HTMLDivElement>(null);
 	const stage = React.useRef<HTMLDivElement>(null);
 	const line = React.useRef<SVGGElement>(null);
@@ -180,7 +164,7 @@ export function MotionPlate({
 							.map((i) => (
 								<li key={i.slug}>
 									<a
-										href={`/?view=${kind}&item=${i.slug}`}
+										href={`/${kind}/quick-view?item=${i.slug}`}
 										className="mname"
 										data-slug={i.slug}
 										aria-current={i === item ? "true" : undefined}
@@ -217,61 +201,36 @@ export function MotionPlate({
 			<div className="mmid">
 				<div className="mstick">
 					<BarGlass />
-					<div className="mframe">
-						<MotionPreview
-							ref={stage}
-							kind={kind}
-							slug={item.slug}
-							paused={paused}
-							rate={rate}
-							caption={false}
-						/>
-						<div className="mbar">
-							<button type="button" onClick={() => setPaused(!paused)}>
-								<HugeiconsIcon
-									icon={paused ? PlayIcon : PauseIcon}
-									size={18}
-									strokeWidth={2.2}
-								/>
-								<span className="mlabel">{paused ? "Play" : "Pause"}</span>
-							</button>
-							{kind === "transitions" ? (
-								<>
-									<button
-										type="button"
-										onClick={() => {
-											restart(stage.current);
-											setPaused(false);
-										}}
-									>
-										<HugeiconsIcon
-											icon={ArrowReloadHorizontalIcon}
-											size={18}
-											strokeWidth={2.2}
-										/>
-										<span className="mlabel">Start over</span>
-									</button>
-									<Timeline
-										key={item.slug}
-										stage={stage}
-										slug={item.slug}
-										paused={paused}
-										onScrub={() => setPaused(true)}
-									/>
-								</>
-							) : null}
-							<button
-								type="button"
-								className="mslow"
-								aria-pressed={slow}
-								onClick={() => setSlow(!slow)}
-							>
-								Slow<span className="mlabel"> motion</span>
-							</button>
+					{kind === "styles" ? (
+						<div className="bw-fit">
+							<div className="bw-window">
+								<BrowserChrome name={item.name} />
+								<MotionPreview ref={stage} kind={kind} slug={item.slug} />
+							</div>
 						</div>
-					</div>
+					) : (
+						<div className="clay-rim">
+							<MotionPreview
+								ref={stage}
+								kind={kind}
+								slug={item.slug}
+								paused={paused}
+								rate={tempo.rate}
+								caption={false}
+							/>
+						</div>
+					)}
 				</div>
-				<div className="mdetail">
+				{kind === "transitions" ? (
+					<MotionControls
+						stage={stage}
+						slug={item.slug}
+						paused={paused}
+						setPaused={setPaused}
+						tempo={tempo}
+					/>
+				) : null}
+				<div className="mdetail lifted">
 					<div className="mdetail-info mhead" aria-live="polite">
 						<h2>{item.name}</h2>
 						<Synonyms
@@ -282,29 +241,19 @@ export function MotionPlate({
 						<p className="mdesc">{item.desc}</p>
 						{item.how ? <p className="mhow">Built with {item.how}</p> : null}
 					</div>
-					<div className="mdetail-prompt">
-						<MotionPrompt
-							item={item}
-							use={use}
-							choice={
-								item.pagePrompt ? (
-									<UseSwitch
-										legend={`Prompt for ${item.name}`}
-										labels={USE_LABELS}
-										use={use}
-										onUse={setUse}
-									/>
-								) : null
-							}
-						>
-							<CopyPrompt item={item} use={use} className="pbtn solid" />
-						</MotionPrompt>
-					</div>
+					{kind === "styles" ? (
+						// A key, so that an open panel closes with the style it was of.
+						<PromptButton key={item.slug} side="top" text={promptsOf(item)} />
+					) : (
+						<CopyButton text={item.prompt} className="pbtn solid">
+							Copy prompt<span className="sr-only"> for {item.name}</span>
+						</CopyButton>
+					)}
 				</div>
 			</div>
 			<div className="mall">
 				<Link
-					to={kind === "styles" ? "/styles" : "/transitions"}
+					to={`/${kind}`}
 					hash={item.slug === firstOf(kind) ? undefined : item.slug}
 					className="pbtn"
 				>
@@ -323,88 +272,4 @@ export function MotionPlate({
 			</svg>
 		</div>
 	);
-}
-
-/**
- * Where the transition is between its two views. It moves by itself while the
- * example plays, and dragging it shows any moment in between.
- */
-function Timeline({
-	stage,
-	slug,
-	paused,
-	onScrub,
-}: {
-	stage: React.RefObject<HTMLDivElement | null>;
-	slug: string;
-	paused?: boolean;
-	onScrub: () => void;
-}) {
-	const input = React.useRef<HTMLInputElement>(null);
-
-	React.useEffect(() => {
-		const el = input.current;
-		if (!el) return;
-		let frame = 0;
-		const follow = () => {
-			const at = progress(stage.current, slug);
-			el.value = String(at);
-			setTrack(el, at, paused);
-			if (!paused) frame = requestAnimationFrame(follow);
-		};
-		follow();
-		if (paused) return;
-
-		// Nobody sees it move while it is scrolled away or in a hidden tab.
-		let inView = true;
-		const update = () => {
-			cancelAnimationFrame(frame);
-			if (inView && !document.hidden) follow();
-		};
-		const observer = new IntersectionObserver((entries) => {
-			inView = entries[entries.length - 1].isIntersecting;
-			update();
-		});
-		observer.observe(el);
-		document.addEventListener("visibilitychange", update);
-		return () => {
-			cancelAnimationFrame(frame);
-			observer.disconnect();
-			document.removeEventListener("visibilitychange", update);
-		};
-	}, [stage, slug, paused]);
-
-	return (
-		<label className="mtime" data-at="before">
-			<span>Before</span>
-			<input
-				ref={input}
-				type="range"
-				min={0}
-				max={1}
-				step={0.01}
-				defaultValue={0}
-				aria-label="Moment between the view before and the view after"
-				onChange={(e) => {
-					const at = Number(e.currentTarget.value);
-					onScrub();
-					scrub(stage.current, slug, at);
-					setTrack(e.currentTarget, at, true);
-				}}
-			/>
-			<span>After</span>
-		</label>
-	);
-}
-
-function setTrack(input: HTMLInputElement, at: number, paused?: boolean) {
-	input.style.setProperty("--at", String(at));
-	// A moving number would be read out without end.
-	input.setAttribute(
-		"aria-valuetext",
-		paused ? `${Math.round(at * 100)}% of the way` : "Playing",
-	);
-	const label = input.parentElement as HTMLElement;
-	const side = at < 0.5 ? "before" : "after";
-	if (label.dataset.at !== side) label.dataset.at = side;
 }

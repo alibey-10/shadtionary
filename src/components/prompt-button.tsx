@@ -5,22 +5,38 @@ import { CopyButton } from "@/components/copy-button";
 import "./prompt-button.css";
 
 type Prompt = { label: string; text: string };
+type Prompts = [Prompt, ...Prompt[]];
+
+/** The prompts of a style: for a web page, and for a video. */
+export const promptsOf = (style: {
+	prompt: string;
+	pagePrompt?: string;
+}): Prompts => [
+	{ label: "For a web page", text: style.pagePrompt ?? style.prompt },
+	{ label: "For a video or animation", text: style.prompt },
+];
+
+/** What a panel needs above the button, in px. Else it opens below. */
+const ROOM = 340;
 
 /**
  * Split primary action: left side copies the prompt, right chevron opens the
- * full prompt text right beneath it. With several prompts, the left side copies
+ * full prompt text right beneath it, or above. With several prompts, the left side copies
  * the first, and the panel has a copy button for each.
  */
 export function PromptButton({
 	text,
 	label = "Copy prompt",
 	align = "end",
+	side = "bottom",
 	className,
 }: {
-	text: string | [Prompt, ...Prompt[]];
+	text: string | Prompts;
 	label?: string;
 	/** The side of the button that the panel is in line with. */
 	align?: "start" | "end";
+	/** `top` for a button near the lower edge of the screen. */
+	side?: "top" | "bottom";
 	className?: string;
 }) {
 	const prompts = typeof text === "string" ? [{ label: "Prompt", text }] : text;
@@ -75,6 +91,12 @@ export function PromptButton({
 					);
 					const { style } = e.currentTarget;
 					style.setProperty("--x", `${left + window.scrollX}px`);
+					const up = side === "top" && at.top > ROOM;
+					style.top = up ? "auto" : "";
+					// Counted from the lower edge of the first screen of the page.
+					style.bottom = up
+						? `${document.documentElement.clientHeight - at.top - window.scrollY + 8}px`
+						: "";
 					style.setProperty("--y", `${at.bottom + window.scrollY + 8}px`);
 				}}
 				onToggle={(e) => setOpen(e.newState === "open")}

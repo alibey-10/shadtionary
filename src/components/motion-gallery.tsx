@@ -13,10 +13,12 @@ import {
 import "@/components/plate/plate.css";
 import { StyleSky } from "@/components/style-sky";
 import { Synonyms } from "@/components/synonyms";
+import { TransitionSky } from "@/components/transition-sky";
 import { useNear } from "@/hooks/use-near";
 import { motionUrlSlug } from "@/lib/motion-urls";
 import { isShot } from "@/lib/page-motion";
 import { splitAka } from "@/lib/words";
+import "./lifted.css";
 import "./motion-gallery.css";
 
 /** Examples in the first screenful, rendered on the server as well. */
@@ -62,14 +64,14 @@ export function MotionGallery({
 	return (
 		<div className="plate gal">
 			<header className="ghead">
-				{kind === "styles" ? <StyleSky /> : null}
+				{kind === "styles" ? <StyleSky /> : <TransitionSky />}
 				<h1>
 					{kind === "styles"
 						? `${items.length} Visual Styles Built for AI Agents`
 						: `${items.length} web UI transitions, side by side`}
 				</h1>
 				{kind === "styles" ? <h2>{intro}</h2> : <p>{intro}</p>}
-				<Link to="/" search={{ view: kind }} className="pbtn solid gflip">
+				<Link to={`/${kind}/quick-view`} className="pbtn solid gflip">
 					<Deck />
 					Flip through {kind}
 				</Link>
@@ -121,7 +123,7 @@ function Card({
 	const detailTo = kind === "styles" ? "/styles/$slug" : "/transitions/$slug";
 	const detailSlug = motionUrlSlug(kind, item);
 	return (
-		<li ref={ref} id={item.slug} className="gcard" data-target={target}>
+		<li ref={ref} id={item.slug} className="gcard lifted" data-target={target}>
 			<div className="gshot">
 				{near ? (
 					<MotionPreview kind={kind} slug={item.slug} paused={paused} />

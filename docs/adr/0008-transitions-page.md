@@ -2,7 +2,7 @@
 
 ## Status
 
-Accepted — 2026-11-18
+Accepted — 2026-11-18. Since 2026-12-30 the page of each transition, `/transitions/{slug}`, shares its layout with the style pages and has text from `src/contstants/transition-notes.json`; adding a transition needs a row there too.
 
 ## Context
 

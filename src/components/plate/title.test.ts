@@ -1,7 +1,5 @@
 import { describe, expect, it } from "vitest";
 import entries from "@/contstants/data.json";
-import styles from "@/contstants/styles.json";
-import transitions from "@/contstants/transitions.json";
 import { componentTitle, descriptionOf } from "@/lib/words";
 import { descriptionFor, titleFor } from "./title";
 
@@ -71,32 +69,6 @@ describe("component titles and descriptions", () => {
 
 		expect(titleFor({ quiz: true })).toMatch(/^Guess the names on the /);
 		expect(descriptionFor({ quiz: true })).toBeUndefined();
-
-		expect(titleFor({ view: "styles" })).toBe(
-			"Visual styles by name - Shadtionary",
-		);
-		expect(descriptionFor({ view: "styles" })).toBeUndefined();
-
-		const flat = styles.styles.find((s) => s.slug === "flat");
-		expect(titleFor({ view: "styles", item: "flat" })).toBe(
-			"Flat 2D style - Shadtionary",
-		);
-		expect(descriptionFor({ view: "styles", item: "flat" })).toBe(flat?.desc);
-
-		expect(titleFor({ view: "transitions" })).toBe(
-			"Transitions by name - Shadtionary",
-		);
-		expect(descriptionFor({ view: "transitions" })).toBeUndefined();
-
-		const crossfade = transitions.transitions.find(
-			(t) => t.slug === "crossfade",
-		);
-		expect(titleFor({ view: "transitions", item: "crossfade" })).toBe(
-			"Crossfade transition - Shadtionary",
-		);
-		expect(descriptionFor({ view: "transitions", item: "crossfade" })).toBe(
-			crossfade?.desc,
-		);
 
 		expect(titleFor({ item: "not-a-component" })).toBe(HOME);
 		expect(descriptionFor({ item: "not-a-component" })).toBeUndefined();

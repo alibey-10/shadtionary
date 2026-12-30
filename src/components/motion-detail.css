@@ -1,174 +1,273 @@
-/* Dedicated style and transition detail pages. Prefixed `mdet-`. */
+/* The page of one style or transition. Everything here is prefixed `mdet-`. */
+
 .mdet {
-	overflow-x: clip;
 	padding-bottom: 48px;
 }
-.mdet-head {
+
+/* The first screen, from edge to edge, in line with the site header: what it is
+   and the prompt on the left, the picture on the right, their middles level. */
+.mdet-top {
+	display: grid;
+	grid-template-columns: minmax(0, min(43%, 660px)) minmax(0, min(50%, 900px));
+	justify-content: space-between;
+	align-items: center;
+	padding: 28px 28px 56px;
+	border-bottom: 1px solid var(--pl-line);
+}
+.mdet-top + .ent-article > .ent-section:first-child {
+	border-top: 0;
+}
+.mdet-crumbs {
+	margin-bottom: 12px;
+}
+.mdet-crumbs ol {
 	display: flex;
-	flex-direction: column;
-	gap: 10px;
-	padding-top: 18px;
-	padding-bottom: 24px;
-}
-.mdet-meta {
-	margin-top: 10px;
+	flex-wrap: wrap;
+	align-items: center;
 	font-size: var(--pl-text-sm);
-	line-height: 1.45;
-	color: var(--pl-n4);
-	text-wrap: pretty;
-}
-.mdet-meta strong {
-	font-weight: var(--pl-weight-strong);
-	color: var(--pl-ink-soft);
-}
-.mdet .ent-actions .pbtn {
-	background: var(--pl-paper);
-	color: var(--pl-ink);
-	border: 1px solid var(--pl-line-strong);
 	font-weight: var(--pl-weight-label);
-	box-shadow: var(--pl-shadow-sm);
+	color: var(--pl-n4);
 }
-.mdet .ent-actions .pbtn:hover {
-	border-color: var(--pl-line-hover);
-	background: var(--pl-n1);
+.mdet-crumbs li {
+	display: flex;
+	align-items: center;
+}
+.mdet-crumbs li + li::before {
+	content: "/" / "";
+	margin-inline: 8px;
+	color: var(--pl-n3);
+}
+.mdet-crumbs a {
+	padding-block: 5px;
+}
+.mdet-crumbs a:hover {
+	color: var(--pl-ink);
+	text-decoration: underline;
+	text-underline-offset: 4px;
 }
 
-/* Preview + copyable prompt */
-.mdet-stage {
-	display: grid;
-	grid-template-columns: minmax(0, 1.45fr) minmax(280px, 0.85fr);
-	gap: 24px 32px;
-	align-items: start;
+.mdet-id h1 {
+	font-size: clamp(36px, 4vw, 64px);
+	line-height: 1.02;
+	font-weight: var(--pl-weight-title);
+	letter-spacing: -0.03em;
+	text-wrap: balance;
+}
+.mdet-def {
+	margin-top: 16px;
+	font-size: var(--pl-text-xl);
+	line-height: 1.5;
+	font-weight: var(--pl-weight-text);
+	max-width: 58ch;
+	color: var(--pl-ink-soft);
+	text-wrap: pretty;
+}
+.mdet-aka {
+	margin-top: 16px;
+}
+
+.mdet-shot {
+	min-width: 0;
+}
+
+/* How a transition plays. In a row of its own, so that the words stay level with
+   the picture. */
+.mdet-top > .mctl {
+	grid-column: 2;
+	margin-top: 12px;
+}
+.mdet-top:has(> .mctl) {
 	padding-bottom: 36px;
 }
-.mdet-frame {
-	min-width: 0;
-}
+
+/* The one thing to do on this page, so it is larger than elsewhere. */
 .mdet-prompt {
-	min-width: 0;
-	display: grid;
-	gap: 12px;
+	margin-top: 28px;
+	border-radius: 10px;
 }
-.mdet-prompt h2 {
+.mdet-prompt .prompt-split-copy {
+	min-height: 44px;
+	padding: 0 16px 0 18px;
+	border-radius: 10px 0 0 10px;
 	font-size: var(--pl-text-md);
-	line-height: 1.2;
-	font-weight: var(--pl-weight-title);
-	letter-spacing: -0.01em;
-	color: var(--pl-ink);
 }
-.mdet-prompt .mprompt {
-	padding: 16px;
-	gap: 14px;
-}
-.mdet-prompt .mprompt .pbtn.solid {
-	background: var(--pl-a);
-	color: var(--pl-on-a);
-	border: 1.5px solid transparent;
-	box-shadow: var(--pl-shadow-sm);
-	font-weight: var(--pl-weight-strong);
-}
-.mdet-prompt .mprompt .pbtn.solid:hover {
-	background: var(--pl-a-hover);
-	border-color: transparent;
-	color: var(--pl-on-a);
+.mdet-prompt .prompt-split-toggle {
+	width: 42px;
+	min-height: 44px;
+	border-radius: 0 10px 10px 0;
 }
 
-/* Same-category cards */
-.mdet-related {
+/* A name that does not fit beside the words before it gets its own line. */
+.mdet .ent-title {
+	text-wrap: wrap;
+}
+.mdet-name {
+	display: inline-block;
+}
+/* The sections have lines between them, so the list needs none at its ends. */
+.mdet .ent-rows {
+	border-top: 0;
+}
+.mdet .ent-rows > div:first-child {
+	padding-top: 0;
+}
+.mdet .ent-rows > div:last-child {
+	padding-bottom: 0;
+	border-bottom: 0;
+}
+@media (min-width: 600px) {
+	.mdet .ent-rows > div {
+		grid-template-columns: minmax(0, 4fr) minmax(0, 9fr);
+	}
+}
+
+/* What it is good for, and what not */
+.mdet-fit {
 	display: grid;
-	grid-template-columns: repeat(auto-fill, minmax(min(260px, 100%), 1fr));
-	gap: 14px;
-	min-width: 0;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 24px 40px;
 }
-.mdet-card {
-	display: flex;
-	flex-direction: column;
-	gap: 4px;
-	height: 100%;
-	padding: 16px;
-	border: 1px solid var(--pl-line);
-	border-radius: 12px;
-	background: var(--pl-paper);
-	box-shadow: var(--pl-shadow-sm);
-	transition:
-		border-color 0.15s,
-		background-color 0.15s;
-}
-.mdet-card .ent-word {
+.mdet-fit h3 {
+	margin-bottom: 10px;
 	font-size: var(--pl-text-lg);
-	line-height: 1.25;
-	color: var(--pl-ink);
+	font-weight: var(--pl-weight-strong);
 }
-.mdet-card:hover {
-	border-color: var(--pl-line-hover);
-	background: var(--pl-n1);
+.mdet-fit ul {
+	display: grid;
+	gap: 10px;
 }
-.mdet-card:hover .ent-word {
-	color: var(--pl-a-text);
-}
-.mdet-card-aka {
-	font-size: var(--pl-text-xs);
-	line-height: 1.35;
-	color: var(--pl-n4);
-}
-.mdet-card-desc {
-	margin-top: 4px;
-	font-size: var(--pl-text-sm);
-	line-height: 1.45;
+.mdet-fit li {
+	display: grid;
+	grid-template-columns: 18px minmax(0, 1fr);
+	gap: 10px;
+	max-width: 52ch;
+	font-weight: var(--pl-weight-text);
 	color: var(--pl-ink-soft);
 	text-wrap: pretty;
 }
-.mdet-turn {
-	padding-top: 16px;
+.mdet-fit li svg {
+	margin-top: 3px;
+	color: var(--pl-n3);
+}
+.mdet-fit > :first-child li svg {
+	color: var(--pl-a-text);
 }
 
-@media (max-width: 859px) {
-	.mdet-head {
-		padding-top: 12px;
-		padding-bottom: 18px;
-	}
-	.mdet-stage {
+/* Others of its kind */
+.mdet-link {
+	display: grid;
+	gap: 10px;
+}
+.mdet-thumb,
+.mdet-thumb > span.mprev {
+	display: block;
+}
+.mdet-thumb .mprev {
+	border: 1px solid var(--pl-line-strong);
+	border-radius: 10px;
+	background: var(--pl-paper);
+}
+.mdet-confused {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 24px 40px;
+}
+.mdet-confused .mdet-link {
+	grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+	gap: 18px;
+}
+.mdet-confused .ent-word {
+	font-size: 18px;
+	line-height: 1.2;
+	letter-spacing: -0.01em;
+}
+.mdet-note {
+	display: block;
+	margin-top: 6px;
+	font-size: var(--pl-text-md);
+	line-height: 1.45;
+	font-weight: var(--pl-weight-text);
+	color: var(--pl-ink-soft);
+	text-wrap: pretty;
+}
+.mdet-link:hover .mprev {
+	border-color: var(--pl-line-hover);
+}
+.mdet-link:hover .ent-word {
+	color: var(--pl-a-text);
+}
+.mdet-more {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) auto;
+	gap: 20px 24px;
+	align-items: baseline;
+	padding: 36px 0 52px;
+	border-top: 1px solid var(--pl-line);
+}
+.mdet-more .ent-title {
+	max-width: none;
+}
+.mdet-more ul {
+	grid-column: 1 / -1;
+	display: grid;
+	grid-template-columns: repeat(4, minmax(0, 1fr));
+	gap: 26px 20px;
+}
+/* A small category, without a hole at the end of the row */
+.mdet-more ul[data-few] {
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+@media (max-width: 1099px) {
+	.mdet-confused {
 		grid-template-columns: minmax(0, 1fr);
-		gap: 18px;
-		padding-bottom: 28px;
+	}
+	.mdet-confused .mdet-link {
+		grid-template-columns: 220px minmax(0, 1fr);
+	}
+}
+@media (max-width: 859px) {
+	.mdet-top {
+		grid-template-columns: minmax(0, 1fr);
+		padding: 8px 16px 40px;
+	}
+	.mdet-crumbs {
+		margin-bottom: 8px;
+	}
+	.mdet-crumbs a {
+		padding-block: 9px;
+	}
+	.mdet-def {
+		margin-top: 12px;
+	}
+	.mdet-prompt {
+		margin-top: 22px;
+	}
+	.mdet-shot {
+		margin-top: 28px;
+	}
+	.mdet-top > .mctl {
+		grid-column: 1;
+	}
+	.mdet-more ul,
+	.mdet-more ul[data-few] {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: 20px 14px;
 	}
 }
 @media (max-width: 599px) {
-	.mdet .ent-actions .pbtn {
-		width: 100%;
+	.mdet-fit {
+		grid-template-columns: minmax(0, 1fr);
 	}
-	.mdet .mwide {
-		position: absolute;
-		width: 1px;
-		height: 1px;
-		overflow: hidden;
-		clip-path: inset(50%);
-	}
-	.mdet .mbar button {
-		min-width: 40px;
-		min-height: 40px;
-	}
-	.mdet .mtime {
-		padding: 0 2px;
-		gap: 6px;
+	.mdet-confused .mdet-link {
+		grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+		gap: 14px;
 	}
 }
 @media (forced-colors: active) {
-	.mdet-card,
-	.mdet .ent-actions .pbtn {
+	.mdet-top,
+	.mdet-more,
+	.mdet-thumb .mprev {
 		border-color: CanvasText;
-	}
-	.mdet-prompt .mprompt .pbtn.solid,
-	.mdet .mbar button[aria-pressed="true"] {
-		forced-color-adjust: none;
-		background: Highlight;
-		border-color: Highlight;
-		color: HighlightText;
-	}
-	.mdet .mtime input {
-		forced-color-adjust: none;
-		--pl-a: Highlight;
-		--pl-n2: GrayText;
-		--pl-ink: CanvasText;
 	}
 }

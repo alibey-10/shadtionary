@@ -1,13 +1,13 @@
 import { createFileRoute, notFound, redirect } from "@tanstack/react-router";
+import { MotionDetail } from "@/components/motion-detail";
 import { MOTION } from "@/components/plate/motion-preview";
-import { StyleDetail } from "@/components/style-detail";
+import { loadMotionNotes } from "@/lib/motion-notes.functions";
 import {
 	motionPageDescription,
 	motionPageTitle,
 	motionUrlSlug,
 	resolveMotionItem,
 } from "@/lib/motion-urls";
-import { loadStyleNotes } from "@/lib/style-notes.functions";
 import { splitAka } from "@/lib/words";
 
 function normalizeOrigin(rawOrigin: string) {
@@ -40,7 +40,7 @@ export const Route = createFileRoute("/styles/$slug")({
 		return {
 			slug,
 			urlSlug: resolved.canonicalSlug,
-			notes: await loadStyleNotes({ data: { slug } }),
+			notes: await loadMotionNotes({ data: { kind: "styles", slug } }),
 		};
 	},
 	staleTime: Number.POSITIVE_INFINITY,
@@ -119,5 +119,5 @@ export const Route = createFileRoute("/styles/$slug")({
 
 function StyleDetailPage() {
 	const { slug, notes } = Route.useLoaderData();
-	return <StyleDetail key={slug} slug={slug} notes={notes} />;
+	return <MotionDetail key={slug} kind="styles" slug={slug} notes={notes} />;
 }

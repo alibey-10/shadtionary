@@ -1,4 +1,6 @@
 import { describe, expect, it } from "vitest";
+import styles from "@/contstants/styles.json";
+import transitions from "@/contstants/transitions.json";
 import {
 	applySeoHeaders,
 	CANONICAL_HOST,
@@ -43,34 +45,29 @@ describe("seo-middleware", () => {
 			expect(canonicalPathFor("/comparison")).toBe("/comparison");
 		});
 
-		it("resolves parameterized home views to canonical paths", () => {
+		it("resolves parameterized views to canonical paths", () => {
 			expect(canonicalPathFor("/")).toBe("/");
-			expect(canonicalPathFor("/", { view: "styles" })).toBe("/styles");
-			expect(canonicalPathFor("/", { view: "styles", item: "flat" })).toBe(
-				"/styles/flat-2d",
-			);
-			expect(canonicalPathFor("/", { view: "styles", item: "flat-2d" })).toBe(
-				"/styles/flat-2d",
-			);
-			expect(canonicalPathFor("/", { view: "styles", item: "unknown" })).toBe(
-				"/styles",
-			);
 
-			expect(canonicalPathFor("/", { view: "transitions" })).toBe(
-				"/transitions",
+			const views = {
+				styles: "/styles/quick-view",
+				transitions: "/transitions/quick-view",
+			};
+			for (const view of Object.values(views)) {
+				expect(canonicalPathFor(view)).toBe(view);
+				expect(canonicalPathFor(view, { item: "missing" })).toBe(view);
+			}
+			expect(canonicalPathFor(views.styles, { item: "flat" })).toBe(
+				"/styles/flat-2d",
+			);
+			expect(canonicalPathFor(views.styles, { item: "flat-2d" })).toBe(
+				"/styles/flat-2d",
+			);
+			expect(canonicalPathFor(views.transitions, { item: "push" })).toBe(
+				"/transitions/push",
 			);
 			expect(
-				canonicalPathFor("/", { view: "transitions", item: "crossfade" }),
-			).toBe("/transitions/crossfade");
-			expect(
-				canonicalPathFor("/", { view: "transitions", item: "fade-through" }),
-			).toBe("/transitions/fade-through");
-			expect(
-				canonicalPathFor("/", { view: "transitions", item: "Circle Reveal" }),
+				canonicalPathFor(views.transitions, { item: "Circle Reveal" }),
 			).toBe("/transitions/circle-reveal");
-			expect(
-				canonicalPathFor("/", { view: "transitions", item: "missing" }),
-			).toBe("/transitions");
 
 			expect(canonicalPathFor("/", { item: "combobox" })).toBe(
 				"/content/combobox",
@@ -150,6 +147,31 @@ describe("seo-middleware", () => {
 					new Request("https://shadtionary.com/transitions/crossfade"),
 				),
 			).toBeNull();
+		});
+
+		it("leads the old addresses of the quick views to their pages", () => {
+			const at = (path: string) =>
+				getSeoRedirect(
+					new Request(`https://shadtionary.com${path}`),
+				)?.headers.get("location");
+			expect(at("/?view=transitions")).toBe(
+				"https://shadtionary.com/transitions/quick-view",
+			);
+			expect(at("/?view=transitions&item=push")).toBe(
+				"https://shadtionary.com/transitions/quick-view?item=push",
+			);
+			expect(at("/transitions/quick-view?item=push")).toBeUndefined();
+			expect(at("/?view=styles&item=flat")).toBe(
+				"https://shadtionary.com/styles/quick-view?item=flat",
+			);
+			expect(at("/styles/quick-view?item=flat")).toBeUndefined();
+			expect(at("/?view=nope")).toBeUndefined();
+			// Their addresses must not be those of a style or a transition.
+			for (const { slug, name } of [
+				...styles.styles,
+				...transitions.transitions,
+			])
+				expect([slug, name.toLowerCase()]).not.toContain("quick-view");
 		});
 
 		it("does not redirect canonical URLs, root slash, POST requests, or serverFn calls", () => {

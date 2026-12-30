@@ -99,15 +99,15 @@ The one hero section that every **Style preview** shows (`src/components/style-p
 _Avoid_: A drawing of its own for one style, other copy for one style
 
 **Style page**:
-`/styles/{slug}`, rendered by `StyleDetail` (`src/components/style-detail.tsx`): the name, the **Style preview** and the **Style prompt** in the first screen, then the **Style notes**. See [design.md](design.md).
+`/styles/{slug}`, rendered by `MotionDetail` (`src/components/motion-detail.tsx`): the name, the **Style preview** and the **Style prompt** in the first screen, then the **Style notes**. See [design.md](design.md).
 _Avoid_: Detail view, showcase
 
 **Style notes**:
-What a Style page says beyond the **Style card**, stored in `src/contstants/style-notes.json` by `slug`: four signs to recognize it by, three things it is good for, two it is less good for, and two Styles it is confused with. Loaded for one Style at a time (`loadStyleNotes`), so that the other pages do not carry them. A new Style needs its notes; the tests fail without them.
+What a Style page says beyond the **Style card**, stored in `src/contstants/style-notes.json` by `slug`: four signs to recognize it by, three things it is good for, two it is less good for, and two Styles it is confused with. Loaded for one Style at a time (`loadMotionNotes`), so that the other pages do not carry them. A new Style needs its notes; the tests fail without them.
 _Avoid_: Repeating the description, praise
 
 **Style prompt**:
-The short phrase that a reader copies from a style's own page (or the one-at-a-time view) and pastes into an AI animation or video tool.
+The short phrase that a reader copies from a style's own page (or the **Quick view**) and pastes into an AI animation or video tool.
 _Avoid_: Description, caption
 
 **Style card**:
@@ -122,12 +122,24 @@ _Avoid_: Animation, effect, cut
 The looping, read-only animation on a Transition card, showing a list view (A) changing into a detail view (B) and back, drawn with plain bars and shapes in theme colors.
 _Avoid_: Demo, Style preview
 
+**Transition page**:
+`/transitions/{slug}`, rendered by `MotionDetail` like a **Style page**: the name, the **Transition preview** and the prompt in the first screen, then the **Transition notes** and what it is built with.
+_Avoid_: Detail view, showcase
+
+**Quick view**:
+`/styles/quick-view` and `/transitions/quick-view`: one Style or Transition at a time between the names of all of them, with its prompt (`QuickView`, `MotionPlate`). `?item={slug}` is the one that is shown. Reached from "Flip through styles" or "Flip through transitions" and from the **Site search**. Until 2026-12-30 both were on the home page, as `/?view=styles` and `/?view=transitions`, which still lead there. Not the Entry `quick-view`, a component.
+_Avoid_: Home view, slideshow
+
+**Transition notes**:
+The same as **Style notes**, for a Transition: `src/contstants/transition-notes.json`. A new Transition needs its notes; the tests fail without them.
+_Avoid_: Repeating the description, praise
+
 **Page motion**:
 How one page of this site hands off to the next: `forward`, `back`, `switch`, `settle` or `zoom` (`src/lib/page-motion.ts`, ADR-0012). Moves within the Plate are its camera, not a Page motion.
 _Avoid_: Transition (that is an entry on `/transitions`), route animation
 
 **Site search**:
-The search box in the header of every page (`src/components/site-search.tsx`), over every Entry, Style, Transition and Comparison at once (`src/lib/search.ts`). It finds things by name, by other names and by description ("box that pops up"), and shows a picture of the highlighted result. Choosing one opens it on the home page, or the comparison page for a Comparison. Links with `?q=` from the old home page still fill it in.
+The search box in the header of every page (`src/components/site-search.tsx`), over every Entry, Style, Transition and Comparison at once (`src/lib/search.ts`). It finds things by name, by other names and by description ("box that pops up"), and shows a picture of the highlighted result. Choosing one opens it on the home page, in the **Quick view** for a Style or Transition, or on the comparison page for a Comparison. Links with `?q=` from the old home page still fill it in.
 _Avoid_: Home search, per-page search, command palette
 
 **AI search**:
@@ -135,7 +147,7 @@ What the Site search does with a description the word list is not sure of: a mod
 _Avoid_: Chat, assistant, showing text the model wrote
 
 **Home page address**:
-Everything on the home page can be linked to: `?page={scene}` for a Scene, `?item={slug}` for an open component, `?page={scene}&at={slug}` for a whole Scene with one part lit up, and `?view=styles` or `?view=transitions` with `&item={slug}` for a style or transition (`src/components/plate/links.ts`).
+Everything on the home page can be linked to: `?page={scene}` for a Scene, `?item={slug}` for an open component, and `?page={scene}&at={slug}` for a whole Scene with one part lit up (`src/components/plate/links.ts`).
 _Avoid_: State that a link cannot restore
 
 ## Relationships

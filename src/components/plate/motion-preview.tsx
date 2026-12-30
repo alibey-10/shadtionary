@@ -108,8 +108,20 @@ function seek(el: Element | null, ms: number) {
 	for (const a of animations(el)) a.currentTime = ms;
 }
 
+/** Goes to the moment that an example shows while it does not play. */
+export const rest = (el: Element | null, item: MotionItem) =>
+	seek(el, still(item));
+
 /** Starts a transition again, just before it moves. */
-export const restart = (el: Element | null) => seek(el, 0.27 * PASS);
+const restart = (el: Element | null) => seek(el, 0.27 * PASS);
+
+/** Skips the wait on a view that holds still, to just before it changes. */
+export function skipWait(el: Element | null, slug: string) {
+	const at = progress(el, slug);
+	if (at === 0) restart(el);
+	// The way back runs in reverse, during the second pass.
+	else if (at === 1) seek(el, (2 - moves(slug)[1] - 0.05) * PASS);
+}
 
 /** Shows a transition at a point between its two views, 0 to 1. */
 export function scrub(el: Element | null, slug: string, at: number) {
@@ -125,6 +137,91 @@ export function progress(el: Element | null, slug: string): number {
 	const t = (Number(first?.currentTime ?? 0) % (2 * PASS)) / PASS;
 	const [from, to] = moves(slug);
 	return Math.max(0, Math.min(1, ((t > 1 ? 2 - t : t) - from) / (to - from)));
+}
+
+/** How a transition moves, over the stretch that `progress` runs through. */
+export type Pace = {
+	/** How fast the views change, 0 to 1, one for every 15ms. */
+	ticks: number[];
+	/** In ms at normal speed: until something moves, for how long, and in all. */
+	starts: number;
+	lasts: number;
+	whole: number;
+};
+
+const TICK = 15;
+const NOT_STYLES = ["offset", "computedOffset", "easing", "composite"];
+
+/** Where an easing is at 0, 1, 2… 100% of its time, worked out by the browser. */
+function curveOf(easing: string): number[] {
+	const effect = new KeyframeEffect(null, null, {
+		duration: 100,
+		easing,
+		fill: "both",
+	});
+	const ruler = new Animation(effect, null);
+	return Array.from({ length: 101 }, (_, i) => {
+		ruler.currentTime = i;
+		return effect.getComputedTiming().progress ?? 0;
+	});
+}
+
+/** Reads from the keyframes of an example when and how fast its parts move. */
+export function paceOf(el: Element | null, slug: string): Pace {
+	const [from, to] = moves(slug);
+	const whole = (to - from) * PASS;
+	const ticks = Array.from({ length: Math.round(whole / TICK) }, () => 0);
+	const step = (to - from) / ticks.length;
+	const curves = new Map<string, number[]>();
+	let first = 1;
+	let last = 0;
+
+	for (const a of animations(el)) {
+		const effect = a.effect as KeyframeEffect;
+		if (effect.target?.closest(".mnow")) continue;
+		const { delay = 0, duration } = effect.getComputedTiming();
+		const late = delay / Number(duration);
+		const frames = effect.getKeyframes();
+		const names = Object.keys(Object.assign({}, ...frames)).filter(
+			(key) => !NOT_STYLES.includes(key),
+		);
+		for (const [i, frame] of frames.entries()) {
+			const next = frames[i + 1];
+			if (!next) break;
+			const { computedOffset, easing } = frame;
+			const start = computedOffset + late;
+			const length = next.computedOffset - computedOffset;
+			// Chrome leaves out custom properties. Then the easing tells: only what
+			// moves has one.
+			const same = names.length
+				? names.every((name) => frame[name] === next[name])
+				: easing === "linear";
+			// Nothing changes, or all of it at once, out of sight.
+			if (same || length < 0.01) continue;
+			first = Math.min(first, start);
+			last = Math.max(last, start + length);
+
+			const curve = curves.get(easing) ?? curveOf(easing);
+			curves.set(easing, curve);
+			const at = (time: number) => {
+				const x = Math.max(0, Math.min(1, (time - start) / length)) * 100;
+				const low = Math.floor(x);
+				return (
+					curve[low] + ((curve[low + 1] ?? curve[low]) - curve[low]) * (x - low)
+				);
+			};
+			for (let t = 0; t < ticks.length; t++)
+				ticks[t] += Math.abs(at(from + (t + 1) * step) - at(from + t * step));
+		}
+	}
+
+	const top = Math.max(...ticks) || 1;
+	return {
+		ticks: ticks.map((tick) => tick / top),
+		starts: Math.max(0, first - from) * PASS,
+		lasts: Math.max(0, last - first) * PASS,
+		whole,
+	};
 }
 
 const REDUCE = "(prefers-reduced-motion: reduce)";
@@ -146,14 +243,7 @@ export function usePlayback() {
 		() => undefined,
 	);
 	const [choice, setPaused] = React.useState<boolean | null>(null);
-	const [slow, setSlow] = React.useState(false);
-	return {
-		paused: choice ?? reduced,
-		setPaused,
-		slow,
-		setSlow,
-		rate: slow ? 0.25 : 1,
-	};
+	return { paused: choice ?? reduced, setPaused };
 }
 
 /** The size the previews are drawn at; CSS scales them to their frame. */
@@ -184,7 +274,7 @@ export function MotionPreview({
 	// biome-ignore lint/correctness/useExhaustiveDependencies: only where a new example starts
 	React.useLayoutEffect(() => {
 		if (!item || !known) return;
-		if (paused) seek(box.current, still(item));
+		if (paused) rest(box.current, item);
 		else if (kind === "transitions") restart(box.current);
 	}, [kind, slug, known]);
 
