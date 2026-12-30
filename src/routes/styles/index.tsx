@@ -3,9 +3,8 @@ import { MotionGallery } from "@/components/motion-gallery";
 import stylesData from "@/contstants/styles.json";
 import { motionUrlSlug } from "@/lib/motion-urls";
 
-const title = "38 UI & Motion Visual Styles (Live Previews) - Shadtionary";
-const description =
-	"38 visual styles by name, each with a live example and a prompt to copy: glassmorphism, risograph, isometric, neon and more.";
+const title = `${stylesData.styles.length} UI & Motion Visual Styles (Live Previews) - Shadtionary`;
+const description = `${stylesData.styles.length} visual styles by name, each with a live example and a prompt to copy: glassmorphism, risograph, isometric, neon and more.`;
 
 function normalizeOrigin(rawOrigin: string) {
 	try {

@@ -91,8 +91,12 @@ A named visual look for animated or video output (e.g. Glassmorphism, Pixel art)
 _Avoid_: Theme, filter, preset
 
 **Style preview**:
-The looping, read-only animation on a **Style card**, rendered by `StyleStage` and scoped under `.sty`. Its colors are fixed and do not follow the site theme.
+The looping, read-only picture on a **Style card**: the **Style hero** in that style, rendered by `StyleStage` and scoped under `.sty`. Its colors are fixed and do not follow the site theme.
 _Avoid_: Thumbnail, demo
+
+**Style hero**:
+The one hero section that every **Style preview** shows (`src/components/style-preview/style-hero.tsx`, ADR-0011): the same navigation, headline, text, buttons and kite, so that only the style differs. A style dresses it in `style-preview.css` and may add drawings in `style-art.tsx`, but never changes its words.
+_Avoid_: A drawing of its own for one style, other copy for one style
 
 **Style prompt**:
 The short, copyable phrase on a **Style card** that a reader pastes into an AI animation or video tool.

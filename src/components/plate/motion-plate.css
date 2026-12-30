@@ -25,7 +25,10 @@
 	align-items: start;
 	padding: 10px 28px 56px;
 }
+/* Stays in view beside names further down the page. */
 .mmid {
+	position: sticky;
+	top: calc(var(--header-h) + 14px);
 	grid-area: mid;
 	display: grid;
 	gap: 12px;

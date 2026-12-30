@@ -62,6 +62,15 @@ A few joined choices with one chosen, such as `Web page / Video` over the styles
 - **It slides** to a new choice like the tab in the page index. The keyboard and reduced motion get there at once, and so does a browser that cannot animate anchor positions.
 - **Not in the drawings:** tabs and switches inside the Plate belong to the illustration.
 
+## Style hero
+
+Every style is shown on the same hero section: `src/components/style-preview/style-hero.tsx`. See ADR-0011.
+
+- **Same page, other clothes:** the words, their order and the kite are the same in all styles. A style may move, resize and redraw them, never replace them.
+- **It does what the prompt says:** the picture shows what the style's web page prompt asks for. Change one, check the other.
+- **Drawn at 456 by 257 pixels** and scaled to its frame, so sizes in `style-preview.css` are for that size. The headline has to stay readable on a card.
+- **Text stays readable:** effects go on the headline, the picture and the background. The text and the buttons keep their contrast.
+
 ## Boards
 
 All pages of App UI and E-commerce, and most of Marketing, are boards: components of one kind in a bento grid, for things that would never meet on one real page. Shop is the exception: the opening page is one real shop page, and the everyday components on it link to their board in App UI (`sceneOf` in `scenes/index.ts`). The shared pieces are in `scenes/bento.tsx` and `bento.css`.
