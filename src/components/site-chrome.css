@@ -157,7 +157,6 @@ html:has([data-stuck]) .siteglass:not([data-stuck] > *) {
 	flex: none;
 }
 .sitehead > .sitehead-tools {
-	margin-left: auto;
 	margin-right: -8px;
 }
 .sitehead-github {
@@ -264,6 +263,7 @@ html:has([data-stuck]) .siteglass:not([data-stuck] > *) {
 	position: relative;
 	flex: 0 1 440px;
 	min-width: 0;
+	margin-left: auto;
 }
 .finder-bar {
 	position: relative;
@@ -343,7 +343,7 @@ html:has([data-stuck]) .siteglass:not([data-stuck] > *) {
 .finder-panel {
 	position: absolute;
 	top: calc(100% + 8px);
-	left: 0;
+	right: 0;
 	width: 800px;
 	display: grid;
 	grid-template-columns: minmax(0, 1fr) 320px;
@@ -500,28 +500,27 @@ html:has([data-stuck]) .siteglass:not([data-stuck] > *) {
 	letter-spacing: -0.01em;
 }
 
-@media (max-width: 1079px) {
+/* Logo, four section links, search and the tools do not fit below this. */
+@media (max-width: 1119px) {
 	.sitehead {
 		gap: 18px;
+	}
+	.sitehead-nav {
+		display: none;
+	}
+	.sitehead > .sitehead-tools {
+		display: none;
 	}
 	.finder {
 		position: static;
 		flex: 1;
+		margin-left: 0;
 	}
 	.finder-panel {
 		top: calc(100% + 6px);
 		left: 28px;
 		right: 28px;
 		width: auto;
-	}
-}
-/* Logo, search, four section links and the tools do not fit below this. */
-@media (max-width: 1119px) {
-	.sitehead-nav {
-		display: none;
-	}
-	.sitehead > .sitehead-tools {
-		display: none;
 	}
 	.sitehead-menu {
 		display: block;

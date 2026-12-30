@@ -48,7 +48,7 @@ The bar over the whole Plate: `src/components/plate/page-index.tsx`, its places 
 
 Pages move like those of an app: `src/components/page-motion.css`, chosen in `src/lib/page-motion.ts`. See ADR-0012.
 
-- **The motion says where you go:** deeper from the right, back to the right, another section with a short fade. Back is always the reverse of the way there.
+- **The motion says where you go:** deeper from the right, back to the right, and between the main sections (Components, Styles, Transitions, Comparisons) in their header order. Back is always the reverse of the way there.
 - **The picture you press is the one that opens.** It travels to its place on the next page while the rest fades. One picture at a time.
 - **Phone:** the whole page slides, 0.38s. **Wider:** a lean of 28px, 0.24s.
 - **The header never moves.**

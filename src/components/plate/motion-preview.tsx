@@ -10,7 +10,7 @@ import {
 import stylesData from "@/contstants/styles.json";
 import transitionsData from "@/contstants/transitions.json";
 import { motionUrlSlug } from "@/lib/motion-urls";
-import { shotNames } from "@/lib/page-motion";
+import { QUICK_VIEW_FIRST, shotNames } from "@/lib/page-motion";
 import "@/components/style-preview/style-preview.css";
 import "@/components/style-preview/style-preview-screens.css";
 import "@/components/style-preview/style-preview-crafts.css";
@@ -40,7 +40,7 @@ export const MOTION: Record<
 		items: stylesData.styles,
 		left: ["graphic", "depth", "drawn", "eras"],
 		right: ["texture", "retro", "mood", "typeui"],
-		first: "iso",
+		first: QUICK_VIEW_FIRST.styles,
 	},
 	transitions: {
 		one: "transition",
@@ -48,7 +48,7 @@ export const MOTION: Record<
 		items: transitionsData.transitions,
 		left: ["fade", "slide", "scale"],
 		right: ["reveal", "choreo"],
-		first: "shared-element",
+		first: QUICK_VIEW_FIRST.transitions,
 	},
 };
 export const firstOf = (kind: MotionKind) => MOTION[kind].first;

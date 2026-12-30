@@ -9,36 +9,53 @@ declare module "@tanstack/history" {
 
 /**
  * How one page hands off to the next, as in an app (ADR-0012):
- * - `forward`: deeper into a section, or on to the next page of a row
- * - `back`: the same way back
- * - `switch`: to another section, like a tab
+ * - `forward`: deeper into a section, on to the next page of a row, or rightward across main sections
+ * - `back`: the same way back, or leftward across main sections
+ * - `switch`: to a non-section route
  * - `settle`: from a word on the Plate to its own page, with the same drawing
  * - `zoom`: a picture grows into its own page, or shrinks back into its list
  */
 export type PageMotion = "forward" | "back" | "switch" | "settle" | "zoom";
 
+/** Order of the main sections in the site header. */
+const SECTIONS = ["", "styles", "transitions", "comparison"] as const;
+
+/** Default item shown by a quick view when the address omits `?item=`. */
+export const QUICK_VIEW_FIRST = {
+	styles: "flat",
+	transitions: "crossfade",
+} as const;
+
 type Place = {
 	pathname: string;
 	search?: unknown;
+	hash?: string;
 	state?: { __TSR_index?: number; turn?: "back" };
 };
 
 /** Where a page is on the site. */
-function spotOf({ pathname, search }: Place) {
+function spotOf({ pathname, search, hash }: Place) {
 	const [, first = "", slug] = pathname.replace(/\/+$/, "").split("/");
+	const target = hash?.replace(/^#/, "") || undefined;
 	if (first) {
 		const section = first === "content" ? "" : first;
 		const { item } = (search ?? {}) as { item?: string };
+		const quickView = slug === "quick-view";
+		const quickItem = quickView
+			? item || QUICK_VIEW_FIRST[first as keyof typeof QUICK_VIEW_FIRST]
+			: undefined;
 		return {
 			page: `${first}/${slug ?? ""}`,
 			section,
 			deep: Boolean(slug),
 			word: first === "content" ? slug : undefined,
+			quickView,
+			quickItem,
+			hash: target,
 			// A quick view goes by the item it shows, and a style by its slug there.
-			shot:
-				slug === "quick-view"
-					? item && `${first}:${item}`
-					: slug && `${first}/${slug}`,
+			shot: quickView
+				? quickItem && `${first}:${quickItem}`
+				: slug && `${first}/${slug}`,
 		};
 	}
 	const { item } = (search ?? {}) as { item?: string };
@@ -48,6 +65,9 @@ function spotOf({ pathname, search }: Place) {
 		section: "",
 		deep: Boolean(item),
 		word: item,
+		quickView: false,
+		quickItem: undefined,
+		hash: target,
 		shot: undefined,
 	};
 }
@@ -59,7 +79,11 @@ function spotOf({ pathname, search }: Place) {
 export function motionBetween(
 	from: Place,
 	to: Place,
-): { motion: Exclude<PageMotion, "zoom">; shot?: string } | null {
+): {
+	motion: Exclude<PageMotion, "zoom">;
+	shot?: string;
+	anyInList?: boolean;
+} | null {
 	// Back undoes the step that led here, whatever that was.
 	const undo = (to.state?.__TSR_index ?? 0) < (from.state?.__TSR_index ?? 0);
 	const [start, end] = undo ? [to, from] : [from, to];
@@ -70,10 +94,34 @@ export function motionBetween(
 	if (a.word && a.word === b.word) return { motion: "settle" };
 	const back =
 		end.state?.turn === "back" || (!b.deep && a.section === b.section);
-	if (!b.deep && !back) return { motion: "switch" };
+	if (!b.deep && !back) {
+		const fromSection = SECTIONS.indexOf(
+			a.section as (typeof SECTIONS)[number],
+		);
+		const toSection = SECTIONS.indexOf(b.section as (typeof SECTIONS)[number]);
+		if (fromSection !== -1 && toSection !== -1 && fromSection !== toSection) {
+			const left = toSection < fromSection;
+			return { motion: left === undo ? "forward" : "back" };
+		}
+		return { motion: "switch" };
+	}
+	let nextShot: string | undefined;
+	let anyInList = false;
+	if (!back) {
+		nextShot = b.shot || undefined;
+		anyInList = !a.deep && b.quickView && a.section === b.section;
+	} else if (a.quickView && !b.deep && a.section === b.section) {
+		const first = QUICK_VIEW_FIRST[a.section as keyof typeof QUICK_VIEW_FIRST];
+		const backItem = b.hash || (a.quickItem === first ? first : undefined);
+		if (backItem) {
+			nextShot = `${a.section}:${backItem}`;
+			anyInList = true;
+		}
+	}
 	return {
 		motion: back === undo ? "forward" : "back",
-		shot: back ? undefined : b.shot || undefined,
+		shot: nextShot,
+		...(anyInList ? { anyInList: true } : {}),
 	};
 }
 
@@ -164,7 +212,9 @@ function plan(from: Place | undefined, to: Place): PageMotion | null {
 		return null;
 	const next = motionBetween(from, to);
 	if (!next) return null;
-	const picture = next.shot ? findShot(next.shot, anyInList) : null;
+	const picture = next.shot
+		? findShot(next.shot, anyInList || Boolean(next.anyInList))
+		: null;
 	if (!next.shot || !picture) return next.motion;
 	shot = next.shot;
 	name(picture);
