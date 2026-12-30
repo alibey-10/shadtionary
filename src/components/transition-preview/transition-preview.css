@@ -1,19 +1,32 @@
 /*
  * Animated previews for the Transitions page (/transitions).
- * Each stage holds two abstract views: A (a list) and B (a detail page).
  * Timeline per pass: hold A 0–35%, transition 35–65%, hold B 65–100%.
  * Animations alternate, so every loop shows forward, then back navigation.
  * Selectors are scoped to `.trx`; keyframes are prefixed with `tx-`.
- * Colors are the plate tokens in styles.css, so previews follow light and dark mode.
+ * Sizes in px are for a stage 456px wide, which motion-preview.css scales.
+ *
+ * Every color has one meaning, in all previews and in light and dark mode:
+ * the view before is plain, the one after is tinted, solid orange is what to
+ * follow (a cover, or the part that travels), and behind the views it is grey.
  */
 .trx {
-	--bar: color-mix(in oklab, var(--pl-ink) 13%, transparent);
-	--bar-strong: color-mix(in oklab, var(--pl-ink) 26%, transparent);
+	--before: var(--pl-field);
+	--after: var(--pl-at);
+	--follow: var(--pl-a);
+	--behind: var(--pl-n2);
+	/* What lies below something else. Brown, as grey looks blue on this paper. */
+	--veil: rgb(96 66 34 / 0.36);
+	--bar: color-mix(in oklab, var(--pl-ink) 16%, transparent);
+	--bar-after: color-mix(in oklab, var(--pl-a-text) 32%, transparent);
 	position: relative;
 	aspect-ratio: 16 / 9;
 	overflow: hidden;
 	isolation: isolate;
-	background: var(--pl-paper);
+	background: var(--before);
+}
+/* The page is dark already: fade it back instead of making it black. */
+.dark .trx {
+	--veil: color-mix(in srgb, var(--pl-paper) 68%, transparent);
 }
 .trx * {
 	animation-duration: calc(var(--base, 3s) / var(--rate, 1));
@@ -26,73 +39,121 @@
 	position: absolute;
 	inset: 0;
 	overflow: hidden;
-	background: var(--pl-paper);
+	background: var(--before);
 }
 .trx .b {
-	background: color-mix(in oklab, var(--pl-a) 8%, var(--pl-paper));
+	--bar: var(--bar-after);
+	background: var(--after);
 	opacity: 0;
 }
-.trx .scr i,
-.trx .morph,
-.trx .curtain {
+.trx i {
 	position: absolute;
 	display: block;
 	border-radius: 3px;
 	background: var(--fill, var(--bar));
+	font-style: normal;
 }
 .trx .head {
 	left: 6%;
 	top: 7%;
 	width: 26%;
 	height: 6%;
-	--fill: var(--bar-strong);
 }
-.trx .scr .btn {
-	border-radius: 50%;
+.trx .btn {
 	right: 6%;
 	top: 6%;
 	width: 4.5%;
 	aspect-ratio: 1;
-	--fill: var(--bar-strong);
+	border-radius: 50%;
 }
-.trx .th {
-	width: 9%;
-	height: 16%;
-	--fill: var(--bar-strong);
+/* Where the new view comes from, if it comes from a button. */
+.trx:is(.t-circle-reveal, .t-origin-scale) .a .btn {
+	--fill: var(--follow);
+	right: 5%;
+	top: 5%;
+	width: 6.5%;
 }
-.trx .th0,
-.trx .hero,
-.trx .morph {
-	--fill: var(--pl-a);
-}
-.trx .row {
+.trx b {
 	position: absolute;
 	inset: 0;
+	display: grid;
+	/* In the middle, also of a box that is smaller than the letter. */
+	place-content: center;
+	font-weight: 800;
+	line-height: 1;
+	color: #f7f5ec;
+}
+.trx .letter {
+	top: 6%;
+	font-size: 173px;
+	color: var(--pl-ink);
+}
+.trx .b .letter {
+	color: var(--pl-a-text);
+}
+.trx .veil {
+	--fill: var(--veil);
+	inset: 0;
+	border-radius: 0;
+	animation-name: tx-in;
+}
+.trx:is(.t-uncover, .t-cube) .b .veil {
+	animation-name: tx-out;
+}
+/* A row of a list. All three are drawn at the first place and moved from there. */
+.trx .row {
+	--y: 0%;
+	position: absolute;
+	inset: 0;
+	transform: translateY(var(--y));
 }
 .trx .r1 {
-	transform: translateY(22%);
+	--y: 25%;
 }
 .trx .r2 {
-	transform: translateY(44%);
+	--y: 50%;
 }
-.trx .xp {
-	position: absolute;
-	left: 18%;
-	top: 39%;
-	width: 70%;
+.trx .card {
+	--fill: var(--pl-n1);
+	left: 6%;
+	top: 20%;
+	width: 88%;
+	height: 22%;
+	border-radius: 7px;
+}
+.trx .tag {
+	--fill: var(--pl-n3);
+	left: 8%;
+	top: 23%;
+	width: 9%;
 	height: 16%;
-	display: none;
+	border-radius: 5px;
 }
-.trx .col,
-.trx .tile {
-	position: absolute;
-	z-index: 3;
-	background: var(--pl-slab);
+.trx .tag b {
+	font-size: 29px;
 }
-.trx .morph,
-.trx .curtain {
-	display: none;
+.trx .bar {
+	left: 21%;
+	top: 28.5%;
+	width: 38%;
+	height: 5%;
+}
+.trx .lead {
+	--bar: var(--bar-after);
+}
+.trx .lead .card {
+	--fill: var(--after);
+}
+.trx .lead .tag {
+	--fill: var(--follow);
+}
+
+.trx :is(.morph, .curtain, .col, .tile) {
+	--fill: var(--follow);
 	z-index: 3;
+}
+.trx :is(.curtain, .col, .tile) {
+	border-radius: 0;
 }
 
 /* Fades */
@@ -239,13 +300,11 @@
 	0%,
 	35% {
 		transform: translateX(0);
-		filter: brightness(1);
 		animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1);
 	}
 	65%,
 	100% {
 		transform: translateX(-30%);
-		filter: brightness(0.75);
 	}
 }
 
@@ -317,10 +376,13 @@
 
 .t-flip {
 	perspective: 700px;
+	background: var(--behind);
+}
+.t-flip .letter {
+	font-size: 141px;
 }
 .t-flip .scr {
-	inset: 10% 16%;
-	border: 1px solid var(--pl-n2);
+	inset: 9% 15%;
 	border-radius: 10px;
 	backface-visibility: hidden;
 }
@@ -354,6 +416,7 @@
 }
 
 /* Reveals */
+/* From the button to the far corner is 129% of what a circle counts in. */
 .t-circle-reveal .b {
 	animation-name: tx-circle;
 }
@@ -365,7 +428,7 @@
 	}
 	65%,
 	100% {
-		clip-path: circle(125% at 91.5% 10%);
+		clip-path: circle(135% at 91.5% 10%);
 	}
 }
 
@@ -385,10 +448,7 @@
 }
 
 .t-curtain .curtain {
-	display: block;
 	inset: 0;
-	border-radius: 0;
-	--fill: var(--pl-slab);
 	animation-name: tx-curtain;
 }
 .t-curtain .b {
@@ -443,13 +503,26 @@
 .t-shared-element .b {
 	animation-name: tx-se-in;
 }
-.t-shared-element .a .th0,
-.t-shared-element .b .hero {
+.t-shared-element .lead .tag {
 	visibility: hidden;
 }
+.t-shared-element .b1 {
+	left: 6%;
+	top: 77%;
+	width: 52%;
+}
+.t-shared-element .b2 {
+	left: 6%;
+	top: 87%;
+	width: 36%;
+}
 .t-shared-element .morph {
-	display: block;
+	border-radius: 6px;
 	animation-name: tx-morph;
+}
+.t-shared-element .morph b {
+	font-size: 100px;
+	animation-name: tx-morph-letter;
 }
 @keyframes tx-se-out {
 	0%,
@@ -471,11 +544,12 @@
 		opacity: 1;
 	}
 }
+
 @keyframes tx-morph {
 	0%,
 	35% {
-		left: 6%;
-		top: 22%;
+		left: 8%;
+		top: 23%;
 		width: 9%;
 		height: 16%;
 		animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1);
@@ -485,7 +559,18 @@
 		left: 6%;
 		top: 20%;
 		width: 88%;
-		height: 30%;
+		height: 50%;
+	}
+}
+@keyframes tx-morph-letter {
+	0%,
+	35% {
+		transform: scale(0.29);
+		animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1);
+	}
+	65%,
+	100% {
+		transform: scale(1);
 	}
 }
 
@@ -496,21 +581,25 @@
 	opacity: 1;
 	background: transparent;
 }
-.t-stagger .b > i {
+.t-stagger .b > * {
+	--late: 0;
 	animation-name: tx-rise;
-	animation-delay: calc(var(--i, 0) * var(--base, 3s) * 0.045 / var(--rate, 1));
+	animation-delay: calc(var(--late) * var(--base, 3s) * 0.06 / var(--rate, 1));
+}
+.t-stagger .b > .row {
+	--late: calc(var(--i) + 1);
 }
 @keyframes tx-rise {
 	0%,
 	38% {
 		opacity: 0;
-		transform: translateY(14px);
+		transform: translateY(calc(var(--y, 0%) + 14px));
 		animation-timing-function: cubic-bezier(0, 0, 0.2, 1);
 	}
 	52%,
 	100% {
 		opacity: 1;
-		transform: translateY(0);
+		transform: translateY(var(--y, 0%));
 	}
 }
 
@@ -560,42 +649,54 @@
 	0%,
 	35% {
 		transform: translateX(-30%);
-		filter: brightness(0.75);
 		animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1);
 	}
 	65%,
 	100% {
 		transform: translateX(0);
-		filter: brightness(1);
 	}
 }
 
 .t-sheet {
-	background: var(--pl-slab);
+	background: var(--behind);
+}
+.t-sheet .veil {
+	animation-name: tx-sheet-dim;
 }
 .t-sheet .a {
-	border-radius: 10px;
 	animation-name: tx-sheet-back;
 }
 .t-sheet .b {
 	opacity: 1;
-	inset: 9% 0 0;
+	inset: 16% 0 0;
 	border-radius: 12px 12px 0 0;
 	box-shadow: 0 -6px 20px rgb(0 0 0 / 0.18);
 	animation-name: tx-sheet-up;
+}
+.t-sheet .b .letter {
+	font-size: 146px;
+}
+@keyframes tx-sheet-dim {
+	0%,
+	35% {
+		opacity: 0;
+		animation-timing-function: cubic-bezier(0.32, 0.72, 0, 1);
+	}
+	65%,
+	100% {
+		opacity: 1;
+	}
 }
 @keyframes tx-sheet-back {
 	0%,
 	35% {
 		transform: scale(1);
-		filter: brightness(1);
 		border-radius: 0;
 		animation-timing-function: cubic-bezier(0.32, 0.72, 0, 1);
 	}
 	65%,
 	100% {
 		transform: scale(0.92);
-		filter: brightness(0.7);
 		border-radius: 10px;
 	}
 }
@@ -611,26 +712,27 @@
 	}
 }
 
-.t-pop .a {
-	animation-name: tx-dim;
+.t-pop .veil {
+	animation-name: tx-pop-dim;
+}
+.t-pop .b .letter {
+	font-size: 96px;
 }
 .t-pop .b {
-	inset: 16% 22%;
-	border: 1px solid var(--pl-n2);
+	inset: 17% 24%;
 	border-radius: 10px;
-	background: var(--pl-paper);
 	box-shadow: 0 12px 30px rgb(0 0 0 / 0.2);
 	animation-name: tx-pop;
 }
-@keyframes tx-dim {
+@keyframes tx-pop-dim {
 	0%,
 	35% {
-		filter: brightness(1);
+		opacity: 0;
 		animation-timing-function: ease-out;
 	}
 	50%,
 	100% {
-		filter: brightness(0.6);
+		opacity: 1;
 	}
 }
 @keyframes tx-pop {
@@ -648,18 +750,19 @@
 }
 
 .t-origin-scale .b {
-	inset: 17% 5% auto auto;
-	width: 40%;
-	height: 56%;
-	border: 1px solid var(--pl-n2);
+	inset: 18% 5% auto auto;
+	width: 42%;
+	height: 62%;
 	border-radius: 8px;
-	background: var(--pl-paper);
 	box-shadow: 0 10px 24px rgb(0 0 0 / 0.16);
 	transform-origin: 100% 0;
 	animation-name: tx-origin;
 }
 .t-origin-scale .b .btn {
 	display: none;
+}
+.t-origin-scale .b .letter {
+	font-size: 87px;
 }
 @keyframes tx-origin {
 	0%,
@@ -677,7 +780,7 @@
 
 .t-cube {
 	perspective: 900px;
-	background: var(--pl-slab);
+	background: var(--behind);
 }
 .t-cube .scr {
 	backface-visibility: hidden;
@@ -695,26 +798,22 @@
 	0%,
 	35% {
 		transform: translateX(0) rotateY(0);
-		filter: brightness(1);
 		animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1);
 	}
 	65%,
 	100% {
 		transform: translateX(-100%) rotateY(-90deg);
-		filter: brightness(0.6);
 	}
 }
 @keyframes tx-cube-b {
 	0%,
 	35% {
 		transform: translateX(100%) rotateY(90deg);
-		filter: brightness(0.6);
 		animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1);
 	}
 	65%,
 	100% {
 		transform: translateX(0) rotateY(0);
-		filter: brightness(1);
 	}
 }
 
@@ -851,49 +950,75 @@
 	}
 }
 
-.t-expand .xp {
-	display: block;
-	animation-name: tx-xp;
+/* Lower rows than elsewhere, which leaves room for one to grow. */
+.t-expand .card {
+	height: 17%;
+}
+.t-expand .tag {
+	top: 22.1%;
+	width: 7.2%;
+	height: 12.8%;
+}
+.t-expand .tag b {
+	font-size: 24px;
+}
+.t-expand .bar {
+	left: 19%;
+	top: 26%;
+}
+.t-expand .lead .card {
+	animation-name: tx-grow;
+}
+.t-expand :is(.m1, .m2) {
+	animation-name: tx-more;
+}
+.t-expand .m1 {
+	top: 39%;
+	width: 66%;
+}
+.t-expand .m2 {
+	top: 48%;
+	width: 48%;
 }
 .t-expand .r1 {
-	animation-name: tx-push-r1;
+	--y: 19.5%;
+	animation-name: tx-make-room;
 }
 .t-expand .r2 {
-	animation-name: tx-push-r2;
+	--y: 39%;
+	animation-name: tx-make-room;
 }
-@keyframes tx-xp {
+@keyframes tx-grow {
 	0%,
 	35% {
-		opacity: 0;
-		clip-path: inset(0 0 100% 0);
+		height: 17%;
 		animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1);
+	}
+	65%,
+	100% {
+		height: 40%;
+	}
+}
+@keyframes tx-more {
+	0%,
+	45% {
+		opacity: 0;
+		animation-timing-function: ease-out;
 	}
 	65%,
 	100% {
 		opacity: 1;
-		clip-path: inset(0 0 0 0);
 	}
 }
-@keyframes tx-push-r1 {
+@keyframes tx-make-room {
 	0%,
 	35% {
-		transform: translateY(22%);
+		transform: translateY(var(--y));
 		animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1);
 	}
 	65%,
 	100% {
-		transform: translateY(40%);
-	}
-}
-@keyframes tx-push-r2 {
-	0%,
-	35% {
-		transform: translateY(44%);
-		animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1);
-	}
-	65%,
-	100% {
-		transform: translateY(62%);
+		transform: translateY(calc(var(--y) + 23%));
 	}
 }
 
@@ -915,13 +1040,13 @@
 	}
 	65%,
 	100% {
-		transform: translateY(44%);
+		transform: translateY(50%);
 	}
 }
 @keyframes tx-ro-1 {
 	0%,
 	38% {
-		transform: translateY(22%);
+		transform: translateY(25%);
 		animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1);
 	}
 	65%,
@@ -932,11 +1057,11 @@
 @keyframes tx-ro-2 {
 	0%,
 	41% {
-		transform: translateY(44%);
+		transform: translateY(50%);
 		animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1);
 	}
 	65%,
 	100% {
-		transform: translateY(22%);
+		transform: translateY(25%);
 	}
 }

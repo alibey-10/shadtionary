@@ -210,7 +210,6 @@ export function MotionPlate({
 								slug={item.slug}
 								paused={paused}
 								rate={tempo.rate}
-								caption={false}
 							/>
 						</div>
 					)}

@@ -22,43 +22,6 @@
 	transform: scale(tan(atan2(var(--mprev-w), 456px)));
 	transform-origin: 0 0;
 }
-/* Which of the two views is on, in step with the transition's 3s passes */
-.mnow {
-	position: absolute;
-	right: 8px;
-	bottom: 8px;
-	display: grid;
-	padding: 1px 7px;
-	border-radius: 6px;
-	background: var(--pl-slab);
-	color: var(--pl-on-slab);
-	font-size: var(--pl-text-sm);
-	line-height: 20px;
-	text-align: center;
-}
-.mnow span {
-	grid-area: 1 / 1;
-	animation: mnow-before 3s steps(1) infinite alternate both;
-}
-.mnow span + span {
-	animation-name: mnow-after;
-}
-@keyframes mnow-before {
-	50%,
-	100% {
-		opacity: 0;
-	}
-}
-@keyframes mnow-after {
-	0% {
-		opacity: 0;
-	}
-	50%,
-	100% {
-		opacity: 1;
-	}
-}
-
 /* Before the page knows better, and until someone presses play. */
 @media (prefers-reduced-motion: reduce) {
 	.mprev:not([data-paused]) *,

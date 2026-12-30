@@ -307,7 +307,6 @@ function MotionLink({
 						kind={kind}
 						slug={slug}
 						paused={still || !over}
-						caption={false}
 					/>
 				) : (
 					<span className="mprev" />

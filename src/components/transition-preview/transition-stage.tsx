@@ -19,22 +19,16 @@ type TransitionStageProps = {
 
 type Vars = React.CSSProperties & Record<`--${string}`, string | number>;
 
-const ROWS = [22, 44, 66];
-const LINES = [
-	{ top: 68, width: 88 },
-	{ top: 76, width: 80 },
-	{ top: 84, width: 58 },
-];
 const COLUMNS = 5;
 const TILE_COLS = 8;
 const TILE_ROWS = 4;
 
 /**
- * Looping, read-only preview of a web transition between two abstract views:
- * A is a list page, B is a detail page. The first row's thumbnail (primary
- * color) becomes B's hero, which is what the shared element transition morphs.
- * All motion lives in `transition-preview.css`, keyed by `t-{slug}`; a few
- * slugs render extra layers (panels, tiles, a split copy of A).
+ * Looping, read-only preview of a web transition. What moves decides what is
+ * drawn: a whole page that changes is a page with a big A and one with a big B,
+ * something that opens is a B on top of the A, and parts that move are rows
+ * with a letter each. The colors have one meaning in all of them, see
+ * `transition-preview.css`, which also has all motion, keyed by `t-{slug}`.
  */
 export function TransitionStage({ item, className }: TransitionStageProps) {
 	const { slug } = item;
@@ -46,29 +40,74 @@ export function TransitionStage({ item, className }: TransitionStageProps) {
 			className={cn("trx", `t-${slug}`, className)}
 			style={{ "--base": "3s" } as Vars}
 		>
-			{slug === "split" ? (
+			<Views slug={slug} />
+		</div>
+	);
+}
+
+function Views({ slug }: { slug: string }) {
+	switch (slug) {
+		// The page that lies below is dimmed.
+		case "slide-over":
+		case "sheet":
+		case "pop":
+			return (
 				<>
-					<ScreenA className="l" />
-					<ScreenA className="r" />
+					<View of="A" dims />
+					<View of="B" />
 				</>
-			) : (
-				<ScreenA />
-			)}
-			<ScreenB />
-			{slug === "shared-element" ? <i className="morph" /> : null}
-			{slug === "curtain" ? <i className="curtain" /> : null}
-			{slug === "column-wipe"
-				? Array.from({ length: COLUMNS }, (_, i) => (
+			);
+		case "uncover":
+			return (
+				<>
+					<View of="A" />
+					<View of="B" dims />
+				</>
+			);
+		case "cube":
+			return (
+				<>
+					<View of="A" dims />
+					<View of="B" dims />
+				</>
+			);
+		case "split":
+			return (
+				<>
+					<View of="A" className="l" />
+					<View of="A" className="r" />
+					<View of="B" />
+				</>
+			);
+		case "curtain":
+			return (
+				<>
+					<View of="A" />
+					<View of="B" />
+					<i className="curtain" />
+				</>
+			);
+		case "column-wipe":
+			return (
+				<>
+					<View of="A" />
+					<View of="B" />
+					{Array.from({ length: COLUMNS }, (_, i) => (
 						<i
 							// biome-ignore lint/suspicious/noArrayIndexKey: fixed decorative list
 							key={i}
 							className="col"
 							style={{ left: `${i * 20}%`, "--i": i } as Vars}
 						/>
-					))
-				: null}
-			{slug === "tile-reveal"
-				? Array.from({ length: TILE_COLS * TILE_ROWS }, (_, i) => {
+					))}
+				</>
+			);
+		case "tile-reveal":
+			return (
+				<>
+					<View of="A" />
+					<View of="B" />
+					{Array.from({ length: TILE_COLS * TILE_ROWS }, (_, i) => {
 						const x = i % TILE_COLS;
 						const y = Math.floor(i / TILE_COLS);
 						const d = (x + y) / (TILE_COLS + TILE_ROWS - 2);
@@ -86,92 +125,119 @@ export function TransitionStage({ item, className }: TransitionStageProps) {
 								}
 							/>
 						);
-					})
-				: null}
+					})}
+				</>
+			);
+		case "shared-element":
+			return (
+				<>
+					<List />
+					<div className="scr b">
+						<Top />
+						<i className="bar b1" />
+						<i className="bar b2" />
+					</div>
+					<i className="morph">
+						<b>A</b>
+					</i>
+				</>
+			);
+		case "stagger":
+			return (
+				<>
+					<View of="A" />
+					<div className="scr b">
+						<Top />
+						<Row at={0} letter="B" lead />
+						<Row at={1} letter="C" lead />
+						<Row at={2} letter="D" lead />
+					</div>
+				</>
+			);
+		case "expand":
+			return (
+				<List>
+					<i className="bar m1" />
+					<i className="bar m2" />
+				</List>
+			);
+		case "reorder":
+			return <List />;
+		default:
+			return (
+				<>
+					<View of="A" />
+					<View of="B" />
+				</>
+			);
+	}
+}
+
+/** A whole page: enough of a header to be one, and a letter to follow. */
+function View({
+	of,
+	dims,
+	className,
+}: {
+	of: "A" | "B";
+	dims?: boolean;
+	className?: string;
+}) {
+	return (
+		<div className={cn("scr", of.toLowerCase(), className)}>
+			<Top />
+			<b className="letter">{of}</b>
+			{dims ? <i className="veil" /> : null}
 		</div>
 	);
 }
 
-function ScreenA({ className }: { className?: string }) {
+function Top() {
 	return (
-		<div className={cn("scr a", className)}>
+		<>
 			<i className="head" />
 			<i className="btn" />
-			<div className="xp">
-				<i style={{ left: "0%", top: "18%", width: "70%", height: "22%" }} />
-				<i style={{ left: "0%", top: "56%", width: "50%", height: "22%" }} />
-			</div>
-			{ROWS.map((top, r) => (
-				<div key={top} className={cn("row", `r${r}`)}>
-					<i
-						className={cn("th", r === 0 && "th0")}
-						style={{ left: "6%", top: `${ROWS[0]}%` }}
-					/>
-					<i
-						style={{
-							left: "18%",
-							top: `${ROWS[0] + 3}%`,
-							width: "42%",
-							height: "5%",
-						}}
-					/>
-					<i
-						style={{
-							left: "18%",
-							top: `${ROWS[0] + 10}%`,
-							width: "26%",
-							height: "4%",
-						}}
-					/>
-				</div>
-			))}
+		</>
+	);
+}
+
+/** A page with a list, of which A is the row to follow. */
+function List({ children }: { children?: React.ReactNode }) {
+	return (
+		<div className="scr a">
+			<Top />
+			<Row at={0} letter="A" lead>
+				{children}
+			</Row>
+			<Row at={1} letter="B" />
+			<Row at={2} letter="C" />
 		</div>
 	);
 }
 
-function ScreenB() {
+function Row({
+	at,
+	letter,
+	lead,
+	children,
+}: {
+	at: number;
+	letter: string;
+	/** One to follow, so it is orange. */
+	lead?: boolean;
+	children?: React.ReactNode;
+}) {
 	return (
-		<div className="scr b">
-			<i className="head" style={{ "--i": 0 } as Vars} />
-			<i className="btn" style={{ "--i": 0 } as Vars} />
-			<i
-				className="hero"
-				style={
-					{
-						left: "6%",
-						top: "20%",
-						width: "88%",
-						height: "30%",
-						"--i": 0,
-					} as Vars
-				}
-			/>
-			<i
-				style={
-					{
-						left: "6%",
-						top: "56%",
-						width: "46%",
-						height: "6%",
-						"--fill": "var(--bar-strong)",
-						"--i": 1,
-					} as Vars
-				}
-			/>
-			{LINES.map((line, i) => (
-				<i
-					key={line.top}
-					style={
-						{
-							left: "6%",
-							top: `${line.top}%`,
-							width: `${line.width}%`,
-							height: "4%",
-							"--i": i + 2,
-						} as Vars
-					}
-				/>
-			))}
+		<div
+			className={cn("row", `r${at}`, lead && "lead")}
+			style={{ "--i": at } as Vars}
+		>
+			<i className="card" />
+			<i className="tag">
+				<b>{letter}</b>
+			</i>
+			<i className="bar" />
+			{children}
 		</div>
 	);
 }

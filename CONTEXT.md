@@ -119,7 +119,7 @@ A named way one web page, view or state hands off to the next (e.g. Crossfade, S
 _Avoid_: Animation, effect, cut
 
 **Transition preview**:
-The looping, read-only animation on a Transition card, showing a list view (A) changing into a detail view (B) and back, drawn with plain bars and shapes in theme colors.
+The looping, read-only animation on a Transition card, showing a view A changing into a view B and back. Each view is one big letter, or rows with a letter each when parts of a view move. Every color has one meaning, see `design.md`.
 _Avoid_: Demo, Style preview
 
 **Transition page**:
