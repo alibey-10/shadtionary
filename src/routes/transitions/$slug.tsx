@@ -1,6 +1,6 @@
 import { createFileRoute, notFound, redirect } from "@tanstack/react-router";
 import { MotionDetail } from "@/components/motion-detail";
-import { MOTION } from "@/components/plate/motion-preview";
+import { MOTION } from "@/lib/motion";
 import { loadMotionNotes } from "@/lib/motion-notes.functions";
 import {
 	motionPageDescription,

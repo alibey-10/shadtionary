@@ -8,17 +8,14 @@ import { MotionControls, useSpeed } from "@/components/motion-controls";
 import { BrowserChrome } from "@/components/plate/browser-chrome";
 import "@/components/plate/clay-rim.css";
 import {
-	MOTION,
-	type MotionItem,
-	type MotionKind,
 	MotionPreview,
 	rest,
-	shotOf,
 	usePlayback,
 } from "@/components/plate/motion-preview";
 import { PromptButton, promptsOf } from "@/components/prompt-button";
 import { Synonyms } from "@/components/synonyms";
 import { useNear } from "@/hooks/use-near";
+import { MOTION, type MotionItem, type MotionKind, shotOf } from "@/lib/motion";
 import type { MotionNotes } from "@/lib/motion-notes.functions";
 import { motionPageName, motionUrlSlug } from "@/lib/motion-urls";
 import { isShot } from "@/lib/page-motion";
