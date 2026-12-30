@@ -103,7 +103,7 @@ The short phrase that a reader copies from a style's own page (or the one-at-a-t
 _Avoid_: Description, caption
 
 **Style card**:
-One Style on the `/styles` page: **Style preview**, name, "Also called" names, description and a button in the bottom-right corner that opens the style's full page. The **Style prompt** lives on that full page, not on the card. Grouped by category.
+One Style on the `/styles` page: **Style preview**, name, "Also called" names, and description. The whole card links to the style's full page. The **Style prompt** lives on that full page, not on the card. Grouped by category.
 _Avoid_: Entry card, listing card
 
 **Transition**:

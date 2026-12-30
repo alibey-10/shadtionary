@@ -67,7 +67,7 @@ A few joined choices with one chosen, such as `Web page / Video`. No page has on
 `/styles` and `/transitions` are one component: `src/components/motion-gallery.tsx`.
 
 - **One primary button:** `Flip through {kind}`, the only orange button at rest, centered under the title and the introduction. It opens the view with one at a time.
-- **Cards link to the full page** with a `Closer look` ghost button in the bottom-right corner. Descriptions clamp to two lines to keep the gap above the button tight; the full description and prompts live on the page of the style or transition, not on the card.
+- **Lifted cards link to the full page** via a stretched link on the heading (with the reduced-motion Play/Pause button layered above it). Each card borrows `.pseg`'s depth: a flat `--pl-paper` surface above `--pl-field`, a hairline rim, and a soft layered shadow (with a light hairline in dark mode), using parallel `10px`/`18px` corners with an `8px` mat around the preview. Hover is quiet: the title shifts to accent orange (no underline) and the card shadow deepens. Descriptions clamp to two lines; the full description and prompts live on the page of the style or transition, not on the card.
 - **Behind the header of Styles** (`style-sky.tsx`): the kite of the style hero, as a bare drawing at the left and dressed at the right, each panel in another style. The button holds both strings. Nothing lies behind words: kites stay beside the title, strings below the text, and the paper fades out before the title. It is still, except for a small pull when the button is pointed at. Its kite keeps to pale tints, so the button is the only full orange. Below 760px only the paper is left.
 
 ## Style hero
