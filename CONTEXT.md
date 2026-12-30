@@ -87,7 +87,7 @@ The section order of every **Comparison body**: the difference (first paragraph,
 _Avoid_: Entry article structure, custom section names
 
 **Style**:
-A named visual look for animated or video output (e.g. Glassmorphism, Pixel art), listed on the `/styles` page and stored in `styles.json` (ADR-0007). Not an Entry: it has no slug page or markdown body.
+A named visual look for animated or video output (e.g. Glassmorphism, Pixel art), listed on the `/styles` page and stored in `styles.json` (ADR-0007), with a **Style page** of its own. Not an Entry: it has no markdown body.
 _Avoid_: Theme, filter, preset
 
 **Style preview**:
@@ -97,6 +97,14 @@ _Avoid_: Thumbnail, demo
 **Style hero**:
 The one hero section that every **Style preview** shows (`src/components/style-preview/style-hero.tsx`, ADR-0011): the same navigation, headline, text, buttons and kite, so that only the style differs. A style dresses it in a `style-preview*.css` file and may add drawings in a `style-art*.tsx` file, but never changes its words.
 _Avoid_: A drawing of its own for one style, other copy for one style
+
+**Style page**:
+`/styles/{slug}`, rendered by `StyleDetail` (`src/components/style-detail.tsx`): the name, the **Style preview** and the **Style prompt** in the first screen, then the **Style notes**. See [design.md](design.md).
+_Avoid_: Detail view, showcase
+
+**Style notes**:
+What a Style page says beyond the **Style card**, stored in `src/contstants/style-notes.json` by `slug`: four signs to recognize it by, three things it is good for, two it is less good for, and two Styles it is confused with. Loaded for one Style at a time (`loadStyleNotes`), so that the other pages do not carry them. A new Style needs its notes; the tests fail without them.
+_Avoid_: Repeating the description, praise
 
 **Style prompt**:
 The short phrase that a reader copies from a style's own page (or the one-at-a-time view) and pastes into an AI animation or video tool.

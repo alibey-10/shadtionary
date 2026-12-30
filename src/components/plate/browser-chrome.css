@@ -1,6 +1,7 @@
 /* The browser window around a page. Its lines are soft and it casts a shadow:
-   the ink outlines belong to what is drawn on the page. */
-.pl-page {
+   the ink outlines belong to what is drawn on the page. The window is `.pl-page`
+   on the Plate, and `.bw-window` around any other picture. */
+:is(.pl-page, .bw-window) {
 	--bw-strip: #d9d5c7;
 	--bw-bar: #f5f3eb;
 	--bw-field: #ffffff;
@@ -10,7 +11,7 @@
 	border-radius: 14px;
 	background: var(--pl-paper);
 }
-.dark .pl-page {
+.dark :is(.pl-page, .bw-window) {
 	--bw-strip: #25231d;
 	--bw-bar: #3a372f;
 	--bw-field: #24221c;
@@ -35,6 +36,16 @@
 			0 26px 44px -18px rgb(0 0 0 / 0.8),
 			0 4px 14px rgb(0 0 0 / 0.4);
 	}
+}
+.bw-window {
+	box-shadow:
+		0 26px 44px -22px rgb(23 22 17 / 0.34),
+		0 4px 14px rgb(23 22 17 / 0.09);
+}
+.dark .bw-window {
+	box-shadow:
+		0 26px 44px -18px rgb(0 0 0 / 0.8),
+		0 4px 14px rgb(0 0 0 / 0.4);
 }
 /* The window has the outline, so the page needs none. */
 .pl-page > .sc {

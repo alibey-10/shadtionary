@@ -1,0 +1,274 @@
+/* The page of one style. Everything here is prefixed `sdet-`. */
+
+.sdet {
+	padding-bottom: 48px;
+}
+
+/* The first screen, from edge to edge, in line with the site header: what it is
+   and the prompt on the left, the picture on the right, their middles level. */
+.sdet-top {
+	display: grid;
+	grid-template-columns: minmax(0, min(43%, 660px)) minmax(0, min(50%, 900px));
+	justify-content: space-between;
+	align-items: center;
+	padding: 28px 28px 56px;
+	border-bottom: 1px solid var(--pl-line);
+}
+.sdet-top + .ent-article > .ent-section:first-child {
+	border-top: 0;
+}
+.sdet-crumbs {
+	margin-bottom: 12px;
+}
+.sdet-crumbs ol {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	font-size: var(--pl-text-sm);
+	font-weight: var(--pl-weight-label);
+	color: var(--pl-n4);
+}
+.sdet-crumbs li {
+	display: flex;
+	align-items: center;
+}
+.sdet-crumbs li + li::before {
+	content: "/" / "";
+	margin-inline: 8px;
+	color: var(--pl-n3);
+}
+.sdet-crumbs a {
+	padding-block: 5px;
+}
+.sdet-crumbs a:hover {
+	color: var(--pl-ink);
+	text-decoration: underline;
+	text-underline-offset: 4px;
+}
+
+.sdet-id h1 {
+	font-size: clamp(36px, 4vw, 64px);
+	line-height: 1.02;
+	font-weight: var(--pl-weight-title);
+	letter-spacing: -0.03em;
+	text-wrap: balance;
+}
+.sdet-def {
+	margin-top: 16px;
+	font-size: var(--pl-text-xl);
+	line-height: 1.5;
+	font-weight: var(--pl-weight-text);
+	max-width: 58ch;
+	color: var(--pl-ink-soft);
+	text-wrap: pretty;
+}
+.sdet-aka {
+	margin-top: 16px;
+}
+
+.sdet-shot {
+	min-width: 0;
+	container: shot / inline-size;
+}
+.sdet-shot .mprev {
+	border: 0;
+	border-radius: 0 0 13px 13px;
+}
+/* The window is drawn for a page 1120px wide. */
+.sdet-shot .bw {
+	zoom: 0.72;
+}
+@container shot (width < 560px) {
+	.sdet-shot .bw {
+		zoom: 0.62;
+	}
+}
+@container shot (width < 420px) {
+	.sdet-shot .bw {
+		zoom: 0.54;
+	}
+}
+
+/* The one thing to do on this page, so it is larger than elsewhere. */
+.sdet-prompt {
+	margin-top: 28px;
+	border-radius: 10px;
+}
+.sdet-prompt .prompt-split-copy {
+	min-height: 44px;
+	padding: 0 16px 0 18px;
+	border-radius: 10px 0 0 10px;
+	font-size: var(--pl-text-md);
+}
+.sdet-prompt .prompt-split-toggle {
+	width: 42px;
+	min-height: 44px;
+	border-radius: 0 10px 10px 0;
+}
+
+/* A name that does not fit beside the words before it gets its own line. */
+.sdet .ent-title {
+	text-wrap: wrap;
+}
+.sdet-name {
+	display: inline-block;
+}
+/* The sections have lines between them, so the list needs none at its ends. */
+.sdet .ent-rows {
+	border-top: 0;
+}
+.sdet .ent-rows > div:first-child {
+	padding-top: 0;
+}
+.sdet .ent-rows > div:last-child {
+	padding-bottom: 0;
+	border-bottom: 0;
+}
+@media (min-width: 600px) {
+	.sdet .ent-rows > div {
+		grid-template-columns: minmax(0, 4fr) minmax(0, 9fr);
+	}
+}
+
+/* What it is good for, and what not */
+.sdet-fit {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 24px 40px;
+}
+.sdet-fit h3 {
+	margin-bottom: 10px;
+	font-size: var(--pl-text-lg);
+	font-weight: var(--pl-weight-strong);
+}
+.sdet-fit ul {
+	display: grid;
+	gap: 10px;
+}
+.sdet-fit li {
+	display: grid;
+	grid-template-columns: 18px minmax(0, 1fr);
+	gap: 10px;
+	max-width: 52ch;
+	font-weight: var(--pl-weight-text);
+	color: var(--pl-ink-soft);
+	text-wrap: pretty;
+}
+.sdet-fit li svg {
+	margin-top: 3px;
+	color: var(--pl-n3);
+}
+.sdet-fit > :first-child li svg {
+	color: var(--pl-a-text);
+}
+
+/* Other styles */
+.sdet-link {
+	display: grid;
+	gap: 10px;
+}
+.sdet-thumb,
+.sdet-thumb > span.mprev {
+	display: block;
+}
+.sdet-thumb .mprev {
+	border: 1px solid var(--pl-line-strong);
+	border-radius: 10px;
+	background: var(--pl-paper);
+}
+.sdet-confused {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 24px 40px;
+}
+.sdet-confused .sdet-link {
+	grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+	gap: 18px;
+}
+.sdet-confused .ent-word {
+	font-size: 18px;
+	line-height: 1.2;
+	letter-spacing: -0.01em;
+}
+.sdet-note {
+	display: block;
+	margin-top: 6px;
+	font-size: var(--pl-text-md);
+	line-height: 1.45;
+	font-weight: var(--pl-weight-text);
+	color: var(--pl-ink-soft);
+	text-wrap: pretty;
+}
+.sdet-link:hover .mprev {
+	border-color: var(--pl-line-hover);
+}
+.sdet-link:hover .ent-word {
+	color: var(--pl-a-text);
+}
+.sdet-more {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) auto;
+	gap: 20px 24px;
+	align-items: baseline;
+	padding: 36px 0 52px;
+	border-top: 1px solid var(--pl-line);
+}
+.sdet-more .ent-title {
+	max-width: none;
+}
+.sdet-more ul {
+	grid-column: 1 / -1;
+	display: grid;
+	grid-template-columns: repeat(4, minmax(0, 1fr));
+	gap: 26px 20px;
+}
+
+@media (max-width: 1099px) {
+	.sdet-confused {
+		grid-template-columns: minmax(0, 1fr);
+	}
+	.sdet-confused .sdet-link {
+		grid-template-columns: 220px minmax(0, 1fr);
+	}
+}
+@media (max-width: 859px) {
+	.sdet-top {
+		grid-template-columns: minmax(0, 1fr);
+		padding: 8px 16px 40px;
+	}
+	.sdet-crumbs {
+		margin-bottom: 8px;
+	}
+	.sdet-crumbs a {
+		padding-block: 9px;
+	}
+	.sdet-def {
+		margin-top: 12px;
+	}
+	.sdet-prompt {
+		margin-top: 22px;
+	}
+	.sdet-shot {
+		margin-top: 28px;
+	}
+	.sdet-more ul {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: 20px 14px;
+	}
+}
+@media (max-width: 599px) {
+	.sdet-fit {
+		grid-template-columns: minmax(0, 1fr);
+	}
+	.sdet-confused .sdet-link {
+		grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+		gap: 14px;
+	}
+}
+@media (forced-colors: active) {
+	.sdet-top,
+	.sdet-more,
+	.sdet-thumb .mprev {
+		border-color: CanvasText;
+	}
+}

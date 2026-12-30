@@ -76,6 +76,17 @@ describe("motion-urls", () => {
 		expect(resolveMotionItem("styles", "---")).toBeNull();
 	});
 
+	it("titles every style page as name Style - Visual styles - Shadtionary", () => {
+		expect(motionPageTitle("styles", { name: "Glassmorphism" })).toBe(
+			"Glassmorphism Style - Visual styles - Shadtionary",
+		);
+		for (const item of stylesData.styles) {
+			expect(motionPageTitle("styles", item)).toBe(
+				`${item.name} Style - Visual styles - Shadtionary`,
+			);
+		}
+	});
+
 	it("keeps every motionPageTitle at most 60 characters", () => {
 		for (const item of stylesData.styles) {
 			const title = motionPageTitle("styles", item);

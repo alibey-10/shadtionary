@@ -51,6 +51,7 @@ Every page on the Plate stands in a browser window: `src/components/plate/browse
 - **Unlike the drawing:** the window has soft hairlines, its own three tones (`--bw-*`) and a shadow. The ink outlines belong to what is on the page. Red, yellow and green are used nowhere else.
 - **Edge to edge:** the page fills the window, without a rim around it or an outline of its own.
 - **Larger below 860px,** where the page is drawn at a third of its size.
+- **Around a style too:** the picture on a [Style page](#style-page) has the same window, `.bw-window`. The small pictures of other styles have none.
 - **Not in the Scene:** it leaves when a part is opened, and small pictures of a component never have it.
 
 ## Segmented control
@@ -79,6 +80,17 @@ Every style is shown on the same hero section: `src/components/style-preview/sty
 - **Drawn at 456 by 257 pixels** and scaled to its frame, so sizes in the `style-preview*.css` files are for that size. The headline has to stay readable on a card.
 - **Text stays readable:** effects go on the headline, the picture and the background. The text and the buttons keep their contrast.
 
+## Style page
+
+`/styles/{slug}`: `src/components/style-detail.tsx` and `.css`. The text comes from `src/contstants/style-notes.json`.
+
+- **One order:** what it is called, what it looks like, the prompt, then the picture in a browser window. The words stand on the left and the picture on the right, with their middles level, from edge to edge in line with the site header. The picture has half the width and never more than 900px. On a phone it comes below the words. The article below it stays in `.ent-wrap`.
+- **One action:** the `Copy prompt` split button of the component pages (`PromptButton`). It copies the web page prompt; its panel shows both prompts, for a web page and for a video, each with a copy button that has a copy icon on the left. The picture has no controls; it holds still for people who ask for less motion.
+- **Name on the page:** the `<h1>` is `{name} Style`. The document title is `{name} Style - Visual styles - Shadtionary`.
+- **Then the article,** laid out like an entry page: how to recognize it, when to use it, what it is confused with, more of its category.
+- **Only its own picture moves.** Pictures of other styles hold still until the mouse is on them, and are drawn only near the viewport, so the words of the Style hero are in the server's HTML once.
+- **Every page is linked from as many others:** the styles of a category go round in a ring, eight at a time, or four in a small category.
+
 ## Boards
 
 All pages of App UI and E-commerce, and most of Marketing, are boards: components of one kind in a bento grid, for things that would never meet on one real page. Shop is the exception: the opening page is one real shop page, and the everyday components on it link to their board in App UI (`sceneOf` in `scenes/index.ts`). The shared pieces are in `scenes/bento.tsx` and `bento.css`.
@@ -98,4 +110,4 @@ All pages of App UI and E-commerce, and most of Marketing, are boards: component
 - Do not move `Also called` chips back into the header; keep them in `.entry-names` below the Plate.
 - Do not wrap the `/content/{slug}` header in `.ent-wrap` or give it a separate type scale.
 - Keep `.entry-info` animation fill-mode at `backwards` (never `both` or `forwards`) and keep `.full-entry` positioned above it (`position: relative; z-index: 1`) so `.entry-info` never intercepts clicks.
-- Keep `/styles/$slug`, `/transitions/$slug` (`MotionDetail`), and `/comparison/*` on their separate `.ent-head` / `.ent-hero` layout — changes to component headers must not disturb those pages.
+- Keep `/transitions/$slug` (`MotionDetail`) and `/comparison/*` on their separate `.ent-head` / `.ent-hero` layout, and `/styles/$slug` (`StyleDetail`) on its own, see [Style page](#style-page) — changes to component headers must not disturb those pages.
