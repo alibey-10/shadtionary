@@ -7,6 +7,7 @@ import {
 	type MotionItem,
 	type MotionKind,
 	MotionPreview,
+	shotOf,
 	usePlayback,
 } from "@/components/plate/motion-preview";
 import "@/components/plate/plate.css";
@@ -14,6 +15,7 @@ import { StyleSky } from "@/components/style-sky";
 import { Synonyms } from "@/components/synonyms";
 import { useNear } from "@/hooks/use-near";
 import { motionUrlSlug } from "@/lib/motion-urls";
+import { isShot } from "@/lib/page-motion";
 import { splitAka } from "@/lib/words";
 import "./motion-gallery.css";
 
@@ -113,7 +115,9 @@ function Card({
 	/** Plays or pauses just this one; only while everything else is paused. */
 	onSolo?: () => void;
 }) {
-	const [ref, near] = useNear<HTMLLIElement>(eager);
+	const [ref, near] = useNear<HTMLLIElement>(
+		eager || isShot(shotOf(kind, item)),
+	);
 	const detailTo = kind === "styles" ? "/styles/$slug" : "/transitions/$slug";
 	const detailSlug = motionUrlSlug(kind, item);
 	return (

@@ -43,6 +43,17 @@ The bar over the whole Plate: `src/components/plate/page-index.tsx`, its places 
 - **Resting mouse:** after opening, nothing lights up until the mouse moves, and a second click on the same spot only closes.
 - The current section's name is a button with `aria-expanded`; everything else is a link. No menu roles.
 
+## From page to page
+
+Pages move like those of an app: `src/components/page-motion.css`, chosen in `src/lib/page-motion.ts`. See ADR-0012.
+
+- **The motion says where you go:** deeper from the right, back to the right, another section with a short fade. Back is always the reverse of the way there.
+- **The picture you press is the one that opens.** It travels to its place on the next page while the rest fades. One picture at a time.
+- **Phone:** the whole page slides, 0.38s. **Wider:** a lean of 28px, 0.24s.
+- **The header never moves.**
+- **Keyboard and reduced motion get there at once.**
+- **No ring around the heading after a tap or click;** it gets the focus for screen readers, and shows it only to those who use the keyboard.
+
 ## Browser window
 
 Every page on the Plate stands in a browser window: `src/components/plate/browser-chrome.tsx` and `.css`. It has to be known at a glance and then forgotten.

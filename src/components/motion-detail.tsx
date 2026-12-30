@@ -175,6 +175,7 @@ export function MotionDetail({ slug }: { slug: string }) {
 						to="/transitions/$slug"
 						params={{ slug: motionUrlSlug("transitions", previous) }}
 						rel="prev"
+						state={{ turn: "back" }}
 					>
 						<span className="ent-aside">Previous transition</span>
 						<b className="ent-word">{previous.name}</b>

@@ -122,6 +122,10 @@ _Avoid_: Animation, effect, cut
 The looping, read-only animation on a Transition card, showing a list view (A) changing into a detail view (B) and back, drawn with plain bars and shapes in theme colors.
 _Avoid_: Demo, Style preview
 
+**Page motion**:
+How one page of this site hands off to the next: `forward`, `back`, `switch`, `settle` or `zoom` (`src/lib/page-motion.ts`, ADR-0012). Moves within the Plate are its camera, not a Page motion.
+_Avoid_: Transition (that is an entry on `/transitions`), route animation
+
 **Site search**:
 The search box in the header of every page (`src/components/site-search.tsx`), over every Entry, Style, Transition and Comparison at once (`src/lib/search.ts`). It finds things by name, by other names and by description ("box that pops up"), and shows a picture of the highlighted result. Choosing one opens it on the home page, or the comparison page for a Comparison. Links with `?q=` from the old home page still fill it in.
 _Avoid_: Home search, per-page search, command palette
