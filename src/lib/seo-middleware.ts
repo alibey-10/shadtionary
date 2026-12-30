@@ -22,43 +22,35 @@ export function canonicalOrigin(originOrUrl: string): string {
 	return url.origin;
 }
 
+/** Where styles or transitions are shown one at a time. */
+const QUICK_VIEW = /^\/(styles|transitions)\/quick-view$/;
+
+/** The page of a style or transition, by its slug or its name. */
+function motionPageOf(kind: string, item: unknown): string | undefined {
+	if (typeof item !== "string" || !item) return undefined;
+	const key = kebab(item);
+	const same = (it: { slug: string; name: string }) =>
+		it.slug === item || (key !== "" && kebab(it.name) === key);
+	if (kind === "styles") {
+		const found = styles.styles.find(same);
+		return found && `/styles/${kebab(found.name)}`;
+	}
+	const found = transitions.transitions.find(same);
+	return found && `/transitions/${found.slug}`;
+}
+
 export function canonicalPathFor(
 	pathname: string,
 	search?: Record<string, unknown>,
 ): string {
 	const path = pathname.replace(/\/+$/, "") || "/";
+	const item = search?.item;
+	// What a quick view shows of one item is on that one's own page.
+	const kind = QUICK_VIEW.exec(path)?.[1];
+	if (kind) return motionPageOf(kind, item) ?? path;
 	if (path !== "/") return path;
 
-	const view = search?.view;
-	const item = search?.item;
-
-	if (view === "styles") {
-		if (typeof item === "string" && item) {
-			const key = kebab(item);
-			const found = styles.styles.find(
-				(style) =>
-					style.slug === item || (key !== "" && kebab(style.name) === key),
-			);
-			if (found) return `/styles/${kebab(found.name)}`;
-		}
-		return "/styles";
-	}
-
-	if (view === "transitions") {
-		if (typeof item === "string" && item) {
-			const key = kebab(item);
-			const found = transitions.transitions.find(
-				(transition) =>
-					transition.slug === item ||
-					(key !== "" && kebab(transition.name) === key),
-			);
-			if (found) return `/transitions/${found.slug}`;
-		}
-		return "/transitions";
-	}
-
 	if (
-		!view &&
 		typeof item === "string" &&
 		entries.some((entry) => entry.slug === item)
 	) {
@@ -123,7 +115,13 @@ export function getSeoRedirect(request: Request): Response | null {
 			? url.pathname.replace(/\/+$/, "") || "/"
 			: url.pathname;
 	const needsSlashStrip = normalizedPath !== url.pathname;
-	const canonicalMotionPath = canonicalMotionPathname(normalizedPath);
+	// The quick views were on the home page until 2026-12-30.
+	const view = url.searchParams.get("view");
+	const wasQuickView =
+		normalizedPath === "/" && (view === "styles" || view === "transitions");
+	const canonicalMotionPath = wasQuickView
+		? `/${view}/quick-view`
+		: canonicalMotionPathname(normalizedPath);
 
 	if (!needsHttps && !needsApex && !needsSlashStrip && !canonicalMotionPath) {
 		return null;
@@ -136,6 +134,7 @@ export function getSeoRedirect(request: Request): Response | null {
 		target.port = "";
 	}
 	target.pathname = canonicalMotionPath ?? normalizedPath;
+	if (wasQuickView) target.searchParams.delete("view");
 	return Response.redirect(target.toString(), 301);
 }
 

@@ -11,14 +11,12 @@ declare module "@tanstack/history" {
 export type HomeSearch = {
 	/** Prefills the site search, for links from older versions of the site. */
 	q?: string;
-	/** What is being looked up; absent means components. */
-	view?: "styles" | "transitions";
 	/**
 	 * Which labelled page is showing (a Scene id). If absent, or if `item` is not
 	 * on it, the page that `item` is on.
 	 */
 	page?: string;
-	/** The open component, or the selected style or transition. */
+	/** The open component. */
 	item?: string;
 	/** A component to point out on its page, with the whole page in view. */
 	at?: string;
@@ -35,10 +33,8 @@ const flag = (value: unknown) =>
 		: undefined;
 
 export function parseHomeSearch(search: Record<string, unknown>): HomeSearch {
-	const view = search.view;
 	return {
 		q: text(search.q),
-		view: view === "styles" || view === "transitions" ? view : undefined,
 		page: text(search.page),
 		item: text(search.item),
 		at: text(search.at),
@@ -62,15 +58,21 @@ export function linkTo(item: Pick<SearchItem, "kind" | "slug">) {
 			params: { slug: item.slug },
 			search: {},
 		};
-	const view =
-		item.kind === "style"
-			? ("styles" as const)
-			: item.kind === "transition"
-				? ("transitions" as const)
-				: undefined;
+	if (item.kind === "style")
+		return {
+			to: "/styles/quick-view" as const,
+			params: {},
+			search: { item: item.slug },
+		};
+	if (item.kind === "transition")
+		return {
+			to: "/transitions/quick-view" as const,
+			params: {},
+			search: { item: item.slug },
+		};
 	return {
 		to: "/" as const,
 		params: {},
-		search: { view, item: item.slug } satisfies HomeSearch,
+		search: { item: item.slug } satisfies HomeSearch,
 	};
 }

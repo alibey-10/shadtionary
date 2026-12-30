@@ -1,0 +1,67 @@
+/* The controls of a transition (motion-controls.tsx). Prefixed `mctl-`. */
+.mctl {
+	container: mctl / inline-size;
+	min-width: 0;
+	display: flex;
+	align-items: center;
+	gap: 18px;
+}
+.mctl .mfly {
+	flex: 1;
+	min-width: 0;
+}
+.mctl .pbtn {
+	flex: none;
+	width: 42px;
+	height: 42px;
+	min-height: 0;
+	padding: 0;
+	justify-content: center;
+	border-radius: 11px;
+}
+.mctl .pseg {
+	flex: none;
+}
+.mctl-short {
+	display: none;
+}
+@media (max-width: 859px) {
+	.mctl .pbtn {
+		width: 46px;
+	}
+	.mctl .pbtn,
+	.mctl .pseg {
+		height: 46px;
+	}
+}
+/* The progress needs the room more than the names of the speeds do. */
+@container mctl (max-width: 480px) {
+	.mctl .mfly {
+		margin-inline: -6px;
+	}
+	/* No room at its two ends: together, as `0.35 s / 0.90 s`. */
+	.mctl .mfly-time {
+		justify-content: center;
+		padding: 0;
+		white-space: nowrap;
+	}
+	.mctl .mfly-time > :last-child::before {
+		content: "/";
+		margin-inline: 4px;
+	}
+	.mctl .pseg > label {
+		min-width: 40px;
+		padding-inline: 0;
+		justify-content: center;
+	}
+	.mctl-name {
+		position: absolute;
+		width: 1px;
+		height: 1px;
+		overflow: hidden;
+		clip-path: inset(50%);
+	}
+	.mctl-short {
+		display: inline;
+	}
+}

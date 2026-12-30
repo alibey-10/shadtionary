@@ -28,23 +28,27 @@ function spotOf({ pathname, search }: Place) {
 	const [, first = "", slug] = pathname.replace(/\/+$/, "").split("/");
 	if (first) {
 		const section = first === "content" ? "" : first;
+		const { item } = (search ?? {}) as { item?: string };
 		return {
 			page: `${first}/${slug ?? ""}`,
 			section,
 			deep: Boolean(slug),
 			word: first === "content" ? slug : undefined,
-			shot: slug && `${first}/${slug}`,
+			// A quick view goes by the item it shows, and a style by its slug there.
+			shot:
+				slug === "quick-view"
+					? item && `${first}:${item}`
+					: slug && `${first}/${slug}`,
 		};
 	}
-	const { view, item } = (search ?? {}) as { view?: string; item?: string };
+	const { item } = (search ?? {}) as { item?: string };
 	return {
 		// Parts and Scenes are one page: the Plate moves its own camera there.
-		page: `/${view ?? ""}`,
-		section: view ?? "",
-		deep: Boolean(view || item),
-		word: view ? undefined : item,
-		// Here a style goes by its slug, on its page by its name.
-		shot: view && item && `${view}:${item}`,
+		page: "/",
+		section: "",
+		deep: Boolean(item),
+		word: item,
+		shot: undefined,
 	};
 }
 

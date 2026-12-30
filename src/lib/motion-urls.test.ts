@@ -6,6 +6,8 @@ import {
 	motionPageTitle,
 	motionPath,
 	motionUrlSlug,
+	quickViewMeta,
+	quickViewSearch,
 	resolveMotionItem,
 } from "./motion-urls";
 
@@ -87,6 +89,14 @@ describe("motion-urls", () => {
 		}
 	});
 
+	it("titles every transition page as name Transition - UI transitions - Shadtionary", () => {
+		for (const item of transitionsData.transitions) {
+			expect(motionPageTitle("transitions", item)).toBe(
+				`${item.name} Transition - UI transitions - Shadtionary`,
+			);
+		}
+	});
+
 	it("keeps every motionPageTitle at most 60 characters", () => {
 		for (const item of stylesData.styles) {
 			const title = motionPageTitle("styles", item);
@@ -107,5 +117,25 @@ describe("motion-urls", () => {
 			const desc = motionPageDescription("transitions", item);
 			expect(desc.length, `${item.slug}: "${desc}"`).toBeLessThanOrEqual(160);
 		}
+	});
+
+	it("reads which one a quick view shows, also from old links", () => {
+		const style = quickViewSearch("styles");
+		expect(style({ item: "riso" })).toEqual({ item: "riso" });
+		expect(style({ item: "risograph" })).toEqual({ item: "riso" });
+		expect(style({ item: "nope" }).item).toBeUndefined();
+		expect(style({ item: ["riso"] }).item).toBeUndefined();
+		expect(quickViewSearch("transitions")({ item: "push" }).item).toBe("push");
+	});
+
+	it("keeps the titles of the quick views at most 60 characters", () => {
+		for (const [kind, items] of [
+			["styles", stylesData.styles],
+			["transitions", transitionsData.transitions],
+		] as const)
+			for (const slug of [undefined, ...items.map((item) => item.slug)]) {
+				const title = quickViewMeta(kind, slug)[0].title as string;
+				expect(title.length, title).toBeLessThanOrEqual(60);
+			}
 	});
 });

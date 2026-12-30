@@ -4,6 +4,7 @@ import { fitView, frameOf, holePath, type Label, PAD } from "./label-layout";
 import { PlateCamera, reducedMotion } from "./plate-camera";
 import type { Scene } from "./scenes";
 import "./plate.css";
+import "./clay-rim.css";
 
 /** How long a page is shown before zooming into a part of it, in ms. */
 const LOOK_FIRST = 650;

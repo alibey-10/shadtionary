@@ -9,7 +9,9 @@ import { motionUrlSlug } from "@/lib/motion-urls";
 const paths = [
 	"/",
 	"/styles",
+	"/styles/quick-view",
 	"/transitions",
+	"/transitions/quick-view",
 	"/comparison",
 	...entries.map(({ slug }) => `/content/${slug}`),
 	...comparisons.map(({ slug }) => `/comparison/${slug}`),

@@ -2,7 +2,7 @@
 
 ## Status
 
-Accepted — 2026-12-26, amended 2026-12-27, 2026-12-28 and 2026-12-29
+Accepted — 2026-12-26, amended 2026-12-27, 2026-12-28, 2026-12-29 and 2026-12-30
 
 ## Context
 
@@ -16,7 +16,7 @@ Make the home page a **Plate**, like the labelled house in a printed visual dict
 - **Page index:** the bar over the Plate shows one **Section** of pages at a time (E-commerce, Marketing, App UI, Charts) and unfolds to all of them. One row with every page was about 1,100px wide and grew with each new one. All links are in the server's HTML, also those of folded lines.
 - **Zoom:** clicking a part zooms into it and names its own parts, with roles from the article's Part/Role table. Around the part lies faint squared paper, so that it is plain that this is a close look. Every state has its own address.
 - **One drawing for everything:** the entry page is the same Plate locked to one component, and the small pictures on comparison and entry pages are **Cuts** of the same drawing.
-- **Styles and transitions** sit next to components in the site header, as equal things to look up. The home page had its own tabs for the three; they repeated the header links, so they were removed. `/?view=styles` and `/?view=transitions` still show one at a time, and are reached from `/styles` and `/transitions`. For the same reason the word list under the Plate holds only components and comparisons. It is grouped by what a component is for, because people who do not know the name cannot use an alphabet.
+- **Styles and transitions** sit next to components in the site header, as equal things to look up. The home page had its own tabs for the three; they repeated the header links, so they were removed. `/?view=styles` and `/?view=transitions` still showed one at a time until 2026-12-30. Those views are now pages of their own, `/styles/quick-view` and `/transitions/quick-view`, and the old addresses lead there. For the same reason the word list under the Plate holds only components and comparisons. It is grouped by what a component is for, because people who do not know the name cannot use an alphabet.
 - **Articles are parsed, not rendered:** `parseEntry` lays out a fixed set of sections, and the tests fail on anything it cannot show. This replaces the Markdown renderer.
 
 ## Consequences

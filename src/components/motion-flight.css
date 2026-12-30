@@ -1,0 +1,140 @@
+/* The progress of a transition, as the flight of a kite. Prefixed `mfly-`. */
+.mfly {
+	--at: 0;
+	--lift: 0;
+	--tilt: 0deg;
+	/* The tallest tick, and half a kite, by which the track is shorter. */
+	--mfly-h: 22px;
+	--mfly-in: 7.5px;
+	position: relative;
+	display: block;
+	padding-top: 17px;
+}
+.mfly-sky {
+	container-type: inline-size;
+	position: relative;
+	height: var(--mfly-h);
+	margin-inline: var(--mfly-in);
+}
+.mfly-ticks {
+	position: absolute;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+	overflow: visible;
+	fill: none;
+	stroke: var(--pl-n3);
+	/* Thinner where they stand closer together. */
+	stroke-width: clamp(1px, 0.6cqi, 2px);
+	stroke-linecap: round;
+}
+.mfly-ticks path {
+	vector-effect: non-scaling-stroke;
+}
+.mfly-ticks .wait {
+	stroke: var(--pl-n2);
+}
+/* The part behind the kite. The room around it is for the round ends. */
+.mfly-ticks.past {
+	stroke: var(--pl-a);
+	clip-path: inset(-4px calc((1 - var(--at)) * 100%) -4px -4px);
+}
+.mfly-line,
+.mfly-kite {
+	position: absolute;
+	left: calc(var(--at) * 100%);
+	pointer-events: none;
+}
+.mfly-line {
+	bottom: -1px;
+	width: 1.5px;
+	height: calc(var(--lift) * 100% + 3px);
+	margin-left: -0.75px;
+	background: var(--pl-ink);
+}
+.mfly-kite {
+	bottom: calc(var(--lift) * 100% + 1px);
+	width: 15px;
+	height: 15px;
+	margin-left: -7.5px;
+	overflow: visible;
+	rotate: var(--tilt);
+	transform-origin: 50% 95%;
+}
+.mfly-kite path:first-child {
+	fill: var(--pl-a);
+	stroke: var(--pl-field);
+	stroke-width: 3px;
+	paint-order: stroke;
+}
+.mfly-kite path:last-child {
+	fill: none;
+	stroke: var(--pl-on-a);
+	stroke-width: 1.1px;
+}
+/* Takes the mouse, the finger and the keys. What it looks like is above. */
+.mfly input {
+	position: absolute;
+	inset: 0;
+	width: 100%;
+	height: calc(100% - 18px);
+	appearance: none;
+	background: none;
+	border-radius: 8px;
+	cursor: grab;
+	touch-action: pan-y;
+}
+.mfly input:active {
+	cursor: grabbing;
+}
+.mfly input::-webkit-slider-runnable-track {
+	height: 100%;
+}
+.mfly input::-webkit-slider-thumb {
+	appearance: none;
+	width: 15px;
+	height: 100%;
+	background: none;
+}
+.mfly input::-moz-range-thumb {
+	width: 15px;
+	height: 100%;
+	border: 0;
+	background: none;
+}
+.mfly input:focus-visible {
+	outline: 3px solid var(--pl-a);
+	outline-offset: 3px;
+}
+/* From where the transition starts to where it ends */
+.mfly-time {
+	display: flex;
+	justify-content: space-between;
+	height: 18px;
+	margin: 6px var(--mfly-in) 0;
+	padding-left: calc(var(--from) * 100%);
+	padding-right: calc((1 - var(--to)) * 100%);
+	font-size: var(--pl-text-sm);
+	line-height: 18px;
+	font-variant-numeric: tabular-nums;
+	color: var(--pl-n4);
+}
+.mfly-time :first-child {
+	color: var(--pl-ink);
+}
+@media (forced-colors: active) {
+	.mfly-ticks {
+		stroke: GrayText;
+	}
+	.mfly-ticks.past {
+		stroke: Highlight;
+	}
+	.mfly-line {
+		forced-color-adjust: none;
+		background: CanvasText;
+	}
+	.mfly-kite path:first-child {
+		fill: Highlight;
+		stroke: Canvas;
+	}
+}

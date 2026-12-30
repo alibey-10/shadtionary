@@ -32,8 +32,8 @@ The bar over the whole Plate: `src/components/plate/page-index.tsx`, its places 
 
 - **Folded:** one 42px line (46px below 1000px) with the section's name, a mark, and its pages. The bar hugs the name and is as wide as its line, up to 822px. A longer line (App UI) scrolls sideways, starts with the current page in the middle, and fades at an end that has more behind it.
 - **Open:** always 822px wide, so from the longest section only the height changes. All sections share six columns for their pages; the seventh page starts a second line. The number is `COLUMNS` in `page-index.tsx` and `6n + 1` in the stylesheet. The Plate behind it goes to 28% opacity and does not react; a click on it closes the bar. The bar lies over the page and pushes nothing down.
-- **Only the current page has volume: its tab, and its drawing below.** The clay belongs to these two; everything else uses the segmented control below. The tab is soft white clay in a shallow tray, lit from above; the names, the other pages and the bar stay flat, and orange stays with the mark. The bar ends 3px beyond the tab, so the volume is shading inside it, with one short shadow. Its colors are the `--ix-*` variables in `page-index.css`, for light and dark. It gives a little when pressed, but never bounces.
-- **The drawing has a rim of the same clay:** 9px of it in a 5px tray, around the whole page in place of the ink outline (`.pl-page` in `plate.css`, with the `--clay-*` colors). So the depth shows on all sides, whatever the page has at its edges. It is shading inside the rim, not a shadow around it. Below 860px it is 1.8 times as wide, as the drawing is much smaller there. Close up it is gone.
+- **Only the current page has volume: its tab, and its drawing below.** The clay belongs to these two, and to the picture on a Transition page; everything else uses the segmented control below. The tab is soft white clay in a shallow tray, lit from above; the names, the other pages and the bar stay flat, and orange stays with the mark. The bar ends 3px beyond the tab, so the volume is shading inside it, with one short shadow. Its colors are the `--ix-*` variables in `page-index.css`, for light and dark. It gives a little when pressed, but never bounces.
+- **The drawing has a rim of the same clay:** 9px of it in a 5px tray, around the whole page in place of the ink outline (`src/components/plate/clay-rim.css`, with the `--clay-*` colors). So the depth shows on all sides, whatever the page has at its edges. It is shading inside the rim, not a shadow around it. Below 860px it is 1.8 times as wide, as the drawing is much smaller there. Close up it is gone. The picture on a Transition page has the same rim, `.clay-rim`, a little thinner because it is smaller.
 - **Corners run parallel:** 14px for the tab and the fields under the mouse, 17px for the line, 18px for the folded bar and 22px for the open one. The last two are also in `page-index-fold.ts`.
 - **Below 1000px:** the bar is as wide as the screen, up to 640px, and its line scrolls sideways; open, each section has three columns under its name. This width is in both `page-index.css` and `page-index-fold.ts`.
 - **Place:** in the middle from 860px, else at the left, like the title.
@@ -57,7 +57,7 @@ Pages move like those of an app: `src/components/page-motion.css`, chosen in `sr
 
 ## Browser window
 
-The picture on a [Style page](#style-page) stands in a browser window: `src/components/plate/browser-chrome.tsx` and `.css`. It has to be known at a glance and then forgotten. The Plate has none: there the page has a rim of clay, see [Page index](#page-index). Cuts keep the outline.
+The picture on a [Style page](#style-page-and-transition-page) and in the quick view of styles stands in a browser window: `src/components/plate/browser-chrome.tsx` and `.css`. It has to be known at a glance and then forgotten. The Plate and the picture of a transition have none: they have a rim of clay, see [Page index](#page-index). Cuts keep the outline.
 
 - **Only what everyone knows:** three window buttons in their usual colors, one tab with the site's icon and the style's name, back, forward and reload, the address. Nothing in it can be clicked, and it is hidden from screen readers.
 - **Unlike the drawing:** the window has soft hairlines, its own three tones (`--bw-*`) and a shadow. Red, yellow and green are used nowhere else.
@@ -66,7 +66,7 @@ The picture on a [Style page](#style-page) stands in a browser window: `src/comp
 
 ## Segmented control
 
-A few joined choices with one chosen, such as `Web page / Video`. No page has one at the moment. It is the class `.pseg` in `site-chrome.css`, next to `.pbtn`. Use it wherever the site needs one, and do not draw another; a page may only change its height and place.
+A few joined choices with one chosen, such as `Slow / Normal / Fast` on a [Transition page](#style-page-and-transition-page). It is the class `.pseg` in `site-chrome.css`, next to `.pbtn`. Use it wherever the site needs one, and do not draw another; a page may only change its height and place.
 
 - **What goes in it:** a `fieldset` of radios in labels, or buttons or links. The chosen one is found by `:checked`, `aria-selected`, `aria-pressed` or `aria-current`.
 - **A sense of depth, no more:** what is chosen is flat, with a hairline and a soft shadow, and lighter than its track in both themes. No gradient, no shading inside, nothing that gives when pressed.
@@ -77,9 +77,10 @@ A few joined choices with one chosen, such as `Web page / Video`. No page has on
 
 `/styles` and `/transitions` are one component: `src/components/motion-gallery.tsx`.
 
-- **One primary button:** `Flip through {kind}`, the only orange button at rest, centered under the title and the introduction. It opens the view with one at a time.
+- **One primary button:** `Flip through {kind}`, the only orange button at rest, centered under the title and the introduction. It opens the quick view, one at a time.
 - **Lifted cards link to the full page** via a stretched link on the heading (with the reduced-motion Play/Pause button layered above it). Each card borrows `.pseg`'s depth: a flat `--pl-paper` surface above `--pl-field`, a hairline rim, and a soft layered shadow (in dark mode, where paper and shadows hardly show, a lighter surface of its own, a light hairline and lighter chips), using parallel `10px`/`18px` corners with an `8px` mat around the preview. Hover is quiet: the title shifts to accent orange (no underline) and the card shadow deepens. Descriptions clamp to two lines; the full description and prompts live on the page of the style or transition, not on the card.
 - **Behind the header of Styles** (`style-sky.tsx`): the kite of the style hero, as a bare drawing at the left and dressed at the right, each panel in another style. The button holds both strings. Nothing lies behind words: kites stay beside the title, strings below the text, and the paper fades out before the title. It is still, except for a small pull when the button is pointed at. Its kite keeps to pale tints, so the button is the only full orange. Below 760px only the paper is left.
+- **Behind the header of Transitions** (`transition-sky.tsx`): one transition as an animator draws it. The view before is at the left, the one after at the right, and the frames between them follow a dotted path through the button. They stand close together at the views and wide apart in the middle, as in every eased move, and get smaller toward the button, so nothing comes near the text. The picture in them grows from the small one to the large one. Pale tints only, like the kite of Styles. It is still; when the button is pointed at, every frame moves on to the place of the next. Nothing of it is left below 760px, with reduced motion it does not move.
 
 ## Style hero
 
@@ -90,16 +91,19 @@ Every style is shown on the same hero section: `src/components/style-preview/sty
 - **Drawn at 456 by 257 pixels** and scaled to its frame, so sizes in the `style-preview*.css` files are for that size. The headline has to stay readable on a card.
 - **Text stays readable:** effects go on the headline, the picture and the background. The text and the buttons keep their contrast.
 
-## Style page
+## Style page and Transition page
 
-`/styles/{slug}`: `src/components/style-detail.tsx` and `.css`. The text comes from `src/contstants/style-notes.json`.
+`/styles/{slug}` and `/transitions/{slug}` are one component: `src/components/motion-detail.tsx` and `.css`. The text comes from `src/contstants/style-notes.json` and `transition-notes.json`.
 
-- **One order:** what it is called, what it looks like, the prompt, then the picture in a browser window. The words stand on the left and the picture on the right, with their middles level, from edge to edge in line with the site header. The picture has half the width and never more than 900px. On a phone it comes below the words. The article below it stays in `.ent-wrap`.
-- **One action:** the `Copy prompt` split button of the component pages (`PromptButton`). It copies the web page prompt; its panel shows both prompts, for a web page and for a video, each with a copy button that has a copy icon on the left. The picture has no controls; it holds still for people who ask for less motion.
-- **Name on the page:** the `<h1>` is `{name} Style`. The document title is `{name} Style - Visual styles - Shadtionary`.
-- **Then the article,** laid out like an entry page: how to recognize it, when to use it, what it is confused with, more of its category.
-- **Only its own picture moves.** Pictures of other styles hold still until the mouse is on them, and are drawn only near the viewport, so the words of the Style hero are in the server's HTML once.
-- **Every page is linked from as many others:** the styles of a category go round in a ring, eight at a time, or four in a small category.
+- **One order:** what it is called, what it looks like, the prompt, then the picture: a style in a browser window, a transition in the rim of clay of the home page. The words stand on the left and the picture on the right, with their middles level, from edge to edge in line with the site header. The picture has half the width and never more than 900px. On a phone it comes below the words. The article below it stays in `.ent-wrap`.
+- **One action:** the `Copy prompt` split button of the component pages (`PromptButton`). For a style it copies the web page prompt, and its panel shows both prompts, for a web page and for a video. A transition has one prompt. Each prompt in the panel has a copy button with a copy icon on the left. The picture holds still for people who ask for less motion.
+- **The progress of a transition is a flight** (`src/components/motion-flight.tsx`), under the picture, between the pause button and the speeds. Every tick is 15ms and as tall as the views are fast at that moment, read from the keyframes, so each transition has a shape of its own and nobody draws it by hand. The kite is at the present moment: it rises with the speed, lands when all is still, and flies back when the transition runs back. What is behind it is orange. The ticks outside the transition are faint, and below stand the time so far and the time in all, at its two ends, so its length can be seen as well as read. On a phone they stand together in the middle. Both are the time as played, so they change with the speed. It can be dragged, which pauses.
+- **Only a transition has controls:** one row as wide as the picture, under it and never in it, with a pause button (an icon, named for screen readers), the flight and the speed, `Slow / Normal / Fast`. Where the row is narrow the speeds are `¼× / 1× / 2×`, because the flight needs the room more. Slow motion slows down what moves, not the wait before and after. A new speed shows at once. A label in the picture says `Before` or `After`. A style has none of this.
+- **The quick views** (`/styles/quick-view` and `/transitions/quick-view`, `src/components/quick-view.tsx`) show one at a time between all the names, in the same frame as on its own page: a browser window or the rim of clay. Only a transition has controls, the same as on its page (`src/components/motion-controls.tsx`), and the chosen speed and pause stay when another name is picked. The card below has the depth of the cards in the list (`src/components/lifted.css`) and does not show the words of a prompt. `Copy prompt` stands in its bottom right corner, on a phone below the text: split for a style, which has two prompts, with a panel that opens upwards.
+- **Name on the page:** the `<h1>` is `{name} Style` or `{name} Transition`. The document title is `{name} Style - Visual styles - Shadtionary` or `{name} Transition - UI transitions - Shadtionary`.
+- **Then the article,** laid out like an entry page: how to recognize it, when to use it, what it is built with (transitions only), what it is confused with, more of its category.
+- **Only its own picture moves.** Pictures of others hold still until the mouse is on them, and are drawn only near the viewport, so the words of the Style hero are in the server's HTML once. A still transition shows a moment halfway, because all of them look alike before and after.
+- **Every page is linked from as many others:** those of a category go round in a ring, eight at a time, four in a small category, or three in one row where a category has only four.
 
 ## Boards
 
@@ -120,4 +124,4 @@ All pages of App UI and E-commerce, and most of Marketing, are boards: component
 - Do not move `Also called` chips back into the header; keep them in `.entry-names` below the Plate.
 - Do not wrap the `/content/{slug}` header in `.ent-wrap` or give it a separate type scale.
 - Keep `.entry-info` animation fill-mode at `backwards` (never `both` or `forwards`) and keep `.full-entry` positioned above it (`position: relative; z-index: 1`) so `.entry-info` never intercepts clicks.
-- Keep `/transitions/$slug` (`MotionDetail`) and `/comparison/*` on their separate `.ent-head` / `.ent-hero` layout, and `/styles/$slug` (`StyleDetail`) on its own, see [Style page](#style-page) — changes to component headers must not disturb those pages.
+- Keep `/comparison/*` on its separate `.ent-head` / `.ent-hero` layout, and `/styles/$slug` and `/transitions/$slug` (`MotionDetail`) on their own, see [Style page and Transition page](#style-page-and-transition-page) — changes to component headers must not disturb those pages.

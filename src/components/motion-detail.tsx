@@ -1,183 +1,200 @@
-import {
-	ArrowReloadHorizontalIcon,
-	PauseIcon,
-	PlayIcon,
-} from "@hugeicons/core-free-icons";
+import { Cancel01Icon, Tick02Icon } from "@hugeicons/core-free-icons";
 import { HugeiconsIcon } from "@hugeicons/react";
 import { Link } from "@tanstack/react-router";
 import * as React from "react";
-import { Arrow } from "@/components/arrow";
+import { Section } from "@/components/entry/prose";
+import { MotionControls, useSpeed } from "@/components/motion-controls";
+import { BrowserChrome } from "@/components/plate/browser-chrome";
+import "@/components/plate/clay-rim.css";
 import {
 	MOTION,
+	type MotionItem,
+	type MotionKind,
 	MotionPreview,
-	progress,
-	restart,
-	scrub,
+	rest,
+	shotOf,
 	usePlayback,
 } from "@/components/plate/motion-preview";
-import { CopyPrompt, MotionPrompt } from "@/components/plate/motion-prompt";
+import { PromptButton, promptsOf } from "@/components/prompt-button";
 import { Synonyms } from "@/components/synonyms";
-import { motionUrlSlug } from "@/lib/motion-urls";
+import { useNear } from "@/hooks/use-near";
+import type { MotionNotes } from "@/lib/motion-notes.functions";
+import { motionPageName, motionUrlSlug } from "@/lib/motion-urls";
+import { isShot } from "@/lib/page-motion";
 import { splitAka } from "@/lib/words";
 import "@/components/entry/entry.css";
-import "@/components/plate/plate.css";
-import "@/components/plate/motion-plate.css";
 import "./motion-detail.css";
 
-/** `/transitions/{slug}`. Styles have a page of their own, `StyleDetail`. */
-export function MotionDetail({ slug }: { slug: string }) {
-	const set = MOTION.transitions;
-	const at = set.items.findIndex((entry) => entry.slug === slug);
-	const item = set.items[at];
-	const { paused, setPaused, slow, setSlow, rate } = usePlayback();
-	const stage = React.useRef<HTMLDivElement>(null);
+const PAGES = {
+	styles: { list: "/styles", one: "/styles/$slug", title: "Styles" },
+	transitions: {
+		list: "/transitions",
+		one: "/transitions/$slug",
+		title: "Transitions",
+	},
+} as const;
+
+/**
+ * Those that follow in the same category, going round at its end, so that every
+ * page is linked from as many others. One or two full rows of four, or all of a
+ * category that is smaller than that.
+ */
+function neighboursOf(kind: MotionKind, item: MotionItem) {
+	const all = MOTION[kind].items.filter(
+		(other) => other.category === item.category,
+	);
+	const at = all.indexOf(item);
+	const rest = [...all.slice(at + 1), ...all.slice(0, at)];
+	return rest.slice(0, rest.length >= 8 ? 8 : 4);
+}
+
+/**
+ * `/styles/{slug}` and `/transitions/{slug}`: one of them, with the words that
+ * ask for it.
+ */
+export function MotionDetail({
+	kind,
+	slug,
+	notes,
+}: {
+	kind: MotionKind;
+	slug: string;
+	notes: MotionNotes;
+}) {
+	const { items, categories, one } = MOTION[kind];
+	const page = PAGES[kind];
+	const at = items.findIndex((entry) => entry.slug === slug);
+	const item = items[at];
 
 	if (!item) return null;
 
-	const category = set.categories.find((entry) => entry.id === item.category);
-	const related = set.items.filter(
-		(entry) => entry.category === item.category && entry.slug !== item.slug,
-	);
-	const previous = set.items[at - 1];
-	const next = set.items[at + 1];
+	// "Cel-shaded / anime": no line begins with the slash.
+	const name = item.name.replace(" / ", "\u00a0/ ");
+	const category = categories.find((entry) => entry.id === item.category);
+	const size = items.filter((i) => i.category === item.category).length;
+	const previous = items[at - 1];
+	const next = items[at + 1];
+	const neighbours = neighboursOf(kind, item);
 
 	return (
 		<div className="ent mdet">
-			<header className="ent-head ent-wrap mdet-head">
-				<div className="ent-crumb">
-					<Link to="/transitions" className="ent-back">
-						<Arrow flip />
-						All transitions
-					</Link>
-				</div>
-				<div className="ent-hero">
-					<div className="ent-id">
-						<h1>{item.name}</h1>
-						<p className="ent-def">{item.desc}</p>
-						<Synonyms items={splitAka(item.aka)} className="ent-aka" />
-						{category ? (
-							<p className="mdet-meta">
-								<strong>{category.name}</strong> — {category.note}
-							</p>
-						) : null}
-						{item.how ? (
-							<p className="mdet-meta">Built with: {item.how}</p>
-						) : null}
-					</div>
-					<div className="ent-actions">
-						<Link
-							to="/"
-							search={{ view: "transitions", item: item.slug }}
-							className="pbtn"
-						>
-							Open in interactive showcase
-						</Link>
-					</div>
-				</div>
-			</header>
+			<div className="mdet-top">
+				<div className="mdet-words">
+					<nav className="mdet-crumbs" aria-label="Breadcrumbs">
+						<ol>
+							<li>
+								<Link to={page.list}>{page.title}</Link>
+							</li>
+							{category ? (
+								<li>
+									<Link to={page.list} hash={category.id}>
+										{category.name}
+									</Link>
+								</li>
+							) : null}
+						</ol>
+					</nav>
 
-			<section
-				className="ent-wrap mdet-stage"
-				aria-label={`${item.name} live preview and prompt`}
-			>
-				<div className="mframe mdet-frame">
-					<MotionPreview
-						ref={stage}
-						kind="transitions"
-						slug={item.slug}
-						paused={paused}
-						rate={rate}
-						caption={false}
+					<header className="mdet-id">
+						<h1>{motionPageName(kind, { name })}</h1>
+						<p className="mdet-def">{item.desc}</p>
+						<Synonyms items={splitAka(item.aka)} className="mdet-aka" />
+					</header>
+
+					<PromptButton
+						align="start"
+						className="mdet-prompt"
+						text={kind === "styles" ? promptsOf(item) : item.prompt}
 					/>
-					<div className="mbar">
-						<button type="button" onClick={() => setPaused(!paused)}>
-							<HugeiconsIcon
-								icon={paused ? PlayIcon : PauseIcon}
-								size={18}
-								strokeWidth={2.2}
-							/>
-							<span className="mlabel">{paused ? "Play" : "Pause"}</span>
-						</button>
-						<button
-							type="button"
-							onClick={() => {
-								restart(stage.current);
-								setPaused(false);
-							}}
-						>
-							<HugeiconsIcon
-								icon={ArrowReloadHorizontalIcon}
-								size={18}
-								strokeWidth={2.2}
-							/>
-							<span className="mlabel">Start over</span>
-						</button>
-						<Timeline
-							key={item.slug}
-							stage={stage}
-							slug={item.slug}
-							paused={paused}
-							onScrub={() => setPaused(true)}
-						/>
-						<button
-							type="button"
-							className="mslow"
-							aria-pressed={slow}
-							onClick={() => setSlow(!slow)}
-						>
-							Slow<span className="mlabel"> motion</span>
-						</button>
+				</div>
+
+				{kind === "transitions" ? (
+					<Player item={item} />
+				) : (
+					<Shot>
+						<div className="bw-window">
+							<BrowserChrome name={item.name} />
+							<MotionPreview kind={kind} slug={slug} />
+						</div>
+					</Shot>
+				)}
+			</div>
+
+			<article className="ent-wrap ent-article">
+				<Section
+					title={
+						<>
+							How to recognize <span className="mdet-name">{name}</span>
+						</>
+					}
+				>
+					<dl className="ent-rows">
+						{notes.signs.map((sign) => (
+							<div key={sign.name}>
+								<dt>{sign.name}</dt>
+								<dd>{sign.text}</dd>
+							</div>
+						))}
+					</dl>
+				</Section>
+
+				<Section
+					title={
+						<>
+							When to use <span className="mdet-name">{name}</span>
+						</>
+					}
+				>
+					<div className="mdet-fit">
+						<Fit title="Good for" icon={Tick02Icon} list={notes.uses} />
+						<Fit title="Less good for" icon={Cancel01Icon} list={notes.avoid} />
 					</div>
-				</div>
+				</Section>
 
-				<div className="mdet-prompt">
-					<h2>Prompt</h2>
-					<MotionPrompt item={item} use="page">
-						<CopyPrompt item={item} use="page" className="pbtn solid" />
-					</MotionPrompt>
-				</div>
-			</section>
+				{item.how ? (
+					<Section title="Built with">
+						<p>{item.how}</p>
+					</Section>
+				) : null}
 
-			{category && related.length ? (
-				<article className="ent-wrap ent-article">
-					<section className="ent-section">
-						<h2 className="ent-title">More in {category.name}</h2>
-						<ul className="mdet-related">
-							{related.map((other) => {
-								const aka = splitAka(other.aka).slice(0, 2);
-								return (
-									<li key={other.slug}>
-										<Link
-											to="/transitions/$slug"
-											params={{ slug: motionUrlSlug("transitions", other) }}
-											className="mdet-card"
-										>
-											<b className="ent-word">{other.name}</b>
-											{aka.length ? (
-												<span className="mdet-card-aka">{aka.join(", ")}</span>
-											) : null}
-											<span className="mdet-card-desc">{other.desc}</span>
-										</Link>
-									</li>
-								);
-							})}
+				<Section title="Easily confused with">
+					<ul className="mdet-confused">
+						{notes.confused.map(({ slug: other, text }) => (
+							<li key={other}>
+								<MotionLink kind={kind} slug={other}>
+									{text}
+								</MotionLink>
+							</li>
+						))}
+					</ul>
+				</Section>
+
+				{category ? (
+					<section className="mdet-more">
+						<h2 className="ent-title">{`More in ${category.name}`}</h2>
+						<Link to={page.list} hash={category.id} className="ent-link">
+							See all {size}
+						</Link>
+						<ul data-few={neighbours.length < 4 ? "" : undefined}>
+							{neighbours.map((other) => (
+								<li key={other.slug}>
+									<MotionLink kind={kind} slug={other.slug} />
+								</li>
+							))}
 						</ul>
 					</section>
-				</article>
-			) : null}
+				) : null}
+			</article>
 
-			<nav
-				className="ent-turn ent-wrap mdet-turn"
-				aria-label="Next transitions"
-			>
+			<nav className="ent-turn ent-wrap" aria-label={`Next ${kind}`}>
 				{previous ? (
 					<Link
-						to="/transitions/$slug"
-						params={{ slug: motionUrlSlug("transitions", previous) }}
+						to={page.one}
+						params={{ slug: motionUrlSlug(kind, previous) }}
 						rel="prev"
 						state={{ turn: "back" }}
 					>
-						<span className="ent-aside">Previous transition</span>
+						<span className="ent-aside">Previous {one}</span>
 						<b className="ent-word">{previous.name}</b>
 					</Link>
 				) : (
@@ -185,11 +202,11 @@ export function MotionDetail({ slug }: { slug: string }) {
 				)}
 				{next ? (
 					<Link
-						to="/transitions/$slug"
-						params={{ slug: motionUrlSlug("transitions", next) }}
+						to={page.one}
+						params={{ slug: motionUrlSlug(kind, next) }}
 						rel="next"
 					>
-						<span className="ent-aside">Next transition</span>
+						<span className="ent-aside">Next {one}</span>
 						<b className="ent-word">{next.name}</b>
 					</Link>
 				) : null}
@@ -199,83 +216,122 @@ export function MotionDetail({ slug }: { slug: string }) {
 }
 
 /**
- * Where the transition is between its two views. It moves by itself while the
- * example plays, and dragging it shows any moment in between.
+ * The picture. Its words are the same on every page, so they do not belong in
+ * what a search engine quotes.
  */
-function Timeline({
-	stage,
-	slug,
-	paused,
-	onScrub,
-}: {
-	stage: React.RefObject<HTMLDivElement | null>;
-	slug: string;
-	paused?: boolean;
-	onScrub: () => void;
-}) {
-	const input = React.useRef<HTMLInputElement>(null);
-
-	React.useEffect(() => {
-		const el = input.current;
-		if (!el) return;
-		let frame = 0;
-		const follow = () => {
-			const at = progress(stage.current, slug);
-			el.value = String(at);
-			setTrack(el, at, paused);
-			if (!paused) frame = requestAnimationFrame(follow);
-		};
-		follow();
-		if (paused) return;
-
-		let inView = true;
-		const update = () => {
-			cancelAnimationFrame(frame);
-			if (inView && !document.hidden) follow();
-		};
-		const observer = new IntersectionObserver((entries) => {
-			inView = entries[entries.length - 1].isIntersecting;
-			update();
-		});
-		observer.observe(el);
-		document.addEventListener("visibilitychange", update);
-		return () => {
-			cancelAnimationFrame(frame);
-			observer.disconnect();
-			document.removeEventListener("visibilitychange", update);
-		};
-	}, [stage, slug, paused]);
-
+function Shot({ children }: { children: React.ReactNode }) {
 	return (
-		<label className="mtime" data-at="before">
-			<span>Before</span>
-			<input
-				ref={input}
-				type="range"
-				min={0}
-				max={1}
-				step={0.01}
-				defaultValue={0}
-				aria-label="Moment between the view before and the view after"
-				onChange={(e) => {
-					const at = Number(e.currentTarget.value);
-					onScrub();
-					scrub(stage.current, slug, at);
-					setTrack(e.currentTarget, at, true);
-				}}
-			/>
-			<span>After</span>
-		</label>
+		<div className="mdet-shot bw-fit" data-nosnippet="">
+			{children}
+		</div>
 	);
 }
 
-function setTrack(input: HTMLInputElement, at: number, paused?: boolean) {
-	input.style.setProperty("--at", String(at));
-	input.setAttribute(
-		"aria-valuetext",
-		paused ? `${Math.round(at * 100)}% of the way` : "Playing",
+/** A transition, with its progress, its speed and a pause button under it. */
+function Player({ item }: { item: MotionItem }) {
+	const { slug } = item;
+	const stage = React.useRef<HTMLDivElement>(null);
+	const { paused, setPaused } = usePlayback();
+	const tempo = useSpeed();
+	return (
+		<>
+			<Shot>
+				<div className="clay-rim">
+					<MotionPreview
+						ref={stage}
+						kind="transitions"
+						slug={slug}
+						paused={paused}
+						rate={tempo.rate}
+					/>
+				</div>
+			</Shot>
+			<MotionControls
+				stage={stage}
+				slug={slug}
+				paused={paused}
+				setPaused={setPaused}
+				tempo={tempo}
+			/>
+		</>
 	);
-	const label = input.parentElement as HTMLElement;
-	const side = at < 0.5 ? "before" : "after";
-	if (label.dataset.at !== side) label.dataset.at = side;
+}
+
+function Fit({
+	title,
+	icon,
+	list,
+}: {
+	title: string;
+	icon: typeof Tick02Icon;
+	list: string[];
+}) {
+	return (
+		<div>
+			<h3>{title}</h3>
+			<ul>
+				{list.map((line) => (
+					<li key={line}>
+						<HugeiconsIcon icon={icon} size={18} strokeWidth={2.2} />
+						{line}
+					</li>
+				))}
+			</ul>
+		</div>
+	);
+}
+
+/**
+ * Another style or transition: its picture and its name. The picture holds
+ * still, so that only the one of this page moves, until the mouse is on it.
+ */
+function MotionLink({
+	kind,
+	slug,
+	children,
+}: {
+	kind: MotionKind;
+	slug: string;
+	children?: React.ReactNode;
+}) {
+	const item = MOTION[kind].items.find((entry) => entry.slug === slug);
+	const [ref, near] = useNear<HTMLAnchorElement>(
+		item !== undefined && isShot(shotOf(kind, item)),
+	);
+	const [over, setOver] = React.useState(false);
+	const stage = React.useRef<HTMLDivElement>(null);
+	const still = usePlayback().paused;
+	if (!item) return null;
+	return (
+		<Link
+			ref={ref}
+			to={PAGES[kind].one}
+			params={{ slug: motionUrlSlug(kind, item) }}
+			className="mdet-link"
+			onPointerEnter={(e) => setOver(e.pointerType === "mouse")}
+			onPointerLeave={() => {
+				setOver(false);
+				// Before and after it moves, one transition looks like any other.
+				if (kind === "transitions") rest(stage.current, item);
+			}}
+		>
+			<span className="mdet-thumb" aria-hidden="true">
+				{near ? (
+					<MotionPreview
+						ref={stage}
+						kind={kind}
+						slug={slug}
+						paused={still || !over}
+						caption={false}
+					/>
+				) : (
+					<span className="mprev" />
+				)}
+			</span>
+			<span className="mdet-about">
+				<b className="ent-word">{item.name}</b>
+				{children ? <span className="mdet-note">{children}</span> : null}
+			</span>
+		</Link>
+	);
 }

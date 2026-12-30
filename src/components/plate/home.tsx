@@ -4,8 +4,7 @@ import { Arrow } from "@/components/arrow";
 import { Synonyms } from "@/components/synonyms";
 import { quietFocus } from "@/lib/page-motion";
 import { akaOf, titleOf, toWord } from "@/lib/words";
-import { guessSearch, type HomeSearch } from "./links";
-import { motionPlate } from "./motion-plate-loader";
+import { guessSearch } from "./links";
 import { PageIndex, pageSearch } from "./page-index";
 import { PlateStage } from "./plate-stage";
 import { canQuiz } from "./quiz";
@@ -14,62 +13,23 @@ import { namesOn, pageName, SCENES, sceneFor, sceneOf } from "./scenes";
 import { WordHeader, WordNames } from "./word-header";
 import { WordIndex } from "./word-index";
 
-// Its styles come with the page itself: loaded with its code, they would be
-// missing from the server's HTML, and the first paint would have no layout.
-import "./motion-plate.css";
-import "./motion-prompt.css";
-
-function MotionView(props: React.ComponentProps<typeof motionPlate.Lazy>) {
-	// Settled once, as switching from one to the other would start it over.
-	const [View] = React.useState(() => motionPlate.loaded ?? motionPlate.Lazy);
-	return <View {...props} />;
-}
-
-const FIRST_MOTION = {
-	styles: "iso",
-	transitions: "shared-element",
-} as const;
-
 const route = getRouteApi("/");
-
-const KINDS: {
-	view: HomeSearch["view"];
-	title: string;
-	line: string;
-}[] = [
-	{
-		view: undefined,
-		title: "The visual dictionary for web UI",
-		line: "For when you know what you want, but not what it’s called.",
-	},
-	{
-		view: "styles",
-		title: "Visual styles for UI and motion",
-		line: "Select any style to preview it live and copy a prompt for web or video.",
-	},
-	{
-		view: "transitions",
-		title: "UI and page transitions by name",
-		line: "Preview each transition live, scrub through it, and copy the prompt.",
-	},
-];
 
 export function Home() {
 	const search = route.useSearch();
 	const { bodies, drawn } = route.useLoaderData();
 	const navigate = route.useNavigate();
 	const router = useRouter();
-	const { view } = search;
 
 	const words = React.useMemo(
 		() => new Map(bodies.map((body) => [body.slug, toWord(body)])),
 		[bodies],
 	);
 	const word =
-		view || !search.item || !sceneOf.has(search.item)
+		!search.item || !sceneOf.has(search.item)
 			? undefined
 			: words.get(search.item);
-	const at = view || word ? undefined : search.at;
+	const at = word ? undefined : search.at;
 	const scene =
 		(word && sceneFor(word.slug, search.page)) ??
 		(at ? sceneFor(at, search.page) : undefined) ??
@@ -77,10 +37,9 @@ export function Home() {
 		SCENES[0];
 	const names = namesOn(scene);
 	const lit = at && names.includes(at) ? at : null;
-	const kind = KINDS.find((k) => k.view === view) ?? KINDS[0];
 
 	const [game, setGame] = React.useState<Game | null>(null);
-	const wantQuiz = Boolean(search.quiz) && !word && !view && canQuiz(names);
+	const wantQuiz = Boolean(search.quiz) && !word && canQuiz(names);
 	const playing = game && wantQuiz && game.page === scene.id;
 	if (game && !wantQuiz) setGame(null);
 
@@ -97,13 +56,13 @@ export function Home() {
 
 	// The part the mouse is on, whose other names show in place of the line.
 	const [hovered, setHovered] = React.useState<string | null>(null);
-	const hoverFor = `${scene.id}|${view ?? ""}|${word?.slug ?? ""}|${playing ? 1 : 0}`;
+	const hoverFor = `${scene.id}|${word?.slug ?? ""}|${playing ? 1 : 0}`;
 	const [hoverAt, setHoverAt] = React.useState(hoverFor);
 	if (hoverAt !== hoverFor) {
 		setHoverAt(hoverFor);
 		setHovered(null);
 	}
-	const peek = !view && !word && !playing ? hovered : null;
+	const peek = !word && !playing ? hovered : null;
 
 	const top = React.useRef<HTMLDivElement>(null);
 
@@ -142,11 +101,11 @@ export function Home() {
 		const lost = !at || at === document.body || Boolean(at.closest("[inert]"));
 		if (slug && (!before || lost))
 			top.current.querySelector<HTMLElement>("h1")?.focus(quietFocus());
-		if (!slug && before && !view)
+		if (!slug && before)
 			top.current
 				.querySelector<HTMLElement>(`.pl-lb.part[data-key="${before}"] a`)
 				?.focus({ preventScroll: true });
-	}, [slug, view]);
+	}, [slug]);
 
 	const openPart = (next: string | null) => {
 		if (next) {
@@ -258,10 +217,12 @@ export function Home() {
 						/>
 					) : (
 						<div className="intro">
-							<h1>{kind.title}</h1>
+							<h1>The visual dictionary for web UI</h1>
 							{/* The line keeps its room, so nothing moves when it is swapped. */}
 							<div className="intro-line" data-peek={peek ? "" : undefined}>
-								<p>{kind.line}</p>
+								<p>
+									For when you know what you want, but not what it’s called.
+								</p>
 								{peek ? (
 									<div className="intro-peek" key={peek}>
 										<span className="intro-peek-name">{titleOf(peek)}</span>
@@ -274,43 +235,24 @@ export function Home() {
 									</div>
 								) : null}
 							</div>
-							{view ? null : <PageIndex scene={scene} />}
+							<PageIndex scene={scene} />
 						</div>
 					)}
 				</div>
-				{view ? (
-					<React.Suspense fallback={null}>
-						<MotionView
-							key={view}
-							kind={view}
-							slug={search.item ?? FIRST_MOTION[view]}
-							onPick={(item) =>
-								navigate({
-									search: { view, item },
-									replace: true,
-									resetScroll: false,
-								})
-							}
-						/>
-					</React.Suspense>
-				) : (
-					<>
-						<h2 className="sr-only">{pageName(scene)}</h2>
-						<PlateStage
-							scene={scene}
-							open={slug}
-							onOpen={openPart}
-							parts={word?.parts}
-							drawn={drawn}
-							lit={lit}
-							onUnlit={unlight}
-							quiz={quiz}
-							onHotChange={setHovered}
-						>
-							{word ? <WordNames word={word} /> : null}
-						</PlateStage>
-					</>
-				)}
+				<h2 className="sr-only">{pageName(scene)}</h2>
+				<PlateStage
+					scene={scene}
+					open={slug}
+					onOpen={openPart}
+					parts={word?.parts}
+					drawn={drawn}
+					lit={lit}
+					onUnlit={unlight}
+					quiz={quiz}
+					onHotChange={setHovered}
+				>
+					{word ? <WordNames word={word} /> : null}
+				</PlateStage>
 			</div>
 			<WordIndex />
 		</div>

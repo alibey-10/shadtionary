@@ -73,9 +73,9 @@ describe("motionBetween", () => {
 	it("names the picture of the deeper page, in both directions", () => {
 		expect(go("/styles", "/styles/duotone")?.shot).toBe("styles/duotone");
 		expect(undo("/styles", "/styles/duotone")?.shot).toBe("styles/duotone");
-		expect(go("/transitions/push", "/?view=transitions&item=push")?.shot).toBe(
-			"transitions:push",
-		);
+		expect(
+			go("/transitions/push", "/transitions/quick-view?item=push")?.shot,
+		).toBe("transitions:push");
 		expect(go("/styles/duotone", "/styles")?.shot).toBeUndefined();
 	});
 });

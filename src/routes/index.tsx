@@ -1,20 +1,14 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { Home } from "@/components/plate/home";
 import { parseHomeSearch } from "@/components/plate/links";
-import { motionPlate } from "@/components/plate/motion-plate-loader";
 import { canonicalOrigin } from "@/lib/seo-middleware";
 import { loadWords } from "@/lib/words.functions";
 
 export const Route = createFileRoute("/")({
 	component: Home,
 	validateSearch: parseHomeSearch,
-	// Here and not in the loader, which only runs for the first view of this
-	// page. The old page stays until the new one can be drawn as a whole.
-	beforeLoad: async ({ search }) => {
-		if (search.view) await motionPlate.load().catch(() => {});
-	},
 	loader: async ({ location }) => {
-		const { view, page, item, at } = parseHomeSearch(location.search);
+		const { page, item, at } = parseHomeSearch(location.search);
 		const { sceneFor, SCENES } = await import("@/components/plate/scenes");
 		const slug = item ?? at;
 		const scene =
@@ -22,7 +16,7 @@ export const Route = createFileRoute("/")({
 			(SCENES.find((s) => s.id === page) ?? SCENES[0]);
 		// With its code here, the server can put the labelled page in the HTML.
 		// Later on the drawing itself tells which parts it names.
-		const first = typeof window === "undefined" && !view;
+		const first = typeof window === "undefined";
 		const [words] = await Promise.all([
 			loadWords({ data: first ? { open: item, page } : {} }),
 			scene.load().catch(() => {}),
@@ -34,11 +28,11 @@ export const Route = createFileRoute("/")({
 		const { descriptionFor, titleFor } = await import(
 			"@/components/plate/title"
 		);
-		const { view, item, q, quiz } = match.search;
+		const { item, q, quiz } = match.search;
 		const title = titleFor(match.search);
 		const description = descriptionFor(match.search);
 		const noindex = Boolean(q || quiz);
-		const isHome = !view && !item && !q && !quiz;
+		const isHome = !item && !q && !quiz;
 		const origin = canonicalOrigin(match.context.origin);
 
 		return {

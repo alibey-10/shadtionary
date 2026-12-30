@@ -71,22 +71,20 @@ export function resolveMotionItem(
 	};
 }
 
+/** The headline of its page, which the document title starts with. */
+export function motionPageName(
+	kind: MotionUrlKind,
+	item: { name: string },
+): string {
+	return `${item.name} ${kind === "styles" ? "Style" : "Transition"}`;
+}
+
 export function motionPageTitle(
 	kind: MotionUrlKind,
 	item: { name: string },
 ): string {
-	if (kind === "styles") {
-		return `${item.name} Style - Visual styles - Shadtionary`;
-	}
-	const candidates = [
-		`${item.name} Transition: Live Preview & Prompt - Shadtionary`,
-		`${item.name} Transition: Live Preview - Shadtionary`,
-		`${item.name} Transition - Shadtionary`,
-	];
-	return (
-		candidates.find((candidate) => candidate.length <= 60) ??
-		candidates[candidates.length - 1]
-	);
+	const section = kind === "styles" ? "Visual styles" : "UI transitions";
+	return `${motionPageName(kind, item)} - ${section} - Shadtionary`;
 }
 
 function clampDescription(text: string, maxLength = 160): string {
@@ -106,9 +104,42 @@ export function motionPageDescription(
 	const suffix =
 		kind === "styles"
 			? " Preview it live and copy a prompt for web or video."
-			: " Preview it live, scrub the timeline, and copy the prompt.";
+			: " Preview it live and copy a prompt for your AI tool.";
 	if (base.length <= 105 && base.length + suffix.length <= 160) {
 		return `${base}${suffix}`;
 	}
 	return base;
+}
+
+/**
+ * The address state of a quick view: `item` is the slug of the one that is shown.
+ * Takes a spelled-out name too, for old links, and drops what it does not know.
+ */
+export const quickViewSearch =
+	(kind: MotionUrlKind) =>
+	(search: Record<string, unknown>): { item?: string } => ({
+		item:
+			typeof search.item === "string"
+				? resolveMotionItem(kind, search.item)?.item.slug
+				: undefined,
+	});
+
+export function quickViewMeta(kind: MotionUrlKind, slug?: string) {
+	const items = ITEMS_BY_KIND[kind];
+	const item = items.find((entry) => entry.slug === slug);
+	const section = kind === "styles" ? "Styles" : "Transitions";
+	const title = item
+		? `${item.name} - ${section} quick view - Shadtionary`
+		: `Quick view of ${items.length} ${kind === "styles" ? "visual styles" : "web UI transitions"} - Shadtionary`;
+	const description =
+		item?.desc ??
+		(kind === "styles"
+			? `Go through ${items.length} visual styles one at a time: see each one live on the same page, then copy a prompt for web or video.`
+			: `Go through ${items.length} web UI transitions one at a time: play, slow down or scrub each one, then copy a prompt for it.`);
+	return [
+		{ title },
+		{ name: "description", content: description },
+		{ property: "og:title", content: title },
+		{ property: "og:description", content: description },
+	];
 }

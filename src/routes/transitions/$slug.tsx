@@ -1,6 +1,7 @@
 import { createFileRoute, notFound, redirect } from "@tanstack/react-router";
 import { MotionDetail } from "@/components/motion-detail";
 import { MOTION } from "@/components/plate/motion-preview";
+import { loadMotionNotes } from "@/lib/motion-notes.functions";
 import {
 	motionPageDescription,
 	motionPageTitle,
@@ -32,10 +33,15 @@ export const Route = createFileRoute("/transitions/$slug")({
 			});
 		}
 	},
-	loader: ({ params }) => {
+	loader: async ({ params }) => {
 		const resolved = resolveMotionItem("transitions", params.slug);
 		if (!resolved) throw notFound();
-		return { slug: resolved.item.slug, urlSlug: resolved.canonicalSlug };
+		const { slug } = resolved.item;
+		return {
+			slug,
+			urlSlug: resolved.canonicalSlug,
+			notes: await loadMotionNotes({ data: { kind: "transitions", slug } }),
+		};
 	},
 	staleTime: Number.POSITIVE_INFINITY,
 	preloadStaleTime: Number.POSITIVE_INFINITY,
@@ -112,6 +118,8 @@ export const Route = createFileRoute("/transitions/$slug")({
 });
 
 function TransitionDetailPage() {
-	const { slug } = Route.useLoaderData();
-	return <MotionDetail slug={slug} />;
+	const { slug, notes } = Route.useLoaderData();
+	return (
+		<MotionDetail key={slug} kind="transitions" slug={slug} notes={notes} />
+	);
 }
