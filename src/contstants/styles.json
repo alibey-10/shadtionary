@@ -873,6 +873,16 @@
 			"pagePrompt": "Restyle this page as grunge: dirty black and bone white with one worn red, scratched and stained textures, distressed condensed headings, torn edges and tape."
 		},
 		{
+			"slug": "indus",
+			"category": "mood",
+			"base": 6,
+			"name": "Industrial",
+			"aka": "Factory look, warehouse style, urban loft",
+			"desc": "A factory that nobody tried to hide: bare concrete, dark steel, bolts, stencil letters and warning stripes.",
+			"prompt": "industrial style, bare concrete wall, dark steel beam with bolts, riveted steel plates swinging from a crane hook, hazard stripes, stencil lettering, hard side light",
+			"pagePrompt": "Restyle this page as industrial: bare concrete and dark steel with one safety yellow, bolted beams, riveted plates, a hazard stripe, square buttons and condensed stencil headings."
+		},
+		{
 			"slug": "aero",
 			"category": "mood",
 			"base": 6,
