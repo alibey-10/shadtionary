@@ -113,25 +113,57 @@
 .ggroup > ul {
 	display: grid;
 	grid-template-columns: repeat(auto-fill, minmax(min(330px, 100%), 1fr));
-	column-gap: 28px;
+	column-gap: 24px;
 }
-/* Cards in a row line up their names, texts and full-page buttons. */
+/* Cards in a row line up their names and texts. Each card sits slightly above
+   the page like the chosen choice in .pseg: flat paper, a hairline rim and a
+   soft shadow. */
 .gcard {
+	--lift:
+		0 0 0 0.5px rgb(23 22 17 / 0.08), 0 1px 1.5px rgb(23 22 17 / 0.09),
+		0 3px 8px rgb(23 22 17 / 0.05);
+	--lift-hover:
+		0 0 0 0.5px rgb(23 22 17 / 0.12), 0 2px 4px rgb(23 22 17 / 0.09),
+		0 10px 24px rgb(23 22 17 / 0.09);
+	position: relative;
+	isolation: isolate;
 	display: grid;
-	grid-row: span 6;
+	grid-row: span 5;
 	grid-template-rows: subgrid;
 	row-gap: 0;
-	margin-bottom: 44px;
+	margin-bottom: 24px;
+	padding: 8px 8px 16px;
+	border-radius: 18px;
+	background: var(--pl-paper);
+	box-shadow: var(--lift);
 	font-size: var(--pl-text-md);
 	line-height: 1.48;
 	scroll-margin-top: calc(var(--header-h) + 32px);
+	transition: box-shadow 0.18s ease;
 }
-.gcard[data-target="true"] {
+/* A shadow hardly shows in the dark, so the hairline is light (as in .pseg). */
+.dark .gcard {
+	--lift:
+		0 0 0 0.5px rgb(255 246 222 / 0.1), 0 1px 2px rgb(0 0 0 / 0.3),
+		0 3px 8px rgb(0 0 0 / 0.22);
+	--lift-hover:
+		0 0 0 0.5px rgb(255 246 222 / 0.18), 0 2px 5px rgb(0 0 0 / 0.38),
+		0 10px 26px rgb(0 0 0 / 0.38);
+}
+.gcard > :not(.gshot) {
+	padding-inline: 8px;
+}
+.gcard[data-target="true"],
+.gcard:has(> h3 a:focus-visible) {
 	outline: 3px solid var(--pl-a);
-	outline-offset: 10px;
-	border-radius: 14px;
+	outline-offset: 3px;
+}
+.gcard:has(> h3 a:hover) {
+	box-shadow: var(--lift-hover);
 }
 .gcard .mprev {
+	border: 1px solid var(--pl-line);
+	border-radius: 10px;
 	background: var(--pl-paper);
 }
 .gshot {
@@ -142,6 +174,7 @@
 	position: absolute;
 	left: 10px;
 	bottom: 10px;
+	z-index: 2;
 	display: grid;
 	place-items: center;
 	width: 40px;
@@ -169,11 +202,21 @@
 	letter-spacing: -0.015em;
 	color: var(--pl-ink);
 }
+.gcard h3 a {
+	transition: color 0.15s ease;
+}
+.gcard h3 a::after {
+	content: "";
+	position: absolute;
+	inset: 0;
+	z-index: 1;
+	border-radius: inherit;
+}
 .gcard h3 a:hover {
-	text-decoration: underline;
-	text-decoration-color: var(--pl-a);
-	text-decoration-thickness: 3px;
-	text-underline-offset: 4px;
+	color: var(--pl-a-text);
+}
+.gcard h3 a:focus-visible {
+	outline: none;
 }
 .gcard p {
 	text-wrap: pretty;
@@ -211,20 +254,6 @@
 	line-height: 1.4;
 	color: var(--pl-n4);
 }
-.gcard .gmore {
-	grid-row: 6;
-	justify-self: end;
-	align-self: end;
-	margin-top: 10px;
-}
-.gcard .gmore svg {
-	flex: none;
-	width: 15px;
-	transition: transform 0.15s;
-}
-.gcard .gmore:is(:hover, :focus-visible) svg {
-	transform: translateX(2px);
-}
 
 @media (max-width: 1159px) {
 	.ggroup {
@@ -237,12 +266,6 @@
 	}
 	.gname p {
 		margin-top: 4px;
-	}
-}
-/* Align the ghost button's arrow with the card's right edge. */
-@media (min-width: 860px) {
-	.gcard .gmore {
-		margin-right: -12px;
 	}
 }
 @media (max-width: 859px) {
@@ -269,14 +292,19 @@
 
 @media (prefers-reduced-motion: reduce) {
 	.gdeck rect,
-	.gcard .gmore svg {
+	.gcard,
+	.gcard h3 a {
 		transition: none;
 	}
 }
 
 /* High contrast themes drop backgrounds, so outline the targeted card. */
 @media (forced-colors: active) {
-	.gcard[data-target="true"] {
+	.gcard {
+		border: 1px solid CanvasText;
+	}
+	.gcard[data-target="true"],
+	.gcard:has(> h3 a:focus-visible) {
 		outline-color: Highlight;
 	}
 }

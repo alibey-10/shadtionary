@@ -2,7 +2,6 @@ import { PauseIcon, PlayIcon } from "@hugeicons/core-free-icons";
 import { HugeiconsIcon } from "@hugeicons/react";
 import { Link, useLocation } from "@tanstack/react-router";
 import * as React from "react";
-import { Arrow } from "@/components/arrow";
 import {
 	MOTION,
 	type MotionItem,
@@ -151,15 +150,6 @@ function Card({
 			/>
 			<p className="gdesc">{item.desc}</p>
 			{item.how ? <p className="gbuilt">Built with: {item.how}</p> : null}
-			<Link
-				to={detailTo}
-				params={{ slug: detailSlug }}
-				className="pbtn small ghost gmore"
-			>
-				Closer look
-				<span className="sr-only"> at {item.name}</span>
-				<Arrow />
-			</Link>
 		</li>
 	);
 }
