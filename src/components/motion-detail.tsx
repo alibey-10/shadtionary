@@ -9,19 +9,13 @@ import * as React from "react";
 import { Arrow } from "@/components/arrow";
 import {
 	MOTION,
-	type MotionKind,
 	MotionPreview,
 	progress,
 	restart,
 	scrub,
 	usePlayback,
 } from "@/components/plate/motion-preview";
-import {
-	CopyPrompt,
-	MotionPrompt,
-	type PromptUse,
-	UseSwitch,
-} from "@/components/plate/motion-prompt";
+import { CopyPrompt, MotionPrompt } from "@/components/plate/motion-prompt";
 import { Synonyms } from "@/components/synonyms";
 import { motionUrlSlug } from "@/lib/motion-urls";
 import { splitAka } from "@/lib/words";
@@ -30,23 +24,12 @@ import "@/components/plate/plate.css";
 import "@/components/plate/motion-plate.css";
 import "./motion-detail.css";
 
-const USE_LABELS = {
-	page: "For a web page",
-	video: "For a video or animation",
-};
-
-export function MotionDetail({
-	kind,
-	slug,
-}: {
-	kind: MotionKind;
-	slug: string;
-}) {
-	const set = MOTION[kind];
+/** `/transitions/{slug}`. Styles have a page of their own, `StyleDetail`. */
+export function MotionDetail({ slug }: { slug: string }) {
+	const set = MOTION.transitions;
 	const at = set.items.findIndex((entry) => entry.slug === slug);
 	const item = set.items[at];
 	const { paused, setPaused, slow, setSlow, rate } = usePlayback();
-	const [use, setUse] = React.useState<PromptUse>("page");
 	const stage = React.useRef<HTMLDivElement>(null);
 
 	if (!item) return null;
@@ -57,18 +40,14 @@ export function MotionDetail({
 	);
 	const previous = set.items[at - 1];
 	const next = set.items[at + 1];
-	const detailTo = kind === "styles" ? "/styles/$slug" : "/transitions/$slug";
 
 	return (
 		<div className="ent mdet">
 			<header className="ent-head ent-wrap mdet-head">
 				<div className="ent-crumb">
-					<Link
-						to={kind === "styles" ? "/styles" : "/transitions"}
-						className="ent-back"
-					>
+					<Link to="/transitions" className="ent-back">
 						<Arrow flip />
-						All {kind}
+						All transitions
 					</Link>
 				</div>
 				<div className="ent-hero">
@@ -81,14 +60,14 @@ export function MotionDetail({
 								<strong>{category.name}</strong> — {category.note}
 							</p>
 						) : null}
-						{kind === "transitions" && item.how ? (
+						{item.how ? (
 							<p className="mdet-meta">Built with: {item.how}</p>
 						) : null}
 					</div>
 					<div className="ent-actions">
 						<Link
 							to="/"
-							search={{ view: kind, item: item.slug }}
+							search={{ view: "transitions", item: item.slug }}
 							className="pbtn"
 						>
 							Open in interactive showcase
@@ -104,7 +83,7 @@ export function MotionDetail({
 				<div className="mframe mdet-frame">
 					<MotionPreview
 						ref={stage}
-						kind={kind}
+						kind="transitions"
 						slug={item.slug}
 						paused={paused}
 						rate={rate}
@@ -119,31 +98,27 @@ export function MotionDetail({
 							/>
 							<span className="mlabel">{paused ? "Play" : "Pause"}</span>
 						</button>
-						{kind === "transitions" ? (
-							<>
-								<button
-									type="button"
-									onClick={() => {
-										restart(stage.current);
-										setPaused(false);
-									}}
-								>
-									<HugeiconsIcon
-										icon={ArrowReloadHorizontalIcon}
-										size={18}
-										strokeWidth={2.2}
-									/>
-									<span className="mlabel">Start over</span>
-								</button>
-								<Timeline
-									key={item.slug}
-									stage={stage}
-									slug={item.slug}
-									paused={paused}
-									onScrub={() => setPaused(true)}
-								/>
-							</>
-						) : null}
+						<button
+							type="button"
+							onClick={() => {
+								restart(stage.current);
+								setPaused(false);
+							}}
+						>
+							<HugeiconsIcon
+								icon={ArrowReloadHorizontalIcon}
+								size={18}
+								strokeWidth={2.2}
+							/>
+							<span className="mlabel">Start over</span>
+						</button>
+						<Timeline
+							key={item.slug}
+							stage={stage}
+							slug={item.slug}
+							paused={paused}
+							onScrub={() => setPaused(true)}
+						/>
 						<button
 							type="button"
 							className="mslow"
@@ -157,21 +132,8 @@ export function MotionDetail({
 
 				<div className="mdet-prompt">
 					<h2>Prompt</h2>
-					<MotionPrompt
-						item={item}
-						use={use}
-						choice={
-							item.pagePrompt ? (
-								<UseSwitch
-									legend={`Prompt for ${item.name}`}
-									labels={USE_LABELS}
-									use={use}
-									onUse={setUse}
-								/>
-							) : null
-						}
-					>
-						<CopyPrompt item={item} use={use} className="pbtn solid" />
+					<MotionPrompt item={item} use="page">
+						<CopyPrompt item={item} use="page" className="pbtn solid" />
 					</MotionPrompt>
 				</div>
 			</section>
@@ -186,8 +148,8 @@ export function MotionDetail({
 								return (
 									<li key={other.slug}>
 										<Link
-											to={detailTo}
-											params={{ slug: motionUrlSlug(kind, other) }}
+											to="/transitions/$slug"
+											params={{ slug: motionUrlSlug("transitions", other) }}
 											className="mdet-card"
 										>
 											<b className="ent-word">{other.name}</b>
@@ -206,17 +168,15 @@ export function MotionDetail({
 
 			<nav
 				className="ent-turn ent-wrap mdet-turn"
-				aria-label={kind === "styles" ? "Next styles" : "Next transitions"}
+				aria-label="Next transitions"
 			>
 				{previous ? (
 					<Link
-						to={detailTo}
-						params={{ slug: motionUrlSlug(kind, previous) }}
+						to="/transitions/$slug"
+						params={{ slug: motionUrlSlug("transitions", previous) }}
 						rel="prev"
 					>
-						<span className="ent-aside">
-							Previous {kind === "styles" ? "style" : "transition"}
-						</span>
+						<span className="ent-aside">Previous transition</span>
 						<b className="ent-word">{previous.name}</b>
 					</Link>
 				) : (
@@ -224,13 +184,11 @@ export function MotionDetail({
 				)}
 				{next ? (
 					<Link
-						to={detailTo}
-						params={{ slug: motionUrlSlug(kind, next) }}
+						to="/transitions/$slug"
+						params={{ slug: motionUrlSlug("transitions", next) }}
 						rel="next"
 					>
-						<span className="ent-aside">
-							Next {kind === "styles" ? "style" : "transition"}
-						</span>
+						<span className="ent-aside">Next transition</span>
 						<b className="ent-word">{next.name}</b>
 					</Link>
 				) : null}

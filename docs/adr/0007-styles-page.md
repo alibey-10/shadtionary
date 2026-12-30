@@ -2,7 +2,7 @@
 
 ## Status
 
-Accepted — 2026-11-18. The previews were replaced by one shared hero section in [ADR-0011](0011-one-hero-for-every-style.md). On 2026-12-30 the list grew to 97 styles in 8 categories, adding Eras & movements and Moods & aesthetics.
+Accepted — 2026-11-18. The previews were replaced by one shared hero section in [ADR-0011](0011-one-hero-for-every-style.md). On 2026-12-30 the list grew to 97 styles in 8 categories, adding Eras & movements and Moods & aesthetics. "No detail pages" no longer holds: every style has a page at `/styles/{slug}`, with text from `src/contstants/style-notes.json`.
 
 ## Context
 

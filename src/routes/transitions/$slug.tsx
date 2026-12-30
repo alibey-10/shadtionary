@@ -113,5 +113,5 @@ export const Route = createFileRoute("/transitions/$slug")({
 
 function TransitionDetailPage() {
 	const { slug } = Route.useLoaderData();
-	return <MotionDetail kind="transitions" slug={slug} />;
+	return <MotionDetail slug={slug} />;
 }

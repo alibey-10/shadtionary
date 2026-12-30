@@ -1,0 +1,3773 @@
+{
+	"flat": {
+		"signs": [
+			{
+				"name": "Solid fills",
+				"text": "Every shape is one even color, from edge to edge"
+			},
+			{
+				"name": "No depth",
+				"text": "No shadows, bevels or gradients, so nothing seems to float"
+			},
+			{
+				"name": "Simple geometry",
+				"text": "Icons and people are reduced to circles, boxes and a few curves"
+			},
+			{
+				"name": "Color does the work",
+				"text": "Contrast between colors separates things, where other styles use shadows"
+			}
+		],
+		"uses": [
+			"Explainer videos and onboarding screens",
+			"Icon sets and illustrations that must load fast and scale to any size",
+			"Brands that want to look friendly and easy to understand"
+		],
+		"avoid": [
+			"Dense interfaces, where people need shadows or borders to see what can be clicked",
+			"Products that must look handmade or luxurious"
+		],
+		"confused": [
+			{
+				"slug": "corp",
+				"text": "Corporate Memphis is flat too, but it is about people: small heads, long limbs and a purple and orange palette."
+			},
+			{
+				"slug": "minimal",
+				"text": "Minimalism removes things. Flat design can be busy, as long as every shape stays plain."
+			}
+		]
+	},
+	"swiss": {
+		"signs": [
+			{
+				"name": "A visible grid",
+				"text": "Text and pictures start on the same few vertical lines"
+			},
+			{
+				"name": "Text set flush left",
+				"text": "The left edge is straight and the right edge is ragged"
+			},
+			{
+				"name": "One sans-serif",
+				"text": "Helvetica or a relative of it, with size and weight as the only variation"
+			},
+			{
+				"name": "One accent",
+				"text": "Mostly black and white, with a single strong color, often red"
+			}
+		],
+		"uses": [
+			"Portfolios, museums and architecture studios",
+			"Pages with a lot of text that must stay in order",
+			"Documentation and reports"
+		],
+		"avoid": [
+			"Playful products, where the strict order can feel cold",
+			"Pages without much to say, because there is nothing to hide behind"
+		],
+		"confused": [
+			{
+				"slug": "minimal",
+				"text": "Minimalism takes elements away. Swiss design may show a lot, but puts all of it on a grid."
+			},
+			{
+				"slug": "bau",
+				"text": "Bauhaus builds pictures from circles and bars. Swiss design leaves the work to type and space."
+			}
+		]
+	},
+	"bau": {
+		"signs": [
+			{
+				"name": "Basic shapes",
+				"text": "Circles, half circles, squares and bars are the whole vocabulary"
+			},
+			{
+				"name": "Primary colors",
+				"text": "Red, yellow and blue, with black, on off-white"
+			},
+			{
+				"name": "Balance without symmetry",
+				"text": "Large and small shapes weigh each other out"
+			},
+			{
+				"name": "Geometric type",
+				"text": "Letters look drawn with a compass and a ruler"
+			}
+		],
+		"uses": [
+			"Design schools, events and exhibitions",
+			"Posters, covers and large hero sections",
+			"Brands built on craft and clear thinking"
+		],
+		"avoid": [
+			"Interfaces with many states, because three loud colors leave none for errors and warnings",
+			"Topics that need a soft or intimate tone"
+		],
+		"confused": [
+			{
+				"slug": "stijl",
+				"text": "De Stijl allows only straight lines and right angles. Bauhaus loves the circle."
+			},
+			{
+				"slug": "memphis",
+				"text": "Memphis takes the same shapes and scatters them for fun, with squiggles and patterns."
+			}
+		]
+	},
+	"memphis": {
+		"signs": [
+			{
+				"name": "Squiggles and zigzags",
+				"text": "Short black lines that decorate and mean nothing"
+			},
+			{
+				"name": "Loud colors",
+				"text": "Pink, turquoise and yellow next to black and white"
+			},
+			{
+				"name": "Scattered layout",
+				"text": "Shapes lie around the content like confetti"
+			},
+			{
+				"name": "Small patterns",
+				"text": "Dots, stripes and grids fill single shapes"
+			}
+		],
+		"uses": [
+			"Party invitations, festivals and youth brands",
+			"Social posts and campaigns that run for a short time",
+			"Anything that plays with the 1980s"
+		],
+		"avoid": [
+			"Long texts, because the shapes compete with every line",
+			"Serious subjects such as banking or health"
+		],
+		"confused": [
+			{
+				"slug": "corp",
+				"text": "Corporate Memphis borrows the name, not the patterns. It shows flat people with long limbs."
+			},
+			{
+				"slug": "bau",
+				"text": "Bauhaus uses the same basic shapes, but places them with care and keeps to primary colors."
+			}
+		]
+	},
+	"nb": {
+		"signs": [
+			{
+				"name": "Thick black borders",
+				"text": "Every card, button and field has the same heavy outline"
+			},
+			{
+				"name": "Hard shadows",
+				"text": "A solid black copy, moved down and to the side, with no blur"
+			},
+			{
+				"name": "Flat bright color",
+				"text": "Yellow, pink, mint or lilac fills whole blocks"
+			},
+			{
+				"name": "Buttons that press",
+				"text": "On click, a button moves onto its own shadow"
+			}
+		],
+		"uses": [
+			"Landing pages for creative tools and indie products",
+			"Portfolios and newsletters with a strong voice",
+			"Small apps with few elements on each screen"
+		],
+		"avoid": [
+			"Dense dashboards, where heavy borders add up to noise",
+			"Brands that want to look calm or exclusive"
+		],
+		"confused": [
+			{
+				"slug": "brut",
+				"text": "Brutalism is raw and mostly colorless. Neo-brutalism is its tidy, cheerful relative."
+			},
+			{
+				"slug": "memphis",
+				"text": "Memphis has loud colors too, but it decorates with loose shapes instead of boxes and shadows."
+			}
+		]
+	},
+	"pop": {
+		"signs": [
+			{
+				"name": "Printed dots",
+				"text": "Areas are filled with rows of round dots, as in old comics"
+			},
+			{
+				"name": "Black outlines",
+				"text": "Thick lines around people, objects and letters"
+			},
+			{
+				"name": "Starbursts",
+				"text": "Spiky shapes hold prices, shouts and labels"
+			},
+			{
+				"name": "Sound words",
+				"text": "POW and BAM are drawn as pictures"
+			}
+		],
+		"uses": [
+			"Sales, launches and campaigns that should shout",
+			"Games, toys and entertainment",
+			"Stickers and social posts"
+		],
+		"avoid": [
+			"Pages for reading, because everything asks for attention at once",
+			"Subjects where a joke would be out of place"
+		],
+		"confused": [
+			{
+				"slug": "half",
+				"text": "Halftone is only the printing method, one color of dots. Pop art adds outlines, bright color and comic lettering."
+			},
+			{
+				"slug": "cel",
+				"text": "Cel shading comes from animation: hard shadows and speed lines, without the printed dots."
+			}
+		]
+	},
+	"paper": {
+		"signs": [
+			{
+				"name": "Stacked sheets",
+				"text": "Every layer is a flat piece with an even color"
+			},
+			{
+				"name": "Soft shadows",
+				"text": "They fall from each layer onto the next and show the distance"
+			},
+			{
+				"name": "Cut edges",
+				"text": "Curves are a little uneven, as if made with scissors"
+			},
+			{
+				"name": "Matte color",
+				"text": "No shine, sometimes a faint paper grain"
+			}
+		],
+		"uses": [
+			"Children's books, education and storytelling",
+			"Seasonal greetings and campaigns",
+			"Hero pictures with a gentle parallax when scrolling"
+		],
+		"avoid": [
+			"Interfaces with many small parts, where every shadow adds clutter",
+			"Technical products that need to look exact"
+		],
+		"confused": [
+			{
+				"slug": "collage",
+				"text": "A collage mixes torn scraps, photos and print. Paper cutout is one clean material."
+			},
+			{
+				"slug": "material",
+				"text": "Material Design took the idea of stacked paper and made strict rules for screens from it."
+			}
+		]
+	},
+	"collage": {
+		"signs": [
+			{
+				"name": "Mixed sources",
+				"text": "Photos, newsprint, drawings and type share one picture"
+			},
+			{
+				"name": "Torn and cut edges",
+				"text": "Pieces keep the marks of how they were taken apart"
+			},
+			{
+				"name": "Tape and overlap",
+				"text": "Things lie on top of each other, slightly crooked"
+			},
+			{
+				"name": "Changing scale",
+				"text": "A huge hand can stand next to a tiny house"
+			}
+		],
+		"uses": [
+			"Music, fashion and culture magazines",
+			"Stories that bring many voices or times together",
+			"Posters and title sequences"
+		],
+		"avoid": [
+			"Step-by-step tasks such as checkout, which need a clear order",
+			"Small screens, where the details get lost"
+		],
+		"confused": [
+			{
+				"slug": "zine",
+				"text": "A punk zine is a collage in a bad mood: photocopied, high contrast, with ransom-note letters."
+			},
+			{
+				"slug": "paper",
+				"text": "Paper cutout uses clean colored sheets, with no photos or scraps."
+			}
+		]
+	},
+	"minimal": {
+		"signs": [
+			{
+				"name": "Empty space",
+				"text": "Most of the page is left blank on purpose"
+			},
+			{
+				"name": "Few colors",
+				"text": "Usually black, white and at most one accent"
+			},
+			{
+				"name": "Few sizes",
+				"text": "One typeface in two or three sizes sets the whole order"
+			},
+			{
+				"name": "Exact spacing",
+				"text": "With so little to see, a small mistake is noticed at once"
+			}
+		],
+		"uses": [
+			"Portfolios, photography and single products",
+			"Writing and reading apps",
+			"Brands that want to look confident"
+		],
+		"avoid": [
+			"Pages with a lot to compare, such as large shops",
+			"Projects without good content, because the style cannot cover for it"
+		],
+		"confused": [
+			{
+				"slug": "swiss",
+				"text": "Swiss design is about the grid and may be full of text. Minimalism is about leaving things out."
+			},
+			{
+				"slug": "luxe",
+				"text": "Dark luxury is just as empty, but near-black with a thin metal accent."
+			}
+		]
+	},
+	"editorial": {
+		"signs": [
+			{
+				"name": "A large serif headline",
+				"text": "High contrast between thick and thin strokes"
+			},
+			{
+				"name": "Pictures that lead",
+				"text": "Photos run to the edge and set the mood before the text does"
+			},
+			{
+				"name": "Fine rules",
+				"text": "Thin lines divide columns and sections"
+			},
+			{
+				"name": "Print details",
+				"text": "Captions, a large first letter, pull quotes and page numbers"
+			}
+		],
+		"uses": [
+			"Magazines, long articles and essays",
+			"Fashion, food and travel",
+			"Brand stories and annual reports"
+		],
+		"avoid": [
+			"Tools people use every day, where big pictures slow them down",
+			"Pages without strong photography"
+		],
+		"confused": [
+			{
+				"slug": "swiss",
+				"text": "Swiss design uses a plain sans-serif on a strict grid. Editorial lets a serif and a photo speak."
+			},
+			{
+				"slug": "minimal",
+				"text": "Minimalism avoids decoration. Editorial keeps the small ornaments of print."
+			}
+		]
+	},
+	"brut": {
+		"signs": [
+			{
+				"name": "Raw materials",
+				"text": "Default fonts, plain blocks and visible tables, with nothing smoothed over"
+			},
+			{
+				"name": "Huge type",
+				"text": "Headings are heavy, condensed and often larger than the screen seems to allow"
+			},
+			{
+				"name": "No softness",
+				"text": "No shadows, no rounded corners and no gentle transitions"
+			},
+			{
+				"name": "Blunt order",
+				"text": "Things stand where they stand, without decoration to explain them"
+			}
+		],
+		"uses": [
+			"Art, architecture and music sites",
+			"Portfolios that want to be remembered",
+			"Announcements with one strong message"
+		],
+		"avoid": [
+			"Shops and services, where people must find their way without effort",
+			"Audiences who may think the page is broken"
+		],
+		"confused": [
+			{
+				"slug": "nb",
+				"text": "Neo-brutalism keeps the thick borders and adds bright color, order and buttons that press in."
+			},
+			{
+				"slug": "grunge",
+				"text": "Grunge is rough in its texture, with scratches and stains. Brutalism is clean, only blunt."
+			}
+		]
+	},
+	"maxi": {
+		"signs": [
+			{
+				"name": "Patterns on patterns",
+				"text": "Flowers, stripes and checks meet on purpose"
+			},
+			{
+				"name": "Rich color",
+				"text": "Deep jewel tones, with gold to hold them together"
+			},
+			{
+				"name": "Every corner filled",
+				"text": "Empty space is the exception"
+			},
+			{
+				"name": "Large ornaments",
+				"text": "Frames, flourishes and big decorated headings"
+			}
+		],
+		"uses": [
+			"Fashion, interiors and events",
+			"Packaging and invitations",
+			"Brands with a loud, generous personality"
+		],
+		"avoid": [
+			"Forms and tools, which need calm around every field",
+			"Slow connections, if every pattern is an image"
+		],
+		"confused": [
+			{
+				"slug": "memphis",
+				"text": "Memphis has a fixed set of shapes and loud, flat colors. Maximalism takes from everywhere."
+			},
+			{
+				"slug": "minimal",
+				"text": "The exact opposite: minimalism removes until only the necessary is left."
+			}
+		]
+	},
+	"serial": {
+		"signs": [
+			{
+				"name": "One motif",
+				"text": "A single simple shape carries the whole design"
+			},
+			{
+				"name": "A tight grid",
+				"text": "Tiles repeat with the same size and the same gap"
+			},
+			{
+				"name": "Small steps",
+				"text": "Color, angle or size changes a little from one tile to the next"
+			},
+			{
+				"name": "Numbers",
+				"text": "Parts are often counted, like prints in an edition"
+			}
+		],
+		"uses": [
+			"Patterns, packaging and book series",
+			"Event identities with many versions of one poster",
+			"Backgrounds made with code"
+		],
+		"avoid": [
+			"Pages where each section has to look different",
+			"Content that needs a single main picture"
+		],
+		"confused": [
+			{
+				"slug": "op",
+				"text": "Op Art repeats shapes to trick the eye. Serial design repeats them to show variation."
+			},
+			{
+				"slug": "swiss",
+				"text": "Swiss design uses the grid to order text. Here the grid itself is the picture."
+			}
+		]
+	},
+	"corp": {
+		"signs": [
+			{
+				"name": "Small heads, long limbs",
+				"text": "Bodies are stretched and bend like noodles"
+			},
+			{
+				"name": "Flat color",
+				"text": "No outlines and hardly any shading"
+			},
+			{
+				"name": "Unreal skin colors",
+				"text": "Purple, blue or orange people, so that everyone is meant"
+			},
+			{
+				"name": "Friendly scenes",
+				"text": "People wave, carry large objects or sit among simple plants"
+			}
+		],
+		"uses": [
+			"Explaining an abstract service with people",
+			"Onboarding and help pages of large companies",
+			"Parodies of tech companies"
+		],
+		"avoid": [
+			"Brands that want to stand out, because the look was used everywhere around 2020",
+			"Audiences who link it with faceless companies"
+		],
+		"confused": [
+			{
+				"slug": "flat",
+				"text": "Flat design is the wider family. Corporate Memphis is one way to draw people in it."
+			},
+			{
+				"slug": "memphis",
+				"text": "The original Memphis is from the 1980s and full of squiggles, with no people at all."
+			}
+		]
+	},
+	"iso": {
+		"signs": [
+			{
+				"name": "A fixed angle",
+				"text": "Everything is seen from above and from one corner"
+			},
+			{
+				"name": "Parallel lines",
+				"text": "Edges never run together, so things far away are not smaller"
+			},
+			{
+				"name": "Three shades",
+				"text": "Top, left and right side each have their own tone"
+			},
+			{
+				"name": "Floating blocks",
+				"text": "Objects stand on small platforms or on a faint grid"
+			}
+		],
+		"uses": [
+			"Explaining systems such as networks, factories or data flows",
+			"Maps and city scenes",
+			"Hero pictures for technical products"
+		],
+		"avoid": [
+			"Small icons, where the angle eats the detail",
+			"Photos and people, which are hard to match to the angle"
+		],
+		"confused": [
+			{
+				"slug": "toon",
+				"text": "Chunky isometric has the same angle, with thick outlines and warm pastel fills."
+			},
+			{
+				"slug": "voxel",
+				"text": "Voxel art builds everything from equal small cubes. Isometric only sets the angle."
+			}
+		]
+	},
+	"toon": {
+		"signs": [
+			{
+				"name": "Thick dark outlines",
+				"text": "Every block has a heavy, rounded edge"
+			},
+			{
+				"name": "Warm pastels",
+				"text": "Peach, lavender and cream instead of technical blue"
+			},
+			{
+				"name": "A diagonal grid",
+				"text": "Faint lines behind the blocks hold the scene together"
+			},
+			{
+				"name": "Moving dots",
+				"text": "They travel along arrows to show data or requests"
+			}
+		],
+		"uses": [
+			"Explaining how an API or a workflow works",
+			"Developer tools that want to look friendly",
+			"Diagrams in blog posts and talks"
+		],
+		"avoid": [
+			"Exact plans, where the thick lines hide the details",
+			"Very large diagrams, because the blocks need room"
+		],
+		"confused": [
+			{
+				"slug": "iso",
+				"text": "Plain isometric art has no outlines and shows edges only by shade."
+			},
+			{
+				"slug": "tech",
+				"text": "A technical drawing is thin and exact, with measurements in place of color."
+			}
+		]
+	},
+	"clay": {
+		"signs": [
+			{
+				"name": "Inflated shapes",
+				"text": "Cards, buttons and figures look puffed up"
+			},
+			{
+				"name": "Two inner shadows",
+				"text": "One light and one dark, inside the edge, make the surface round"
+			},
+			{
+				"name": "Very round corners",
+				"text": "There is no sharp edge anywhere"
+			},
+			{
+				"name": "Soft pastels",
+				"text": "Matte colors, like modeling clay"
+			}
+		],
+		"uses": [
+			"Apps for children, learning and wellbeing",
+			"Friendly 3D illustrations on landing pages",
+			"Mascots and reward screens"
+		],
+		"avoid": [
+			"Dense tables and forms, where puffy boxes take too much room",
+			"Serious or legal content"
+		],
+		"confused": [
+			{
+				"slug": "neu",
+				"text": "Neumorphism has one color for everything and presses shapes out of the background. Clay objects lie on top and have colors of their own."
+			},
+			{
+				"slug": "gloss",
+				"text": "Glossy 3D is hard and shiny. Clay is matte and soft."
+			}
+		]
+	},
+	"gloss": {
+		"signs": [
+			{
+				"name": "Sharp highlights",
+				"text": "Small bright spots show where the light comes from"
+			},
+			{
+				"name": "Smooth surfaces",
+				"text": "No grain and no visible seams, like polished plastic"
+			},
+			{
+				"name": "Studio light",
+				"text": "Soft shadows and a clean, empty background"
+			},
+			{
+				"name": "Reflections",
+				"text": "The floor mirrors the object faintly"
+			}
+		],
+		"uses": [
+			"Product launches and app icons",
+			"Hero pictures with one main object",
+			"Showing something digital as if it could be held"
+		],
+		"avoid": [
+			"Interfaces with many controls, if everything shines at once",
+			"Brands that stand for natural or handmade things"
+		],
+		"confused": [
+			{
+				"slug": "clay",
+				"text": "Clay 3D has the same round shapes, but matte and soft."
+			},
+			{
+				"slug": "chrome",
+				"text": "Liquid chrome is all reflection. Glossy 3D keeps the color of the object."
+			}
+		]
+	},
+	"lowpoly": {
+		"signs": [
+			{
+				"name": "Visible triangles",
+				"text": "Surfaces are made of flat facets, not smooth curves"
+			},
+			{
+				"name": "One shade each",
+				"text": "Every triangle has a single tone, set by its angle to the light"
+			},
+			{
+				"name": "Simple forms",
+				"text": "Mountains, animals and trees are reduced to a few planes"
+			},
+			{
+				"name": "Limited palettes",
+				"text": "Often a sunset or a few cool blues"
+			}
+		],
+		"uses": [
+			"Games and playful 3D scenes",
+			"Backgrounds behind a short headline",
+			"Nature and travel, without photos"
+		],
+		"avoid": [
+			"Small pictures, where the facets turn into noise",
+			"Portraits that have to be recognized"
+		],
+		"confused": [
+			{
+				"slug": "voxel",
+				"text": "Voxel art is made of cubes, low poly of triangles."
+			},
+			{
+				"slug": "iso",
+				"text": "Isometric is an angle of view. A low poly scene can be seen from anywhere."
+			}
+		]
+	},
+	"wire": {
+		"signs": [
+			{
+				"name": "Lines instead of surfaces",
+				"text": "Objects are drawn by their edges alone"
+			},
+			{
+				"name": "Glow",
+				"text": "Cyan or green lines shine on near-black"
+			},
+			{
+				"name": "See-through faces",
+				"text": "The back of an object shows through the front"
+			},
+			{
+				"name": "A grid floor",
+				"text": "It runs into the distance and gives depth"
+			}
+		],
+		"uses": [
+			"Technology, science and security topics",
+			"Title sequences and loading screens",
+			"Showing a product as a 3D model"
+		],
+		"avoid": [
+			"Long texts, because glowing lines tire the eyes",
+			"Warm or human topics"
+		],
+		"confused": [
+			{
+				"slug": "hud",
+				"text": "A tactical HUD is a full instrument panel. The hologram is a single object."
+			},
+			{
+				"slug": "bp",
+				"text": "A blueprint also shows edges only, but as a flat plan on blue paper."
+			}
+		]
+	},
+	"cel": {
+		"signs": [
+			{
+				"name": "Two tones",
+				"text": "Light and shadow meet at a hard edge, with nothing in between"
+			},
+			{
+				"name": "Dark outlines",
+				"text": "Clean lines around every figure"
+			},
+			{
+				"name": "Speed lines",
+				"text": "Rays run from the center at a moment of impact"
+			},
+			{
+				"name": "Slanted type",
+				"text": "Titles lean forward and look fast"
+			}
+		],
+		"uses": [
+			"Games, anime and fan pages",
+			"Sports and action campaigns",
+			"Short, energetic animations"
+		],
+		"avoid": [
+			"Quiet or elegant brands",
+			"Pages with many small pictures, where the outlines add up"
+		],
+		"confused": [
+			{
+				"slug": "pop",
+				"text": "Pop art comes from printed comics and shows their dots. Cel shading comes from animated film."
+			},
+			{
+				"slug": "flat",
+				"text": "Flat design has no shadow at all. Cel shading adds exactly one."
+			}
+		]
+	},
+	"neu": {
+		"signs": [
+			{
+				"name": "One color",
+				"text": "Background, cards and buttons have the same pale tone"
+			},
+			{
+				"name": "Double shadows",
+				"text": "A light one at the top left, a dark one at the bottom right"
+			},
+			{
+				"name": "Pressed or raised",
+				"text": "The shadow turns inward when a button is pushed or a field is filled"
+			},
+			{
+				"name": "No borders",
+				"text": "Only the shadows show where something ends"
+			}
+		],
+		"uses": [
+			"Music players, calculators and smart home controls",
+			"Concept designs and portfolio pieces",
+			"Single widgets with a few large controls"
+		],
+		"avoid": [
+			"Anything that must be accessible, because the edges have very little contrast",
+			"Pages with many controls, where it is hard to see what can be clicked"
+		],
+		"confused": [
+			{
+				"slug": "clay",
+				"text": "Clay shapes have colors of their own and look inflated. Neumorphism grows out of the background."
+			},
+			{
+				"slug": "skeuo",
+				"text": "Skeuomorphism copies real materials such as leather. Neumorphism copies only the shape of a button."
+			}
+		]
+	},
+	"futur": {
+		"signs": [
+			{
+				"name": "Dark, smooth surfaces",
+				"text": "Graphite and brushed metal with hardly any texture"
+			},
+			{
+				"name": "Light in the seams",
+				"text": "Thin blue or white lines follow the edges"
+			},
+			{
+				"name": "Exact rings",
+				"text": "Arcs and circles that turn slowly"
+			},
+			{
+				"name": "Wide type",
+				"text": "Thin, extended letters with room between them"
+			}
+		],
+		"uses": [
+			"Cars, hardware and space",
+			"Launch pages for new technology",
+			"Dashboards on a large screen or on a stage"
+		],
+		"avoid": [
+			"Everyday tools, where the drama wears off quickly",
+			"Products that want to feel close and human"
+		],
+		"confused": [
+			{
+				"slug": "cyber",
+				"text": "Cyberpunk is the dirty version: rain, neon signs and glitches. Futuristic is clean."
+			},
+			{
+				"slug": "wire",
+				"text": "The hologram draws objects as lines. Futuristic shows solid metal."
+			}
+		]
+	},
+	"chrome": {
+		"signs": [
+			{
+				"name": "Mirror surfaces",
+				"text": "Black and white reflections with hard edges"
+			},
+			{
+				"name": "Melted shapes",
+				"text": "Blobs and letters without a single corner"
+			},
+			{
+				"name": "Moving light",
+				"text": "Reflections slide when the shape or the pointer moves"
+			},
+			{
+				"name": "A dark studio",
+				"text": "Black around it makes the metal stand out"
+			}
+		],
+		"uses": [
+			"Music, fashion and nightlife",
+			"Logos and large titles",
+			"Launch pages with one big visual"
+		],
+		"avoid": [
+			"Body text, which must stay flat to be readable",
+			"Pages that need color to carry meaning"
+		],
+		"confused": [
+			{
+				"slug": "y2k",
+				"text": "Y2K chrome is lighter: icy lilac, sparkles and glossy pills. Liquid chrome is dark and heavy."
+			},
+			{
+				"slug": "acid",
+				"text": "Acid graphics use the same metal for spikes, with toxic green and stretched type."
+			}
+		]
+	},
+	"skeuo": {
+		"signs": [
+			{
+				"name": "Real materials",
+				"text": "Leather, wood, paper, glass and metal, with their texture"
+			},
+			{
+				"name": "Real controls",
+				"text": "Knobs turn, switches flip and pages curl"
+			},
+			{
+				"name": "Light from above",
+				"text": "Bevels, highlights and shadows follow one lamp"
+			},
+			{
+				"name": "Familiar objects",
+				"text": "A notes app looks like a notepad, a calendar like one on a desk"
+			}
+		],
+		"uses": [
+			"Music software, where knobs and faders are already known",
+			"Games and simulators",
+			"Teaching a new tool through one people know"
+		],
+		"avoid": [
+			"Content sites, where the textures get in the way",
+			"Screens of very different sizes, because textures do not stretch well"
+		],
+		"confused": [
+			{
+				"slug": "neu",
+				"text": "Neumorphism keeps the soft buttons and drops the materials."
+			},
+			{
+				"slug": "liquid",
+				"text": "Liquid Glass is a material that does not exist. Skeuomorphism copies ones that do."
+			}
+		]
+	},
+	"voxel": {
+		"signs": [
+			{
+				"name": "Small cubes",
+				"text": "Everything is stacked from blocks of the same size"
+			},
+			{
+				"name": "Stepped edges",
+				"text": "Curves turn into stairs"
+			},
+			{
+				"name": "Three-sided shading",
+				"text": "Top, left and right of each cube have a different tone"
+			},
+			{
+				"name": "Block worlds",
+				"text": "Islands, trees and houses, often floating"
+			}
+		],
+		"uses": [
+			"Games and communities around them",
+			"Playful maps and miniature scenes",
+			"Products for children and learners"
+		],
+		"avoid": [
+			"Fine details or faces, which need many thousands of cubes",
+			"Elegant or formal brands"
+		],
+		"confused": [
+			{
+				"slug": "pixel",
+				"text": "Pixel art is the flat version, built from squares."
+			},
+			{
+				"slug": "lowpoly",
+				"text": "Low poly uses triangles of any size. Voxels are always equal cubes."
+			}
+		]
+	},
+	"ana": {
+		"signs": [
+			{
+				"name": "Two copies",
+				"text": "Each shape appears once in red and once in cyan"
+			},
+			{
+				"name": "Sideways shift",
+				"text": "The larger the gap, the closer the shape seems"
+			},
+			{
+				"name": "Works with glasses",
+				"text": "Red and cyan glasses turn it into real depth"
+			},
+			{
+				"name": "Plain base",
+				"text": "Off-white or black, so that the two colors stay clear"
+			}
+		],
+		"uses": [
+			"Posters, covers and music videos",
+			"Large headings and logos",
+			"Events with 3D glasses to hand out"
+		],
+		"avoid": [
+			"Small text, which looks blurry at once",
+			"Main content, because the double image is tiring"
+		],
+		"confused": [
+			{
+				"slug": "glitch",
+				"text": "Glitch splits colors as an error, with jumping slices. Anaglyph does it evenly, to show depth."
+			},
+			{
+				"slug": "riso",
+				"text": "Risograph inks are out of line by accident. Here the shift is exact."
+			}
+		]
+	},
+	"glass": {
+		"signs": [
+			{
+				"name": "Blur behind the panel",
+				"text": "Colors and shapes show through, but out of focus"
+			},
+			{
+				"name": "A thin bright edge",
+				"text": "A light border of one pixel looks like the rim of the glass"
+			},
+			{
+				"name": "A colorful background",
+				"text": "Without something behind it, the effect cannot be seen"
+			},
+			{
+				"name": "Layers",
+				"text": "Panels float above each other with soft shadows"
+			}
+		],
+		"uses": [
+			"Menus, dialogs and players that float over content",
+			"Dashboards and widgets with a colorful wallpaper",
+			"Hero cards on landing pages"
+		],
+		"avoid": [
+			"Long texts, because the contrast changes with what is behind them",
+			"Weak devices, since blurring large areas is slow"
+		],
+		"confused": [
+			{
+				"slug": "liquid",
+				"text": "Liquid Glass bends the background at its edges and keeps it sharp. Glassmorphism blurs it."
+			},
+			{
+				"slug": "neu",
+				"text": "Neumorphism has solid surfaces in one color. Glass needs color behind it."
+			}
+		]
+	},
+	"neon": {
+		"signs": [
+			{
+				"name": "Glowing tubes",
+				"text": "Lines and letters with a white core and a colored halo"
+			},
+			{
+				"name": "A dark wall",
+				"text": "Near-black, often brick, so the light has something to fall on"
+			},
+			{
+				"name": "Few colors",
+				"text": "Mostly pink and cyan, sometimes with yellow"
+			},
+			{
+				"name": "A flicker",
+				"text": "One letter goes out for a moment"
+			}
+		],
+		"uses": [
+			"Bars, clubs and events",
+			"Gaming and streaming pages",
+			"One heading or logo that should be seen first"
+		],
+		"avoid": [
+			"Body text, which should stay plain and pale",
+			"Bright pages, because the glow needs darkness"
+		],
+		"confused": [
+			{
+				"slug": "synth",
+				"text": "Synthwave uses neon in a landscape with a sun and a grid. Neon glow is only the sign."
+			},
+			{
+				"slug": "cyber",
+				"text": "Cyberpunk is a whole city, with rain, warnings and glitches."
+			}
+		]
+	},
+	"aurora": {
+		"signs": [
+			{
+				"name": "Large blurred fields",
+				"text": "Colors have no edge and no shape"
+			},
+			{
+				"name": "Slow drift",
+				"text": "The movement takes many seconds and is hardly noticed"
+			},
+			{
+				"name": "Cool palettes",
+				"text": "Teal, violet and pink over a dark blue"
+			},
+			{
+				"name": "Little on top",
+				"text": "White type and few boxes, so the color can breathe"
+			}
+		],
+		"uses": [
+			"Backgrounds of hero sections and login pages",
+			"Meditation, music and sleep apps",
+			"Slides with a single sentence"
+		],
+		"avoid": [
+			"Text without a check, because contrast differs from place to place",
+			"Brands that want to stand out, since the look is common in tech"
+		],
+		"confused": [
+			{
+				"slug": "grain",
+				"text": "A grainy gradient has the same soft color with noise on top, and looks printed."
+			},
+			{
+				"slug": "holo",
+				"text": "Holographic foil shifts with the angle and has sharper bands of light."
+			}
+		]
+	},
+	"grain": {
+		"signs": [
+			{
+				"name": "Smooth color",
+				"text": "Two or three warm colors run into each other"
+			},
+			{
+				"name": "Fine noise",
+				"text": "Small random dots lie over everything"
+			},
+			{
+				"name": "No banding",
+				"text": "The noise hides the stripes that plain gradients can show"
+			},
+			{
+				"name": "Simple type",
+				"text": "Large and flat, so the texture stays the main effect"
+			}
+		],
+		"uses": [
+			"Album covers, podcasts and posters",
+			"Hero backgrounds with some warmth",
+			"Making flat digital art look printed"
+		],
+		"avoid": [
+			"Large images on slow connections, since noise does not compress well",
+			"Small icons and thin text"
+		],
+		"confused": [
+			{
+				"slug": "aurora",
+				"text": "An aurora gradient is perfectly smooth and moves. Grain adds texture."
+			},
+			{
+				"slug": "riso",
+				"text": "Risograph also looks printed, but it uses separate inks and visible dots."
+			}
+		]
+	},
+	"duo": {
+		"signs": [
+			{
+				"name": "Two colors only",
+				"text": "One for the shadows and one for the highlights"
+			},
+			{
+				"name": "Photos in one tone",
+				"text": "Pictures from different sources look like one series"
+			},
+			{
+				"name": "Strong contrast",
+				"text": "A dark and a bright color, often navy and coral"
+			},
+			{
+				"name": "The same pair everywhere",
+				"text": "Text and buttons use it too"
+			}
+		],
+		"uses": [
+			"Conference and music sites",
+			"Making mixed photos fit together",
+			"Covers and campaign pictures"
+		],
+		"avoid": [
+			"Shops, where the real color of a product matters",
+			"Food and skin tones, which look odd"
+		],
+		"confused": [
+			{
+				"slug": "riso",
+				"text": "Risograph lays inks over each other and gets a third color. Duotone only has a scale between two."
+			},
+			{
+				"slug": "half",
+				"text": "Halftone makes shades from dots of one ink. Duotone keeps them smooth."
+			}
+		]
+	},
+	"goo": {
+		"signs": [
+			{
+				"name": "Shapes that merge",
+				"text": "Two blobs form a bridge as they come close"
+			},
+			{
+				"name": "No corners",
+				"text": "All edges are round and keep moving"
+			},
+			{
+				"name": "Surface tension",
+				"text": "Drops stretch, snap apart and settle"
+			},
+			{
+				"name": "Flat color",
+				"text": "One even tone, so that the outline does the work"
+			}
+		],
+		"uses": [
+			"Loading animations and menus that open from one button",
+			"Playful transitions between sections",
+			"Drinks, cosmetics and other liquid products"
+		],
+		"avoid": [
+			"Text and controls inside the moving shape",
+			"Pages with many effects, because the filter is heavy to draw"
+		],
+		"confused": [
+			{
+				"slug": "chrome",
+				"text": "Liquid chrome moves in the same way, but as mirror metal."
+			},
+			{
+				"slug": "clay",
+				"text": "Clay shapes squash and bounce, but never flow into each other."
+			}
+		]
+	},
+	"wc": {
+		"signs": [
+			{
+				"name": "See-through color",
+				"text": "Layers of paint darken where they overlap"
+			},
+			{
+				"name": "Uneven edges",
+				"text": "Paint collects at the rim and bleeds outward"
+			},
+			{
+				"name": "Paper",
+				"text": "A rough white surface shows through everywhere"
+			},
+			{
+				"name": "White is left out",
+				"text": "Bright areas are bare paper, not white paint"
+			}
+		],
+		"uses": [
+			"Weddings, stationery and invitations",
+			"Children's books and food",
+			"Soft backgrounds behind a heading"
+		],
+		"avoid": [
+			"Interfaces with exact states and sharp edges",
+			"Technology brands that need to look precise"
+		],
+		"confused": [
+			{
+				"slug": "impress",
+				"text": "Impressionism is thick oil paint in short strokes. Watercolor is thin and see-through."
+			},
+			{
+				"slug": "botanic",
+				"text": "Botanical illustration uses watercolor for tints, but the fine ink drawing leads."
+			}
+		]
+	},
+	"y2k": {
+		"signs": [
+			{
+				"name": "Shiny type",
+				"text": "Chrome and bubble letters with bright highlights"
+			},
+			{
+				"name": "Icy pastels",
+				"text": "Lilac, silver and pale blue"
+			},
+			{
+				"name": "Pills and blobs",
+				"text": "Buttons and panels are round, glossy and see-through"
+			},
+			{
+				"name": "Sparkles",
+				"text": "Small four-pointed stars mark the highlights"
+			}
+		],
+		"uses": [
+			"Fashion, beauty and music for a young audience",
+			"Stickers and social graphics",
+			"Limited editions and drops"
+		],
+		"avoid": [
+			"Tools for work, where the gloss distracts",
+			"Brands that want to look timeless"
+		],
+		"confused": [
+			{
+				"slug": "aero",
+				"text": "Frutiger Aero came a few years later, with blue sky, grass and water."
+			},
+			{
+				"slug": "chrome",
+				"text": "Liquid chrome is darker and more abstract, without the pastels."
+			}
+		]
+	},
+	"holo": {
+		"signs": [
+			{
+				"name": "Shifting rainbow",
+				"text": "Pink, blue and mint change with the angle or the scroll"
+			},
+			{
+				"name": "A silver base",
+				"text": "Pale metal under the color"
+			},
+			{
+				"name": "Lines of light",
+				"text": "Fine bright streaks run over the surface"
+			},
+			{
+				"name": "Solid type",
+				"text": "Plain black letters keep the page readable"
+			}
+		],
+		"uses": [
+			"Trading cards, badges and rewards",
+			"Beauty, music and festival design",
+			"One special element, such as a premium plan"
+		],
+		"avoid": ["Whole pages of text", "Print, unless it is made with real foil"],
+		"confused": [
+			{
+				"slug": "aurora",
+				"text": "Aurora is soft light without a surface. Foil is a material that reflects."
+			},
+			{
+				"slug": "y2k",
+				"text": "Y2K has a whole set of shapes and letters. Foil is only the surface."
+			}
+		]
+	},
+	"psych": {
+		"signs": [
+			{
+				"name": "Melting letters",
+				"text": "Words are bent until they fill a shape"
+			},
+			{
+				"name": "Vibrating color",
+				"text": "Orange, pink, purple and green side by side"
+			},
+			{
+				"name": "Swirling bands",
+				"text": "Lines repeat outward like ripples"
+			},
+			{
+				"name": "No empty space",
+				"text": "The pattern fills the picture to the edge"
+			}
+		],
+		"uses": [
+			"Concerts, festivals and record covers",
+			"Posters and packaging",
+			"Backgrounds that move slowly to music"
+		],
+		"avoid": [
+			"Any text that has to be read quickly",
+			"People who are sensitive to strong moving patterns"
+		],
+		"confused": [
+			{
+				"slug": "op",
+				"text": "Op Art does its tricks with exact black and white. Psychedelic is all color and curves."
+			},
+			{
+				"slug": "seventies",
+				"text": "Retro 70s is calmer: even stripes in brown, orange and mustard."
+			}
+		]
+	},
+	"liquid": {
+		"signs": [
+			{
+				"name": "Bent edges",
+				"text": "The background is pulled and curved at the rim, as in a lens"
+			},
+			{
+				"name": "Clear, not frosted",
+				"text": "What lies behind stays sharp in the middle"
+			},
+			{
+				"name": "Bright rims",
+				"text": "Thin highlights move with the light"
+			},
+			{
+				"name": "Pills and drops",
+				"text": "Controls float as round shapes and merge when they meet"
+			}
+		],
+		"uses": [
+			"Menus and tab bars over photos and video",
+			"Media players and camera controls",
+			"Apps that should feel at home on Apple devices"
+		],
+		"avoid": [
+			"Text directly on the glass over a busy picture",
+			"Browsers without support for the bending effect, which need a plain fallback"
+		],
+		"confused": [
+			{
+				"slug": "glass",
+				"text": "Glassmorphism blurs the background like a frosted window. Liquid Glass bends it and keeps it clear."
+			},
+			{
+				"slug": "aero",
+				"text": "Frutiger Aero is glossy too, but its shine is painted on and does not react to what is behind it."
+			}
+		]
+	},
+	"acid": {
+		"signs": [
+			{
+				"name": "Stretched type",
+				"text": "Letters are pulled, bent and hard to read on purpose"
+			},
+			{
+				"name": "Toxic color",
+				"text": "One harsh green or yellow on black"
+			},
+			{
+				"name": "Spiky metal",
+				"text": "Chrome stars and thorns, like tattoos"
+			},
+			{
+				"name": "Technical details",
+				"text": "Bent grids, tiny labels and symbols in the corners"
+			}
+		],
+		"uses": [
+			"Techno events, records and streetwear",
+			"Posters and social clips",
+			"Portfolios for a design audience"
+		],
+		"avoid": [
+			"Anything that must be understood at first sight",
+			"Older or wide audiences"
+		],
+		"confused": [
+			{
+				"slug": "chrome",
+				"text": "Liquid chrome is smooth and calm. Acid graphics are sharp and aggressive."
+			},
+			{
+				"slug": "cyber",
+				"text": "Cyberpunk tells of a city at night. Acid graphics are abstract."
+			}
+		]
+	},
+	"stained": {
+		"signs": [
+			{
+				"name": "Dark lead lines",
+				"text": "Every piece has a thick black outline"
+			},
+			{
+				"name": "Light from behind",
+				"text": "Colors glow as if the sun stood behind them"
+			},
+			{
+				"name": "Deep color",
+				"text": "Ruby, cobalt, emerald and gold"
+			},
+			{
+				"name": "Pieces that fit",
+				"text": "Shapes are cut so that they fill the frame"
+			}
+		],
+		"uses": [
+			"Fantasy games and book covers",
+			"Festive cards and events",
+			"One large ornamental picture"
+		],
+		"avoid": [
+			"Text on the colored glass, which needs a pale pane of its own",
+			"Interfaces with thin lines and small parts"
+		],
+		"confused": [
+			{
+				"slug": "mosaic",
+				"text": "A mosaic is made of small stone tiles with pale gaps. It reflects light and does not let it through."
+			},
+			{
+				"slug": "goth",
+				"text": "Gothic uses such windows as one motif, in black and deep red."
+			}
+		]
+	},
+	"mosaic": {
+		"signs": [
+			{
+				"name": "Small tiles",
+				"text": "Pictures are built from many uneven squares"
+			},
+			{
+				"name": "Visible gaps",
+				"text": "Thin lines of plaster run between them"
+			},
+			{
+				"name": "Rows that follow the form",
+				"text": "Tiles curve around the outline of a figure"
+			},
+			{
+				"name": "Earth colors",
+				"text": "Cream, terracotta and deep blue"
+			}
+		],
+		"uses": [
+			"Restaurants, travel and history",
+			"Borders and section dividers",
+			"Spas, pools and tile makers"
+		],
+		"avoid": [
+			"Small pictures, where the tiles hide the subject",
+			"Text set in tiles below heading size"
+		],
+		"confused": [
+			{
+				"slug": "pixel",
+				"text": "Pixels sit in a strict grid and are equal. Mosaic tiles are uneven and follow the shape."
+			},
+			{
+				"slug": "point",
+				"text": "Pointillism uses round dots of paint, without gaps of plaster."
+			}
+		]
+	},
+	"line": {
+		"signs": [
+			{
+				"name": "Strokes only",
+				"text": "No fills, no shadows and no shading"
+			},
+			{
+				"name": "One width",
+				"text": "Every line has the same weight, which is why it is also called monoline"
+			},
+			{
+				"name": "Open shapes",
+				"text": "Lines may stop early, and the eye completes them"
+			},
+			{
+				"name": "Lines that draw themselves",
+				"text": "The picture appears as if a pen were moving"
+			}
+		],
+		"uses": [
+			"Icons and small illustrations next to text",
+			"Fashion, beauty and wellness brands",
+			"Loading and success animations"
+		],
+		"avoid": [
+			"Backgrounds with photos, where thin lines disappear",
+			"Pictures that need weight on a large page"
+		],
+		"confused": [
+			{
+				"slug": "tech",
+				"text": "A technical drawing is line art with measurements, labels and hatching."
+			},
+			{
+				"slug": "sketch",
+				"text": "Hand-drawn lines wobble and change. Line art is clean and even."
+			}
+		]
+	},
+	"tech": {
+		"signs": [
+			{
+				"name": "Measurements",
+				"text": "Lines with arrows and numbers show the size"
+			},
+			{
+				"name": "Callouts",
+				"text": "Thin pointers lead from a part to its name"
+			},
+			{
+				"name": "Dashed guides",
+				"text": "Center lines and hidden edges stay visible"
+			},
+			{
+				"name": "Hatching",
+				"text": "Even slanted lines mark a surface that has been cut"
+			}
+		],
+		"uses": [
+			"Hardware, furniture and tools",
+			"Showing how a product is built",
+			"Documentation and patents"
+		],
+		"avoid": [
+			"Emotional stories, which the exact lines cool down",
+			"Very small screens, where labels no longer fit"
+		],
+		"confused": [
+			{
+				"slug": "bp",
+				"text": "A blueprint shows the same kind of drawing in white on blue."
+			},
+			{
+				"slug": "line",
+				"text": "Line art leaves out everything that explains. It is only a picture."
+			}
+		]
+	},
+	"bp": {
+		"signs": [
+			{
+				"name": "White on blue",
+				"text": "The colors of an old copying process, the cyanotype"
+			},
+			{
+				"name": "A fine grid",
+				"text": "Squares cover the whole sheet"
+			},
+			{
+				"name": "Outlines, not surfaces",
+				"text": "Things are shown as plans"
+			},
+			{
+				"name": "Drafting marks",
+				"text": "Measurements, notes and a title block in the corner"
+			}
+		],
+		"uses": [
+			"Architecture, engineering and construction",
+			"Pages about how something is planned or made",
+			"Early versions and roadmaps"
+		],
+		"avoid": [
+			"Long texts in thin white type",
+			"Products that are finished and want to show it"
+		],
+		"confused": [
+			{
+				"slug": "tech",
+				"text": "A technical drawing is black on white and more detailed. The blueprint is known by its blue."
+			},
+			{
+				"slug": "wire",
+				"text": "The hologram glows and stands in space. The blueprint is flat paper."
+			}
+		]
+	},
+	"sketch": {
+		"signs": [
+			{
+				"name": "Wobbly lines",
+				"text": "No line is quite straight, and no two are the same"
+			},
+			{
+				"name": "Boiling lines",
+				"text": "In animation, the outline jitters every few frames"
+			},
+			{
+				"name": "Everyday paper",
+				"text": "Ruled or squared sheets with marker and pencil"
+			},
+			{
+				"name": "Handwriting",
+				"text": "Headings and notes look written, not set"
+			}
+		],
+		"uses": [
+			"Teaching, notes and explainers",
+			"Early drafts that should invite comments",
+			"Small businesses with a personal voice"
+		],
+		"avoid": [
+			"Contracts, payments and other places that need trust",
+			"Long texts in a handwritten typeface"
+		],
+		"confused": [
+			{
+				"slug": "line",
+				"text": "Line art is even and exact. Hand-drawn shows the hand."
+			},
+			{
+				"slug": "chalk",
+				"text": "Chalkboard is the same idea in white on a dark board."
+			}
+		]
+	},
+	"graf": {
+		"signs": [
+			{
+				"name": "Bubble and block letters",
+				"text": "Thick outlines and a second color inside"
+			},
+			{
+				"name": "Drips",
+				"text": "Paint runs down where there was too much of it"
+			},
+			{
+				"name": "Overspray",
+				"text": "A soft mist of dots lies around each line"
+			},
+			{
+				"name": "A real wall",
+				"text": "Brick or concrete with older layers underneath"
+			}
+		],
+		"uses": [
+			"Streetwear, skateboarding and hip-hop",
+			"Youth projects and city events",
+			"One big title or background"
+		],
+		"avoid": [
+			"Small headings, because the letters need size",
+			"Brands without a link to the street, where it looks borrowed"
+		],
+		"confused": [
+			{
+				"slug": "grunge",
+				"text": "Grunge is worn and scratched. Graffiti is fresh paint in bright colors."
+			},
+			{
+				"slug": "acid",
+				"text": "Acid lettering is digital and metallic, not sprayed."
+			}
+		]
+	},
+	"lino": {
+		"signs": [
+			{
+				"name": "Carved marks",
+				"text": "Thin white cuts stay visible in the dark areas"
+			},
+			{
+				"name": "Solid ink",
+				"text": "One or two colors, without shades"
+			},
+			{
+				"name": "Rough edges",
+				"text": "Corners are chipped and lines are uneven"
+			},
+			{
+				"name": "Light from cutting",
+				"text": "White is where the material was taken away"
+			}
+		],
+		"uses": [
+			"Food, coffee, beer and other handmade products",
+			"Book covers and folk tales",
+			"Icons and stamps with character"
+		],
+		"avoid": [
+			"Pictures with fine shades or faces",
+			"Glossy technology products"
+		],
+		"confused": [
+			{
+				"slug": "ukiyo",
+				"text": "Ukiyo-e is also printed from wood, but with fine outlines and many exact colors."
+			},
+			{
+				"slug": "vict",
+				"text": "Victorian engravings have very fine parallel lines. A linocut is bold and rough."
+			}
+		]
+	},
+	"stitch": {
+		"signs": [
+			{
+				"name": "Thread",
+				"text": "Shiny strands lie next to each other and catch the light"
+			},
+			{
+				"name": "Satin stitch",
+				"text": "Dense parallel stitches fill a shape"
+			},
+			{
+				"name": "Running stitch",
+				"text": "Dashed lines serve as borders"
+			},
+			{
+				"name": "Fabric",
+				"text": "Linen or canvas, with its weave visible"
+			}
+		],
+		"uses": [
+			"Craft shops, fashion and gifts",
+			"Badges and patches",
+			"Seasonal cards"
+		],
+		"avoid": [
+			"Small text, which cannot be sewn",
+			"Large pictures on slow pages, if every stitch is drawn"
+		],
+		"confused": [
+			{
+				"slug": "cottage",
+				"text": "Cottagecore uses embroidery as one of many motifs of country life."
+			},
+			{
+				"slug": "mosaic",
+				"text": "A mosaic is built from tiles, in the same patient way, but from stone."
+			}
+		]
+	},
+	"chalk": {
+		"signs": [
+			{
+				"name": "Dusty strokes",
+				"text": "Lines are grainy and break off"
+			},
+			{
+				"name": "A dark board",
+				"text": "Green or black, with smudges from the sponge"
+			},
+			{
+				"name": "White and pastels",
+				"text": "Yellow, pink and light blue as accents"
+			},
+			{
+				"name": "Hand lettering",
+				"text": "Large headings with shadows, underlines and arrows"
+			}
+		],
+		"uses": [
+			"Cafés, menus and daily specials",
+			"Schools, courses and math videos",
+			"Lists and simple diagrams"
+		],
+		"avoid": [
+			"Long texts, because the grain makes them hard to read",
+			"Formal or technical brands"
+		],
+		"confused": [
+			{
+				"slug": "sketch",
+				"text": "Hand-drawn is pencil and marker on paper. Chalk is light on dark."
+			},
+			{
+				"slug": "graf",
+				"text": "Graffiti covers a wall with paint for good. Chalk looks as if it could be wiped off."
+			}
+		]
+	},
+	"botanic": {
+		"signs": [
+			{
+				"name": "Fine ink lines",
+				"text": "Every vein and root is drawn exactly"
+			},
+			{
+				"name": "Pale washes",
+				"text": "Thin layers of green, rose and ochre"
+			},
+			{
+				"name": "Names and figures",
+				"text": "Latin names and numbers stand next to the parts"
+			},
+			{
+				"name": "Old paper",
+				"text": "Cream or yellowed, with a thin frame"
+			}
+		],
+		"uses": [
+			"Tea, cosmetics, perfume and gardening",
+			"Labels and packaging",
+			"Invitations and book pages"
+		],
+		"avoid": [
+			"Fast, digital or loud brands",
+			"Tiny pictures, which lose the fine lines"
+		],
+		"confused": [
+			{
+				"slug": "wc",
+				"text": "In watercolor the paint leads. Here the drawing leads and the paint only tints it."
+			},
+			{
+				"slug": "nouveau",
+				"text": "Art Nouveau turns plants into ornament. Botanical illustration shows them as they are."
+			}
+		]
+	},
+	"pixel": {
+		"signs": [
+			{
+				"name": "Visible squares",
+				"text": "Every dot is large enough to count"
+			},
+			{
+				"name": "Stairs, not curves",
+				"text": "Round shapes turn into steps"
+			},
+			{
+				"name": "A small palette",
+				"text": "Often 4, 16 or 32 colors"
+			},
+			{
+				"name": "Few frames",
+				"text": "Movement jumps from one position to the next"
+			}
+		],
+		"uses": [
+			"Games, game jams and communities",
+			"Icons, badges and mascots with humor",
+			"Error pages and small surprises"
+		],
+		"avoid": [
+			"Long texts in a pixel typeface",
+			"Images that are scaled by uneven steps, which blurs the squares"
+		],
+		"confused": [
+			{
+				"slug": "voxel",
+				"text": "Voxel art is the same idea with cubes instead of squares."
+			},
+			{
+				"slug": "dither",
+				"text": "1-bit dither has only two colors and makes shades from dot patterns."
+			}
+		]
+	},
+	"synth": {
+		"signs": [
+			{
+				"name": "A striped sun",
+				"text": "Half set, cut by dark bands that grow toward the bottom"
+			},
+			{
+				"name": "A neon grid",
+				"text": "It runs to the horizon and moves toward the viewer"
+			},
+			{
+				"name": "Purple night",
+				"text": "Deep violet with hot pink and cyan"
+			},
+			{
+				"name": "Chrome titles",
+				"text": "Wide 1980s lettering with a bright line through the middle"
+			}
+		],
+		"uses": [
+			"Music, streaming and game pages",
+			"Events with an 80s theme",
+			"Title screens and trailers"
+		],
+		"avoid": [
+			"Everyday interfaces, where the scene leaves little room",
+			"Brands that do not want to look nostalgic"
+		],
+		"confused": [
+			{
+				"slug": "vapor",
+				"text": "Vaporwave is pale, slow and ironic, with statues and checkered floors."
+			},
+			{
+				"slug": "neon",
+				"text": "Neon glow is only the light of the sign, without sun and grid."
+			}
+		]
+	},
+	"vhs": {
+		"signs": [
+			{
+				"name": "Scanlines",
+				"text": "Fine horizontal lines lie over the picture"
+			},
+			{
+				"name": "Tracking noise",
+				"text": "A band of distortion rolls from top to bottom"
+			},
+			{
+				"name": "Bleeding color",
+				"text": "Red and blue sit beside the edges"
+			},
+			{
+				"name": "On-screen text",
+				"text": "PLAY, a date and a running time in white blocks"
+			}
+		],
+		"uses": [
+			"Music videos, horror and nostalgia",
+			"Archive material and behind-the-scenes clips",
+			"Short intros and transitions"
+		],
+		"avoid": [
+			"Text that must stay readable for long",
+			"Product pictures, where color and sharpness count"
+		],
+		"confused": [
+			{
+				"slug": "glitch",
+				"text": "Glitch is a digital error with blocks and jumps. VHS is an analog tape wearing out."
+			},
+			{
+				"slug": "synth",
+				"text": "Synthwave draws an ideal 1980s. VHS shows how it looked on the television."
+			}
+		]
+	},
+	"term": {
+		"signs": [
+			{
+				"name": "Monospaced type",
+				"text": "Every character takes the same width"
+			},
+			{
+				"name": "Typing",
+				"text": "Lines appear letter by letter, behind a blinking cursor"
+			},
+			{
+				"name": "Commands",
+				"text": "Text begins with $ or >"
+			},
+			{
+				"name": "Two colors",
+				"text": "Green, amber or white on black"
+			}
+		],
+		"uses": [
+			"Developer tools and documentation",
+			"Portfolios of programmers",
+			"Showing an installation in a few steps"
+		],
+		"avoid": [
+			"Visitors who have never used a command line, if they must type to get around",
+			"Pages that live from pictures"
+		],
+		"confused": [
+			{
+				"slug": "ascii",
+				"text": "ASCII art draws pictures from the same characters. The terminal only writes."
+			},
+			{
+				"slug": "hud",
+				"text": "A tactical HUD is full of scales and marks. The terminal has nothing but text."
+			}
+		]
+	},
+	"dither": {
+		"signs": [
+			{
+				"name": "Two colors only",
+				"text": "Usually black and off-white"
+			},
+			{
+				"name": "Shades from patterns",
+				"text": "Dense dots look dark, loose dots look light"
+			},
+			{
+				"name": "Hard pixels",
+				"text": "No smooth edge anywhere"
+			},
+			{
+				"name": "Early computers",
+				"text": "Thin window frames and bitmap type"
+			}
+		],
+		"uses": [
+			"Portfolios and blogs with a technical taste",
+			"Making very different photos look alike",
+			"Pictures with a very small file size"
+		],
+		"avoid": [
+			"Photos where faces or details matter",
+			"Images the browser scales, because the pattern starts to shimmer"
+		],
+		"confused": [
+			{
+				"slug": "half",
+				"text": "Halftone changes the size of its dots. In a dither all dots are equal and only their number changes."
+			},
+			{
+				"slug": "pixel",
+				"text": "Pixel art is drawn by hand and has more colors. A dither is calculated from a picture."
+			}
+		]
+	},
+	"led": {
+		"signs": [
+			{
+				"name": "Round dots",
+				"text": "Each letter is built from a grid of lights"
+			},
+			{
+				"name": "Unlit dots",
+				"text": "They stay faintly visible and show the grid"
+			},
+			{
+				"name": "Scrolling",
+				"text": "Text moves sideways because the sign is short"
+			},
+			{
+				"name": "One warm color",
+				"text": "Amber or red on black"
+			}
+		],
+		"uses": [
+			"Departures, prices and other live numbers",
+			"Countdown and status displays",
+			"A single line that should be noticed"
+		],
+		"avoid": [
+			"More than one or two lines of text",
+			"Information people need at once, because they must wait for it to scroll by"
+		],
+		"confused": [
+			{
+				"slug": "term",
+				"text": "A terminal has real letters on a screen. An LED sign has only dots."
+			},
+			{
+				"slug": "pixel",
+				"text": "Pixel art fills its squares completely. LED dots are round, with dark gaps."
+			}
+		]
+	},
+	"riso": {
+		"signs": [
+			{
+				"name": "Spot inks",
+				"text": "Bright pink, blue or yellow, one after another"
+			},
+			{
+				"name": "Overlap",
+				"text": "Where two inks meet, a third color appears"
+			},
+			{
+				"name": "Out of line",
+				"text": "Colors sit a little beside their outline"
+			},
+			{
+				"name": "Dots and grain",
+				"text": "Shades come from visible dots on rough paper"
+			}
+		],
+		"uses": [
+			"Zines, posters and independent publishers",
+			"Illustrations for articles",
+			"Events and small shops"
+		],
+		"avoid": [
+			"Photos that must have true colors",
+			"Interfaces that need sharp edges"
+		],
+		"confused": [
+			{
+				"slug": "half",
+				"text": "Halftone is the dot pattern alone. Risograph adds inks that overlap and slip."
+			},
+			{
+				"slug": "grain",
+				"text": "A grainy gradient is smooth color with noise, without separate inks."
+			}
+		]
+	},
+	"stop": {
+		"signs": [
+			{
+				"name": "Few frames",
+				"text": "About 12 a second, so that every step can be seen"
+			},
+			{
+				"name": "Small wobble",
+				"text": "Objects move slightly, even when they should stand still"
+			},
+			{
+				"name": "Real things",
+				"text": "Clay, paper, wood and fabric under real light"
+			},
+			{
+				"name": "Traces of hands",
+				"text": "Fingerprints, seams and wires may stay"
+			}
+		],
+		"uses": [
+			"Food, toys and handmade products",
+			"Short stories with a character",
+			"Social clips about small things"
+		],
+		"avoid": [
+			"Precise interface animations, which would look broken",
+			"Projects that change often, because every change means new pictures"
+		],
+		"confused": [
+			{
+				"slug": "clay",
+				"text": "Clay 3D is a smooth computer image. Stop motion keeps the fingerprints."
+			},
+			{
+				"slug": "paper",
+				"text": "Paper cutout is a look. Stop motion is a way to move it."
+			}
+		]
+	},
+	"cyber": {
+		"signs": [
+			{
+				"name": "Night and rain",
+				"text": "Wet streets double every light"
+			},
+			{
+				"name": "Neon signs",
+				"text": "Magenta and cyan, often with foreign lettering"
+			},
+			{
+				"name": "Warning yellow",
+				"text": "One loud color for headings and labels"
+			},
+			{
+				"name": "Cut corners",
+				"text": "Panels look like parts of a machine, with small codes on them"
+			}
+		],
+		"uses": [
+			"Games, science fiction and esports",
+			"Trailers and launch pages",
+			"Security and hacking topics, with a wink"
+		],
+		"avoid": [
+			"Everyday services, which it makes look unsafe",
+			"Long reading on a dark, busy background"
+		],
+		"confused": [
+			{
+				"slug": "synth",
+				"text": "Synthwave is a clean dream of the 1980s. Cyberpunk is crowded, wet and broken."
+			},
+			{
+				"slug": "futur",
+				"text": "Futuristic is the polished version, with no dirt and no glitches."
+			}
+		]
+	},
+	"vapor": {
+		"signs": [
+			{
+				"name": "Pink and teal",
+				"text": "Pale, sweet colors run into each other"
+			},
+			{
+				"name": "Classical pieces",
+				"text": "Busts and columns stand in empty rooms"
+			},
+			{
+				"name": "Checkered floors",
+				"text": "They run into the distance under a pale sun"
+			},
+			{
+				"name": "Early internet",
+				"text": "Old windows, icons and widely spaced letters"
+			}
+		],
+		"uses": [
+			"Music, playlists and visualizers",
+			"Fashion and art with irony",
+			"Social pictures and wallpapers"
+		],
+		"avoid": [
+			"Audiences who do not know the joke",
+			"Pages with a serious message"
+		],
+		"confused": [
+			{
+				"slug": "synth",
+				"text": "Synthwave is faster and darker, with neon and sports cars. Vaporwave is slow and pastel."
+			},
+			{
+				"slug": "surreal",
+				"text": "Surrealism paints dreams exactly. Vaporwave puts together scraps from old media."
+			}
+		]
+	},
+	"half": {
+		"signs": [
+			{
+				"name": "Dots of different size",
+				"text": "Large in the dark areas, small in the light ones"
+			},
+			{
+				"name": "One ink",
+				"text": "The shade comes only from the dots"
+			},
+			{
+				"name": "A tilted grid",
+				"text": "Rows often run at 45 degrees"
+			},
+			{
+				"name": "Visible print",
+				"text": "The pattern is large enough to be seen on purpose"
+			}
+		],
+		"uses": [
+			"Posters and covers with one strong photo",
+			"Backgrounds that fade out in dots",
+			"Giving stock photos a common look"
+		],
+		"avoid": [
+			"Small pictures, where the dots hide the subject",
+			"Text over the dots, without a calm area behind it"
+		],
+		"confused": [
+			{
+				"slug": "dither",
+				"text": "A dither has equal dots and changes how many there are."
+			},
+			{
+				"slug": "pop",
+				"text": "Pop art uses halftone dots together with comic outlines and bright colors."
+			}
+		]
+	},
+	"ascii": {
+		"signs": [
+			{
+				"name": "Characters as pixels",
+				"text": "Letters and signs take the place of dots"
+			},
+			{
+				"name": "Dense and light signs",
+				"text": "@ and # look dark, . and : look light"
+			},
+			{
+				"name": "One fixed grid",
+				"text": "It only works in a monospaced typeface"
+			},
+			{
+				"name": "Plain text",
+				"text": "The picture can be copied and pasted"
+			}
+		],
+		"uses": [
+			"Readme files, consoles and developer pages",
+			"Loading animations and small surprises",
+			"Hero pictures that react to the pointer"
+		],
+		"avoid": [
+			"Screen readers, unless there is a short description in its place",
+			"Narrow screens, where the lines wrap and the picture falls apart"
+		],
+		"confused": [
+			{
+				"slug": "term",
+				"text": "A terminal shows commands and output. ASCII art is a picture."
+			},
+			{
+				"slug": "dither",
+				"text": "A dither does the same with dots and is much finer."
+			}
+		]
+	},
+	"glitch": {
+		"signs": [
+			{
+				"name": "Jumping slices",
+				"text": "Horizontal strips move sideways for a moment"
+			},
+			{
+				"name": "Split color",
+				"text": "Red, green and blue come apart"
+			},
+			{
+				"name": "Stuck blocks",
+				"text": "Squares of old picture stay behind"
+			},
+			{
+				"name": "Short bursts",
+				"text": "The error comes and goes, with calm in between"
+			}
+		],
+		"uses": [
+			"Music, games and events",
+			"Transitions and hover effects on a heading",
+			"Error pages"
+		],
+		"avoid": [
+			"Permanent movement on text, which makes it unreadable",
+			"People who are sensitive to flashing"
+		],
+		"confused": [
+			{
+				"slug": "vhs",
+				"text": "VHS noise is soft and analog. Glitch is hard and made of blocks."
+			},
+			{
+				"slug": "ana",
+				"text": "Anaglyph 3D shifts red and cyan evenly, to create depth."
+			}
+		]
+	},
+	"nouveau": {
+		"signs": [
+			{
+				"name": "Whiplash curves",
+				"text": "Long lines swing out and snap back"
+			},
+			{
+				"name": "Plants",
+				"text": "Lilies, stems and leaves grow around the picture"
+			},
+			{
+				"name": "Arched frames",
+				"text": "Figures stand in front of a round halo or window"
+			},
+			{
+				"name": "Muted color",
+				"text": "Olive, ochre, cream and dusty rose, with dark outlines"
+			}
+		],
+		"uses": [
+			"Perfume, tea, wine and cafés",
+			"Posters, labels and invitations",
+			"Fantasy and fairy tales"
+		],
+		"avoid": [
+			"Dense interfaces, because the ornaments need space",
+			"Modern technology"
+		],
+		"confused": [
+			{
+				"slug": "deco",
+				"text": "Art Deco came later and is straight, symmetrical and golden. Art Nouveau grows like a plant."
+			},
+			{
+				"slug": "botanic",
+				"text": "Botanical illustration draws plants exactly. Art Nouveau bends them into frames."
+			}
+		]
+	},
+	"deco": {
+		"signs": [
+			{
+				"name": "Strict symmetry",
+				"text": "Left and right mirror each other"
+			},
+			{
+				"name": "Fans and sunbursts",
+				"text": "Lines spread out from one point"
+			},
+			{
+				"name": "Stepped shapes",
+				"text": "Frames climb like the top of a skyscraper"
+			},
+			{
+				"name": "Gold on black",
+				"text": "Thin metal lines on a very dark ground"
+			}
+		],
+		"uses": [
+			"Hotels, bars, cinemas and jewelry",
+			"Invitations for formal evenings",
+			"Title pages and logos"
+		],
+		"avoid": [
+			"Casual or playful products",
+			"Layouts that change a lot between screens, since the symmetry breaks"
+		],
+		"confused": [
+			{
+				"slug": "nouveau",
+				"text": "Art Nouveau is curved and full of plants. Art Deco is made of lines and angles."
+			},
+			{
+				"slug": "luxe",
+				"text": "Dark luxury keeps the black and the metal, but has no ornaments."
+			}
+		]
+	},
+	"midc": {
+		"signs": [
+			{
+				"name": "Soft geometry",
+				"text": "Boomerangs, ovals and kidney shapes that lean a little"
+			},
+			{
+				"name": "Starbursts",
+				"text": "Thin rays with small balls at the ends"
+			},
+			{
+				"name": "Warm and cool",
+				"text": "Mustard and burnt orange next to teal"
+			},
+			{
+				"name": "Optimism",
+				"text": "Simple, cheerful shapes with plenty of space"
+			}
+		],
+		"uses": [
+			"Furniture, interiors and architecture",
+			"Cafés, travel and packaging",
+			"Illustrations for a wide audience"
+		],
+		"avoid": [
+			"Technical data, where the shapes only decorate",
+			"Brands that want to look brand new"
+		],
+		"confused": [
+			{
+				"slug": "seventies",
+				"text": "Retro 70s is heavier: thick curved stripes, brown and fat lettering."
+			},
+			{
+				"slug": "bau",
+				"text": "Bauhaus is stricter, with full circles and primary colors."
+			}
+		]
+	},
+	"seventies": {
+		"signs": [
+			{
+				"name": "Curved stripes",
+				"text": "Several bands run in parallel and bend around corners"
+			},
+			{
+				"name": "Earth colors",
+				"text": "Orange, brown, mustard and cream"
+			},
+			{
+				"name": "Fat lettering",
+				"text": "Soft, slanted letters that nearly touch"
+			},
+			{
+				"name": "Faded film",
+				"text": "Warm, slightly washed-out pictures"
+			}
+		],
+		"uses": [
+			"Records, radio and podcasts",
+			"Cafés, surfing and vans",
+			"Festival posters and shirts"
+		],
+		"avoid": [
+			"Pages that must look modern and exact",
+			"Small headings, where the fat letters close up"
+		],
+		"confused": [
+			{
+				"slug": "psych",
+				"text": "Psychedelic is wilder, with melting letters and clashing colors."
+			},
+			{
+				"slug": "midc",
+				"text": "Mid-century modern is lighter and earlier, with starbursts and boomerangs."
+			}
+		]
+	},
+	"vict": {
+		"signs": [
+			{
+				"name": "Many typefaces",
+				"text": "Every line of a heading has another size and style"
+			},
+			{
+				"name": "Engraved pictures",
+				"text": "Shades are made of fine parallel lines"
+			},
+			{
+				"name": "Double frames",
+				"text": "Borders with ornaments in each corner"
+			},
+			{
+				"name": "Aged paper",
+				"text": "Parchment with black and burgundy ink"
+			}
+		],
+		"uses": [
+			"Whisky, barbers, apothecaries and tea",
+			"Labels, menus and certificates",
+			"Mystery games and historical stories"
+		],
+		"avoid": [
+			"Small screens, because the ornaments take the room",
+			"Quick tasks, where people want no decoration"
+		],
+		"confused": [
+			{
+				"slug": "steam",
+				"text": "Steampunk takes this world and adds gears, pipes and machines."
+			},
+			{
+				"slug": "goth",
+				"text": "Gothic is darker and older, with pointed arches and blackletter."
+			}
+		]
+	},
+	"ukiyo": {
+		"signs": [
+			{
+				"name": "Bold outlines",
+				"text": "Even, dark lines around flat color"
+			},
+			{
+				"name": "Stylized nature",
+				"text": "Waves, clouds and mountains follow fixed patterns"
+			},
+			{
+				"name": "A fading edge",
+				"text": "The sky turns from dark to light at the top"
+			},
+			{
+				"name": "Few colors",
+				"text": "Indigo, cream and one red, on visible paper"
+			}
+		],
+		"uses": [
+			"Restaurants, tea and travel in Japan",
+			"Prints, textiles and book covers",
+			"Large illustrations with room around them"
+		],
+		"avoid": [
+			"Generic Asian themes, since it belongs to Japan and to one time",
+			"Interfaces that need many colors"
+		],
+		"confused": [
+			{
+				"slug": "lino",
+				"text": "A linocut is rougher and usually has one or two colors."
+			},
+			{
+				"slug": "flat",
+				"text": "Flat design is also free of shadows, but it has no outlines and no paper."
+			}
+		]
+	},
+	"goth": {
+		"signs": [
+			{
+				"name": "Pointed arches",
+				"text": "Windows and frames end in a point"
+			},
+			{
+				"name": "Blackletter",
+				"text": "Broken, angular letters, for headings only"
+			},
+			{
+				"name": "Black and deep red",
+				"text": "With a little silver or candlelight"
+			},
+			{
+				"name": "Tracery",
+				"text": "Fine stone patterns fill the top of a window"
+			}
+		],
+		"uses": [
+			"Metal bands, tattoos and dark fashion",
+			"Horror and fantasy games",
+			"Halloween and theater"
+		],
+		"avoid": [
+			"Text in blackletter, which few people read easily",
+			"Friendly everyday products"
+		],
+		"confused": [
+			{
+				"slug": "academia",
+				"text": "Dark academia is warm and bookish. Gothic is cold and dramatic."
+			},
+			{
+				"slug": "vict",
+				"text": "Victorian design is ornate print in many typefaces, without cathedrals."
+			}
+		]
+	},
+	"construct": {
+		"signs": [
+			{
+				"name": "Steep diagonals",
+				"text": "The whole layout is turned, not only one element"
+			},
+			{
+				"name": "Red, black and cream",
+				"text": "Flat color, with no fourth tone"
+			},
+			{
+				"name": "Wedges and beams",
+				"text": "Shapes point, cut and push"
+			},
+			{
+				"name": "Heavy capitals",
+				"text": "Blocky letters fill the width"
+			}
+		],
+		"uses": [
+			"Campaigns, calls to action and concerts",
+			"Posters and covers with one message",
+			"Theater and cultural events"
+		],
+		"avoid": [
+			"Quiet content and long texts",
+			"Casual use, because the look is tied to political propaganda"
+		],
+		"confused": [
+			{
+				"slug": "stijl",
+				"text": "De Stijl never turns anything. Constructivism turns everything."
+			},
+			{
+				"slug": "swiss",
+				"text": "Swiss design learned from it, but is calm and neutral."
+			}
+		]
+	},
+	"stijl": {
+		"signs": [
+			{
+				"name": "Straight lines",
+				"text": "Black bars run only up and down or left and right"
+			},
+			{
+				"name": "Three colors",
+				"text": "Red, blue and yellow, next to a lot of white"
+			},
+			{
+				"name": "Uneven boxes",
+				"text": "Rectangles differ in size and balance each other"
+			},
+			{
+				"name": "Nothing round",
+				"text": "No curve, no diagonal and no picture"
+			}
+		],
+		"uses": [
+			"Architecture, museums and design events",
+			"Grids of cards with different sizes",
+			"Bold covers and packaging"
+		],
+		"avoid": [
+			"Content with many photos, which break the pattern",
+			"Interfaces where red and yellow already mean something"
+		],
+		"confused": [
+			{
+				"slug": "bau",
+				"text": "Bauhaus shares the colors and adds circles and diagonals."
+			},
+			{
+				"slug": "bento",
+				"text": "Bento UI also packs boxes of many sizes, but with round corners and gaps."
+			}
+		]
+	},
+	"op": {
+		"signs": [
+			{
+				"name": "Black and white",
+				"text": "The strongest contrast there is"
+			},
+			{
+				"name": "Exact repetition",
+				"text": "Checks, stripes and rings, changed step by step"
+			},
+			{
+				"name": "False depth",
+				"text": "Flat patterns bulge, sink or turn"
+			},
+			{
+				"name": "Movement without motion",
+				"text": "A still picture seems to flicker"
+			}
+		],
+		"uses": [
+			"Covers, posters and fashion",
+			"Backgrounds behind a solid block of text",
+			"Transitions and loading screens"
+		],
+		"avoid": [
+			"Areas behind text, where the pattern makes reading painful",
+			"People who get migraines or are sensitive to patterns"
+		],
+		"confused": [
+			{
+				"slug": "psych",
+				"text": "Psychedelic uses clashing color and melted shapes. Op Art is pure geometry."
+			},
+			{
+				"slug": "serial",
+				"text": "Serial design repeats a motif to vary it, not to trick the eye."
+			}
+		]
+	},
+	"surreal": {
+		"signs": [
+			{
+				"name": "Real things, wrong places",
+				"text": "Doors, stones and clouds where they cannot be"
+			},
+			{
+				"name": "Exact painting",
+				"text": "Everything looks solid and carefully lit"
+			},
+			{
+				"name": "Long shadows",
+				"text": "A low sun over an empty plain"
+			},
+			{
+				"name": "Silence",
+				"text": "Few objects and much space between them"
+			}
+		],
+		"uses": [
+			"Art, perfume and fashion campaigns",
+			"Book and album covers",
+			"Concept pages with one strong picture"
+		],
+		"avoid": [
+			"Products that need a clear explanation",
+			"Pages with many small pictures"
+		],
+		"confused": [
+			{
+				"slug": "vapor",
+				"text": "Vaporwave uses dreamlike pieces with irony and pastel color."
+			},
+			{
+				"slug": "impress",
+				"text": "Impressionism paints real light. Surrealism paints things that do not exist."
+			}
+		]
+	},
+	"impress": {
+		"signs": [
+			{
+				"name": "Short strokes",
+				"text": "Each touch of the brush stays visible"
+			},
+			{
+				"name": "Color instead of black",
+				"text": "Shadows are violet and blue"
+			},
+			{
+				"name": "Light first",
+				"text": "The time of day matters more than the outline"
+			},
+			{
+				"name": "Open air",
+				"text": "Water, gardens and streets in changing weather"
+			}
+		],
+		"uses": [
+			"Museums, travel and gardens",
+			"Wine, perfume and classical music",
+			"Calm, large backgrounds"
+		],
+		"avoid": ["Icons and small pictures", "Sharp, technical interfaces"],
+		"confused": [
+			{
+				"slug": "point",
+				"text": "Pointillism replaces the strokes with small, separate dots."
+			},
+			{
+				"slug": "wc",
+				"text": "Watercolor is thin and see-through. Impressionist oil paint is thick."
+			}
+		]
+	},
+	"point": {
+		"signs": [
+			{
+				"name": "Separate dots",
+				"text": "Color is set down in small points"
+			},
+			{
+				"name": "Pure color",
+				"text": "Paints are not mixed, only placed next to each other"
+			},
+			{
+				"name": "Opposites",
+				"text": "Orange next to blue makes both glow"
+			},
+			{
+				"name": "Distance",
+				"text": "Up close there are dots, from afar a picture"
+			}
+		],
+		"uses": [
+			"Art, education and culture",
+			"Pictures that build up as they load",
+			"Calm summer scenes"
+		],
+		"avoid": [
+			"Small sizes, where the dots merge into grey",
+			"Backgrounds directly under text"
+		],
+		"confused": [
+			{
+				"slug": "half",
+				"text": "Halftone dots have one color and change in size. Here the colors change."
+			},
+			{
+				"slug": "impress",
+				"text": "Impressionism uses visible strokes and is freer. Pointillism is planned dot by dot."
+			}
+		]
+	},
+	"kawaii": {
+		"signs": [
+			{
+				"name": "Small faces",
+				"text": "Two eyes and a tiny mouth, low on the face, on anything"
+			},
+			{
+				"name": "Round shapes",
+				"text": "Large heads, short limbs and no corners"
+			},
+			{
+				"name": "Pastels",
+				"text": "Pink, mint, lemon and lilac"
+			},
+			{
+				"name": "Small extras",
+				"text": "Hearts, stars, blushing cheeks and sparkles"
+			}
+		],
+		"uses": [
+			"Stationery, sweets and toys",
+			"Stickers, emoji and mascots",
+			"Making errors and empty pages less harsh"
+		],
+		"avoid": [
+			"Serious news, money and health decisions",
+			"Audiences who feel they are not taken seriously"
+		],
+		"confused": [
+			{
+				"slug": "coquette",
+				"text": "Coquette is romantic, with lace and bows, and has no faces."
+			},
+			{
+				"slug": "clay",
+				"text": "Clay 3D shares the round pastels, but shows objects instead of characters."
+			}
+		]
+	},
+	"cottage": {
+		"signs": [
+			{
+				"name": "Wildflowers",
+				"text": "Loose bunches, never arranged too neatly"
+			},
+			{
+				"name": "Natural fabric",
+				"text": "Linen, cotton and gingham"
+			},
+			{
+				"name": "Afternoon light",
+				"text": "Everything is warm and a little hazy"
+			},
+			{
+				"name": "Homemade things",
+				"text": "Bread, jam, baskets and embroidery"
+			}
+		],
+		"uses": [
+			"Baking, gardening and crafts",
+			"Weddings and small shops",
+			"Blogs about a slower life"
+		],
+		"avoid": ["Technology and finance", "Pages with much data"],
+		"confused": [
+			{
+				"slug": "coquette",
+				"text": "Coquette is about bows, lace and pearls. Cottagecore belongs outside, among flowers."
+			},
+			{
+				"slug": "boho",
+				"text": "Bohemian is about travel and woven patterns, in sand and terracotta."
+			}
+		]
+	},
+	"academia": {
+		"signs": [
+			{
+				"name": "Dark wood and leather",
+				"text": "Shelves, desks and old bindings"
+			},
+			{
+				"name": "Candlelight",
+				"text": "Small warm lights in a dark room"
+			},
+			{
+				"name": "Paper",
+				"text": "Parchment, handwritten notes and maps"
+			},
+			{
+				"name": "Old book type",
+				"text": "A classic serif with small capitals and ornaments"
+			}
+		],
+		"uses": [
+			"Books, reading apps and universities",
+			"Mystery stories and role-playing games",
+			"Coffee, stationery and perfume"
+		],
+		"avoid": [
+			"Bright, energetic brands",
+			"Tools that are used for hours, if the contrast is low"
+		],
+		"confused": [
+			{
+				"slug": "goth",
+				"text": "Gothic is colder and more dramatic, with arches and blackletter."
+			},
+			{
+				"slug": "vict",
+				"text": "Victorian is a way of printing. Dark academia is the room where the books stand."
+			}
+		]
+	},
+	"boho": {
+		"signs": [
+			{
+				"name": "Woven patterns",
+				"text": "Diamonds and stripes, as on a rug"
+			},
+			{
+				"name": "Fringes and tassels",
+				"text": "Edges are never simply cut off"
+			},
+			{
+				"name": "Earth colors",
+				"text": "Sand, terracotta, rust and sage"
+			},
+			{
+				"name": "Simple drawings",
+				"text": "Suns, moons and leaves in loose lines"
+			}
+		],
+		"uses": [
+			"Interiors, jewelry and textiles",
+			"Weddings, yoga and travel",
+			"Handmade goods"
+		],
+		"avoid": [
+			"Technical or formal content",
+			"Copying patterns of a real culture without saying so"
+		],
+		"confused": [
+			{
+				"slug": "cottage",
+				"text": "Cottagecore is greener and more delicate, with flowers and gingham."
+			},
+			{
+				"slug": "maxi",
+				"text": "Maximalism is louder and more colorful, and leaves no surface empty."
+			}
+		]
+	},
+	"wabi": {
+		"signs": [
+			{
+				"name": "Uneven forms",
+				"text": "Bowls lean and edges are not straight"
+			},
+			{
+				"name": "Raw surfaces",
+				"text": "Clay, plaster, stone and rough paper"
+			},
+			{
+				"name": "Visible repair",
+				"text": "Cracks may be filled with gold, which is called kintsugi"
+			},
+			{
+				"name": "Quiet color",
+				"text": "Grey, clay and moss, never bright"
+			}
+		],
+		"uses": [
+			"Ceramics, tea and slow products",
+			"Architecture and photography",
+			"Pages with few words"
+		],
+		"avoid": [
+			"Shops with many products and offers",
+			"Interfaces where uneven spacing would look like a mistake"
+		],
+		"confused": [
+			{
+				"slug": "japandi",
+				"text": "Japandi is tidier and more comfortable, with pale wood and exact lines."
+			},
+			{
+				"slug": "minimal",
+				"text": "Minimalism wants perfection. Wabi-sabi values the flaw."
+			}
+		]
+	},
+	"steam": {
+		"signs": [
+			{
+				"name": "Brass and copper",
+				"text": "Warm metal with rivets and patina"
+			},
+			{
+				"name": "Gears",
+				"text": "Wheels turn and drive each other"
+			},
+			{
+				"name": "Gauges",
+				"text": "Round dials with thin needles"
+			},
+			{
+				"name": "Leather and wood",
+				"text": "Panels look built by hand"
+			}
+		],
+		"uses": [
+			"Games, escape rooms and novels",
+			"Events and costumes",
+			"One decorative dial or loading animation"
+		],
+		"avoid": [
+			"Interfaces with much information, because the frames take the space",
+			"Subjects without any link to machines"
+		],
+		"confused": [
+			{
+				"slug": "vict",
+				"text": "Victorian is the real 19th century in print. Steampunk adds machines that never existed."
+			},
+			{
+				"slug": "indus",
+				"text": "Industrial is modern concrete and steel, without ornament."
+			}
+		]
+	},
+	"grunge": {
+		"signs": [
+			{
+				"name": "Worn type",
+				"text": "Letters are scratched and partly missing"
+			},
+			{
+				"name": "Dirt",
+				"text": "Stains, dust and folds lie over everything"
+			},
+			{
+				"name": "Torn edges",
+				"text": "Paper is ripped, not cut"
+			},
+			{
+				"name": "Little color",
+				"text": "Black, bone white and one tired red"
+			}
+		],
+		"uses": [
+			"Bands, records and skateboarding",
+			"Film titles and streetwear",
+			"Posters with one short message"
+		],
+		"avoid": [
+			"Small text with a worn typeface",
+			"Products that must look clean, such as food or health"
+		],
+		"confused": [
+			{
+				"slug": "zine",
+				"text": "A punk zine is made of paper, staples and neon. Grunge is about wear and dirt."
+			},
+			{
+				"slug": "brut",
+				"text": "Brutalism is blunt but clean."
+			}
+		]
+	},
+	"indus": {
+		"signs": [
+			{
+				"name": "Bare concrete",
+				"text": "Grey walls with seams and small holes"
+			},
+			{
+				"name": "Steel",
+				"text": "Beams, plates, bolts and rivets"
+			},
+			{
+				"name": "Stencil type",
+				"text": "Condensed capitals with small gaps"
+			},
+			{
+				"name": "Safety yellow",
+				"text": "One warning color, often as stripes"
+			}
+		],
+		"uses": [
+			"Tools, construction and logistics",
+			"Breweries, gyms and loft spaces",
+			"Sale and warehouse pages"
+		],
+		"avoid": [
+			"Soft or caring topics",
+			"Warning stripes as mere decoration, next to real warnings"
+		],
+		"confused": [
+			{
+				"slug": "brut",
+				"text": "Brutalism is about blunt layout and type. Industrial shows the materials."
+			},
+			{
+				"slug": "steam",
+				"text": "Steampunk is ornate, warm and set in the past."
+			}
+		]
+	},
+	"aero": {
+		"signs": [
+			{
+				"name": "Gloss",
+				"text": "Buttons have a bright upper half, like wet plastic"
+			},
+			{
+				"name": "Nature",
+				"text": "Blue sky, green grass, water and bubbles"
+			},
+			{
+				"name": "See-through panels",
+				"text": "Windows look like tinted glass"
+			},
+			{
+				"name": "Friendly type",
+				"text": "Humanist letters such as Frutiger or Segoe"
+			}
+		],
+		"uses": [
+			"Nostalgic projects about the 2000s",
+			"Music, weather and water",
+			"Icons with shine and depth"
+		],
+		"avoid": [
+			"Pages that must look current, unless the joke is clear",
+			"Small controls, where the gloss lowers the contrast"
+		],
+		"confused": [
+			{
+				"slug": "y2k",
+				"text": "Y2K came first: silver, lilac and futuristic blobs, with no grass or sky."
+			},
+			{
+				"slug": "liquid",
+				"text": "Liquid Glass is its modern relative, and really bends what is behind it."
+			}
+		]
+	},
+	"luxe": {
+		"signs": [
+			{
+				"name": "Near-black",
+				"text": "Dark, warm grey instead of pure black"
+			},
+			{
+				"name": "Thin type",
+				"text": "Light letters with a lot of space"
+			},
+			{
+				"name": "One metal",
+				"text": "Gold or champagne, on a line or a single word"
+			},
+			{
+				"name": "Silence",
+				"text": "One thing on each screen"
+			}
+		],
+		"uses": [
+			"Watches, jewelry, cars and perfume",
+			"Hotels and restaurants",
+			"Invitations and premium plans"
+		],
+		"avoid": [
+			"Thin grey text on black, if the contrast is too low",
+			"Shops with many products and frequent offers"
+		],
+		"confused": [
+			{
+				"slug": "deco",
+				"text": "Art Deco is rich in ornament. Dark luxury has almost none."
+			},
+			{
+				"slug": "minimal",
+				"text": "Minimalism is mostly light and neutral. Dark luxury wants to look expensive."
+			}
+		]
+	},
+	"solar": {
+		"signs": [
+			{
+				"name": "Plants on buildings",
+				"text": "Gardens grow on roofs, balconies and towers"
+			},
+			{
+				"name": "Clean energy",
+				"text": "Solar panels and wind turbines are part of the picture"
+			},
+			{
+				"name": "Warm sun",
+				"text": "Bright daylight in green and gold"
+			},
+			{
+				"name": "Organic forms",
+				"text": "Round buildings and soft, flowing lettering"
+			}
+		],
+		"uses": [
+			"Climate, energy and food projects",
+			"Communities and cooperatives",
+			"Science fiction with hope in it"
+		],
+		"avoid": [
+			"Companies without real climate work, where it looks like greenwashing",
+			"Plain tools that have no story to tell"
+		],
+		"confused": [
+			{
+				"slug": "cyber",
+				"text": "Cyberpunk is the dark future: rain, neon and large corporations."
+			},
+			{
+				"slug": "aero",
+				"text": "Frutiger Aero has the same sky and grass, but on glossy buttons from the 2000s."
+			}
+		]
+	},
+	"noir": {
+		"signs": [
+			{
+				"name": "One hard light",
+				"text": "Faces and walls are half in the dark"
+			},
+			{
+				"name": "Blinds",
+				"text": "Stripes of light fall across the room"
+			},
+			{
+				"name": "Long shadows",
+				"text": "They are larger than the people who cast them"
+			},
+			{
+				"name": "No color",
+				"text": "Black, white and a few greys"
+			}
+		],
+		"uses": [
+			"Crime stories, podcasts and theater",
+			"Photography and film portfolios",
+			"Fashion and perfume campaigns"
+		],
+		"avoid": [
+			"Cheerful products",
+			"Pages where color shows a state or a category"
+		],
+		"confused": [
+			{
+				"slug": "goth",
+				"text": "Gothic has red, arches and candles. Film noir is a city street at night."
+			},
+			{
+				"slug": "luxe",
+				"text": "Dark luxury is smooth and calm. Film noir wants suspense."
+			}
+		]
+	},
+	"zine": {
+		"signs": [
+			{
+				"name": "Photocopies",
+				"text": "Hard black, with all greys lost"
+			},
+			{
+				"name": "Ransom-note letters",
+				"text": "Each one is cut from another page"
+			},
+			{
+				"name": "Staples, tape and pins",
+				"text": "What holds the page together is visible"
+			},
+			{
+				"name": "Bright paper",
+				"text": "Pink, yellow or green behind the black"
+			}
+		],
+		"uses": [
+			"Bands, protests and clubs",
+			"Independent magazines and festivals",
+			"Social posts with an opinion"
+		],
+		"avoid": [
+			"Forms and shops, where disorder costs sales",
+			"Large companies, where it can look fake"
+		],
+		"confused": [
+			{
+				"slug": "collage",
+				"text": "A collage can be calm and colorful. A punk zine is fast, cheap and loud."
+			},
+			{
+				"slug": "grunge",
+				"text": "Grunge looks old and worn. A zine looks made last night."
+			}
+		]
+	},
+	"japandi": {
+		"signs": [
+			{
+				"name": "Pale wood",
+				"text": "Oak or ash, often as fine slats"
+			},
+			{
+				"name": "Few things",
+				"text": "Each object has a use and enough space"
+			},
+			{
+				"name": "Soft daylight",
+				"text": "Low contrast and no hard shadows"
+			},
+			{
+				"name": "Natural texture",
+				"text": "Linen, paper and stoneware"
+			}
+		],
+		"uses": [
+			"Furniture, interiors and ceramics",
+			"Tea, skincare and wellbeing",
+			"Quiet shops with a small range"
+		],
+		"avoid": ["Loud offers and discounts", "Pages that depend on strong color"],
+		"confused": [
+			{
+				"slug": "wabi",
+				"text": "Wabi-sabi welcomes cracks and rough edges. Japandi is smooth and tidy."
+			},
+			{
+				"slug": "minimal",
+				"text": "Minimalism can be cold. Japandi is warm, with wood and fabric."
+			}
+		]
+	},
+	"coquette": {
+		"signs": [
+			{
+				"name": "Bows",
+				"text": "Satin ribbons on corners, buttons and headings"
+			},
+			{
+				"name": "Lace",
+				"text": "Fine white edges around cards and pictures"
+			},
+			{
+				"name": "Pearls and roses",
+				"text": "Small, romantic details in rows"
+			},
+			{
+				"name": "Soft pink",
+				"text": "With cream and white, and hardly any contrast"
+			}
+		],
+		"uses": [
+			"Beauty, fashion and jewelry",
+			"Invitations and gift shops",
+			"Mood boards and social posts"
+		],
+		"avoid": [
+			"Text in script lettering beyond a few words",
+			"Pages for a broad, neutral audience"
+		],
+		"confused": [
+			{
+				"slug": "kawaii",
+				"text": "Kawaii is cute and childlike, with faces. Coquette is romantic."
+			},
+			{
+				"slug": "cottage",
+				"text": "Cottagecore is rustic, with linen and wildflowers."
+			}
+		]
+	},
+	"kin": {
+		"signs": [
+			{
+				"name": "Words as pictures",
+				"text": "Type fills the screen and there is little else"
+			},
+			{
+				"name": "Letters in sequence",
+				"text": "They arrive one after another, not all at once"
+			},
+			{
+				"name": "Weight and speed",
+				"text": "Important words are bigger, heavier or slower"
+			},
+			{
+				"name": "Timing",
+				"text": "Movement follows a voice or a beat"
+			}
+		],
+		"uses": [
+			"Title sequences, trailers and lyric videos",
+			"Launch pages with one sentence",
+			"Social clips that work without sound"
+		],
+		"avoid": [
+			"Text people want to read at their own speed",
+			"Visitors who ask for less motion, who need a still version"
+		],
+		"confused": [
+			{
+				"slug": "ui",
+				"text": "UI motion moves controls to explain them. Kinetic typography moves words to be felt."
+			},
+			{
+				"slug": "swiss",
+				"text": "Swiss design also relies on type, but holds it still."
+			}
+		]
+	},
+	"ui": {
+		"signs": [
+			{
+				"name": "Movement with a reason",
+				"text": "It shows where something came from or what has changed"
+			},
+			{
+				"name": "Short times",
+				"text": "Most steps take between 150 and 300 milliseconds"
+			},
+			{
+				"name": "Quick start, soft end",
+				"text": "Things react at once and then settle"
+			},
+			{
+				"name": "Lists in sequence",
+				"text": "Rows follow each other with a small delay"
+			}
+		],
+		"uses": [
+			"Product videos and feature tours",
+			"Apps where actions need a clear answer",
+			"Showing a workflow without screenshots"
+		],
+		"avoid": [
+			"Decoration on things people do a hundred times a day",
+			"Slow entrances that make people wait"
+		],
+		"confused": [
+			{
+				"slug": "kin",
+				"text": "Kinetic typography is a show made of words. UI motion serves a task."
+			},
+			{
+				"slug": "material",
+				"text": "Material Design is a full system. UI motion is only how things move."
+			}
+		]
+	},
+	"dv": {
+		"signs": [
+			{
+				"name": "Charts that build up",
+				"text": "Bars grow and lines are drawn from left to right"
+			},
+			{
+				"name": "One accent",
+				"text": "Only the value that matters has a color"
+			},
+			{
+				"name": "A big number",
+				"text": "It appears last, when the chart has explained it"
+			},
+			{
+				"name": "Sequence",
+				"text": "One idea after the other, never all at once"
+			}
+		],
+		"uses": [
+			"Annual reports and presentations",
+			"News graphics and explainers",
+			"Landing pages with real results"
+		],
+		"avoid": [
+			"Dashboards for daily work, where numbers must be there at once",
+			"Data with a lot of uncertainty, which a smooth line hides"
+		],
+		"confused": [
+			{
+				"slug": "ui",
+				"text": "UI motion explains an interface. Data motion explains a number."
+			},
+			{
+				"slug": "hud",
+				"text": "A HUD is full of numbers for the mood. Here every number counts."
+			}
+		]
+	},
+	"bento": {
+		"signs": [
+			{
+				"name": "Boxes of different sizes",
+				"text": "The larger the box, the more important the idea"
+			},
+			{
+				"name": "Equal gaps",
+				"text": "The same space runs between all boxes"
+			},
+			{
+				"name": "Round corners",
+				"text": "Every box has the same large radius"
+			},
+			{
+				"name": "One idea each",
+				"text": "A short title with a picture, a number or a small demo"
+			}
+		],
+		"uses": [
+			"Feature overviews on product pages",
+			"Portfolios and personal pages",
+			"Dashboards with a few widgets"
+		],
+		"avoid": [
+			"Content with a fixed order, such as steps or stories",
+			"Long texts, which do not fit into a box"
+		],
+		"confused": [
+			{
+				"slug": "stijl",
+				"text": "De Stijl also fills a grid with uneven boxes, but with black lines and primary colors."
+			},
+			{
+				"slug": "material",
+				"text": "Material Design uses cards too, but stacks them by height."
+			}
+		]
+	},
+	"material": {
+		"signs": [
+			{
+				"name": "Sheets of paper",
+				"text": "Every surface lies at a certain height"
+			},
+			{
+				"name": "Shadows with meaning",
+				"text": "The higher something is, the larger its shadow"
+			},
+			{
+				"name": "Ripples",
+				"text": "A wave spreads from the point that was touched"
+			},
+			{
+				"name": "One main action",
+				"text": "A round button floats above the content"
+			}
+		],
+		"uses": [
+			"Android apps and tools for work",
+			"Teams that need a finished, documented system",
+			"Internal tools with many forms"
+		],
+		"avoid": [
+			"Brands that do not want to look like Google",
+			"Apps for Apple devices, where people expect other patterns"
+		],
+		"confused": [
+			{
+				"slug": "flat",
+				"text": "Flat design has no height at all. Material brings shadows back, with rules."
+			},
+			{
+				"slug": "paper",
+				"text": "Paper cutout is an illustration style. Material is a system for interfaces."
+			}
+		]
+	},
+	"hud": {
+		"signs": [
+			{
+				"name": "Corner brackets",
+				"text": "Frames are only hinted at by their corners"
+			},
+			{
+				"name": "Target marks",
+				"text": "Crosses and circles lock onto something"
+			},
+			{
+				"name": "Scales",
+				"text": "Compass, height and distance run along the edges"
+			},
+			{
+				"name": "Small type",
+				"text": "Codes and numbers in thin technical letters"
+			}
+		],
+		"uses": [
+			"Games and film graphics",
+			"Drones, cameras and maps",
+			"Hero pictures for hardware and defense"
+		],
+		"avoid": [
+			"Real dashboards, if half of the numbers mean nothing",
+			"Main text, which gets lost among the labels"
+		],
+		"confused": [
+			{
+				"slug": "wire",
+				"text": "The hologram shows an object as glowing lines. The HUD lies over a picture and measures it."
+			},
+			{
+				"slug": "futur",
+				"text": "Futuristic is smooth and nearly empty. A HUD is full of data."
+			}
+		]
+	}
+}

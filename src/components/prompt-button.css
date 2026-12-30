@@ -86,6 +86,9 @@
 	scrollbar-width: thin;
 	scrollbar-color: var(--pl-line-strong) transparent;
 }
+.prompt-panel-item + .prompt-panel-item {
+	margin-top: 20px;
+}
 .prompt-panel-head {
 	display: flex;
 	align-items: center;
@@ -101,7 +104,7 @@
 	color: var(--pl-n4);
 }
 .prompt-panel-copy {
-	padding: 3px 10px;
+	padding: 3px 10px 3px 8px;
 	border: 1px solid var(--pl-line-strong);
 	border-radius: 7px;
 	background: var(--pl-paper);
@@ -111,6 +114,14 @@
 	transition:
 		background-color 0.15s,
 		border-color 0.15s;
+}
+.prompt-panel-copy-label {
+	display: inline-flex;
+	align-items: center;
+	gap: 5px;
+}
+.prompt-panel-copy-label svg {
+	flex: none;
 }
 .prompt-panel-copy:hover {
 	border-color: var(--pl-line-hover);

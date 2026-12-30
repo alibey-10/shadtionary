@@ -75,11 +75,13 @@ export function motionPageTitle(
 	kind: MotionUrlKind,
 	item: { name: string },
 ): string {
-	const label = kind === "styles" ? "Style" : "Transition";
+	if (kind === "styles") {
+		return `${item.name} Style - Visual styles - Shadtionary`;
+	}
 	const candidates = [
-		`${item.name} ${label}: Live Preview & Prompt - Shadtionary`,
-		`${item.name} ${label}: Live Preview - Shadtionary`,
-		`${item.name} ${label} - Shadtionary`,
+		`${item.name} Transition: Live Preview & Prompt - Shadtionary`,
+		`${item.name} Transition: Live Preview - Shadtionary`,
+		`${item.name} Transition - Shadtionary`,
 	];
 	return (
 		candidates.find((candidate) => candidate.length <= 60) ??

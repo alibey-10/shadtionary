@@ -1,23 +1,33 @@
+import { Copy01Icon } from "@hugeicons/core-free-icons";
+import { HugeiconsIcon } from "@hugeicons/react";
 import * as React from "react";
 import { CopyButton } from "@/components/copy-button";
 import "./prompt-button.css";
 
+type Prompt = { label: string; text: string };
+
 /**
  * Split primary action: left side copies the prompt, right chevron opens the
- * full prompt text right beneath it.
+ * full prompt text right beneath it. With several prompts, the left side copies
+ * the first, and the panel has a copy button for each.
  */
 export function PromptButton({
 	text,
 	label = "Copy prompt",
+	align = "end",
 	className,
 }: {
-	text: string;
+	text: string | [Prompt, ...Prompt[]];
 	label?: string;
+	/** The side of the button that the panel is in line with. */
+	align?: "start" | "end";
 	className?: string;
 }) {
+	const prompts = typeof text === "string" ? [{ label: "Prompt", text }] : text;
 	const id = React.useId();
 	const wrap = React.useRef<HTMLDivElement>(null);
 	const [open, setOpen] = React.useState(false);
+	const what = prompts.length > 1 ? "prompts" : "prompt";
 
 	return (
 		<div
@@ -25,7 +35,7 @@ export function PromptButton({
 			className={["prompt-split", className].filter(Boolean).join(" ")}
 			data-open={open ? "" : undefined}
 		>
-			<CopyButton text={text} className="prompt-split-copy">
+			<CopyButton text={prompts[0].text} className="prompt-split-copy">
 				{label}
 			</CopyButton>
 			<button
@@ -34,8 +44,8 @@ export function PromptButton({
 				popoverTarget={id}
 				aria-expanded={open}
 				aria-controls={id}
-				aria-label={open ? "Hide prompt" : "Show prompt"}
-				title={open ? "Hide prompt" : "Show prompt"}
+				aria-label={open ? `Hide ${what}` : `Show ${what}`}
+				title={open ? `Hide ${what}` : `Show ${what}`}
 			>
 				<svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true">
 					<path
@@ -58,7 +68,10 @@ export function PromptButton({
 					const width = Math.min(480, window.innerWidth - 32);
 					const left = Math.max(
 						16,
-						Math.min(at.right - width, window.innerWidth - width - 16),
+						Math.min(
+							align === "start" ? at.left : at.right - width,
+							window.innerWidth - width - 16,
+						),
 					);
 					const { style } = e.currentTarget;
 					style.setProperty("--x", `${left + window.scrollX}px`);
@@ -66,13 +79,28 @@ export function PromptButton({
 				}}
 				onToggle={(e) => setOpen(e.newState === "open")}
 			>
-				<div className="prompt-panel-head">
-					<span className="prompt-panel-label">Prompt</span>
-					<CopyButton text={text} className="prompt-panel-copy">
-						Copy
-					</CopyButton>
-				</div>
-				<p className="prompt-panel-text">{text}</p>
+				{prompts.map((prompt) => (
+					<div key={prompt.label} className="prompt-panel-item">
+						<div className="prompt-panel-head">
+							<span className="prompt-panel-label">{prompt.label}</span>
+							<CopyButton text={prompt.text} className="prompt-panel-copy">
+								<span className="prompt-panel-copy-label">
+									<HugeiconsIcon
+										icon={Copy01Icon}
+										size={14}
+										strokeWidth={2}
+										aria-hidden="true"
+									/>
+									Copy
+									{prompts.length > 1 ? (
+										<span className="sr-only"> the prompt: {prompt.label}</span>
+									) : null}
+								</span>
+							</CopyButton>
+						</div>
+						<p className="prompt-panel-text">{prompt.text}</p>
+					</div>
+				))}
 			</div>
 		</div>
 	);
