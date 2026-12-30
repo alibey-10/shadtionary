@@ -3,14 +3,8 @@ import {
 	type StyleItem,
 	StyleStage,
 } from "@/components/style-preview/style-stage";
-import {
-	type TransitionItem,
-	TransitionStage,
-} from "@/components/transition-preview/transition-stage";
-import stylesData from "@/contstants/styles.json";
-import transitionsData from "@/contstants/transitions.json";
-import { motionUrlSlug } from "@/lib/motion-urls";
-import { QUICK_VIEW_FIRST, shotNames } from "@/lib/page-motion";
+import { TransitionStage } from "@/components/transition-preview/transition-stage";
+import { MOTION, type MotionItem, type MotionKind, shotOf } from "@/lib/motion";
 import "@/components/style-preview/style-preview.css";
 import "@/components/style-preview/style-preview-screens.css";
 import "@/components/style-preview/style-preview-crafts.css";
@@ -18,62 +12,6 @@ import "@/components/style-preview/style-preview-aesthetics.css";
 import "@/components/style-preview/style-preview-surfaces.css";
 import "@/components/transition-preview/transition-preview.css";
 import "./motion-preview.css";
-
-export type MotionKind = "styles" | "transitions";
-/** Only styles have a prompt of their own for a web page. */
-export type MotionItem = TransitionItem & { pagePrompt?: string };
-
-export const MOTION: Record<
-	MotionKind,
-	{
-		one: "style" | "transition";
-		categories: { id: string; name: string; note: string }[];
-		items: MotionItem[];
-		/** Category ids shown in the margins left and right of the example. */
-		left: string[];
-		right: string[];
-		first: string;
-	}
-> = {
-	styles: {
-		one: "style",
-		categories: stylesData.categories,
-		items: stylesData.styles,
-		left: ["graphic", "depth", "drawn", "eras"],
-		right: ["texture", "retro", "mood", "typeui"],
-		first: QUICK_VIEW_FIRST.styles,
-	},
-	transitions: {
-		one: "transition",
-		categories: transitionsData.categories,
-		items: transitionsData.transitions,
-		left: ["fade", "slide", "scale"],
-		right: ["reveal", "choreo"],
-		first: QUICK_VIEW_FIRST.transitions,
-	},
-};
-export const firstOf = (kind: MotionKind) => MOTION[kind].first;
-
-/** Finds a picture again on the page that opens from it. */
-export const shotOf = (kind: MotionKind, item: MotionItem) =>
-	shotNames(kind, item.slug, motionUrlSlug(kind, item));
-
-const kebab = (name: string) =>
-	name
-		.toLowerCase()
-		.replace(/[^a-z0-9]+/g, "-")
-		.replace(/^-|-$/g, "");
-
-/** The item for a slug or a spelled-out name (`riso`, `risograph`), else the first one. */
-export function itemFor(kind: MotionKind, slug: string): MotionItem {
-	const { items, first } = MOTION[kind];
-	return (
-		items.find((i) => i.slug === slug) ??
-		items.find((i) => kebab(i.name) === kebab(slug)) ??
-		items.find((i) => i.slug === first) ??
-		items[0]
-	);
-}
 
 /** One pass of a transition, from the first view to the second. */
 const PASS = 3000;

@@ -2,14 +2,8 @@ import { PauseIcon, PlayIcon } from "@hugeicons/core-free-icons";
 import { HugeiconsIcon } from "@hugeicons/react";
 import { Link, useLocation } from "@tanstack/react-router";
 import * as React from "react";
-import {
-	MOTION,
-	type MotionItem,
-	type MotionKind,
-	MotionPreview,
-	shotOf,
-	usePlayback,
-} from "@/components/plate/motion-preview";
+import { MotionPreview, usePlayback } from "@/components/plate/motion-preview";
+import { MOTION, type MotionItem, type MotionKind, shotOf } from "@/lib/motion";
 import "@/components/plate/plate.css";
 import { StyleSky } from "@/components/style-sky";
 import { Synonyms } from "@/components/synonyms";

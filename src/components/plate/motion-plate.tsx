@@ -10,14 +10,8 @@ import "@/components/lifted.css";
 import { BrowserChrome } from "./browser-chrome";
 import "./clay-rim.css";
 import "./motion-plate.css";
-import {
-	firstOf,
-	itemFor,
-	MOTION,
-	type MotionKind,
-	MotionPreview,
-	usePlayback,
-} from "./motion-preview";
+import { firstOf, itemFor, MOTION, type MotionKind } from "@/lib/motion";
+import { MotionPreview, usePlayback } from "./motion-preview";
 
 /** How long the pointer rests on a name before it counts as looking at it. */
 const REST = 130;

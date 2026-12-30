@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import { MotionPlate } from "@/components/plate/motion-plate";
-import { firstOf, type MotionKind } from "@/components/plate/motion-preview";
+import { firstOf, type MotionKind } from "@/lib/motion";
 import "@/components/plate/plate.css";
 
 /**
