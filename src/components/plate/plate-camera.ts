@@ -126,6 +126,8 @@ export class PlateCamera {
 	private subs = new Map<string, Found>();
 	private texts: Rect[] = [];
 	private rows = new Map<string, Row[]>();
+	/** Around the drawing, in pixels of the page. */
+	private rim = 0;
 	/** Unnamed twins of a part, marked `data-clear`: pins keep off them. */
 	private clear: Rect[] = [];
 	private pins: { node: HTMLElement; key: string; at: Anchor }[] = [];
@@ -526,6 +528,7 @@ export class PlateCamera {
 			return;
 		}
 
+		this.rim = Number.parseFloat(getComputedStyle(this.page).paddingLeft) || 0;
 		const kinds: Kind[] = this.open ? ["sub"] : ["part"];
 		for (const kind of kinds) {
 			const from = kind === "part" ? this.targets : this.subs;
@@ -662,10 +665,12 @@ export class PlateCamera {
 					row.node.style.transform = `translate(${c - w / 2}px,${top}px)`;
 					line = `M${c} ${edge + dir * (REACH.y - 6)}V${bend}L${x} ${y}`;
 				}
-				// The pale outline only where the line runs over the drawing.
+				// The pale outline only where the line runs over the drawing, not over
+				// the rim of the page.
 				const start = beside ? { x: bend, y: c } : { x: c, y: bend };
 				const span = beside ? x - start.x : y - start.y;
-				const t = span ? Math.min(1, (dir * -12) / span) : 1;
+				const skip = 12 + (kind === "part" ? this.rim * v.s : 0);
+				const t = span ? Math.min(1, (dir * -skip) / span) : 1;
 				const over = `M${mix(start.x, x, t)} ${mix(start.y, y, t)}L${x} ${y}`;
 				row.lines[0]?.setAttribute("d", over);
 				row.lines[1]?.setAttribute("d", line);

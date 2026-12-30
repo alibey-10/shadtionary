@@ -8,12 +8,14 @@ import {
 	MOTION,
 	type MotionItem,
 	MotionPreview,
+	shotOf,
 	usePlayback,
 } from "@/components/plate/motion-preview";
 import { PromptButton } from "@/components/prompt-button";
 import { Synonyms } from "@/components/synonyms";
 import { useNear } from "@/hooks/use-near";
 import { motionUrlSlug } from "@/lib/motion-urls";
+import { isShot } from "@/lib/page-motion";
 import type { StyleNotes } from "@/lib/style-notes.functions";
 import { splitAka } from "@/lib/words";
 import "@/components/entry/entry.css";
@@ -91,7 +93,7 @@ export function StyleDetail({
 				    not belong in what a search engine quotes. */}
 				<div className="sdet-shot" data-nosnippet="">
 					<div className="bw-window">
-						<BrowserChrome name={item.name} path="" />
+						<BrowserChrome name={item.name} />
 						<MotionPreview kind="styles" slug={slug} />
 					</div>
 				</div>
@@ -161,6 +163,7 @@ export function StyleDetail({
 						to="/styles/$slug"
 						params={{ slug: motionUrlSlug("styles", previous) }}
 						rel="prev"
+						state={{ turn: "back" }}
 					>
 						<span className="ent-aside">Previous style</span>
 						<b className="ent-word">{previous.name}</b>
@@ -218,10 +221,12 @@ function StyleLink({
 	slug: string;
 	children?: React.ReactNode;
 }) {
-	const [ref, near] = useNear<HTMLAnchorElement>(false);
+	const item = items.find((entry) => entry.slug === slug);
+	const [ref, near] = useNear<HTMLAnchorElement>(
+		item !== undefined && isShot(shotOf("styles", item)),
+	);
 	const [over, setOver] = React.useState(false);
 	const still = usePlayback().paused;
-	const item = items.find((entry) => entry.slug === slug);
 	if (!item) return null;
 	return (
 		<Link

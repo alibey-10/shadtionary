@@ -1,0 +1,171 @@
+/* From one page to the next, as in an app. The router names the motion
+   (src/lib/page-motion.ts, ADR-0012); this is what each looks like. Only
+   transforms and opacity of pictures of the pages, so a busy new page cannot
+   make it stutter. */
+
+.sitehead {
+	view-transition-name: site-head;
+}
+/* Behind both pages, where neither covers it. */
+::view-transition {
+	background: var(--pl-field);
+}
+
+/* The header is not part of any page: it stays, and is up to date at once. */
+::view-transition-group(root),
+::view-transition-group(site-head),
+::view-transition-new(site-head) {
+	animation: none;
+}
+::view-transition-old(site-head) {
+	display: none;
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+	/* Not `animation`: without a name in it, the build shortens that to `none`. */
+	animation-name: none;
+	animation-duration: 0.24s;
+	animation-timing-function: cubic-bezier(0.23, 1, 0.32, 1);
+	animation-fill-mode: both;
+	mix-blend-mode: normal;
+}
+
+/* To another section, like the tabs of an app: the old page is gone before the
+   new one is there, so that two texts are never read through each other. */
+html:active-view-transition-type(switch, settle, zoom)::view-transition-old(
+		root
+	) {
+	animation-name: page-hide;
+	animation-duration: 0.09s;
+}
+html:active-view-transition-type(switch, settle, zoom)::view-transition-new(
+		root
+	) {
+	animation-name: page-show;
+	animation-duration: 0.18s;
+	animation-delay: 0.04s;
+}
+/* On a wide screen a page only leans the way it goes. */
+html:active-view-transition-type(forward, back)::view-transition-old(root) {
+	animation-name: page-leave;
+	animation-duration: 0.1s;
+}
+html:active-view-transition-type(forward, back)::view-transition-new(root) {
+	animation-name: page-enter;
+}
+html:active-view-transition-type(forward) {
+	--page-from: 28px;
+	--page-to: -12px;
+}
+html:active-view-transition-type(back) {
+	--page-from: -28px;
+	--page-to: 12px;
+}
+
+/* On a phone the pages are a stack: one slides over the other, and off again.
+   The curve and the time are those of iOS. */
+@media (max-width: 719px) {
+	html:active-view-transition-type(forward, back)::view-transition-old(root),
+	html:active-view-transition-type(forward, back)::view-transition-new(root) {
+		animation-duration: 0.38s;
+		animation-timing-function: cubic-bezier(0.32, 0.72, 0, 1);
+	}
+	html:active-view-transition-type(forward)::view-transition-old(root) {
+		animation-name: page-under;
+	}
+	html:active-view-transition-type(forward)::view-transition-new(root) {
+		animation-name: page-over;
+		box-shadow: 0 0 32px rgb(0 0 0 / 0.16);
+	}
+	html:active-view-transition-type(back)::view-transition-old(root) {
+		z-index: 1;
+		animation-name: page-off;
+		box-shadow: 0 0 32px rgb(0 0 0 / 0.16);
+	}
+	html:active-view-transition-type(back)::view-transition-new(root) {
+		animation-name: page-uncover;
+	}
+}
+
+/* A picture that both pages show travels from one to the other, below the glass
+   of the header. */
+html:active-view-transition-type(zoom) .siteglass {
+	view-transition-name: site-glass;
+}
+::view-transition-group(page-shot) {
+	animation-duration: 0.36s;
+	animation-timing-function: cubic-bezier(0.32, 0.72, 0, 1);
+}
+::view-transition-old(page-shot),
+::view-transition-new(page-shot) {
+	height: 100%;
+	animation-duration: 0.2s;
+}
+
+/* A word opened on its own page has the same title and drawing there, a little
+   higher up. */
+html:active-view-transition-type(settle) {
+	.entry-info {
+		view-transition-name: page-word;
+	}
+	.stage {
+		view-transition-name: page-plate;
+	}
+}
+::view-transition-group(page-word),
+::view-transition-group(page-plate) {
+	animation-duration: 0.24s;
+	animation-timing-function: cubic-bezier(0.23, 1, 0.32, 1);
+}
+::view-transition-old(page-word),
+::view-transition-new(page-word),
+::view-transition-old(page-plate),
+::view-transition-new(page-plate) {
+	animation-duration: 0.14s;
+}
+
+@keyframes page-hide {
+	to {
+		opacity: 0;
+	}
+}
+@keyframes page-show {
+	from {
+		opacity: 0;
+	}
+}
+@keyframes page-leave {
+	to {
+		opacity: 0;
+		transform: translateX(var(--page-to));
+	}
+}
+@keyframes page-enter {
+	from {
+		opacity: 0;
+		transform: translateX(var(--page-from));
+	}
+}
+@keyframes page-over {
+	from {
+		transform: translateX(100%);
+	}
+}
+@keyframes page-under {
+	to {
+		opacity: 0.7;
+		transform: translateX(-28%);
+	}
+}
+@keyframes page-off {
+	to {
+		transform: translateX(100%);
+	}
+}
+@keyframes page-uncover {
+	from {
+		opacity: 0.7;
+		transform: translateX(-28%);
+	}
+}

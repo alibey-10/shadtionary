@@ -1,6 +1,7 @@
 @import "tailwindcss";
 @import 'tw-animate-css';
 @import './components/site-chrome.css';
+@import './components/page-motion.css';
 
 /* The old previews are not on any page, so their classes are not needed. */
 @source not './components/thumbnails';

@@ -1,7 +1,6 @@
-/* The browser window around a page. Its lines are soft and it casts a shadow:
-   the ink outlines belong to what is drawn on the page. The window is `.pl-page`
-   on the Plate, and `.bw-window` around any other picture. */
-:is(.pl-page, .bw-window) {
+/* The browser window around a picture. Its lines are soft and it casts a
+   shadow: the ink outlines belong to what is drawn in it. */
+.bw-window {
 	--bw-strip: #d9d5c7;
 	--bw-bar: #f5f3eb;
 	--bw-field: #ffffff;
@@ -10,52 +9,19 @@
 	border: 1px solid var(--bw-edge);
 	border-radius: 14px;
 	background: var(--pl-paper);
-}
-.dark :is(.pl-page, .bw-window) {
-	--bw-strip: #25231d;
-	--bw-bar: #3a372f;
-	--bw-field: #24221c;
-	--bw-line: #4a473d;
-	--bw-edge: #5a5649;
-}
-.stage:not([data-open]) .pl-page {
-	box-shadow: 0 1px 4px rgb(23 22 17 / 0.1);
-}
-/* At rest the whole page fits, so nothing but its shadow goes past the stage. */
-@container stage (width >= 860px) {
-	.stage:not([data-open], [data-moving]) :is(.pl-view, .pl-world) {
-		overflow: visible;
-	}
-	.stage:not([data-open]) .pl-page {
-		box-shadow:
-			0 26px 44px -22px rgb(23 22 17 / 0.34),
-			0 4px 14px rgb(23 22 17 / 0.09);
-	}
-	.dark .stage:not([data-open]) .pl-page {
-		box-shadow:
-			0 26px 44px -18px rgb(0 0 0 / 0.8),
-			0 4px 14px rgb(0 0 0 / 0.4);
-	}
-}
-.bw-window {
 	box-shadow:
 		0 26px 44px -22px rgb(23 22 17 / 0.34),
 		0 4px 14px rgb(23 22 17 / 0.09);
 }
 .dark .bw-window {
+	--bw-strip: #25231d;
+	--bw-bar: #3a372f;
+	--bw-field: #24221c;
+	--bw-line: #4a473d;
+	--bw-edge: #5a5649;
 	box-shadow:
 		0 26px 44px -18px rgb(0 0 0 / 0.8),
 		0 4px 14px rgb(0 0 0 / 0.4);
-}
-/* The window has the outline, so the page needs none. */
-.pl-page > .sc {
-	border: 0;
-	border-radius: 0 0 13px 13px;
-}
-/* Close up there is no window. */
-.stage[data-close] .pl-page {
-	border-color: transparent;
-	border-radius: 0;
 }
 
 .bw {
@@ -177,10 +143,4 @@
 .bw-address b {
 	font-weight: var(--pl-weight-label);
 	color: var(--pl-ink);
-}
-/* The page is drawn at a third of its size there. */
-@container stage (width < 860px) {
-	.bw {
-		zoom: 1.6;
-	}
 }

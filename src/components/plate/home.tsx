@@ -2,6 +2,7 @@ import { getRouteApi, Link, useRouter } from "@tanstack/react-router";
 import * as React from "react";
 import { Arrow } from "@/components/arrow";
 import { Synonyms } from "@/components/synonyms";
+import { quietFocus } from "@/lib/page-motion";
 import { akaOf, titleOf, toWord } from "@/lib/words";
 import { guessSearch, type HomeSearch } from "./links";
 import { motionPlate } from "./motion-plate-loader";
@@ -140,7 +141,7 @@ export function Home() {
 		const at = document.activeElement;
 		const lost = !at || at === document.body || Boolean(at.closest("[inert]"));
 		if (slug && (!before || lost))
-			top.current.querySelector<HTMLElement>("h1")?.focus();
+			top.current.querySelector<HTMLElement>("h1")?.focus(quietFocus());
 		if (!slug && before && !view)
 			top.current
 				.querySelector<HTMLElement>(`.pl-lb.part[data-key="${before}"] a`)

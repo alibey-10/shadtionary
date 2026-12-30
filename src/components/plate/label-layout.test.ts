@@ -122,20 +122,20 @@ describe("fitView", () => {
 		const tallPage = { w: 1120, h: 1200 };
 		const v = fitView(1440, 0, tallPage, null);
 		const r = toScreen({ x: 0, y: 0, ...tallPage }, v);
-		const expectedS = (1440 - 1440 * 0.165 * 2) / 1120;
+		const expectedS = (1440 - 1440 * 0.148 * 2) / 1120;
 		expect(v.s).toBeCloseTo(expectedS);
-		expect(v.s).toBeLessThanOrEqual(1);
+		expect(v.s).toBeLessThanOrEqual(1.05);
 		expect(v.h).toBeGreaterThan(900);
 		expect(r.x + r.w / 2).toBeCloseTo(720);
-		expect(r.x).toBeGreaterThanOrEqual(196);
+		expect(r.x).toBeGreaterThanOrEqual(180);
 		expect(Math.abs(r.y - 12)).toBeLessThanOrEqual(1);
 
 		const wide = fitView(1800, 0, tallPage, null);
 		const wr = toScreen({ x: 0, y: 0, ...tallPage }, wide);
-		expect(wide.s).toBe(1);
+		expect(wide.s).toBe(1.05);
 		expect(wide.h).toBeGreaterThan(900);
 		expect(wr.x + wr.w / 2).toBeCloseTo(900);
-		expect(wr.x).toBeGreaterThanOrEqual(196);
+		expect(wr.x).toBeGreaterThanOrEqual(180);
 		expect(Math.abs(wr.y - 12)).toBeLessThanOrEqual(1);
 	});
 

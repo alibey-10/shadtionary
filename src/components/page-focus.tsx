@@ -1,5 +1,6 @@
 import { useRouter } from "@tanstack/react-router";
 import * as React from "react";
+import { quietFocus } from "@/lib/page-motion";
 
 /** The name of what is on screen now: a chosen style, or the page itself. */
 const heading = (picked: boolean) =>
@@ -34,7 +35,7 @@ export function PageFocus() {
 						const target = heading("item" in toLocation.search);
 						if (!target) return;
 						if (target.tabIndex < 0) target.tabIndex = -1;
-						target.focus({ preventScroll: true });
+						target.focus({ preventScroll: true, ...quietFocus() });
 					});
 				});
 			},

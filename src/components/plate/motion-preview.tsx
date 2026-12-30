@@ -9,6 +9,8 @@ import {
 } from "@/components/transition-preview/transition-stage";
 import stylesData from "@/contstants/styles.json";
 import transitionsData from "@/contstants/transitions.json";
+import { motionUrlSlug } from "@/lib/motion-urls";
+import { shotNames } from "@/lib/page-motion";
 import "@/components/style-preview/style-preview.css";
 import "@/components/style-preview/style-preview-screens.css";
 import "@/components/style-preview/style-preview-crafts.css";
@@ -50,6 +52,10 @@ export const MOTION: Record<
 	},
 };
 export const firstOf = (kind: MotionKind) => MOTION[kind].first;
+
+/** Finds a picture again on the page that opens from it. */
+export const shotOf = (kind: MotionKind, item: MotionItem) =>
+	shotNames(kind, item.slug, motionUrlSlug(kind, item));
 
 const kebab = (name: string) =>
 	name
@@ -191,7 +197,12 @@ export function MotionPreview({
 
 	if (!item) return null;
 	return (
-		<div ref={box} className="mprev motion-gallery" data-paused={paused}>
+		<div
+			ref={box}
+			className="mprev motion-gallery"
+			data-paused={paused}
+			data-shot={shotOf(kind, item)}
+		>
 			<div>
 				{kind === "styles" ? (
 					<StyleStage

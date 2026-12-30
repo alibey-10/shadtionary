@@ -32,7 +32,8 @@ The bar over the whole Plate: `src/components/plate/page-index.tsx`, its places 
 
 - **Folded:** one 42px line (46px below 1000px) with the section's name, a mark, and its pages. The bar hugs the name and is as wide as its line, up to 822px. A longer line (App UI) scrolls sideways, starts with the current page in the middle, and fades at an end that has more behind it.
 - **Open:** always 822px wide, so from the longest section only the height changes. All sections share six columns for their pages; the seventh page starts a second line. The number is `COLUMNS` in `page-index.tsx` and `6n + 1` in the stylesheet. The Plate behind it goes to 28% opacity and does not react; a click on it closes the bar. The bar lies over the page and pushes nothing down.
-- **Only the current page has volume, and only here.** The clay belongs to this bar on the home page; everything else uses the segmented control below. The tab is soft white clay in a shallow tray, lit from above; the names, the other pages and the bar stay flat, and orange stays with the mark. The bar ends 3px beyond the tab, so the volume is shading inside it, with one short shadow. Its colors are the `--ix-*` variables in `page-index.css`, for light and dark. It gives a little when pressed, but never bounces.
+- **Only the current page has volume: its tab, and its drawing below.** The clay belongs to these two; everything else uses the segmented control below. The tab is soft white clay in a shallow tray, lit from above; the names, the other pages and the bar stay flat, and orange stays with the mark. The bar ends 3px beyond the tab, so the volume is shading inside it, with one short shadow. Its colors are the `--ix-*` variables in `page-index.css`, for light and dark. It gives a little when pressed, but never bounces.
+- **The drawing has a rim of the same clay:** 9px of it in a 5px tray, around the whole page in place of the ink outline (`.pl-page` in `plate.css`, with the `--clay-*` colors). So the depth shows on all sides, whatever the page has at its edges. It is shading inside the rim, not a shadow around it. Below 860px it is 1.8 times as wide, as the drawing is much smaller there. Close up it is gone.
 - **Corners run parallel:** 14px for the tab and the fields under the mouse, 17px for the line, 18px for the folded bar and 22px for the open one. The last two are also in `page-index-fold.ts`.
 - **Below 1000px:** the bar is as wide as the screen, up to 640px, and its line scrolls sideways; open, each section has three columns under its name. This width is in both `page-index.css` and `page-index-fold.ts`.
 - **Place:** in the middle from 860px, else at the left, like the title.
@@ -43,16 +44,25 @@ The bar over the whole Plate: `src/components/plate/page-index.tsx`, its places 
 - **Resting mouse:** after opening, nothing lights up until the mouse moves, and a second click on the same spot only closes.
 - The current section's name is a button with `aria-expanded`; everything else is a link. No menu roles.
 
+## From page to page
+
+Pages move like those of an app: `src/components/page-motion.css`, chosen in `src/lib/page-motion.ts`. See ADR-0012.
+
+- **The motion says where you go:** deeper from the right, back to the right, another section with a short fade. Back is always the reverse of the way there.
+- **The picture you press is the one that opens.** It travels to its place on the next page while the rest fades. One picture at a time.
+- **Phone:** the whole page slides, 0.38s. **Wider:** a lean of 28px, 0.24s.
+- **The header never moves.**
+- **Keyboard and reduced motion get there at once.**
+- **No ring around the heading after a tap or click;** it gets the focus for screen readers, and shows it only to those who use the keyboard.
+
 ## Browser window
 
-Every page on the Plate stands in a browser window: `src/components/plate/browser-chrome.tsx` and `.css`. It has to be known at a glance and then forgotten.
+The picture on a [Style page](#style-page) stands in a browser window: `src/components/plate/browser-chrome.tsx` and `.css`. It has to be known at a glance and then forgotten. The Plate has none: there the page has a rim of clay, see [Page index](#page-index). Cuts keep the outline.
 
-- **Only what everyone knows:** three window buttons in their usual colors, one tab with the site's icon and the page's name, back, forward and reload, the address. Nothing in it can be clicked, and it is hidden from screen readers.
-- **Unlike the drawing:** the window has soft hairlines, its own three tones (`--bw-*`) and a shadow. The ink outlines belong to what is on the page. Red, yellow and green are used nowhere else.
-- **Edge to edge:** the page fills the window, without a rim around it or an outline of its own.
-- **Larger below 860px,** where the page is drawn at a third of its size.
-- **Around a style too:** the picture on a [Style page](#style-page) has the same window, `.bw-window`. The small pictures of other styles have none.
-- **Not in the Scene:** it leaves when a part is opened, and small pictures of a component never have it.
+- **Only what everyone knows:** three window buttons in their usual colors, one tab with the site's icon and the style's name, back, forward and reload, the address. Nothing in it can be clicked, and it is hidden from screen readers.
+- **Unlike the drawing:** the window has soft hairlines, its own three tones (`--bw-*`) and a shadow. Red, yellow and green are used nowhere else.
+- **Edge to edge:** the picture fills the window, without a rim around it or an outline of its own.
+- **Only there:** the small pictures of other styles have none.
 
 ## Segmented control
 

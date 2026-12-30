@@ -146,7 +146,12 @@ export function EntryPage({
 
 			<nav className="ent-turn ent-wrap" aria-label="Next words">
 				{previous ? (
-					<Link to="/content/$slug" params={{ slug: previous.slug }} rel="prev">
+					<Link
+						to="/content/$slug"
+						params={{ slug: previous.slug }}
+						rel="prev"
+						state={{ turn: "back" }}
+					>
 						<span className="ent-aside">Previous word</span>
 						<b className="ent-word">{titleOf(previous.slug)}</b>
 					</Link>

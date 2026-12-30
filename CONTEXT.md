@@ -15,7 +15,7 @@ The labelled drawing the site is built around, after the labelled house in a pri
 _Avoid_: Hero, screenshot, live demo
 
 **Scene**:
-One page drawn for the Plate, such as Shop or Landing: a React component 1120px wide in `src/components/plate/scenes/`, listed in `SCENES` in that folder's `index.ts` with the entries named in its left and right margin. Some are boards that show things of one kind in a bento grid, such as Overlays, Checkout or Errors, and not a page you would meet. The order of `SCENES` decides where links to an Entry lead, so the **Page index** has its own order. In the interface a Scene is called a page. The Plate shows it in a browser window (`browser-chrome.tsx`), which is not part of the Scene: it is gone once a part is open, and never in a **Cut**.
+One page drawn for the Plate, such as Shop or Landing: a React component 1120px wide in `src/components/plate/scenes/`, listed in `SCENES` in that folder's `index.ts` with the entries named in its left and right margin. Some are boards that show things of one kind in a bento grid, such as Overlays, Checkout or Errors, and not a page you would meet. The order of `SCENES` decides where links to an Entry lead, so the **Page index** has its own order. In the interface a Scene is called a page.
 _Avoid_: Mockup, template, slide
 
 **Section**:
@@ -121,6 +121,10 @@ _Avoid_: Animation, effect, cut
 **Transition preview**:
 The looping, read-only animation on a Transition card, showing a list view (A) changing into a detail view (B) and back, drawn with plain bars and shapes in theme colors.
 _Avoid_: Demo, Style preview
+
+**Page motion**:
+How one page of this site hands off to the next: `forward`, `back`, `switch`, `settle` or `zoom` (`src/lib/page-motion.ts`, ADR-0012). Moves within the Plate are its camera, not a Page motion.
+_Avoid_: Transition (that is an entry on `/transitions`), route animation
 
 **Site search**:
 The search box in the header of every page (`src/components/site-search.tsx`), over every Entry, Style, Transition and Comparison at once (`src/lib/search.ts`). It finds things by name, by other names and by description ("box that pops up"), and shows a picture of the highlighted result. Choosing one opens it on the home page, or the comparison page for a Comparison. Links with `?q=` from the old home page still fill it in.
