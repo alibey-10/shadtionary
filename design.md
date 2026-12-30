@@ -92,6 +92,8 @@ Every style is shown on the same hero section: `src/components/style-preview/sty
 - **It does what the prompt says:** the picture shows what the style's web page prompt asks for. Change one, check the other.
 - **Drawn at 456 by 257 pixels** and scaled to its frame, so sizes in the `style-preview*.css` files are for that size. The headline has to stay readable on a card.
 - **Text stays readable:** effects go on the headline, the picture and the background. The text and the buttons keep their contrast.
+- **Textures are still, layers move:** noise, foil and metal are drawn once; only whole layers move, with `transform` or `opacity`. An SVG filter around something that moves is drawn again for every frame.
+- **Nothing runs through the words:** seams, holes and rings keep clear of the menu, the headline and the text.
 
 ## Style page and Transition page
 

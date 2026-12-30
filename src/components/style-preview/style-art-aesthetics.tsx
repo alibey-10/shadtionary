@@ -137,26 +137,6 @@ const Gear = ({
 	</g>
 );
 
-/* ---------- Industrial ---------- */
-/** Along the edges of the steel kite, and on both sides of its crossbars. */
-const RIVETS = [
-	[0, -55],
-	[-14, -39],
-	[14, -39],
-	[-28, -23.5],
-	[28, -23.5],
-	[-37, -14],
-	[37, -14],
-	[-19, -14],
-	[19, -14],
-	[-26, 14],
-	[26, 14],
-	[-13, 33],
-	[13, 33],
-	[0, 50],
-	[0, 18],
-];
-
 /* ---------- Op Art ---------- */
 /** A checkerboard; inside the circle it swells like a ball. */
 const CHECKS = [false, true].map((ball) => {
@@ -1148,99 +1128,6 @@ export const AESTHETICS: Record<string, Art> = {
 				<i className="puff" />
 				<i className="puff late" />
 			</>
-		),
-	},
-	indus: {
-		back: (
-			<>
-				<i className="cast" />
-				<Sheet>
-					<path
-						className="joint"
-						d="M0 156H456M286 38V156M250 156V243M400 156V243"
-					/>
-					<g className="ties">
-						{[
-							[272, 52],
-							[300, 52],
-							[236, 229],
-							[264, 229],
-							[386, 229],
-							[414, 229],
-						].map(([x, y]) => (
-							<circle key={`${x} ${y}`} cx={x} cy={y} r="2.600" />
-						))}
-					</g>
-				</Sheet>
-				<i className="hazard" />
-				<i className="beam" />
-				<Sheet>
-					<g className="bolts">
-						{[9, 447].flatMap((x) =>
-							[15, 27].map((y) => (
-								<path
-									key={`${x} ${y}`}
-									d="M-3 0L-1.500 -2.600H1.500L3 0L1.500 2.600H-1.500Z"
-									transform={`translate(${x} ${y})`}
-								/>
-							)),
-						)}
-					</g>
-				</Sheet>
-			</>
-		),
-		kite: (
-			<svg className="rig" viewBox="0 0 172 206" aria-hidden="true">
-				<defs>
-					{[
-						["a", "#ffc928", "#dd9a06"],
-						["b", "#5d6368", "#2d3134"],
-					].map(([name, light, dark]) => (
-						<linearGradient
-							key={name}
-							id={`sty-plate-${name}`}
-							gradientUnits="userSpaceOnUse"
-							x1="-30"
-							y1="-60"
-							x2="30"
-							y2="60"
-						>
-							<stop stopColor={light} />
-							<stop offset="1" stopColor={dark} />
-						</linearGradient>
-					))}
-				</defs>
-				<g className="swing">
-					<path className="hanger" d="M90 1H106L102 8H94Z" />
-					<path className="chain wide" d="M98 6V22" />
-					<path className="chain" d="M98 5V22" />
-					<path
-						className="hook"
-						d="M98 21V28M98 28C106 29 107 40 98 40C93 40 91 37 91.500 34"
-					/>
-					<g transform="translate(98 100)">
-						<path className="k-tail" d="M0 60Q12 68 0 76T0 94" />
-						{[76, 94].map((y, i) => (
-							<path
-								key={y}
-								className="k-bow"
-								d={BOW}
-								transform={`translate(0 ${y}) rotate(${i % 2 ? 18 : -18})`}
-							/>
-						))}
-						{PANELS.map((d, i) => (
-							<path key={d} className={`k-p k${i + 1}`} d={d} />
-						))}
-						<path className="k-spar" d="M0 -64V60M-46 -14H46" />
-						<path className="k-edge" d={EDGE} />
-						<g className="rivets">
-							{RIVETS.map(([x, y]) => (
-								<circle key={`${x} ${y}`} cx={x} cy={y} r="1.700" />
-							))}
-						</g>
-					</g>
-				</g>
-			</svg>
 		),
 	},
 	grunge: {

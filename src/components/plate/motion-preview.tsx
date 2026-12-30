@@ -15,6 +15,7 @@ import "@/components/style-preview/style-preview.css";
 import "@/components/style-preview/style-preview-screens.css";
 import "@/components/style-preview/style-preview-crafts.css";
 import "@/components/style-preview/style-preview-aesthetics.css";
+import "@/components/style-preview/style-preview-surfaces.css";
 import "@/components/transition-preview/transition-preview.css";
 import "./motion-preview.css";
 

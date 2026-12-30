@@ -2,6 +2,7 @@ import type * as React from "react";
 import { AESTHETICS } from "./style-art-aesthetics";
 import { CRAFTS } from "./style-art-crafts";
 import { SCREENS } from "./style-art-screens";
+import { SURFACES } from "./style-art-surfaces";
 import { DITHER_H, DITHER_W } from "./style-dither";
 import {
 	BOW,
@@ -421,45 +422,6 @@ export const STYLE_ART: Record<string, Art> = {
 			</Kite>
 		),
 	},
-	gloss: {
-		back: <i className="floor" />,
-		kite: (
-			<>
-				<Kite className="mirror" />
-				<Kite>
-					<defs>
-						<Puff
-							id="sty-gloss"
-							dark="rgb(6 10 70 / .55)"
-							blur={3}
-							shine={0.35}
-						>
-							<feSpecularLighting
-								in="soft"
-								surfaceScale="4"
-								specularConstant=".75"
-								specularExponent="34"
-								lightingColor="#fff"
-								result="spec"
-							>
-								<feDistantLight azimuth="235" elevation="52" />
-							</feSpecularLighting>
-							<feComposite
-								in="spec"
-								in2="SourceAlpha"
-								operator="in"
-								result="spot"
-							/>
-							<feMerge>
-								<feMergeNode in="body" />
-								<feMergeNode in="spot" />
-							</feMerge>
-						</Puff>
-					</defs>
-				</Kite>
-			</>
-		),
-	},
 	lowpoly: {
 		back: (
 			<Sheet>
@@ -539,42 +501,6 @@ export const STYLE_ART: Record<string, Art> = {
 				</g>
 			</svg>
 		),
-	},
-	glass: {
-		back: (
-			<>
-				<i className="blob b1" />
-				<i className="blob b2" />
-				<i className="blob b3" />
-			</>
-		),
-	},
-	aurora: {
-		back: (
-			<>
-				<i className="veil v1" />
-				<i className="veil v2" />
-				<i className="veil v3" />
-			</>
-		),
-	},
-	grain: {
-		back: <div className="wash" />,
-		kite: (
-			<Kite>
-				<defs>
-					<linearGradient id="sty-warm" x1="0" y1="0" x2="1" y2="1">
-						<stop stopColor="#fff3d6" />
-						<stop offset="1" stopColor="#ff8a5c" />
-					</linearGradient>
-					<linearGradient id="sty-cool" x1="1" y1="0" x2="0" y2="1">
-						<stop stopColor="#ff9ec4" />
-						<stop offset="1" stopColor="#7a3bff" />
-					</linearGradient>
-				</defs>
-			</Kite>
-		),
-		front: <i className="noise" />,
 	},
 	duo: {
 		back: (
@@ -1118,115 +1044,6 @@ export const STYLE_ART: Record<string, Art> = {
 			</>
 		),
 	},
-	futur: {
-		back: (
-			<Sheet>
-				<defs>
-					<linearGradient id="sty-seam" x2="1">
-						<stop stopColor="#7fd4ff" stopOpacity="0" />
-						<stop offset=".5" stopColor="#c9efff" />
-						<stop offset="1" stopColor="#7fd4ff" stopOpacity="0" />
-					</linearGradient>
-				</defs>
-				<path d="M250 257L300 34H456V257Z" fill="#1a2430" />
-				<path d="M250 257L300 34" stroke="#0a0e14" strokeWidth="3" />
-				<path d="M252 257L302 34" stroke="#3a4a5c" strokeWidth=".8" />
-				<g className="rings">
-					<circle cx="362" cy="128" r="104" />
-					<circle className="orbit" cx="362" cy="128" r="92" />
-					<circle className="orbit fast" cx="362" cy="128" r="80" />
-				</g>
-				<path className="seam" d="M0 36H456" stroke="url(#sty-seam)" />
-			</Sheet>
-		),
-		kite: (
-			<Kite>
-				<defs>
-					<linearGradient id="sty-hull" x2=".4" y2="1">
-						<stop stopColor="#8a9bb0" />
-						<stop offset=".5" stopColor="#3b4959" />
-						<stop offset="1" stopColor="#1a232e" />
-					</linearGradient>
-					<linearGradient id="sty-hull-b" x1="1" x2=".4" y2="1">
-						<stop stopColor="#e6eef7" />
-						<stop offset=".5" stopColor="#7f90a5" />
-						<stop offset="1" stopColor="#3a4757" />
-					</linearGradient>
-				</defs>
-			</Kite>
-		),
-	},
-	chrome: {
-		back: (
-			<Sheet>
-				<defs>
-					<filter
-						id="sty-liquid"
-						x="-20%"
-						y="-20%"
-						width="140%"
-						height="140%"
-						colorInterpolationFilters="sRGB"
-					>
-						<feGaussianBlur in="SourceGraphic" stdDeviation="5" />
-						<feColorMatrix
-							values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 22 -10"
-							result="melt"
-						/>
-						<feGaussianBlur in="melt" stdDeviation="6" />
-						<feDiffuseLighting
-							surfaceScale="9"
-							diffuseConstant="1.05"
-							lightingColor="#fff"
-						>
-							<feDistantLight azimuth="250" elevation="42" />
-						</feDiffuseLighting>
-						<feComponentTransfer>
-							<feFuncR
-								type="table"
-								tableValues=".05 .1 .8 .2 .06 .5 .95 .35 1 1"
-							/>
-							<feFuncG
-								type="table"
-								tableValues=".05 .11 .82 .22 .07 .53 .96 .38 1 1"
-							/>
-							<feFuncB
-								type="table"
-								tableValues=".08 .15 .88 .28 .1 .6 1 .45 1 1"
-							/>
-						</feComponentTransfer>
-						<feComposite in2="melt" operator="in" />
-					</filter>
-				</defs>
-				<g filter="url(#sty-liquid)" fill="#fff">
-					<g className="flow">
-						<circle cx="300" cy="222" r="26" />
-						<path d="M280 236Q340 190 392 236T470 214V290H270Z" />
-					</g>
-					<circle className="flow back" cx="440" cy="66" r="24" />
-					<circle className="flow" cx="410" cy="48" r="11" />
-					<circle className="flow back" cx="276" cy="92" r="9" />
-				</g>
-			</Sheet>
-		),
-	},
-	holo: {
-		back: (
-			<>
-				<div className="foil sheen" />
-				<div className="lines" />
-			</>
-		),
-		kite: (
-			<div className="k">
-				<Kite />
-				{["p1", "p2", "p3", "p4"].map((panel) => (
-					<div key={panel} className={`foil ${panel}`} />
-				))}
-				<div className="glint" />
-			</div>
-		),
-	},
 	psych: {
 		back: (
 			<>
@@ -1414,4 +1231,5 @@ export const STYLE_ART: Record<string, Art> = {
 	...SCREENS,
 	...CRAFTS,
 	...AESTHETICS,
+	...SURFACES,
 };
