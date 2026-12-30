@@ -30,15 +30,15 @@ const TELLING: Record<string, number> = {
 	"column-wipe": 0.39,
 	"tile-reveal": 0.37,
 	stagger: 0.53,
-	"fade-through": 0.57,
-	"shared-axis": 0.57,
-	"fade-up": 0.54,
+	"fade-through": 0.52,
+	"shared-axis": 0.52,
+	"fade-up": 0.48,
 };
 /** The moment to show, in ms, while an example does not play. */
 const still = (item: MotionItem) =>
 	"base" in item
 		? (item.base as number) * 1000 * 0.6
-		: (TELLING[item.slug] ?? 0.48) * PASS;
+		: (TELLING[item.slug] ?? 0.49) * PASS;
 
 const animations = (el: Element | null) =>
 	el?.getAnimations({ subtree: true }) ?? [];
@@ -117,7 +117,6 @@ export function paceOf(el: Element | null, slug: string): Pace {
 
 	for (const a of animations(el)) {
 		const effect = a.effect as KeyframeEffect;
-		if (effect.target?.closest(".mnow")) continue;
 		const { delay = 0, duration } = effect.getComputedTiming();
 		const late = delay / Number(duration);
 		const frames = effect.getKeyframes();
@@ -191,7 +190,6 @@ export function MotionPreview({
 	slug,
 	paused: chosen,
 	rate = 1,
-	caption = kind === "transitions",
 	ref,
 }: {
 	kind: MotionKind;
@@ -199,8 +197,6 @@ export function MotionPreview({
 	/** Leave out to follow the system's reduced motion setting. */
 	paused?: boolean;
 	rate?: number;
-	/** Says which of a transition's two views is showing. */
-	caption?: boolean;
 	ref?: React.RefObject<HTMLDivElement | null>;
 }) {
 	const own = React.useRef<HTMLDivElement>(null);
@@ -244,12 +240,6 @@ export function MotionPreview({
 					<TransitionStage key={slug} item={item} />
 				)}
 			</div>
-			{caption ? (
-				<p key={slug} className="mnow" aria-hidden="true">
-					<span>Before</span>
-					<span>After</span>
-				</p>
-			) : null}
 		</div>
 	);
 }

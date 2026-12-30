@@ -13,7 +13,8 @@ const LAST = STEPS.length - 1;
 /**
  * Behind the header of the Transitions page: one transition, drawn as an
  * animator would. The view before is at the left, the one after at the right,
- * and the frames between go through the button.
+ * and the frames between go through the button. It is the shared element of the
+ * list below, in the same shapes and colors, only paler.
  */
 export function TransitionSky() {
 	return (
@@ -27,12 +28,21 @@ export function TransitionSky() {
 					.reverse()}
 				<div className="tsky-view">
 					<svg viewBox="0 0 160 90" aria-hidden="true">
-						<path className="strong" d="M9.6 8.7H51" />
+						<path d="M9.6 8.7H51" />
 						<circle cx="146.6" cy="8.7" r="3.6" />
-						<path d="M28.8 25H96M28.8 31H70M28.8 45H96M28.8 51H70M28.8 65H96M28.8 71H70" />
-						<path className="thumb" d="M9.6 40H24V54H9.6ZM9.6 60H24V74H9.6Z" />
+						<path className="lead" d="M9.6 18H150.4V37.8H9.6Z" />
+						<path
+							className="rows"
+							d="M9.6 40.5H150.4V60.3H9.6ZM9.6 63H150.4V82.8H9.6Z"
+						/>
+						<path
+							className="tags"
+							d="M12.8 43.2H27.2V57.6H12.8ZM12.8 65.7H27.2V80.1H12.8Z"
+						/>
+						<path d="M34 50.4H94M34 72.9H94" />
+						<path className="after" d="M34 27.9H94" />
 					</svg>
-					<b />
+					<b>A</b>
 				</div>
 			</div>
 			<div className="tsky-way" data-side="after">
@@ -42,11 +52,10 @@ export function TransitionSky() {
 					.reverse()}
 				<div className="tsky-view">
 					<svg viewBox="0 0 160 90" aria-hidden="true">
-						<path className="strong" d="M9.6 8.7H51M9.6 54H83" />
-						<circle cx="146.6" cy="8.7" r="3.6" />
-						<path d="M9.6 64H150M9.6 71H138M9.6 78H102" />
+						<path className="after" d="M9.6 8.7H51M9.6 71.5H92M9.6 80.5H67" />
+						<circle className="after" cx="146.6" cy="8.7" r="3.6" />
 					</svg>
-					<b />
+					<b>A</b>
 				</div>
 			</div>
 		</div>
@@ -70,7 +79,7 @@ function Way() {
 function Between({ at, to }: { at: number; to: number }) {
 	return (
 		<div className="tsky-frame" style={{ "--at": at, "--to": to } as Vars}>
-			<b />
+			<b>A</b>
 		</div>
 	);
 }

@@ -112,8 +112,13 @@
 	translate: -50% -50%;
 	border: 1.25px solid var(--ink);
 	border-radius: calc(2px + 8px * var(--u));
-	background: var(--pl-field);
+	background: color-mix(
+		in oklab,
+		var(--pl-at) calc(var(--p) * 100%),
+		var(--pl-field)
+	);
 	overflow: hidden;
+	container-type: inline-size;
 }
 .tsky-frame {
 	--t: calc(var(--at) + (var(--to) - var(--at)) * var(--go));
@@ -127,21 +132,21 @@
 	right: calc(var(--x) * 1%);
 	translate: 50% -50%;
 }
-.tsky-view {
-	background: var(--pl-paper);
-}
-[data-side="after"] > .tsky-view {
-	background: color-mix(in oklab, var(--pl-a) 6%, var(--pl-paper));
-}
-/* What both views have: a small picture before, a large one after. */
+/* What travels: a small picture before, a large one after. */
 .tsky b {
 	position: absolute;
-	left: 6%;
-	top: calc(22% - 2% * var(--p));
+	left: calc(8% - 2% * var(--p));
+	top: calc(23% - 3% * var(--p));
+	display: grid;
+	place-content: center;
 	width: calc(9% + 79% * var(--p));
-	height: calc(16% + 14% * var(--p));
+	height: calc(16% + 34% * var(--p));
 	border-radius: 2px;
 	background: var(--pl-am);
+	color: #f7f5ec;
+	font-size: calc((6.4 + 15.6 * var(--p)) * 1cqw);
+	font-weight: 800;
+	line-height: 1;
 }
 .tsky-frame b {
 	background: color-mix(in oklab, var(--pl-am) var(--faint), var(--pl-field));
@@ -153,15 +158,23 @@
 	height: 100%;
 	fill: none;
 	stroke: var(--pl-n2);
-	stroke-width: 3.2;
+	stroke-width: 4.5;
 }
-.tsky-view svg .strong {
-	stroke: var(--pl-n3);
-	stroke-width: 4.6;
+.tsky-view svg .after {
+	stroke: var(--pl-am);
 }
-.tsky-view svg :is(.thumb, circle) {
+.tsky-view svg :is(.lead, .rows, .tags, circle) {
 	fill: var(--pl-n2);
 	stroke: none;
+}
+.tsky-view svg .lead {
+	fill: var(--pl-at);
+}
+.tsky-view svg .rows {
+	fill: var(--pl-n1);
+}
+.tsky-view svg circle.after {
+	fill: var(--pl-am);
 }
 
 @media (max-width: 859px) {
