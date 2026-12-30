@@ -92,6 +92,41 @@
   --pl-active-fg: var(--pl-paper);
   --pl-active-border: var(--pl-ink);
   --pl-line-hover: var(--pl-ink);
+  /* Buttons. The quiet one is a step darker than the page, with a fine line and
+     a lit upper edge. */
+  --pl-btn: #efebdc;
+  --pl-btn-hover: #e8e3d1;
+  --pl-btn-line: #d6d0bc;
+  --pl-btn-line-hover: #beb7a0;
+  --pl-btn-lift:
+    inset 0 1px 0 rgb(255 255 255 / 0.6), 0 1px 1.5px rgb(70 58 28 / 0.1);
+  --pl-btn-down: inset 0 2px 3px rgb(70 58 28 / 0.14);
+  /* The orange one floats: its face is flat, and the depth is in the shadow. */
+  --pl-float-edge: rgb(255 206 178 / 0.3);
+  --pl-float:
+    0 1px 1px rgb(92 34 8 / 0.16), 0 2px 4px -1px rgb(92 34 8 / 0.18),
+    0 6px 10px -4px rgb(150 48 10 / 0.26);
+  --pl-float-hover:
+    0 1px 1px rgb(92 34 8 / 0.14), 0 4px 6px -2px rgb(92 34 8 / 0.2),
+    0 10px 16px -6px rgb(150 48 10 / 0.32);
+  --pl-float-down: 0 1px 2px rgb(92 34 8 / 0.28);
+  /* What you type in is sunk into the page, where a button lies on it: a dark
+     upper edge with shade under it, and light on the lower one. */
+  --pl-well: #f2efe2;
+  --pl-well-line: #c8c1ab #d3cdb9 #dcd7c6;
+  --pl-well-line-hover: #aea78f #b9b29b #c4bea9;
+  --pl-well-shade:
+    inset 0 1px 1px rgb(70 58 28 / 0.07),
+    inset 0 4px 6px -3px rgb(70 58 28 / 0.15);
+  --pl-well-lip: 0 1px 0 rgb(255 255 255 / 0.8);
+  /* While you type: a little lighter, with the accent around it. */
+  --pl-well-on: #f6f3e7;
+  --pl-well-edge: var(--pl-a);
+  --pl-well-ring: 0 0 0 1px var(--pl-a), 0 0 0 5px rgb(202 53 0 / 0.14);
+  /* What opens over the page, and the quieter part of it. */
+  --pl-pop: #faf8ef;
+  --pl-pop-side: #f2efe2;
+  --pl-pop-line: #cfc9b6;
 }
 .dark {
   color-scheme: dark;
@@ -123,6 +158,34 @@
   --pl-active-fg: #e5e0d3;
   --pl-active-border: #5a5547;
   --pl-line-hover: #7a7566;
+  --pl-btn: #2b2923;
+  --pl-btn-hover: #35322a;
+  --pl-btn-line: #403d34;
+  --pl-btn-line-hover: #575347;
+  --pl-btn-lift:
+    inset 0 1px 0 rgb(255 246 222 / 0.05), 0 1px 2px rgb(0 0 0 / 0.35);
+  --pl-btn-down: inset 0 2px 3px rgb(0 0 0 / 0.3);
+  --pl-float-edge: rgb(255 206 178 / 0.24);
+  --pl-float:
+    0 1px 1px rgb(0 0 0 / 0.3), 0 2px 4px -1px rgb(0 0 0 / 0.36),
+    0 6px 10px -4px rgb(0 0 0 / 0.5);
+  --pl-float-hover:
+    0 1px 1px rgb(0 0 0 / 0.28), 0 4px 6px -2px rgb(0 0 0 / 0.4),
+    0 10px 16px -6px rgb(0 0 0 / 0.6);
+  --pl-float-down: 0 1px 2px rgb(0 0 0 / 0.5);
+  /* Not sunk in here: only a soft fill on the page, without an edge, which also
+     tells it from the buttons. */
+  --pl-well: #24221d;
+  --pl-well-line: transparent;
+  --pl-well-line-hover: transparent;
+  --pl-well-shade: 0 0 #0000;
+  --pl-well-lip: 0 0 #0000;
+  --pl-well-on: #292721;
+  --pl-well-edge: #e0653a;
+  --pl-well-ring: 0 0 #0000;
+  --pl-pop: #211f1a;
+  --pl-pop-side: #1a1814;
+  --pl-pop-line: #38352c;
 }
 
 /* The shadcn/ui names for the same colors. */

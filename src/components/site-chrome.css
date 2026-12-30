@@ -166,21 +166,24 @@ html:has([data-stuck]) .siteglass:not([data-stuck] > *) {
 	height: 36px;
 	padding: 0 12px;
 	margin-right: 4px;
-	border: 1px solid var(--pl-line-strong);
+	border: 1px solid var(--pl-btn-line);
 	border-radius: 10px;
-	background: var(--pl-paper);
+	background: var(--pl-btn);
 	color: var(--pl-ink);
 	font-size: var(--pl-text-md);
 	font-weight: var(--pl-weight-label);
 	white-space: nowrap;
-	box-shadow: var(--pl-shadow-sm);
+	box-shadow: var(--pl-btn-lift);
 	transition:
 		background-color 0.15s,
 		border-color 0.15s;
 }
 .sitehead-github:hover {
-	border-color: var(--pl-line-hover);
-	background: var(--pl-n1);
+	border-color: var(--pl-btn-line-hover);
+	background: var(--pl-btn-hover);
+}
+.sitehead-github:active {
+	box-shadow: var(--pl-btn-down);
 }
 .sitehead-github svg {
 	flex: none;
@@ -259,39 +262,69 @@ html:has([data-stuck]) .siteglass:not([data-stuck] > *) {
 	height: 44px;
 }
 /* Search ------------------------------------------------------------------ */
+/* Short until it is used. Its right edge stays where it is, so it grows into the
+   empty room at its left and nothing else moves. */
 .finder {
+	--short: 134px;
+	/* What the rest of the header takes: it stops growing where the room ends. */
+	--taken: 855px;
+	--widen: 0.38s cubic-bezier(0.3, 0.45, 0.15, 1);
 	position: relative;
-	flex: 0 1 440px;
+	flex: 0 1 var(--short);
 	min-width: 0;
 	margin-left: auto;
+	transition: flex-basis var(--widen);
+}
+/* Also before any script runs, and as long as there are words in it. */
+.finder:is([data-open], :focus-within, :has(input:not(:placeholder-shown))) {
+	flex-basis: min(440px, 100vw - var(--taken));
+
+	& input {
+		mask-size: calc(100% + 3px) 100%;
+	}
 }
 .finder-bar {
 	position: relative;
 }
 .finder-field {
+	position: relative;
 	display: flex;
 	align-items: center;
 	gap: 10px;
 	height: 36px;
 	padding: 0 8px 0 13px;
-	border: 1px solid var(--pl-line-strong);
+	border: 1px solid;
+	border-color: var(--pl-well-line);
 	border-radius: 10px;
-	background: var(--pl-paper);
-	box-shadow: var(--pl-shadow-sm);
+	background: var(--pl-well);
+	box-shadow: var(--pl-well-shade), var(--pl-well-lip);
 	cursor: text;
+	transition:
+		background-color 0.15s,
+		border-color 0.15s,
+		box-shadow 0.15s;
 }
 .finder-field:hover {
-	border-color: var(--pl-n3);
+	border-color: var(--pl-well-line-hover);
 }
+.dark .finder-field:hover {
+	background: var(--pl-well-on);
+}
+/* The accent as its edge, and in what is inside. */
 .finder-field:focus-within {
-	border-color: var(--pl-line-hover);
-	outline: 3px solid var(--ring);
-	outline-offset: 1px;
+	border-color: var(--pl-well-edge);
+	background: var(--pl-well-on);
+	box-shadow: var(--pl-well-shade), var(--pl-well-ring);
+	caret-color: var(--pl-a-text);
 }
 .finder-field svg {
 	flex: none;
 	width: 19px;
 	height: 19px;
+	transition: color 0.15s;
+}
+.finder-field:focus-within svg {
+	color: var(--pl-a-text);
 }
 .finder-field input {
 	flex: 1;
@@ -301,24 +334,15 @@ html:has([data-stuck]) .siteglass:not([data-stuck] > *) {
 	background: none;
 	font-size: var(--pl-text-lg);
 	font-weight: var(--pl-weight-text);
+	/* As wide as "Describe it". The rest of the placeholder is there, and is
+	   uncovered as the field gets wider. */
+	mask: linear-gradient(to left, transparent, #000 3px) no-repeat;
+	mask-size: 5em 100%;
+	transition: mask-size var(--widen);
 }
 .finder-field input::placeholder {
 	color: var(--pl-n4);
 	opacity: 1;
-}
-/* Takes the place of the placeholder where the field is narrow. */
-.finder-short {
-	display: none;
-}
-.finder-field kbd {
-	flex: none;
-	min-width: 23px;
-	padding: 1px 6px;
-	border: 1px solid var(--pl-line-strong);
-	border-radius: 5px;
-	font: var(--pl-weight-strong) var(--pl-text-xs) / 18px var(--font-sans);
-	color: var(--pl-n4);
-	text-align: center;
 }
 .finder-clear {
 	position: absolute;
@@ -349,10 +373,20 @@ html:has([data-stuck]) .siteglass:not([data-stuck] > *) {
 	grid-template-columns: minmax(0, 1fr) 320px;
 	max-height: min(560px, calc(100dvh - var(--header-h) - 24px));
 	overflow: hidden;
-	border: 1px solid var(--pl-line-strong);
+	border: 1px solid;
+	border-color: var(--pl-pop-line);
 	border-radius: 14px;
-	background: var(--pl-paper);
+	background: var(--pl-pop);
 	box-shadow: var(--pl-shadow-md);
+	transition:
+		opacity 0.2s,
+		translate var(--widen);
+}
+@starting-style {
+	.finder-panel {
+		opacity: 0;
+		translate: 0 -6px;
+	}
 }
 .finder-found {
 	min-height: 0;
@@ -455,9 +489,12 @@ html:has([data-stuck]) .siteglass:not([data-stuck] > *) {
 	min-height: 340px;
 	padding: 18px;
 	border-left: 1px solid var(--pl-line);
-	background: var(--pl-field);
+	background: var(--pl-pop-side);
 	font-size: var(--pl-text-md);
 	line-height: 1.45;
+}
+.finder-preview .syn-chip {
+	background: var(--pl-btn-hover);
 }
 .finder-preview b {
 	display: block;
@@ -500,6 +537,20 @@ html:has([data-stuck]) .siteglass:not([data-stuck] > *) {
 	letter-spacing: -0.01em;
 }
 
+/* On phones: the open search lies over the header, so it cannot grow by itself. */
+@keyframes finder-widen {
+	from {
+		/* All but its own width, the menu button, and the space at both ends. */
+		margin-left: calc(100vw - 80px - var(--short));
+	}
+}
+@keyframes finder-cover {
+	from {
+		border-color: transparent;
+		background-color: transparent;
+	}
+}
+
 /* Logo, four section links, search and the tools do not fit below this. */
 @media (max-width: 1119px) {
 	.sitehead {
@@ -512,9 +563,8 @@ html:has([data-stuck]) .siteglass:not([data-stuck] > *) {
 		display: none;
 	}
 	.finder {
+		--taken: 318px;
 		position: static;
-		flex: 1;
-		margin-left: 0;
 	}
 	.finder-panel {
 		top: calc(100% + 6px);
@@ -524,7 +574,6 @@ html:has([data-stuck]) .siteglass:not([data-stuck] > *) {
 	}
 	.sitehead-menu {
 		display: block;
-		margin-left: auto;
 	}
 }
 @media (max-width: 859px) {
@@ -552,25 +601,6 @@ html:has([data-stuck]) .siteglass:not([data-stuck] > *) {
 		gap: 8px;
 		padding: 0 6px 0 11px;
 	}
-	.finder-field kbd {
-		display: none;
-	}
-	.finder:not([data-open]) .finder-field {
-		position: relative;
-	}
-	.finder:not([data-open]) input::placeholder {
-		color: transparent;
-	}
-	.finder:not([data-open]) .finder-short {
-		display: block;
-		position: absolute;
-		left: 38px;
-		font-size: var(--pl-text-lg);
-		font-weight: var(--pl-weight-text);
-		color: var(--pl-n4);
-		white-space: nowrap;
-		pointer-events: none;
-	}
 	html:has(.finder[data-open]) {
 		overflow: hidden;
 	}
@@ -581,7 +611,8 @@ html:has([data-stuck]) .siteglass:not([data-stuck] > *) {
 		display: flex;
 		flex-direction: column;
 		height: 100dvh;
-		background: var(--pl-paper);
+		background: var(--pl-pop);
+		animation: finder-cover 0.2s ease;
 	}
 	.finder[data-open] .finder-bar {
 		display: flex;
@@ -591,13 +622,17 @@ html:has([data-stuck]) .siteglass:not([data-stuck] > *) {
 		padding: 0 16px;
 		border-bottom: 1px solid var(--pl-line);
 		background: var(--pl-field);
+		animation: finder-cover 0.2s ease;
 	}
+	/* From where it was, over the logo. */
 	.finder[data-open] .finder-field {
 		flex: 1;
 		min-width: 0;
+		animation: finder-widen var(--widen);
 	}
+	/* The bar has no room for the halo. */
 	.finder[data-open] .finder-field:focus-within {
-		outline: none;
+		box-shadow: var(--pl-well-shade);
 	}
 	.finder[data-open] .finder-done {
 		display: block;
@@ -614,7 +649,9 @@ html:has([data-stuck]) .siteglass:not([data-stuck] > *) {
 		width: 44px;
 		height: 44px;
 	}
+	/* It hides the page at once, and only what is in it appears. */
 	.finder-panel {
+		transition: none;
 		position: static;
 		display: block;
 		flex: 1;
@@ -628,6 +665,19 @@ html:has([data-stuck]) .siteglass:not([data-stuck] > *) {
 	.finder-found {
 		height: 100%;
 		padding: 8px 4px 40px;
+		transition:
+			opacity 0.2s,
+			translate var(--widen);
+	}
+	@starting-style {
+		.finder-panel {
+			opacity: 1;
+			translate: none;
+		}
+		.finder-found {
+			opacity: 0;
+			translate: 0 -6px;
+		}
 	}
 	.finder-option {
 		min-height: 56px;
@@ -653,11 +703,6 @@ html:has([data-stuck]) .siteglass:not([data-stuck] > *) {
 		background: var(--pl-n1);
 	}
 }
-@media (hover: none) {
-	.finder-field kbd {
-		display: none;
-	}
-}
 
 @media (max-width: 359px) {
 	.sitehead {
@@ -669,10 +714,6 @@ html:has([data-stuck]) .siteglass:not([data-stuck] > *) {
 	.finder-field {
 		gap: 5px;
 		padding: 0 2px 0 8px;
-	}
-	.finder:not([data-open]) .finder-short {
-		left: 32px;
-		font-size: var(--pl-text-md);
 	}
 }
 
@@ -849,22 +890,27 @@ html:has([data-stuck]) .siteglass:not([data-stuck] > *) {
 	gap: 7px;
 	min-height: 40px;
 	padding: 6px 16px;
-	border: 1px solid var(--pl-line-strong);
+	border: 1px solid var(--pl-btn-line);
 	border-radius: 10px;
-	background: var(--pl-paper);
+	background: var(--pl-btn);
 	color: var(--pl-ink);
-	box-shadow: var(--pl-shadow-sm);
+	box-shadow: var(--pl-btn-lift);
 	font-weight: var(--pl-weight-label);
 	font-size: var(--pl-text-md);
 	white-space: nowrap;
 	transition:
 		background-color 0.15s,
 		border-color 0.15s,
-		color 0.15s;
+		color 0.15s,
+		box-shadow 0.16s,
+		translate 0.16s cubic-bezier(0.3, 0.45, 0.15, 1);
 }
 .pbtn:hover {
-	border-color: var(--pl-line-hover);
-	background: var(--pl-n1);
+	border-color: var(--pl-btn-line-hover);
+	background: var(--pl-btn-hover);
+}
+.pbtn:active {
+	box-shadow: var(--pl-btn-down);
 }
 /* Quietest of the three: no edge until it is pointed at. */
 .pbtn.ghost {
@@ -872,6 +918,9 @@ html:has([data-stuck]) .siteglass:not([data-stuck] > *) {
 	background: transparent;
 	box-shadow: none;
 	color: var(--pl-n4);
+}
+.pbtn.ghost:active {
+	box-shadow: none;
 }
 .pbtn.ghost:hover {
 	border-color: transparent;
@@ -889,16 +938,27 @@ html:has([data-stuck]) .siteglass:not([data-stuck] > *) {
 }
 /* Primary: the one thing to do. */
 .pbtn.solid {
-	border: 1px solid transparent;
+	position: relative;
+	border-color: var(--pl-float-edge) transparent transparent;
 	background: var(--pl-a);
 	color: var(--pl-on-a);
-	box-shadow: var(--pl-shadow-sm);
+	box-shadow: var(--pl-float);
 	font-weight: var(--pl-weight-strong);
 }
 .pbtn.solid:hover {
-	border-color: transparent;
-	background: var(--pl-a-hover);
-	color: var(--pl-on-a);
+	box-shadow: var(--pl-float-hover);
+	translate: 0 -1px;
+}
+.pbtn.solid:active {
+	box-shadow: var(--pl-float-down);
+	translate: 0 1px;
+	transition-duration: 0.05s;
+}
+/* It rises off the pointer at its lower edge, which would let it fall again. */
+.pbtn.solid::after {
+	content: "";
+	position: absolute;
+	inset: -2px 0;
 }
 /* A few joined choices, one of them chosen: a fieldset of radios in labels, or
    buttons or links that say so with aria. What is chosen lies a little above the
@@ -1017,15 +1077,18 @@ html:has([data-stuck]) .siteglass:not([data-stuck] > *) {
 	place-items: center;
 	width: 46px;
 	height: 46px;
-	border: 1px solid var(--pl-line-strong);
+	border: 1px solid var(--pl-btn-line);
 	border-radius: 12px;
-	background: var(--pl-paper);
+	background: var(--pl-btn);
 	color: var(--pl-ink);
-	box-shadow: var(--pl-shadow-sm);
+	box-shadow: var(--pl-btn-lift);
 }
 .to-top:hover {
-	border-color: var(--pl-line-hover);
-	background: var(--pl-n1);
+	border-color: var(--pl-btn-line-hover);
+	background: var(--pl-btn-hover);
+}
+.to-top:active {
+	box-shadow: var(--pl-btn-down);
 }
 .to-top:not([data-visible]) {
 	visibility: hidden;
@@ -1035,10 +1098,20 @@ html:has([data-stuck]) .siteglass:not([data-stuck] > *) {
 	height: 22px;
 }
 @media (prefers-reduced-motion: reduce) {
+	.finder,
+	.finder-field input,
+	.finder-panel,
+	.finder-found,
+	.finder-field,
+	.finder-field svg,
 	.pseg::before,
 	.pseg > :is(label, button, a),
 	.pbtn {
 		transition: none;
+	}
+	.finder[data-open],
+	.finder[data-open] :is(.finder-bar, .finder-field) {
+		animation: none;
 	}
 }
 
@@ -1064,6 +1137,10 @@ html:has([data-stuck]) .siteglass:not([data-stuck] > *) {
 	}
 	.sitehead-logo path {
 		fill: CanvasText;
+	}
+	.finder-field:focus-within {
+		outline: 3px solid Highlight;
+		outline-offset: 1px;
 	}
 	/* Backgrounds are taken away here, so say it with the system's own. */
 	.finder-option[aria-selected="true"] {

@@ -226,6 +226,7 @@ export function SiteSearch() {
 						type="text"
 						role="combobox"
 						aria-label="Search the dictionary"
+						aria-keyshortcuts="/ Meta+K Control+K"
 						aria-expanded={showList}
 						aria-controls={listId}
 						aria-autocomplete="list"
@@ -245,14 +246,6 @@ export function SiteSearch() {
 						onPointerEnter={load}
 						onKeyDown={onKeyDown}
 					/>
-					{text ? null : (
-						<>
-							<span className="finder-short" aria-hidden="true">
-								Describe it
-							</span>
-							<kbd>/</kbd>
-						</>
-					)}
 				</label>
 				{text ? (
 					<button
