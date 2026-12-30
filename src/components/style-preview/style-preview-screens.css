@@ -1,0 +1,1115 @@
+/*
+ * The shared hero in styles that were made on a screen, for a screen: interface
+ * systems, broken signals, cubes and flat people. Continues `style-preview.css`,
+ * which has the plain hero, the typefaces and the shared movements; this file
+ * has to come after it. The drawings are in `style-art-screens.tsx`.
+ */
+
+/* ---------- Flat & graphic ---------- */
+.sty.s-corp {
+	--display: "Sty Geometric", ui-rounded, sans-serif;
+	--text: var(--display);
+	--bg: #fff8f0;
+	--ink: #2a1f66;
+	--accent: #5b4be0;
+	--logo: #ff6b4a;
+	--r: 99px;
+	--k1: #ffb52e;
+	--k2: #ff6b4a;
+	--k3: #5b4be0;
+	--k4: #ffb52e;
+	--ks: #2a1f66;
+	--kw: 3;
+	font-size: 11.5px;
+	line-height: 1.35;
+}
+.sty.s-corp .sh-title {
+	font-size: 42px;
+	font-weight: 700;
+	line-height: 0.96;
+}
+.sty.s-corp .sh-btn {
+	padding: 8px 14px;
+}
+.sty.s-corp .sh-btn.alt {
+	background: #ffdccb;
+	box-shadow: none;
+}
+.sty.s-corp :is(.k-spar, .k-edge, .k-line) {
+	display: none;
+}
+.sty.s-corp .sh-art {
+	right: 12px;
+	top: 38px;
+	transform: scale(0.62);
+	transform-origin: 100% 0;
+}
+.sty.s-corp .wire {
+	fill: none;
+	stroke: #2a1f66;
+	stroke-width: 2;
+}
+.sty.s-corp .runner {
+	transform-box: fill-box;
+	transform-origin: 60% 100%;
+	animation-name: ms-lope;
+	animation-direction: alternate;
+	--m: 0.4;
+}
+@keyframes ms-lope {
+	from {
+		transform: translateY(1px) rotate(-1deg);
+	}
+	to {
+		transform: translateY(-1px) rotate(1deg);
+	}
+}
+
+/* ---------- Depth & 3D ---------- */
+.sty.s-voxel {
+	--display: "Sty Bitmap", monospace;
+	--ink: #16324a;
+	--accent: #ff7a5c;
+	--on: #3a0d05;
+	--r: 0;
+	background: linear-gradient(#8fd4f7, #d9f1fb 78%);
+}
+.sty.s-voxel .sh-title {
+	font-size: 43px;
+	font-weight: 700;
+	line-height: 0.96;
+	letter-spacing: -0.02em;
+	color: #fff;
+	text-shadow:
+		1px 1px 0 #1d5a86,
+		2px 2px 0 #1d5a86,
+		3px 3px 0 #1d5a86,
+		4px 4px 0 #17486b,
+		5px 5px 0 #17486b;
+}
+.sty.s-voxel .sh-logo {
+	font-size: 15px;
+}
+.sty.s-voxel .sh-text {
+	margin-top: 15px;
+	font-weight: 600;
+}
+.sty.s-voxel .sh-acts {
+	gap: 14px;
+}
+.sty.s-voxel .sh-btn {
+	padding: 7px 11px;
+	box-shadow:
+		1px 1px 0 #c93d2b,
+		2px 2px 0 #c93d2b,
+		3px 3px 0 #c93d2b,
+		4px 4px 0 #a52f20;
+}
+.sty.s-voxel .sh-btn.alt {
+	background: #fff;
+	box-shadow:
+		1px 1px 0 #a9cadf,
+		2px 2px 0 #a9cadf,
+		3px 3px 0 #a9cadf,
+		4px 4px 0 #86b1cb;
+}
+.sty.s-voxel .k {
+	animation-name: ms-bob;
+	animation-duration: 2.4s;
+}
+.sty:is(.s-voxel, .s-aero) .drift {
+	animation-name: ms-drift;
+	animation-direction: alternate;
+	--m: 2;
+}
+.sty.s-voxel .drift {
+	animation-name: ms-block-drift;
+}
+.sty:is(.s-voxel, .s-aero) .drift.late {
+	animation-direction: alternate-reverse;
+}
+/* Whole cubes, in the units of the drawing. */
+@keyframes ms-block-drift {
+	from {
+		transform: translate(-1px, -1px);
+	}
+	to {
+		transform: translate(1px, 1px);
+	}
+}
+
+.sty.s-ana {
+	--bg: #f1eee6;
+	--ink: #17131f;
+	--accent: #17131f;
+	--on: #f1eee6;
+	--r: 3px;
+	--red: #ff3b46;
+	--cyan: #00c4d8;
+}
+.sty.s-ana .sheet g,
+.sty.s-ana .k g {
+	mix-blend-mode: normal;
+}
+.sty.s-ana :is(.red, .cyan) {
+	mix-blend-mode: multiply;
+	animation-name: ms-apart;
+	animation-direction: alternate;
+}
+.sty.s-ana .red {
+	--way: -1;
+	--k1: rgb(255 59 70 / 0.95);
+	--k2: rgb(255 59 70 / 0.3);
+	--k3: rgb(255 59 70 / 0.3);
+	--k4: rgb(255 59 70 / 0.95);
+	--ks: var(--red);
+	stroke: var(--red);
+}
+.sty.s-ana .cyan {
+	--way: 1;
+	--k1: rgb(0 196 216 / 0.95);
+	--k2: rgb(0 196 216 / 0.3);
+	--k3: rgb(0 196 216 / 0.3);
+	--k4: rgb(0 196 216 / 0.95);
+	--ks: var(--cyan);
+	stroke: var(--cyan);
+}
+.sty.s-ana .k .red,
+.sty.s-ana .k .cyan {
+	stroke: none;
+}
+@keyframes ms-apart {
+	from {
+		transform: translateX(calc(var(--way) * var(--d) * 0.55));
+	}
+	to {
+		transform: translateX(calc(var(--way) * var(--d) * 1.1));
+	}
+}
+.sty.s-ana .sh-title {
+	font-size: 41px;
+	font-weight: 900;
+	animation-name: ms-apart-text;
+	animation-direction: alternate;
+}
+.sty.s-ana .sh-run > .sh-line {
+	--far: 1;
+	animation-name: ms-apart-text;
+	animation-direction: alternate;
+}
+.sty.s-ana .sh-run > .sh-line + .sh-line {
+	--far: 1.45;
+}
+@keyframes ms-apart-text {
+	from {
+		text-shadow:
+			calc(var(--far) * -1.6px) 0 0 #ff3b46,
+			calc(var(--far) * 1.6px) 0 0 #00c4d8;
+	}
+	to {
+		text-shadow:
+			calc(var(--far) * -3.4px) 0 0 #ff3b46,
+			calc(var(--far) * 3.4px) 0 0 #00c4d8;
+	}
+}
+.sty.s-ana .sh-btn {
+	box-shadow:
+		-3px 0 0 #ff3b46,
+		3px 0 0 #00c4d8;
+}
+.sty.s-ana .sh-btn.alt {
+	background: #f1eee6;
+	box-shadow:
+		inset 0 0 0 1.4px #17131f,
+		-3px 0 0 #ff3b46,
+		3px 0 0 #00c4d8;
+}
+.sty.s-ana .sh-acts {
+	gap: 15px;
+	padding-left: 3px;
+}
+
+/* ---------- Light, color & texture ---------- */
+.sty.s-liquid {
+	--ink: #fff;
+	--accent: rgb(255 255 255 / 0.9);
+	--on: #1a1450;
+	--logo: #fff;
+	--bg: #1a1450;
+	--r: 99px;
+	--ks: #fff;
+	--kw: 2.6;
+	--k1: #fff;
+}
+.sty.s-liquid .sh-nav {
+	left: 28px;
+	right: 28px;
+	top: 14px;
+	text-shadow: 0 0 3px rgb(20 10 70 / 0.7);
+}
+.sty.s-liquid .sh-title {
+	font-weight: 700;
+	letter-spacing: -0.035em;
+	text-shadow: 0 1px 14px rgb(20 10 70 / 0.45);
+}
+.sty.s-liquid .sh-text {
+	font-weight: 600;
+	text-shadow: 0 0 5px rgb(20 10 70 / 0.8);
+}
+.sty.s-liquid .body {
+	fill: rgb(255 255 255 / 0.14);
+}
+.sty.s-liquid .rim {
+	fill: none;
+	stroke: #fff;
+	stroke-width: 1.3;
+	stroke-opacity: 0.85;
+}
+.sty.s-liquid .rim.in {
+	stroke-width: 0.8;
+	stroke-opacity: 0.35;
+}
+.sty.s-liquid .bead {
+	filter: drop-shadow(0 4px 6px rgb(20 10 70 / 0.4));
+	animation-name: ms-bob;
+	animation-direction: alternate;
+}
+.sty.s-liquid .bead.late {
+	animation-direction: alternate-reverse;
+}
+.sty.s-liquid .k {
+	filter: drop-shadow(0 7px 9px rgb(20 10 70 / 0.42));
+}
+.sty.s-liquid .k-spar {
+	stroke-width: 1.1;
+	stroke-opacity: 0.6;
+}
+.sty.s-liquid .gleam {
+	fill: none;
+	stroke: #fff;
+	stroke-width: 4.5;
+	stroke-linecap: round;
+	stroke-opacity: 0.85;
+	filter: blur(0.8px);
+}
+.sty.s-liquid .sh-btn {
+	padding: 9px 15px;
+	background: rgb(255 255 255 / 0.86);
+	box-shadow:
+		inset 0 0 0 1px #fff,
+		inset 0 -5px 8px rgb(110 80 220 / 0.35),
+		0 5px 10px rgb(20 10 70 / 0.35);
+}
+.sty.s-liquid .sh-btn.alt {
+	background: linear-gradient(
+		rgb(255 255 255 / 0.34),
+		rgb(255 255 255 / 0.04) 45%,
+		rgb(255 255 255 / 0.18)
+	);
+	color: #fff;
+	text-shadow: 0 0 4px rgb(20 10 70 / 0.8);
+	box-shadow:
+		inset 0 0 0 1.1px rgb(255 255 255 / 0.8),
+		inset 0 0 0 4px rgb(255 255 255 / 0.12),
+		0 5px 10px rgb(20 10 70 / 0.35);
+}
+
+.sty.s-acid {
+	--display: "Sty Rave", sans-serif;
+	--bg: #090a07;
+	--ink: #eef5dc;
+	--accent: #c8ff00;
+	--on: #0a0b05;
+	--r: 0;
+	--k1: #c8ff00;
+	--k2: #0b0c08;
+	--k3: #0b0c08;
+	--k4: #c8ff00;
+	--ks: #0b0c08;
+	--kw: 2.4;
+}
+.sty.s-acid .sh-title {
+	font-size: 29px;
+	font-weight: 800;
+	line-height: 1.46;
+	letter-spacing: -0.045em;
+	color: #c8ff00;
+}
+.sty.s-acid .sh-copy {
+	top: 62px;
+}
+.sty.s-acid .sh-logo {
+	font-weight: 800;
+}
+.sty.s-acid .sh-l {
+	display: inline-block;
+	transform-origin: 50% 62%;
+	animation-name: ms-stretch;
+	animation-direction: alternate;
+	animation-delay: calc(var(--i) * -0.42s);
+	--m: 0.8;
+}
+@keyframes ms-stretch {
+	from {
+		transform: scaleY(0.72) skewX(9deg);
+	}
+	to {
+		transform: scaleY(1.5) skewX(-9deg);
+	}
+}
+.sty.s-acid .sh-text {
+	margin-top: 9px;
+}
+.sty.s-acid .bent {
+	fill: none;
+	stroke: #c8ff00;
+	stroke-opacity: 0.42;
+	stroke-width: 0.8;
+	mask-image: linear-gradient(transparent 14%, #000 32%);
+}
+.sty.s-acid .thorn {
+	animation-name: ms-spin;
+	animation-timing-function: linear;
+	--m: 9;
+}
+.sty.s-acid .k {
+	scale: 0.7;
+	translate: 0 -12px;
+}
+.sty.s-acid .k-edge {
+	stroke-width: 6;
+}
+.sty.s-acid .k-line {
+	display: none;
+}
+.sty.s-acid .k-tail {
+	stroke: #c8ff00;
+}
+.sty.s-acid .sh-btn {
+	clip-path: polygon(7px 0, 100% 0, calc(100% - 7px) 100%, 0 100%);
+	padding-inline: 17px;
+}
+.sty.s-acid .sh-btn.alt {
+	background: linear-gradient(#fff, #9aa3ae 46%, #dfe4ea 54%, #b7bec8);
+	color: #0a0b05;
+	box-shadow: none;
+}
+.sty.s-acid .mark {
+	position: absolute;
+	font: 600 7px / 1 var(--mono);
+	color: #c8ff00;
+}
+.sty.s-acid .m1 {
+	right: 14px;
+	bottom: 28px;
+}
+.sty.s-acid .m2 {
+	left: 22px;
+	bottom: 12px;
+}
+.sty.s-acid .code {
+	right: 14px;
+	bottom: 12px;
+	width: 38px;
+	height: 12px;
+	background: repeating-linear-gradient(
+		90deg,
+		#c8ff00 0 1px,
+		transparent 1px 2.5px,
+		#c8ff00 2.5px 4.5px,
+		transparent 4.5px 6px
+	);
+}
+
+/* ---------- Retro & digital ---------- */
+.sty.s-ascii {
+	--display: var(--mono);
+	--text: var(--mono);
+	--bg: #fbfaf5;
+	--ink: #161616;
+	--accent: #161616;
+	--on: #fbfaf5;
+	--r: 0;
+	font-size: 8.8px;
+	line-height: 1.6;
+}
+.sty.s-ascii .sh-nav {
+	font-size: 8.5px;
+}
+.sty.s-ascii .sh-logo {
+	font-size: 11px;
+}
+.sty.s-ascii .sh-logo svg {
+	display: none;
+}
+.sty.s-ascii .sh-logo::before {
+	content: "<>";
+}
+.sty.s-ascii .sh-nav::after {
+	content: "+--------------------------------------------------------------------------------------------------------------+";
+	position: absolute;
+	left: 0;
+	right: 0;
+	top: 22px;
+	overflow: hidden;
+	font: 400 7px / 1 var(--mono);
+	letter-spacing: 0;
+}
+.sty.s-ascii .sh-copy {
+	top: 60px;
+}
+.sty.s-ascii .sh-title {
+	font-size: 31px;
+	font-weight: 900;
+	line-height: 1.06;
+	letter-spacing: -0.05em;
+	color: rgb(22 22 22 / 0.3);
+	background:
+		url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='22' height='10'><text font-family='Menlo,Consolas,monospace' font-size='5.6' font-weight='900' fill='%23161616' stroke='%23161616' stroke-width='.45'><tspan x='0' y='4.6' textLength='22'>@%23%25&amp;$8W</tspan><tspan x='0' y='9.6' textLength='22'>M8@$%23W%25</tspan></text></svg>")
+		0 0 / 22px 10px;
+	-webkit-background-clip: text;
+	background-clip: text;
+}
+.sty.s-ascii .sh-text {
+	width: 228px;
+	margin-top: 9px;
+}
+.sty.s-ascii .sh-acts {
+	margin-top: 13px;
+}
+.sty.s-ascii .sh-btn {
+	padding: 5px 7px;
+	font-size: 9px;
+}
+.sty.s-ascii .sh-btn.alt {
+	box-shadow: none;
+}
+.sty.s-ascii .sh-btn::before {
+	content: "[ ";
+}
+.sty.s-ascii .sh-btn::after {
+	content: " ]";
+}
+.sty.s-ascii .typed {
+	position: absolute;
+	inset: 0;
+	margin: 0;
+	font: 700 7.15px / 7.6px var(--mono);
+	color: #161616;
+	animation-name: ms-turns;
+	animation-timing-function: steps(1);
+	--m: 0.6;
+}
+.sty.s-ascii .t2 {
+	animation-name: ms-turns-late;
+}
+@keyframes ms-turns {
+	50% {
+		opacity: 0;
+	}
+}
+@keyframes ms-turns-late {
+	0%,
+	100% {
+		opacity: 0;
+	}
+	50% {
+		opacity: 1;
+	}
+}
+
+.sty.s-glitch {
+	--display: "Helvetica Neue", Helvetica, Arial, sans-serif;
+	--bg: #0b0b0e;
+	--ink: #f6f6f8;
+	--accent: #f6f6f8;
+	--on: #0b0b0e;
+	--r: 0;
+}
+.sty.s-glitch .sh-title {
+	position: relative;
+	font-size: 43px;
+	font-weight: 700;
+	line-height: 0.98;
+	letter-spacing: -0.05em;
+}
+.sty.s-glitch .sh-run {
+	position: relative;
+	animation-name: ms-tear;
+	animation-timing-function: steps(1);
+}
+.sty.s-glitch .sh-run::before,
+.sty.s-glitch .sh-run::after {
+	content: attr(data-text);
+	position: absolute;
+	inset: 0;
+	background: #0b0b0e;
+	white-space: normal;
+	animation-name: ms-shift;
+	animation-timing-function: steps(1);
+}
+.sty.s-glitch .sh-run::before {
+	--x: -9px;
+	clip-path: polygon(-5% 17%, 110% 17%, 110% 30%, -5% 30%);
+	text-shadow:
+		-4px 0 #ff0033,
+		4px 0 #00c853;
+}
+.sty.s-glitch .sh-run::after {
+	--x: 10px;
+	clip-path: polygon(-5% 68%, 110% 68%, 110% 80%, -5% 80%);
+	text-shadow:
+		-4px 0 #ff0033,
+		4px 0 #2b4dff;
+}
+.sty.s-glitch .sh-run > .sh-line {
+	text-shadow:
+		1.4px 0 rgb(26 60 255 / 0.9),
+		-1.4px 0 rgb(255 0 51 / 0.9);
+}
+@keyframes ms-shift {
+	0%,
+	34%,
+	78%,
+	100% {
+		transform: translateX(var(--x));
+	}
+	12% {
+		transform: translateX(calc(var(--x) * -0.7));
+	}
+	20% {
+		transform: translateX(0);
+	}
+	66% {
+		transform: translateX(calc(var(--x) * 0.5));
+	}
+	90% {
+		transform: translateX(calc(var(--x) * -1.2));
+	}
+}
+@keyframes ms-tear {
+	14% {
+		transform: translateX(3px);
+	}
+	17%,
+	88% {
+		transform: none;
+	}
+	90% {
+		transform: translateX(-4px);
+	}
+	93% {
+		transform: none;
+	}
+}
+.sty.s-glitch .gun {
+	mix-blend-mode: screen;
+}
+.sty.s-glitch .slice {
+	animation-name: ms-shift;
+	animation-timing-function: steps(1);
+	animation-delay: calc(var(--i) * -0.11s);
+}
+.sty.s-glitch .stuck path {
+	animation-name: ms-stuck;
+	animation-timing-function: steps(1);
+}
+.sty.s-glitch .stuck path:nth-child(3n) {
+	--m: 0.7;
+}
+.sty.s-glitch .stuck path:nth-child(4n) {
+	animation-direction: reverse;
+}
+@keyframes ms-stuck {
+	0%,
+	100% {
+		transform: none;
+	}
+	16% {
+		transform: translateX(24px);
+	}
+	40% {
+		transform: translateX(-8px);
+	}
+	72% {
+		transform: translateX(8px);
+	}
+}
+.sty.s-glitch .scan {
+	background: repeating-linear-gradient(
+		rgb(255 255 255 / 0.05) 0 1px,
+		transparent 1px 3px
+	);
+}
+.sty.s-glitch .sh-btn {
+	box-shadow:
+		-3px 0 0 #ff0033,
+		3px 0 0 #1a3cff;
+}
+.sty.s-glitch .sh-btn.alt {
+	margin-left: 5px;
+	background: #0b0b0e;
+	box-shadow: inset 0 0 0 1.3px #f6f6f8;
+}
+
+/* ---------- Type, UI & data ---------- */
+.sty.s-bento {
+	--bg: #e9eaee;
+	--ink: #15161a;
+	--accent: #15161a;
+	--r: 9px;
+	--k1: #fff;
+	--k2: #ffd0bd;
+	--k3: #ffd0bd;
+	--k4: #fff;
+	--ks: #7d2411;
+	--kw: 2;
+}
+.sty.s-bento .box {
+	border-radius: 15px;
+	background: #fff;
+	animation-name: ms-settle;
+	animation-timing-function: cubic-bezier(0.2, 0.9, 0.25, 1);
+	animation-delay: calc(var(--i) * 0.07s);
+}
+@keyframes ms-settle {
+	0% {
+		transform: scale(0.95);
+	}
+	12%,
+	90% {
+		transform: scale(1);
+	}
+	100% {
+		transform: scale(0.95);
+	}
+}
+.sty.s-bento .top {
+	inset: 9px 9px auto;
+	height: 30px;
+}
+.sty.s-bento .head {
+	left: 9px;
+	top: 46px;
+	width: 271px;
+	height: 106px;
+}
+.sty.s-bento .text {
+	left: 9px;
+	top: 159px;
+	width: 168px;
+	height: 89px;
+	background: #cfe0ff;
+}
+.sty.s-bento .keys {
+	left: 184px;
+	top: 159px;
+	width: 96px;
+	height: 89px;
+	background: #d9f26b;
+}
+.sty.s-bento .pic {
+	left: 287px;
+	top: 46px;
+	width: 160px;
+	height: 143px;
+	background: #ff6a3d;
+}
+.sty.s-bento .sun {
+	left: 287px;
+	top: 196px;
+	width: 65px;
+	height: 52px;
+	background: #ffc62e;
+}
+.sty.s-bento .wind {
+	left: 359px;
+	top: 196px;
+	width: 88px;
+	height: 52px;
+	background: #0f3b2e;
+}
+.sty.s-bento .sh-nav {
+	top: 13px;
+}
+.sty.s-bento .sh-copy {
+	inset: 0;
+	width: auto;
+}
+.sty.s-bento .sh-title {
+	position: absolute;
+	left: 23px;
+	top: 60px;
+	font-size: 40px;
+	letter-spacing: -0.045em;
+}
+.sty.s-bento .sh-text {
+	position: absolute;
+	left: 21px;
+	top: 169px;
+	width: 146px;
+	margin: 0;
+	font-weight: 600;
+	line-height: 1.4;
+}
+.sty.s-bento .sh-acts {
+	position: absolute;
+	left: 191px;
+	top: 167px;
+	width: 82px;
+	flex-direction: column;
+	gap: 6px;
+	margin: 0;
+}
+.sty.s-bento .sh-btn {
+	padding: 10px 0;
+	font-size: 9.5px;
+	text-align: center;
+}
+.sty.s-bento .sh-btn.alt {
+	padding: 10.5px 0;
+}
+.sty.s-bento .sh-art {
+	right: 8px;
+	top: 49px;
+	transform: scale(0.67);
+	transform-origin: 82% 0;
+}
+.sty.s-bento .k-line {
+	display: none;
+}
+.sty.s-bento .sunny {
+	transform-origin: 319.5px 221px;
+	animation-name: ms-spin;
+	animation-timing-function: linear;
+	--m: 2;
+}
+.sty.s-bento .gust {
+	animation-name: ms-gust;
+	animation-direction: alternate;
+	--m: 0.4;
+}
+.sty.s-bento .gust.late {
+	animation-direction: alternate-reverse;
+}
+@keyframes ms-gust {
+	from {
+		transform: translateX(-3px);
+	}
+	to {
+		transform: translateX(3px);
+	}
+}
+
+.sty.s-material {
+	--display: "Sty Interface", Roboto, sans-serif;
+	--text: var(--display);
+	--bg: #eceff1;
+	--ink: #212121;
+	--accent: #6200ee;
+	--r: 4px;
+	--k1: #ff5722;
+	--k2: #ffc107;
+	--k3: #ffc107;
+	--k4: #ff5722;
+	--ks: rgb(0 0 0 / 0.28);
+	--kw: 1.6;
+	font-weight: 400;
+}
+.sty.s-material .appbar {
+	inset: 0 0 auto;
+	height: 38px;
+	background: #6200ee;
+	box-shadow: 0 2px 5px rgb(0 0 0 / 0.4);
+}
+.sty.s-material .sh-nav {
+	top: 8px;
+	color: #fff;
+	font-weight: 500;
+	--logo: #fff;
+}
+.sty.s-material .card {
+	left: 12px;
+	top: 52px;
+	width: 250px;
+	height: 191px;
+	border-radius: 5px;
+	background: #fff;
+	box-shadow:
+		0 1px 2px rgb(0 0 0 / 0.26),
+		0 3px 8px rgb(0 0 0 / 0.18);
+}
+.sty.s-material .sh-copy {
+	left: 26px;
+	top: 68px;
+}
+.sty.s-material .sh-title {
+	font-size: 37px;
+	font-weight: 700;
+	letter-spacing: -0.025em;
+}
+.sty.s-material .sh-text {
+	color: #4c4c4c;
+}
+.sty.s-material .tray {
+	position: absolute;
+	left: 276px;
+	top: 52px;
+	width: 168px;
+	height: 191px;
+	border-radius: 5px;
+	overflow: hidden;
+	background: #3700b3;
+	box-shadow:
+		0 1px 2px rgb(0 0 0 / 0.26),
+		0 6px 14px rgb(0 0 0 / 0.3);
+}
+.sty.s-material .tray i {
+	box-shadow: 0 0 9px rgb(0 0 0 / 0.4);
+	animation-name: ms-sheet;
+	animation-direction: alternate;
+	animation-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+}
+.sty.s-material .s1 {
+	left: -40px;
+	top: 40px;
+	width: 260px;
+	height: 220px;
+	background: #6200ee;
+	rotate: -24deg;
+}
+.sty.s-material .s2 {
+	left: -30px;
+	top: 96px;
+	width: 260px;
+	height: 220px;
+	background: #00bfa5;
+	rotate: -24deg;
+	--m: 0.8;
+}
+.sty.s-material .s3 {
+	left: -40px;
+	top: 152px;
+	width: 260px;
+	height: 220px;
+	background: #018786;
+	rotate: 14deg;
+}
+@keyframes ms-sheet {
+	from {
+		transform: translateY(5px);
+	}
+	to {
+		transform: translateY(-5px);
+	}
+}
+.sty.s-material .sh-art {
+	right: 13px;
+	top: 51px;
+	transform: scale(0.84);
+	overflow: visible;
+}
+.sty.s-material .long {
+	fill: rgb(0 0 0 / 0.16);
+	display: none;
+}
+.sty.s-material .k-line {
+	display: none;
+}
+.sty.s-material .k {
+	filter: drop-shadow(0 6px 6px rgb(0 0 0 / 0.42));
+}
+.sty.s-material .k-tail {
+	stroke: #fff;
+	stroke-width: 2;
+}
+.sty.s-material .sh-btn {
+	padding: 9px 13px;
+	font-weight: 700;
+	background:
+		radial-gradient(
+			circle at 50% 50%,
+			rgb(255 255 255 / 0.22) 0 var(--spread),
+			transparent calc(var(--spread) + 1px)
+		),
+		#6200ee;
+	--spread: 0px;
+	box-shadow:
+		0 1px 2px rgb(0 0 0 / 0.35),
+		0 2px 5px rgb(0 0 0 / 0.25);
+	animation-name: ms-ripple;
+	animation-timing-function: ease-out;
+}
+@property --spread {
+	syntax: "<length>";
+	inherits: true;
+	initial-value: 0px;
+}
+@keyframes ms-ripple {
+	0%,
+	50% {
+		--spread: 0px;
+	}
+	60% {
+		--spread: 22px;
+	}
+	72%,
+	100% {
+		--spread: 60px;
+	}
+	100% {
+		--spread: 0px;
+	}
+}
+.sty.s-material .sh-btn.alt {
+	background: none;
+	color: #6200ee;
+	box-shadow: none;
+	animation: none;
+}
+.sty.s-material .fab {
+	position: absolute;
+	right: 24px;
+	bottom: 3px;
+	width: 34px;
+	border-radius: 50%;
+	box-shadow:
+		0 2px 4px rgb(0 0 0 / 0.35),
+		0 5px 11px rgb(0 0 0 / 0.32);
+}
+
+.sty.s-hud {
+	--display: "Sty Tech", sans-serif;
+	--text: var(--mono);
+	--bg: #161d10;
+	--ink: #dbe8bd;
+	--accent: #ffb020;
+	--on: #1c1503;
+	--r: 0;
+	--k1: #dbe8bd;
+	--k2: #8c9b6a;
+	--k3: #6f7d52;
+	--k4: #b9cc8f;
+	--ks: #161d10;
+	--kw: 1.4;
+	background: radial-gradient(circle at 80% 45%, #35421f, #131909 70%);
+	font-size: 8.7px;
+	line-height: 1.6;
+}
+.sty.s-hud .sh-nav {
+	left: 26px;
+	right: 26px;
+	top: 14px;
+	font-size: 8px;
+}
+.sty.s-hud .sh-logo {
+	font-size: 13px;
+}
+.sty.s-hud .sh-copy {
+	left: 26px;
+}
+.sty.s-hud .sh-title {
+	font-size: 37px;
+	font-weight: 700;
+	letter-spacing: -0.01em;
+	text-transform: uppercase;
+}
+.sty.s-hud .sh-text {
+	width: 226px;
+	padding-left: 9px;
+	border-left: 2px solid #ffb020;
+}
+.sty.s-hud .sh-btn {
+	font-size: 9px;
+	clip-path: polygon(
+		0 0,
+		calc(100% - 6px) 0,
+		100% 6px,
+		100% 100%,
+		6px 100%,
+		0 calc(100% - 6px)
+	);
+}
+.sty.s-hud .sh-btn.alt {
+	background: rgb(185 204 143 / 0.24);
+	box-shadow: none;
+}
+.sty.s-hud .sh-art {
+	right: 24px;
+	top: 38px;
+}
+.sty.s-hud .k {
+	scale: 0.8;
+	transform-origin: 57% 37%;
+}
+.sty.s-hud .k-line {
+	display: none;
+}
+.sty.s-hud .k-tail {
+	stroke: #b9cc8f;
+}
+.sty.s-hud .aim {
+	fill: none;
+	stroke: #ffb020;
+	stroke-width: 1.2;
+}
+.sty.s-hud .aim .dot {
+	fill: #ffb020;
+}
+.sty.s-hud .lock {
+	stroke-width: 2.2;
+	transform-origin: 98px 77px;
+	animation-name: ms-lock;
+}
+@keyframes ms-lock {
+	0% {
+		transform: scale(1.1);
+	}
+	22%,
+	86% {
+		transform: scale(1);
+	}
+	100% {
+		transform: scale(1.1);
+	}
+}
+.sty.s-hud .read {
+	position: absolute;
+	font: 700 7px / 1 var(--mono);
+	color: #dbe8bd;
+	white-space: nowrap;
+}
+.sty.s-hud .r1 {
+	left: 104px;
+	top: 161px;
+	color: #ffb020;
+	animation-name: ms-flicker;
+}
+.sty.s-hud .r2 {
+	left: 104px;
+	top: 172px;
+}
+.sty.s-hud .r3 {
+	left: 104px;
+	top: 183px;
+}
+.sty.s-hud .sweep {
+	animation-name: ms-spin;
+	animation-timing-function: linear;
+	--m: 0.6;
+}
+.sty.s-hud .level {
+	animation-name: ms-level;
+	animation-direction: alternate;
+}
+@keyframes ms-level {
+	from {
+		transform: translateY(150px);
+	}
+	to {
+		transform: translateY(94px);
+	}
+}
+.sty.s-hud .blip {
+	animation-name: ms-flicker;
+}

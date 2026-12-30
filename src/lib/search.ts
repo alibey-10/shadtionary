@@ -508,7 +508,7 @@ const COMPARING = /\b(vs|versus|or|difference|differ|compared?)\b/i;
  * Below this score a hit only shares a word or two with the query. A long
  * description that is right scores lower than a few words that are right.
  */
-const unsureBelow = (words: number) => (words > 4 ? 30 : 42);
+const unsureBelow = (words: number) => (words > 4 ? 30 : 43);
 
 export function search(text: string): SearchResult {
 	const guesses = new Set<Word>();

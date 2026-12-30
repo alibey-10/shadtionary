@@ -9,7 +9,12 @@ import { StyleStage } from "./style-stage";
 
 afterEach(cleanup);
 
-const css = ["style-preview.css", "style-preview-aesthetics.css"]
+const css = [
+	"style-preview.css",
+	"style-preview-screens.css",
+	"style-preview-crafts.css",
+	"style-preview-aesthetics.css",
+]
 	.map((file) =>
 		readFileSync(
 			join(process.cwd(), "src/components/style-preview", file),

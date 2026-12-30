@@ -95,7 +95,7 @@ The looping, read-only picture on a **Style card**: the **Style hero** in that s
 _Avoid_: Thumbnail, demo
 
 **Style hero**:
-The one hero section that every **Style preview** shows (`src/components/style-preview/style-hero.tsx`, ADR-0011): the same navigation, headline, text, buttons and kite, so that only the style differs. A style dresses it in `style-preview.css` and may add drawings in `style-art.tsx`, but never changes its words.
+The one hero section that every **Style preview** shows (`src/components/style-preview/style-hero.tsx`, ADR-0011): the same navigation, headline, text, buttons and kite, so that only the style differs. A style dresses it in a `style-preview*.css` file and may add drawings in a `style-art*.tsx` file, but never changes its words.
 _Avoid_: A drawing of its own for one style, other copy for one style
 
 **Style prompt**:

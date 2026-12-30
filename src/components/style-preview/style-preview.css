@@ -135,6 +135,51 @@
 	src: url("../../fonts/styles/rye.woff2") format("woff2");
 	font-display: swap;
 }
+@font-face {
+	font-family: "Sty Interface";
+	src: url("../../fonts/styles/roboto.woff2") format("woff2");
+	font-weight: 400 900;
+	font-display: swap;
+}
+@font-face {
+	font-family: "Sty Rave";
+	src: url("../../fonts/styles/syne.woff2") format("woff2");
+	font-weight: 400 800;
+	font-display: swap;
+}
+@font-face {
+	font-family: "Sty Clear";
+	src: url("../../fonts/styles/istok.woff2") format("woff2");
+	font-weight: 700;
+	font-display: swap;
+}
+@font-face {
+	font-family: "Sty Thin";
+	src: url("../../fonts/styles/italiana.woff2") format("woff2");
+	font-display: swap;
+}
+@font-face {
+	font-family: "Sty Poster";
+	src: url("../../fonts/styles/russo.woff2") format("woff2");
+	font-display: swap;
+}
+@font-face {
+	font-family: "Sty Carved";
+	src: url("../../fonts/styles/londrina.woff2") format("woff2");
+	font-weight: 900;
+	font-display: swap;
+}
+@font-face {
+	font-family: "Sty Script";
+	src: url("../../fonts/styles/parisienne.woff2") format("woff2");
+	font-display: swap;
+}
+@font-face {
+	font-family: "Sty Organic";
+	src: url("../../fonts/styles/philosopher.woff2") format("woff2");
+	font-weight: 700;
+	font-display: swap;
+}
 
 /* ---------- The hero, before any style ---------- */
 .sty {

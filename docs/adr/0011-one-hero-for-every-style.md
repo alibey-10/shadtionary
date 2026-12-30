@@ -10,11 +10,11 @@ Every Style preview was its own small drawing: a bouncing ball, a cube, a card t
 
 ## Decision
 
-All styles (66 on 2026-12-30) show the same **Style hero**: the same navigation, headline, text, two buttons and kite. Only the style differs.
+All styles (96 on 2026-12-30) show the same **Style hero**: the same navigation, headline, text, two buttons and kite. Only the style differs.
 
 - **The page** is `StyleHero` (`src/components/style-preview/style-hero.tsx`). Its words come from the kite school on the Landing scene.
 - **The look** is `style-preview.css`. The first part lays the hero out plainly with variables (`--ink`, `--accent`, `--k1` to `--k4` for the kite). After that, each style sets the variables and adds its own rules under `.sty.s-{slug}`.
-- **Two groups**, Eras & movements and Moods & aesthetics, have their rules in `style-preview-aesthetics.css` and their drawings in `style-art-aesthetics.tsx`. Shared pieces, such as the beach and the gears, are in `style-parts.tsx`.
+- **The rules and drawings are split** so no file grows too long. Eras & movements and Moods & aesthetics are in `style-preview-aesthetics.css` and `style-art-aesthetics.tsx`. Styles made on a screen (Bento UI, Glitch, Voxel art) are in `style-preview-screens.css` and `style-art-screens.tsx`, and styles made by hand (Linocut, Mosaic, Embroidery) in `style-preview-crafts.css` and `style-art-crafts.tsx`. `style-art.tsx` puts all drawings together. Shared pieces, such as the beach and the gears, are in `style-parts.tsx`; `style-voxel.ts` draws the cubes of Voxel art.
 - **The drawings** that CSS cannot do are in `style-art.tsx`: layers behind (`back`) and in front (`front`) of the page, and another drawing of the kite (`kite`). They cannot change the words.
 - **Typefaces** the prompts ask for (pixel, handwritten, rounded) are in `src/fonts/styles`, cut down to ASCII. Each loads only when a style that uses it is shown.
 - `styles.json` no longer has `html` and `cls`.

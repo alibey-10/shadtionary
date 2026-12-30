@@ -173,6 +173,16 @@
 			"pagePrompt": "Restyle this page as serial design: pick one simple shape and repeat it in a tight grid of tiles, change its color and angle step by step, and number the sections as a series."
 		},
 		{
+			"slug": "corp",
+			"category": "graphic",
+			"base": 5,
+			"name": "Corporate Memphis",
+			"aka": "Alegria, Big Tech art style, flat people",
+			"desc": "Flat, cheerful people with tiny heads and very long arms and legs, in purple, orange and blue. Big tech companies used it everywhere around 2020.",
+			"prompt": "corporate memphis flat illustration, people with tiny heads and long bendy limbs, purple, orange and teal, simple plants, gentle swaying",
+			"pagePrompt": "Restyle this page as Corporate Memphis: flat people with small heads and very long limbs, purple, orange and blue shapes behind them, simple plants, and a friendly rounded sans-serif."
+		},
+		{
 			"slug": "iso",
 			"category": "depth",
 			"base": 4,
@@ -271,6 +281,36 @@
 			"desc": "Metal that looks melted: rounded shapes with sharp black and white reflections that slide as they move.",
 			"prompt": "liquid chrome, melted mirror metal blobs, sharp black and white reflections, dark studio background",
 			"pagePrompt": "Restyle this page with liquid chrome: a black background, silver headings with hard reflections, melted metal blobs behind the content and polished steel buttons."
+		},
+		{
+			"slug": "skeuo",
+			"category": "depth",
+			"base": 5,
+			"name": "Skeuomorphism",
+			"aka": "Skeuomorphic design, realistic interface, early iPhone look",
+			"desc": "Things on the screen copy real ones: stitched leather, brushed metal, paper and switches you want to touch. The look of the first iPhone apps.",
+			"prompt": "skeuomorphic interface, stitched brown leather, brushed metal bar with screws, paper note, realistic buttons that press in, soft light from above",
+			"pagePrompt": "Restyle this page as skeuomorphism: stitched leather behind the content, a brushed metal menu bar, text on real-looking paper, and buttons with bevels and highlights that press in."
+		},
+		{
+			"slug": "voxel",
+			"category": "depth",
+			"base": 4,
+			"name": "Voxel art",
+			"aka": "Voxels, 3D pixels, block world",
+			"desc": "Everything is built from small cubes, like pixel art with depth. The look of block-building games.",
+			"prompt": "voxel art, small cubes stacked into a floating island with trees and water, bright daylight, blocks bobbing up and down",
+			"pagePrompt": "Restyle this page in voxel style: pictures and icons built from small 3D cubes, grass, water and sky colors, blocky headings with a thick side, and buttons like solid blocks."
+		},
+		{
+			"slug": "ana",
+			"category": "depth",
+			"base": 4,
+			"name": "Anaglyph 3D",
+			"aka": "Red-cyan 3D, 3D glasses effect, stereoscopic",
+			"desc": "Every shape is printed twice, once in red and once in cyan, a little apart. Through paper 3D glasses it stands out from the page.",
+			"prompt": "anaglyph 3D, red and cyan copies of each shape slightly apart, off-white background, distance between the copies slowly changing",
+			"pagePrompt": "Restyle this page as anaglyph 3D: show headings and pictures twice, in red and cyan, shifted sideways, with a bigger shift for what is closer, on off-white, and plain black text."
 		},
 		{
 			"slug": "glass",
@@ -373,6 +413,46 @@
 			"pagePrompt": "Restyle this page as a psychedelic 1960s poster: swirling bands of orange, pink, green and purple behind the content, fat melting letters and text on calm dark shapes."
 		},
 		{
+			"slug": "liquid",
+			"category": "texture",
+			"base": 6,
+			"name": "Liquid Glass",
+			"aka": "Refracting glass, clear glass, iOS 26 look",
+			"desc": "Clear glass that bends what is behind it at the edges, with bright rims. Apple's look since 2025. Glassmorphism blurs its background, this one keeps it sharp.",
+			"prompt": "liquid glass interface, clear thick glass shapes that bend the colorful background at their edges, bright rims, glass drops moving slowly",
+			"pagePrompt": "Restyle this page in Liquid Glass: a colorful wallpaper, a menu and buttons made of clear thick glass that bends the background at its edges, bright thin rims, and pill shapes."
+		},
+		{
+			"slug": "acid",
+			"category": "texture",
+			"base": 4,
+			"name": "Acid graphics",
+			"aka": "Acid design, rave flyer, techno poster",
+			"desc": "Stretched letters, spiky chrome shapes and harsh green on black, after rave flyers and techno posters.",
+			"prompt": "acid graphics poster, stretched warped type, spiky chrome ornament, toxic green on black, bent grid, techno flyer",
+			"pagePrompt": "Restyle this page as acid graphics: black with one toxic green, headings stretched and warped, spiky chrome ornaments, bent wire grids, and small technical labels in the corners."
+		},
+		{
+			"slug": "stained",
+			"category": "texture",
+			"base": 6,
+			"name": "Stained glass",
+			"aka": "Leaded glass, church window, Tiffany glass",
+			"desc": "Pieces of glowing colored glass held together by dark lead lines, with light moving behind them.",
+			"prompt": "stained glass window, glowing pieces of colored glass, thick dark lead lines, sunlight moving slowly behind the glass",
+			"pagePrompt": "Restyle this page as stained glass: pieces of glowing colored glass behind the content, thick dark lead lines between all shapes, buttons like single panes, and text on pale glass."
+		},
+		{
+			"slug": "mosaic",
+			"category": "texture",
+			"base": 5,
+			"name": "Mosaic",
+			"aka": "Tile art, Roman mosaic, tesserae",
+			"desc": "Pictures laid from many small stone or glass tiles, with thin gaps of plaster between them.",
+			"prompt": "ancient mosaic made of small stone tiles, visible grout lines, terracotta, blue and cream, light glinting over the tiles",
+			"pagePrompt": "Restyle this page as a mosaic: pictures, borders and headings made of small uneven stone tiles with thin gaps, a Roman key border, cream, terracotta and deep blue."
+		},
+		{
 			"slug": "line",
 			"category": "drawn",
 			"base": 5,
@@ -421,6 +501,46 @@
 			"desc": "Spray-painted letters with thick outlines, drips and splatter on a wall.",
 			"prompt": "graffiti style, spray-painted lettering on a brick wall, thick outlines, paint drips and overspray",
 			"pagePrompt": "Restyle this page as graffiti: a dark brick wall, spray-painted headings with thick outlines and drips, neon paint splatter, and buttons like stickers on the wall."
+		},
+		{
+			"slug": "lino",
+			"category": "drawn",
+			"base": 2.4,
+			"name": "Linocut",
+			"aka": "Lino print, block print, woodcut",
+			"desc": "A print from a carved block: solid black, rough edges and the white marks of the knife.",
+			"prompt": "linocut print, carved gouge marks, solid black ink and one red, rough edges, cream paper, print shifting slightly",
+			"pagePrompt": "Restyle this page as a linocut: black ink and one red on cream paper, pictures with rough carved edges and visible knife marks, and heavy hand-cut lettering."
+		},
+		{
+			"slug": "stitch",
+			"category": "drawn",
+			"base": 5,
+			"name": "Embroidery",
+			"aka": "Needlework, stitched, cross stitch",
+			"desc": "Pictures and letters sewn with shiny thread on fabric, one stitch next to the other.",
+			"prompt": "embroidery on linen, satin stitch in bright thread, wooden hoop, flowers and leaves, stitches sewn one after another",
+			"pagePrompt": "Restyle this page as embroidery: linen fabric as the background, pictures and headings sewn in satin stitch, dashed running stitches as borders, and buttons like sewn-on patches."
+		},
+		{
+			"slug": "chalk",
+			"category": "drawn",
+			"base": 6,
+			"name": "Chalkboard",
+			"aka": "Chalk drawing, blackboard, cafe menu board",
+			"desc": "White and pastel chalk on a dark school board, with dusty smudges where something was wiped away.",
+			"prompt": "chalkboard drawing, white and pastel chalk lines on a dark green board, dust and smudges, lines drawing themselves",
+			"pagePrompt": "Restyle this page as a chalkboard: a dark green board with wiped smudges, headings and drawings in dusty white and pastel chalk, chalk underlines and boxes, and a wooden frame."
+		},
+		{
+			"slug": "botanic",
+			"category": "drawn",
+			"base": 8,
+			"name": "Botanical illustration",
+			"aka": "Botanical drawing, herbarium, vintage plant plate",
+			"desc": "Fine ink drawings of plants with pale washes of color, names and figure numbers, on old yellowed paper.",
+			"prompt": "vintage botanical illustration, fine ink plant drawing, pale green and rose wash, handwritten labels, aged paper, stem growing slowly",
+			"pagePrompt": "Restyle this page as an old botanical plate: aged cream paper, finely drawn plants with pale color, thin frame lines, small italic figure labels, and an old book typeface."
 		},
 		{
 			"slug": "pixel",
@@ -533,6 +653,26 @@
 			"pagePrompt": "Restyle this page with halftone: one dark blue ink on off-white paper, images and backgrounds built from dots that grow where it is darker, and heavy plain headings."
 		},
 		{
+			"slug": "ascii",
+			"category": "retro",
+			"base": 3,
+			"name": "ASCII art",
+			"aka": "Text art, typed picture, character art",
+			"desc": "Pictures made only of typed letters and signs: dense ones where it is dark, dots where it is light.",
+			"prompt": "ASCII art, picture made of typed characters, dark and light from dense and sparse signs, black on white, characters changing",
+			"pagePrompt": "Restyle this page with ASCII art: pictures, borders and dividers made only of typed characters, dense signs for dark areas, one monospaced typeface, black on white paper."
+		},
+		{
+			"slug": "glitch",
+			"category": "retro",
+			"base": 3,
+			"name": "Glitch",
+			"aka": "Glitch art, digital error, databending",
+			"desc": "A digital picture that breaks: slices jump sideways, colors split and blocks get stuck.",
+			"prompt": "glitch art, picture slices jumping sideways, split red, green and blue channels, stuck pixel blocks, broken digital signal",
+			"pagePrompt": "Restyle this page as glitch art: slices of headings and pictures jump sideways, red, green and blue split apart, and stuck blocks of pixels appear, while the text stays readable."
+		},
+		{
 			"slug": "nouveau",
 			"category": "eras",
 			"base": 7,
@@ -601,6 +741,66 @@
 			"desc": "Pointed arches, stained glass and blackletter in black and deep red, lit by the moon or a candle.",
 			"prompt": "gothic style, pointed cathedral window, moonlight and drifting fog, black and deep red, blackletter title",
 			"pagePrompt": "Restyle this page as gothic: near-black and deep red, pointed arches and window tracery as frames, faint fog and candlelight, and blackletter for headings only."
+		},
+		{
+			"slug": "construct",
+			"category": "eras",
+			"base": 4,
+			"name": "Constructivism",
+			"aka": "Soviet poster, Russian avant-garde, 1920s propaganda poster",
+			"desc": "Slanted red and black blocks, wedges and heavy capitals, after Russian posters of the 1920s.",
+			"prompt": "constructivist poster, diagonal red and black blocks, wedges and beams, heavy block letters, cream paper, shapes sliding in at an angle",
+			"pagePrompt": "Restyle this page as a constructivist poster: red, black and cream, everything on one steep diagonal, wedges, beams and circles, and heavy block capitals for headings."
+		},
+		{
+			"slug": "stijl",
+			"category": "eras",
+			"base": 6,
+			"name": "De Stijl",
+			"aka": "Mondrian, Neoplasticism, Dutch modernism",
+			"desc": "Straight black lines and rectangles in red, blue and yellow on white. Nothing is slanted or round.",
+			"prompt": "De Stijl composition, thick black grid lines, red, blue and yellow rectangles on white, lines sliding into place",
+			"pagePrompt": "Restyle this page as De Stijl: a grid of thick black lines, a few rectangles filled with red, blue and yellow, the rest white, only straight lines and right angles."
+		},
+		{
+			"slug": "op",
+			"category": "eras",
+			"base": 5,
+			"name": "Op Art",
+			"aka": "Optical art, optical illusion, 1960s Op",
+			"desc": "Exact black and white patterns that seem to bulge, bend and move while you look at them.",
+			"prompt": "op art, black and white checkerboard bulging like a ball, exact lines, optical illusion, pattern slowly swelling",
+			"pagePrompt": "Restyle this page as Op Art: black and white only, exact checks and stripes that seem to bulge and move behind the content, and text on calm solid areas."
+		},
+		{
+			"slug": "surreal",
+			"category": "eras",
+			"base": 8,
+			"name": "Surrealism",
+			"aka": "Surrealist, dreamlike, Dali and Magritte",
+			"desc": "Calm, exact pictures of impossible things: a door in the desert, a stone that floats, a kite filled with sky.",
+			"prompt": "surrealist painting, empty desert with long shadows, floating stone, open door with nothing behind it, kite filled with clouds, slow and silent",
+			"pagePrompt": "Restyle this page as a surrealist painting: a wide empty desert with long shadows, objects that float or are filled with sky, a door that leads nowhere, and a quiet elegant serif."
+		},
+		{
+			"slug": "impress",
+			"category": "eras",
+			"base": 7,
+			"name": "Impressionism",
+			"aka": "Impressionist painting, Monet, painterly",
+			"desc": "Short, visible brush strokes of pure color that turn into light, water and air from a little distance.",
+			"prompt": "impressionist oil painting, short visible brush strokes, soft morning light on water, violet, orange and blue, strokes shimmering",
+			"pagePrompt": "Restyle this page as an impressionist painting: backgrounds and pictures in short visible brush strokes, soft violet, blue and orange light, no outlines, and a gentle serif."
+		},
+		{
+			"slug": "point",
+			"category": "eras",
+			"base": 5,
+			"name": "Pointillism",
+			"aka": "Divisionism, Seurat, painted dots",
+			"desc": "Pictures painted with thousands of small dots in pure colors, which mix in the eye and not on the brush.",
+			"prompt": "pointillist painting, thousands of small dots of pure color, sunny riverside, orange dots next to blue ones, dots twinkling",
+			"pagePrompt": "Restyle this page as pointillism: pictures and backgrounds painted with small dots of pure color, orange next to blue, soft sunny light, no lines, and text on quiet pale areas."
 		},
 		{
 			"slug": "kawaii",
@@ -673,6 +873,76 @@
 			"pagePrompt": "Restyle this page as grunge: dirty black and bone white with one worn red, scratched and stained textures, distressed condensed headings, torn edges and tape."
 		},
 		{
+			"slug": "aero",
+			"category": "mood",
+			"base": 6,
+			"name": "Frutiger Aero",
+			"aka": "Web 2.0 gloss, Windows Vista look, 2000s glossy",
+			"desc": "Glossy buttons, blue sky, green hills, water drops and bubbles: the hopeful look of computers between 2004 and 2013.",
+			"prompt": "Frutiger Aero, glossy glass buttons, blue sky and green hills, water drops and bubbles rising, bright sunlight, 2000s",
+			"pagePrompt": "Restyle this page as Frutiger Aero: blue sky, green grass, clear water and bubbles, glossy green and blue buttons with a bright upper half, and a humanist sans-serif."
+		},
+		{
+			"slug": "luxe",
+			"category": "mood",
+			"base": 9,
+			"name": "Dark luxury",
+			"aka": "Black and gold, premium dark, quiet luxury",
+			"desc": "Almost black, very thin type, lots of space and one metal accent. It looks expensive because it hardly says anything.",
+			"prompt": "dark luxury design, matte black, thin elegant type, one thin champagne metal accent, a slow gleam of light, lots of empty space",
+			"pagePrompt": "Restyle this page as dark luxury: near-black with no patterns, thin elegant type, one champagne metal accent used sparingly, hairlines, and lots of empty space."
+		},
+		{
+			"slug": "solar",
+			"category": "mood",
+			"base": 7,
+			"name": "Solarpunk",
+			"aka": "Green future, eco-futurism, hopeful sci-fi",
+			"desc": "A bright future where cities and nature live together: gardens on round towers, solar panels and wind turbines.",
+			"prompt": "solarpunk city, round white towers covered in gardens, solar panels, wind turbines turning, warm sunlight, hopeful",
+			"pagePrompt": "Restyle this page as solarpunk: warm sunlight, leafy greens and gold, round white buildings with gardens on them, solar panels and wind turbines, and soft organic lettering."
+		},
+		{
+			"slug": "noir",
+			"category": "mood",
+			"base": 6,
+			"name": "Film noir",
+			"aka": "Noir, 1940s detective film, black and white film",
+			"desc": "Black and white, one hard light, long shadows and stripes of light through a blind, as in crime films of the 1940s.",
+			"prompt": "film noir, black and white, light through window blinds, long hard shadows, man in a hat under a street lamp, rain",
+			"pagePrompt": "Restyle this page as film noir: only black, white and grey, stripes of light through a blind, long hard shadows, high-contrast photos, and dramatic 1940s film titles."
+		},
+		{
+			"slug": "zine",
+			"category": "mood",
+			"base": 1.6,
+			"name": "Punk zine",
+			"aka": "Punk flyer, DIY zine, ransom-note style",
+			"desc": "Made at night with scissors and a photocopier: ransom-note letters, staples, tape and hard black copies on bright paper.",
+			"prompt": "punk zine, ransom-note letters, rough black and white photocopy, staples and safety pins, neon pink paper, jittery",
+			"pagePrompt": "Restyle this page as a punk zine: hard black photocopies on neon paper, ransom-note letters for headings, typed text on cut strips, staples, safety pins and marker scribbles."
+		},
+		{
+			"slug": "japandi",
+			"category": "mood",
+			"base": 9,
+			"name": "Japandi",
+			"aka": "Japanese Scandinavian, warm minimalism, Muji style",
+			"desc": "Japanese calm and Scandinavian comfort: pale wood, linen, paper lamps and only a few well-made things.",
+			"prompt": "japandi interior, pale oak slats, linen and paper lamp, one branch in a vase, soft daylight moving over the wall, calm",
+			"pagePrompt": "Restyle this page as Japandi: warm oat and pale wood, fine wooden slats, soft daylight, one branch in a vase, low simple shapes, thin lines and a light sans-serif."
+		},
+		{
+			"slug": "coquette",
+			"category": "mood",
+			"base": 6,
+			"name": "Coquette",
+			"aka": "Bows and lace, soft girl, balletcore",
+			"desc": "Soft pink, satin bows, lace edges and pearls: romantic, girly and a little old-fashioned.",
+			"prompt": "coquette aesthetic, satin ribbon bows, white lace trim, pearls and small roses, soft pink, ribbons swaying gently",
+			"pagePrompt": "Restyle this page as coquette: soft pink and cream, satin bows, white lace edges, strings of pearls, small roses, and romantic script lettering for headings."
+		},
+		{
 			"slug": "kin",
 			"category": "typeui",
 			"base": 4,
@@ -701,6 +971,36 @@
 			"desc": "Charts that build themselves: bars grow in sequence and a trend line draws across them before the key number appears.",
 			"prompt": "infographic data animation, bar chart grows in staggered sequence, trend line draws on, highlight the final value",
 			"pagePrompt": "Restyle this page around its numbers: large key figures, flat charts in one accent color, bars that grow one after another and lines that draw themselves as they scroll into view."
+		},
+		{
+			"slug": "bento",
+			"category": "typeui",
+			"base": 6,
+			"name": "Bento UI",
+			"aka": "Bento grid, bento box layout, tile layout",
+			"desc": "Everything sits in tidy rounded boxes of different sizes, packed like a Japanese lunch box. Each box says one thing.",
+			"prompt": "bento grid interface, rounded boxes of different sizes on light grey, one idea per box, boxes settling into place, soft and clean",
+			"pagePrompt": "Restyle this page as a bento layout: put each idea in its own rounded box, make the boxes different sizes, pack them into one tidy grid with equal gaps, on light grey."
+		},
+		{
+			"slug": "material",
+			"category": "typeui",
+			"base": 4,
+			"name": "Material Design",
+			"aka": "Google Material, Android look, paper and ink",
+			"desc": "Google's design system: sheets of paper stacked in layers, soft shadows that show their height, bold color and ripples on touch.",
+			"prompt": "material design interface, layered paper sheets with soft shadows, bold purple and teal, round floating button, ripple on tap",
+			"pagePrompt": "Restyle this page in Material Design: a bold color bar on top, white cards lifted by soft shadows, a round floating button, ripples on press, and Roboto for all text."
+		},
+		{
+			"slug": "hud",
+			"category": "typeui",
+			"base": 6,
+			"name": "Tactical HUD",
+			"aka": "Military HUD, target display, FUI",
+			"desc": "Screens from a cockpit or a war film: target marks, corner brackets, scales and numbers over a dark picture.",
+			"prompt": "tactical HUD, target brackets locking on, compass scale, range numbers, radar sweep, olive black and amber, military display",
+			"pagePrompt": "Restyle this page as a tactical HUD: olive black with pale green and one amber, corner brackets around pictures, target marks, scales and small technical numbers."
 		}
 	]
 }
