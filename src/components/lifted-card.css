@@ -1,0 +1,87 @@
+/* A lifted card with a picture on top, which links to a page of its own: the lists
+   of styles, transitions and comparisons. Its depth is in lifted.css. By class and
+   never by tag, as a picture may be real markup (entry/cut.tsx). */
+.lcard {
+	/* How many parts it has: cards in a row line up their names and texts. */
+	--parts: 4;
+	--card-hover: var(--pl-paper);
+	--shot-line: var(--pl-line);
+	--lift-hover:
+		0 0 0 0.5px rgb(23 22 17 / 0.12), 0 2px 4px rgb(23 22 17 / 0.09),
+		0 10px 24px rgb(23 22 17 / 0.09);
+	position: relative;
+	isolation: isolate;
+	display: grid;
+	grid-row: span var(--parts);
+	grid-template-rows: subgrid;
+	row-gap: 0;
+	margin-bottom: 24px;
+	padding: 8px 8px 16px;
+	font-size: var(--pl-text-md);
+	line-height: 1.48;
+	scroll-margin-top: calc(var(--header-h) + 32px);
+	transition:
+		background-color 0.18s ease,
+		box-shadow 0.18s ease;
+}
+.dark .lcard {
+	--card-hover: #2a2822;
+	--shot-line: rgb(255 246 222 / 0.12);
+	--lift-hover:
+		0 0 0 1px rgb(255 246 222 / 0.18), 0 2px 5px rgb(0 0 0 / 0.45),
+		0 12px 28px rgb(0 0 0 / 0.45);
+}
+.lcard > :not(.lcard-shot) {
+	padding-inline: 8px;
+}
+.lcard[data-target="true"],
+.lcard:has(> .lcard-name a:focus-visible) {
+	outline: 3px solid var(--pl-a);
+	outline-offset: 3px;
+}
+.lcard:has(> .lcard-name a:hover) {
+	background: var(--card-hover);
+	box-shadow: var(--lift-hover);
+}
+.lcard-shot {
+	position: relative;
+}
+.lcard-name {
+	margin-top: 12px;
+	font-size: 20px;
+	line-height: 1.15;
+	font-weight: var(--pl-weight-title);
+	letter-spacing: -0.015em;
+	color: var(--pl-ink);
+}
+.lcard-name a {
+	transition: color 0.15s ease;
+}
+/* The whole card is the link. */
+.lcard-name a::after {
+	content: "";
+	position: absolute;
+	inset: 0;
+	z-index: 1;
+	border-radius: inherit;
+}
+.lcard-name a:hover {
+	color: var(--pl-a-text);
+}
+.lcard .lcard-name a:focus-visible {
+	outline: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.lcard,
+	.lcard-name a {
+		transition: none;
+	}
+}
+/* High contrast themes drop backgrounds, so outline the targeted card. */
+@media (forced-colors: active) {
+	.lcard[data-target="true"],
+	.lcard:has(> .lcard-name a:focus-visible) {
+		outline-color: Highlight;
+	}
+}

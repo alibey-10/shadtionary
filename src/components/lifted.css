@@ -1,6 +1,6 @@
 /* A card that lies slightly above the page, like the chosen choice in .pseg: flat
-   paper, a hairline rim and a soft shadow. The cards of the Styles and Transitions
-   pages, and what is said about a transition in the quick view. */
+   paper, a hairline rim and a soft shadow. The cards of the lists
+   (lifted-card.css), and what is said about a transition in the quick view. */
 .lifted {
 	--card-bg: var(--pl-paper);
 	--lift:

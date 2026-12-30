@@ -1,0 +1,38 @@
+/* Where a page belongs, above its title. */
+.sitecrumbs {
+	margin-bottom: 12px;
+}
+.sitecrumbs ol {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	font-size: var(--pl-text-sm);
+	font-weight: var(--pl-weight-label);
+	color: var(--pl-n4);
+}
+.sitecrumbs li {
+	display: flex;
+	align-items: center;
+}
+.sitecrumbs li + li::before {
+	content: "/" / "";
+	margin-inline: 8px;
+	color: var(--pl-n3);
+}
+.sitecrumbs a {
+	padding-block: 5px;
+}
+.sitecrumbs a:hover {
+	color: var(--pl-ink);
+	text-decoration: underline;
+	text-underline-offset: 4px;
+}
+
+@media (max-width: 859px) {
+	.sitecrumbs {
+		margin-bottom: 8px;
+	}
+	.sitecrumbs a {
+		padding-block: 9px;
+	}
+}

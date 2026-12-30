@@ -71,7 +71,7 @@ A side-by-side article explaining how two or more similar UI elements differ and
 _Avoid_: Entry, versus page, diff article
 
 **Comparison index**:
-The card-level metadata for a Comparison — `slug`, `title`, `description`, `entries` — stored in `src/contstants/comparisons.json`. The description has one line for each compared entry: "Name: what it does".
+The card-level metadata for a Comparison — `slug`, `title`, `category`, `description`, `entries` — stored in `src/contstants/comparisons.json`. Its `category` is one of `categories` in `src/components/entry/comparisons.ts`, and the file is in the order of these. The description has one line for each compared entry: "Name: what it does".
 _Avoid_: Frontmatter, manifest row
 
 **Comparison card**:

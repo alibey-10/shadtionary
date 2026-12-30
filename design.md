@@ -73,14 +73,16 @@ A few joined choices with one chosen, such as `Slow / Normal / Fast` on a [Trans
 - **It slides** to a new choice like the tab in the page index. The keyboard and reduced motion get there at once, and so does a browser that cannot animate anchor positions.
 - **Not in the drawings:** tabs and switches inside the Plate belong to the illustration.
 
-## Lists of styles and transitions
+## Lists of styles, transitions and comparisons
 
-`/styles` and `/transitions` are one component: `src/components/motion-gallery.tsx`.
+`/styles` and `/transitions` are one component: `src/components/motion-gallery.tsx`. `/comparison` (`src/components/entry/comparison-pages.tsx`) uses its layout (`motion-gallery.css`) and its card (`lifted-card.css`): a centered title over a drawing, then the categories, each with its name in the margin.
 
-- **One primary button:** `Flip through {kind}`, the only orange button at rest, centered under the title and the introduction. It opens the quick view, one at a time.
-- **Lifted cards link to the full page** via a stretched link on the heading (with the reduced-motion Play/Pause button layered above it). Each card borrows `.pseg`'s depth: a flat `--pl-paper` surface above `--pl-field`, a hairline rim, and a soft layered shadow (in dark mode, where paper and shadows hardly show, a lighter surface of its own, a light hairline and lighter chips), using parallel `10px`/`18px` corners with an `8px` mat around the preview. Hover is quiet: the title shifts to accent orange (no underline) and the card shadow deepens. Descriptions clamp to two lines; the full description and prompts live on the page of the style or transition, not on the card.
+- **One primary button** on Styles and Transitions: `Flip through {kind}`, the only orange button at rest, centered under the title and the introduction. It opens the quick view, one at a time.
+- **Lifted cards link to the full page** via a stretched link on the heading (with the reduced-motion Play/Pause button layered above it). Each card borrows `.pseg`'s depth: a flat `--pl-paper` surface above `--pl-field`, a hairline rim, and a soft layered shadow (in dark mode, where paper and shadows hardly show, a lighter surface of its own, a light hairline and lighter chips), using parallel `10px`/`18px` corners with an `8px` mat around the preview. Hover is quiet: the title shifts to accent orange (no underline) and the card shadow deepens. Descriptions clamp to two lines; the full description, the prompts and what it is built with live on the page of the style or transition, not on the card.
+- **A comparison card** has the things it compares in one frame with a line between them, the title, and one line for each. Other names are on its page only. Two cards in a row; one that compares three things is as wide as both, with each line below its picture. Pictures show the component alone, never in place on its page, and lie on the color of the page (`--pl-field`), also on the page of a comparison.
 - **Behind the header of Styles** (`style-sky.tsx`): the kite of the style hero, as a bare drawing at the left and dressed at the right, each panel in another style. The button holds both strings. Nothing lies behind words: kites stay beside the title, strings below the text, and the paper fades out before the title. It is still, except for a small pull when the button is pointed at. Its kite keeps to pale tints, so the button is the only full orange. Below 760px only the paper is left.
 - **Behind the header of Transitions** (`transition-sky.tsx`): one transition as an animator draws it. The view before is at the left, the one after at the right, and the frames between them follow a dotted path through the button. They stand close together at the views and wide apart in the middle, as in every eased move, and get smaller toward the button, so nothing comes near the text. The picture in them grows from the small one to the large one. Pale tints only, like the kite of Styles. It is still; when the button is pointed at, every frame moves on to the place of the next. Nothing of it is left below 760px, with reduced motion it does not move.
+- **Behind the header of Comparisons** (`comparison-sky.tsx`): look-alikes with their names, pinned to the paper of the Plate, each at the same place as its twin on the other side of the title. They are drawn in ink like on the Plate, a little tilted, and what matters in each is orange; there is no button here to compete with. Point at one and both straighten up and show what they do (the check is drawn, the switch goes over), while the others step back. A click leads to their comparison; that is a shortcut for the mouse, as all are in the list below. Sizes and places are in units of the title's size, so they keep clear of it. The drawer and the sheet need 1840px, the tooltip and the popover 1160px, and on a phone only these two stand below the text.
 
 ## Style hero
 
@@ -105,6 +107,16 @@ Every style is shown on the same hero section: `src/components/style-preview/sty
 - **Only its own picture moves.** Pictures of others hold still until the mouse is on them, and are drawn only near the viewport, so the words of the Style hero are in the server's HTML once. A still transition shows a moment halfway, because all of them look alike before and after.
 - **Every page is linked from as many others:** those of a category go round in a ring, eight at a time, four in a small category, or three in one row where a category has only four.
 
+## Comparison page
+
+`/comparison/{slug}` is `ComparisonPage` in `src/components/entry/comparison-pages.tsx`, with its own styles in `comparison.css`.
+
+- **One column, from top to bottom.** Never a title at the left with its explanation at the right, nor headings in the margin: what is compared has columns of its own, and those of the article are in line with the cards at the top.
+- **The header is centered and short:** breadcrumbs (`src/components/crumbs.tsx`), the title, and the first sentence of the article, which says what the difference is. The rest of that paragraph is "Good to know", at the end of the article.
+- **Then a lifted card for each thing.** The whole card links to its entry; an arrow at the end of the line with the name says so.
+- **Then the article:** key differences, when to use each, good to know, and three more comparisons, first those of the same category.
+- **Categories** are in `src/components/entry/comparisons.ts`. `comparisons.json` is in their order, because Previous and Next follow it; the tests check that.
+
 ## Boards
 
 All pages of App UI and E-commerce, and most of Marketing, are boards: components of one kind in a bento grid, for things that would never meet on one real page. Shop is the exception: the opening page is one real shop page, and the everyday components on it link to their board in App UI (`sceneOf` in `scenes/index.ts`). The shared pieces are in `scenes/bento.tsx` and `bento.css`.
@@ -124,4 +136,4 @@ All pages of App UI and E-commerce, and most of Marketing, are boards: component
 - Do not move `Also called` chips back into the header; keep them in `.entry-names` below the Plate.
 - Do not wrap the `/content/{slug}` header in `.ent-wrap` or give it a separate type scale.
 - Keep `.entry-info` animation fill-mode at `backwards` (never `both` or `forwards`) and keep `.full-entry` positioned above it (`position: relative; z-index: 1`) so `.entry-info` never intercepts clicks.
-- Keep `/comparison/*` on its separate `.ent-head` / `.ent-hero` layout, and `/styles/$slug` and `/transitions/$slug` (`MotionDetail`) on their own, see [Style page and Transition page](#style-page-and-transition-page) — changes to component headers must not disturb those pages.
+- Keep `/comparison/*` on its own layout, see [Comparison page](#comparison-page), and `/styles/$slug` and `/transitions/$slug` (`MotionDetail`) on their own, see [Style page and Transition page](#style-page-and-transition-page) — changes to component headers must not disturb those pages.

@@ -1,14 +1,26 @@
 import { Link } from "@tanstack/react-router";
 import * as React from "react";
 import { Arrow } from "@/components/arrow";
+import { ComparisonSky } from "@/components/comparison-sky";
+import { Crumbs } from "@/components/crumbs";
 import { Synonyms } from "@/components/synonyms";
 import comparisons from "@/contstants/comparisons.json";
 import { urls } from "@/contstants/urls";
-import type { Article, Section as Part } from "@/lib/content.parse";
+import type { Article, Block, Section as Part } from "@/lib/content.parse";
 import { akaOf, inSentence, titleOf } from "@/lib/words";
-import { type Comparison, isWide, subjectsOf } from "./comparisons";
+import {
+	type Comparison,
+	categories,
+	categoryOf,
+	isWide,
+	moreLike,
+	subjectsOf,
+} from "./comparisons";
 import { Cut, CutSource } from "./cut";
-import { Blocks } from "./prose";
+import { Blocks, Inline } from "./prose";
+import "@/components/lifted.css";
+import "@/components/lifted-card.css";
+import "@/components/motion-gallery.css";
 import "./entry.css";
 import "./comparison.css";
 
@@ -24,62 +36,119 @@ function Versus({ title }: { title: string }) {
 }
 
 /**
- * Pictures of what is compared: next to each other, or under each other if one
- * of them is wide. Every wide one is marked, as it needs less height.
+ * One comparison in a list: its pictures in one frame, its name, and a line for
+ * each thing it compares. The pictures are next to each other, or under each
+ * other if one of them is wide. Every wide one is marked, as it needs less
+ * height.
  */
-const layoutOf = (comparison: Comparison) =>
-	comparison.entries.some(isWide) ? "rows" : "columns";
-
-function Picture({ slug }: { slug: string }) {
+function ComparisonCard({
+	comparison,
+	lines = true,
+}: {
+	comparison: Comparison;
+	lines?: boolean;
+}) {
+	const { slug, title, entries } = comparison;
 	return (
-		<Cut slug={slug} most={2} className={isWide(slug) ? "cmp-wide" : ""} />
+		<li
+			className="lcard lifted cmp-card"
+			data-of={entries.length}
+			data-lines={lines}
+		>
+			<div
+				className="lcard-shot cmp-frame"
+				data-layout={entries.some(isWide) ? "rows" : "columns"}
+			>
+				{entries.map((entry) => (
+					<Cut
+						key={entry}
+						slug={entry}
+						whole
+						most={1.6}
+						className={isWide(entry) ? "cmp-wide" : ""}
+					/>
+				))}
+			</div>
+			<h3 className="lcard-name">
+				<Link to="/comparison/$slug" params={{ slug }}>
+					<Versus title={title} />
+				</Link>
+			</h3>
+			{lines ? (
+				<dl className="cmp-lines">
+					{subjectsOf(comparison).map(({ slug: entry, name, line }) => (
+						<div key={entry}>
+							<dt>{name}</dt>
+							<dd>{line}</dd>
+						</div>
+					))}
+				</dl>
+			) : null}
+		</li>
 	);
 }
 
 export function ComparisonIndex() {
 	return (
-		<CutSource className="ent" slugs={comparisons.flatMap((c) => c.entries)}>
-			<header className="ent-head ent-wrap cmp-head">
-				<h1>UI component comparisons</h1>
-				<p className="ent-def">
-					These look alike but do different jobs. See them side by side, then
-					ask for the one you mean.
+		<CutSource className="gal" slugs={comparisons.flatMap((c) => c.entries)}>
+			<header className="ghead">
+				<ComparisonSky />
+				<h1>UI components people mix up</h1>
+				<p>
+					Drawer or sheet? Tooltip or popover? See what sets them apart, and
+					call each one by its right name.
 				</p>
 			</header>
-			<ul className="cmp-all ent-wrap">
-				{comparisons.map((comparison) => (
-					<li key={comparison.slug}>
-						<Link to="/comparison/$slug" params={{ slug: comparison.slug }}>
-							<div className="cmp-frame" data-layout={layoutOf(comparison)}>
-								{comparison.entries.map((slug) => (
-									<Picture key={slug} slug={slug} />
-								))}
-							</div>
-							<h2 className="cmp-name">
-								<Versus title={comparison.title} />
-							</h2>
-							<p>
-								{subjectsOf(comparison).map(({ slug, name, line }) => {
-									const aka = akaOf(slug);
-									return (
-										<span key={slug} className="cmp-line">
-											<b>{name}</b>
-											{aka.length ? (
-												<span className="cmp-inline-aka">
-													{" "}
-													({aka.slice(0, 2).join(", ")})
-												</span>
-											) : null}
-											: {line}
-										</span>
-									);
-								})}
-							</p>
-						</Link>
-					</li>
-				))}
-			</ul>
+			{categories.map(({ id, name, note }) => (
+				<section key={id} id={id} className="ggroup">
+					<div className="gname">
+						<h2>{name}</h2>
+						<p>{note}</p>
+					</div>
+					<ul className="cmp-all">
+						{comparisons
+							.filter(({ category }) => category === id)
+							.map((comparison) => (
+								<ComparisonCard key={comparison.slug} comparison={comparison} />
+							))}
+					</ul>
+				</section>
+			))}
 		</CutSource>
+	);
+}
+
+/**
+ * The first sentence says what the difference is, so it goes under the title.
+ * What follows it is background, for further down.
+ */
+function splitIntro([first, ...others]: Block[]) {
+	if (first?.kind !== "p")
+		return { lead: "", background: first ? [first, ...others] : [] };
+	const lead = /^.+?[.!?](?=\s|$)/s.exec(first.md)?.[0] ?? first.md;
+	const rest = first.md.slice(lead.length).trim();
+	return {
+		lead,
+		background: rest ? [{ ...first, md: rest }, ...others] : others,
+	};
+}
+
+/**
+ * Part of the article, its heading above it: what is compared has columns of its
+ * own, in line with the cards at the top.
+ */
+function Stacked({
+	title,
+	children,
+}: {
+	title: string;
+	children: React.ReactNode;
+}) {
+	return (
+		<section className="cmp-section">
+			<h2 className="ent-title">{title}</h2>
+			{children}
+		</section>
 	);
 }
 
@@ -100,107 +169,133 @@ export function ComparisonPage({
 		);
 	const perSubject = article.sections.filter(about);
 	const at = comparisons.findIndex((c) => c.slug === comparison.slug);
-	const next = comparisons[(at + 1) % comparisons.length];
+	const previous = comparisons[at - 1];
+	const next = comparisons[at + 1];
+	const more = moreLike(comparison);
+	const { lead, background } = splitIntro(article.intro);
 
 	return (
 		<CutSource
 			key={comparison.slug}
-			className="ent cmp-page"
-			slugs={comparison.entries}
+			className="ent cmp"
+			slugs={[...comparison.entries, ...more.flatMap((c) => c.entries)]}
 		>
 			<div
 				className="cmp-body"
 				data-cols={subjects.length}
 				style={{ "--cmp-cols": subjects.length } as React.CSSProperties}
 			>
-				<header className="cmp-page-head ent-wrap">
-					<div className="ent-crumb">
-						<Link to="/comparison" className="ent-back">
-							<Arrow flip />
-							All comparisons
-						</Link>
-					</div>
-					<h1>
-						<Versus title={comparison.title} />
-					</h1>
-					<div className="cmp-intro">
-						<Blocks blocks={article.intro} />
-					</div>
-				</header>
-
-				<section className="ent-wrap cmp-section cmp-visual">
-					<ul className="cmp-names">
-						{subjects.map(({ slug, name, line }) => {
-							const aka = akaOf(slug);
-							return (
-								<li key={slug}>
-									<Cut slug={slug} most={2} />
-									<h2 className="cmp-name">{name}</h2>
-									<div className="cmp-aka-slot">
-										<Synonyms items={aka} variant="chips" className="cmp-aka" />
-									</div>
-									<p className="cmp-line">{line}</p>
-									<div className="cmp-card-foot">
-										<Link
-											to="/content/$slug"
-											params={{ slug }}
-											className="ent-btn"
-										>
-											See its parts
-											<span className="sr-only">: {name}</span>
-										</Link>
-									</div>
-								</li>
-							);
-						})}
+				<div className="cmp-top ent-wrap">
+					<header className="cmp-id">
+						<Crumbs
+							to="/comparison"
+							title="Comparisons"
+							category={categoryOf(comparison)}
+						/>
+						<h1>
+							<Versus title={comparison.title} />
+						</h1>
+						<p>
+							<Inline md={lead} />
+						</p>
+					</header>
+					<ul className="cmp-subjects">
+						{subjects.map(({ slug, name, line }) => (
+							<li key={slug} className="lcard lifted">
+								<div className="lcard-shot">
+									<Cut slug={slug} whole most={2} />
+								</div>
+								<h2 className="lcard-name">
+									<Link to="/content/$slug" params={{ slug }}>
+										{name}
+									</Link>
+								</h2>
+								<p className="cmp-parts" aria-hidden="true">
+									<span>See its parts</span>
+									<Arrow />
+								</p>
+								<p className="cmp-line">{line}</p>
+								<div className="cmp-aka">
+									<Synonyms items={akaOf(slug)} />
+								</div>
+							</li>
+						))}
 					</ul>
-				</section>
+				</div>
 
-				<article className="ent-wrap cmp-article">
+				<article className="ent-wrap">
 					{article.sections
 						.filter((section) => !about(section))
 						.map((section) => (
-							<section key={section.title} className="cmp-section">
-								<h2 className="cmp-section-title">{section.title}</h2>
-								<div className="cmp-section-body">
-									<Blocks blocks={section.blocks} />
-								</div>
-							</section>
+							<Stacked key={section.title} title={section.title}>
+								<Blocks blocks={section.blocks} />
+							</Stacked>
 						))}
 					{perSubject.length ? (
-						<section className="cmp-section">
-							<h2 className="cmp-section-title">When to use each</h2>
+						<Stacked title="When to use each">
 							<div className="cmp-uses">
-								{perSubject.map((section) => {
-									const name = about(section)?.name ?? "";
-									return (
-										<section key={section.title} className="cmp-use-col">
-											<h3 className="cmp-use-title">
-												{section.title.startsWith("Common use cases for ")
-													? `Use ${inSentence(name)} for`
-													: section.title}
-											</h3>
-											<Blocks blocks={section.blocks} />
-										</section>
-									);
-								})}
+								{perSubject.map((section) => (
+									<section key={section.title} className="cmp-use">
+										<h3>
+											{section.title.startsWith("Common use cases for ")
+												? `Use ${inSentence(about(section)?.name ?? "")} for`
+												: section.title}
+										</h3>
+										<Blocks blocks={section.blocks} />
+									</section>
+								))}
 							</div>
-						</section>
+						</Stacked>
 					) : null}
+					{background.length ? (
+						<Stacked title="Good to know">
+							<div className="cmp-know">
+								<Blocks blocks={background} />
+							</div>
+						</Stacked>
+					) : null}
+					<section className="cmp-more">
+						<h2 className="ent-title">More comparisons</h2>
+						<Link to="/comparison" className="ent-link">
+							See all {comparisons.length}
+						</Link>
+						<ul>
+							{more.map((other) => (
+								<ComparisonCard
+									key={other.slug}
+									comparison={other}
+									lines={false}
+								/>
+							))}
+						</ul>
+					</section>
 				</article>
 
-				{next && next !== comparison ? (
-					<nav className="ent-turn ent-wrap" aria-label="More comparisons">
-						<Link to="/comparison">
-							<span className="ent-aside">Back to</span>
-							<b className="ent-word">All comparisons</b>
+				<nav className="ent-turn ent-wrap" aria-label="Next comparisons">
+					{previous ? (
+						<Link
+							to="/comparison/$slug"
+							params={{ slug: previous.slug }}
+							rel="prev"
+							state={{ turn: "back" }}
+						>
+							<span className="ent-aside">Previous comparison</span>
+							<b className="ent-word">{previous.title}</b>
 						</Link>
-						<Link to="/comparison/$slug" params={{ slug: next.slug }}>
+					) : (
+						<i />
+					)}
+					{next ? (
+						<Link
+							to="/comparison/$slug"
+							params={{ slug: next.slug }}
+							rel="next"
+						>
 							<span className="ent-aside">Next comparison</span>
 							<b className="ent-word">{next.title}</b>
 						</Link>
-					</nav>
-				) : null}
+					) : null}
+				</nav>
 				<p className="ent-edit ent-wrap">
 					Something wrong or missing?{" "}
 					<a

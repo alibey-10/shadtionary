@@ -17,35 +17,6 @@
 .mdet-top + .ent-article > .ent-section:first-child {
 	border-top: 0;
 }
-.mdet-crumbs {
-	margin-bottom: 12px;
-}
-.mdet-crumbs ol {
-	display: flex;
-	flex-wrap: wrap;
-	align-items: center;
-	font-size: var(--pl-text-sm);
-	font-weight: var(--pl-weight-label);
-	color: var(--pl-n4);
-}
-.mdet-crumbs li {
-	display: flex;
-	align-items: center;
-}
-.mdet-crumbs li + li::before {
-	content: "/" / "";
-	margin-inline: 8px;
-	color: var(--pl-n3);
-}
-.mdet-crumbs a {
-	padding-block: 5px;
-}
-.mdet-crumbs a:hover {
-	color: var(--pl-ink);
-	text-decoration: underline;
-	text-underline-offset: 4px;
-}
-
 .mdet-id h1 {
 	font-size: clamp(36px, 4vw, 64px);
 	line-height: 1.02;
@@ -230,12 +201,6 @@
 	.mdet-top {
 		grid-template-columns: minmax(0, 1fr);
 		padding: 8px 16px 40px;
-	}
-	.mdet-crumbs {
-		margin-bottom: 8px;
-	}
-	.mdet-crumbs a {
-		padding-block: 9px;
 	}
 	.mdet-def {
 		margin-top: 12px;

@@ -2,6 +2,7 @@ import { Cancel01Icon, Tick02Icon } from "@hugeicons/core-free-icons";
 import { HugeiconsIcon } from "@hugeicons/react";
 import { Link } from "@tanstack/react-router";
 import * as React from "react";
+import { Crumbs } from "@/components/crumbs";
 import { Section } from "@/components/entry/prose";
 import { MotionControls, useSpeed } from "@/components/motion-controls";
 import { BrowserChrome } from "@/components/plate/browser-chrome";
@@ -80,20 +81,7 @@ export function MotionDetail({
 		<div className="ent mdet">
 			<div className="mdet-top">
 				<div className="mdet-words">
-					<nav className="mdet-crumbs" aria-label="Breadcrumbs">
-						<ol>
-							<li>
-								<Link to={page.list}>{page.title}</Link>
-							</li>
-							{category ? (
-								<li>
-									<Link to={page.list} hash={category.id}>
-										{category.name}
-									</Link>
-								</li>
-							) : null}
-						</ol>
-					</nav>
+					<Crumbs to={page.list} title={page.title} category={category} />
 
 					<header className="mdet-id">
 						<h1>{motionPageName(kind, { name })}</h1>

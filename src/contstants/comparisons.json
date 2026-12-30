@@ -1,109 +1,127 @@
 [
 	{
-		"slug": "dropdown-menu-vs-select",
-		"title": "Dropdown Menu vs Select",
-		"description": "Dropdown Menu: does something when you pick an item.\n Select: stores the item you picked as an answer.",
-		"entries": ["dropdown-menu", "select"]
-	},
-	{
 		"slug": "drawer-vs-sheet",
 		"title": "Drawer vs Sheet",
+		"category": "overlays",
 		"description": "Drawer: comes up from the bottom, on phones.\n Sheet: slides in from the side, on any screen.",
 		"entries": ["drawer", "sheet"]
 	},
 	{
-		"slug": "logo-cloud-vs-marquee",
-		"title": "Logo Cloud vs Marquee",
-		"description": "Logo Cloud: a few logos that stand still.\n Marquee: a long strip that keeps moving.",
-		"entries": ["logo-cloud", "marquee"]
-	},
-	{
-		"slug": "site-header-vs-navigation-bar",
-		"title": "Site Header vs Navigation Bar",
-		"description": "Site Header: the whole strip across the top.\n Navigation Bar: only the row of links inside it.",
-		"entries": ["site-header", "navigation-bar"]
+		"slug": "alert-vs-dialog",
+		"title": "Alert vs Dialog",
+		"category": "overlays",
+		"description": "Alert: a message in the page you can read and ignore.\n Dialog: a box on top of the page you must answer first.",
+		"entries": ["alert", "dialog"]
 	},
 	{
 		"slug": "tooltip-vs-popover-vs-hover-card",
 		"title": "Tooltip vs Popover vs Hover Card",
+		"category": "overlays",
 		"description": "Tooltip: a few words on hover.\n Popover: a panel you click open and can use.\n Hover Card: a small preview on hover.",
 		"entries": ["tooltip", "popover", "hover-card"]
 	},
 	{
+		"slug": "dropdown-menu-vs-select",
+		"title": "Dropdown Menu vs Select",
+		"category": "inputs",
+		"description": "Dropdown Menu: does something when you pick an item.\n Select: stores the item you picked as an answer.",
+		"entries": ["dropdown-menu", "select"]
+	},
+	{
 		"slug": "combobox-vs-select",
 		"title": "Combobox vs Select",
+		"category": "inputs",
 		"description": "Combobox: type to make the list shorter.\n Select: open the list and pick.",
 		"entries": ["combobox", "select"]
 	},
 	{
+		"slug": "checkbox-vs-switch",
+		"title": "Checkbox vs Switch",
+		"category": "inputs",
+		"description": "Checkbox Group: counts once you save or send.\n Switch: works the moment you flip it.",
+		"entries": ["checkbox-group", "switch"]
+	},
+	{
+		"slug": "date-input-vs-date-picker",
+		"title": "Date Input vs Date Picker",
+		"category": "inputs",
+		"description": "Date Input: the calendar built into your browser or phone.\n Date Picker: a calendar the site designed itself.",
+		"entries": ["date-input", "date-picker"]
+	},
+	{
+		"slug": "site-header-vs-navigation-bar",
+		"title": "Site Header vs Navigation Bar",
+		"category": "navigation",
+		"description": "Site Header: the whole strip across the top.\n Navigation Bar: only the row of links inside it.",
+		"entries": ["site-header", "navigation-bar"]
+	},
+	{
+		"slug": "sidebar-vs-sheet",
+		"title": "Sidebar vs Sheet",
+		"category": "navigation",
+		"description": "Sidebar: a column of links that stays in place.\n Sheet: a panel that slides over the page from an edge.",
+		"entries": ["sidebar", "sheet"]
+	},
+	{
 		"slug": "tabs-vs-toggle-group",
 		"title": "Tabs vs Toggle Group",
+		"category": "navigation",
 		"description": "Tabs: swap one area of content for another.\n Toggle Group: show the same content another way.",
 		"entries": ["tabs", "toggle-group"]
 	},
 	{
 		"slug": "stepper-vs-wizard",
 		"title": "Stepper vs Wizard",
+		"category": "navigation",
 		"description": "Stepper: the numbered steps that show how far you are.\n Wizard: the whole task, screen by screen.",
 		"entries": ["stepper", "wizard"]
 	},
 	{
-		"slug": "bar-chart-vs-histogram",
-		"title": "Bar Chart vs Histogram",
-		"description": "Bar Chart: compares separate things.\n Histogram: shows how one set of numbers is spread out.",
-		"entries": ["bar-chart", "histogram"]
-	},
-	{
-		"slug": "alert-vs-dialog",
-		"title": "Alert vs Dialog",
-		"description": "Alert: a message in the page you can read and ignore.\n Dialog: a box on top of the page you must answer first.",
-		"entries": ["alert", "dialog"]
-	},
-	{
-		"slug": "date-input-vs-date-picker",
-		"title": "Date Input vs Date Picker",
-		"description": "Date Input: the calendar built into your browser or phone.\n Date Picker: a calendar the site designed itself.",
-		"entries": ["date-input", "date-picker"]
-	},
-	{
-		"slug": "checkbox-vs-switch",
-		"title": "Checkbox vs Switch",
-		"description": "Checkbox Group: counts once you save or send.\n Switch: works the moment you flip it.",
-		"entries": ["checkbox-group", "switch"]
-	},
-	{
-		"slug": "bento-grid-vs-masonry-layout",
-		"title": "Bento Grid vs Masonry Layout",
-		"description": "Bento Grid: boxes in sizes you choose, fitted into one tidy block.\n Masonry Layout: columns of one width, each item as tall as it is.",
-		"entries": ["bento-grid", "masonry-layout"]
-	},
-	{
 		"slug": "split-layout-vs-zigzag-layout",
 		"title": "Split Layout vs Zigzag Layout",
+		"category": "layout",
 		"description": "Split Layout: words and picture side by side, once.\n Zigzag Layout: several such rows that swap sides each time.",
 		"entries": ["split-layout", "zigzag-layout"]
 	},
 	{
 		"slug": "full-bleed-vs-split-layout",
 		"title": "Full-bleed Section vs Split Layout",
+		"category": "layout",
 		"description": "Full-bleed Section: the picture takes the whole width.\n Split Layout: the picture takes one half, the words the other.",
 		"entries": ["full-bleed", "split-layout"]
 	},
 	{
-		"slug": "sidebar-vs-sheet",
-		"title": "Sidebar vs Sheet",
-		"description": "Sidebar: a column of links that stays in place.\n Sheet: a panel that slides over the page from an edge.",
-		"entries": ["sidebar", "sheet"]
+		"slug": "bento-grid-vs-masonry-layout",
+		"title": "Bento Grid vs Masonry Layout",
+		"category": "layout",
+		"description": "Bento Grid: boxes in sizes you choose, fitted into one tidy block.\n Masonry Layout: columns of one width, each item as tall as it is.",
+		"entries": ["bento-grid", "masonry-layout"]
+	},
+	{
+		"slug": "logo-cloud-vs-marquee",
+		"title": "Logo Cloud vs Marquee",
+		"category": "layout",
+		"description": "Logo Cloud: a few logos that stand still.\n Marquee: a long strip that keeps moving.",
+		"entries": ["logo-cloud", "marquee"]
 	},
 	{
 		"slug": "alert-vs-toast",
 		"title": "Alert vs Toast",
+		"category": "status",
 		"description": "Alert: a message that stays in the page.\n Toast: a short message that appears and goes away.",
 		"entries": ["alert", "toast"]
 	},
 	{
+		"slug": "bar-chart-vs-histogram",
+		"title": "Bar Chart vs Histogram",
+		"category": "status",
+		"description": "Bar Chart: compares separate things.\n Histogram: shows how one set of numbers is spread out.",
+		"entries": ["bar-chart", "histogram"]
+	},
+	{
 		"slug": "spinner-vs-skeleton-vs-progress-bar",
 		"title": "Spinner vs Skeleton vs Progress Bar",
+		"category": "status",
 		"description": "Spinner: a turning circle that says something is loading.\n Skeleton: gray shapes that stand in for content.\n Progress Bar: a line that fills to show how much is done.",
 		"entries": ["spinner", "skeleton", "progress-bar"]
 	}

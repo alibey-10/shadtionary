@@ -19,6 +19,7 @@ import { motionUrlSlug } from "@/lib/motion-urls";
 import { isShot } from "@/lib/page-motion";
 import { splitAka } from "@/lib/words";
 import "./lifted.css";
+import "./lifted-card.css";
 import "./motion-gallery.css";
 
 /** Examples in the first screenful, rendered on the server as well. */
@@ -123,8 +124,8 @@ function Card({
 	const detailTo = kind === "styles" ? "/styles/$slug" : "/transitions/$slug";
 	const detailSlug = motionUrlSlug(kind, item);
 	return (
-		<li ref={ref} id={item.slug} className="gcard lifted" data-target={target}>
-			<div className="gshot">
+		<li ref={ref} id={item.slug} className="lcard lifted" data-target={target}>
+			<div className="lcard-shot">
 				{near ? (
 					<MotionPreview kind={kind} slug={item.slug} paused={paused} />
 				) : (
@@ -144,7 +145,7 @@ function Card({
 					</button>
 				) : null}
 			</div>
-			<h3>
+			<h3 className="lcard-name">
 				<Link to={detailTo} params={{ slug: detailSlug }}>
 					{item.name}
 				</Link>
@@ -156,7 +157,6 @@ function Card({
 				className="gaka"
 			/>
 			<p className="gdesc">{item.desc}</p>
-			{item.how ? <p className="gbuilt">Built with: {item.how}</p> : null}
 		</li>
 	);
 }

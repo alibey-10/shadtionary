@@ -2,7 +2,7 @@
 
 ## Status
 
-Accepted — 2026-07-27. Amended by ADR-0009 — 2026-12-26: the index and the articles show pictures of what they compare, cut out of the Scenes, and articles no longer have "Overview" and "Related entries" sections.
+Accepted — 2026-07-27. Amended by ADR-0009 — 2026-12-26: the index and the articles show pictures of what they compare, cut out of the Scenes, and articles no longer have "Overview" and "Related entries" sections. Amended 2026-12-30: comparisons have a `category`, the index has the layout of `/styles` and `/transitions`, and the articles are one column in line with the pictures (see design.md).
 
 ## Context
 

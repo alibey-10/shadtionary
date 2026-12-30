@@ -24,107 +24,6 @@
 		padding-bottom: 72px;
 	}
 }
-.ent-head {
-	display: grid;
-	grid-template-columns: minmax(0, 1fr) minmax(0, 0.82fr);
-	gap: 16px 48px;
-	padding-top: 26px;
-}
-.ent-head h1,
-.ent-id h1 {
-	font-size: clamp(32px, 3.6vw, 52px);
-	line-height: 1.02;
-	font-weight: var(--pl-weight-title);
-	letter-spacing: -0.03em;
-	text-wrap: balance;
-	color: var(--pl-ink);
-}
-.ent-crumb {
-	display: flex;
-	align-items: center;
-	min-height: 28px;
-}
-.ent-back {
-	display: inline-flex;
-	align-items: center;
-	gap: 6px;
-	margin-inline: -8px;
-	padding: 4px 8px;
-	border-radius: 8px;
-	font-size: var(--pl-text-sm);
-	font-weight: var(--pl-weight-label);
-	color: var(--pl-n4);
-}
-.ent-back:hover {
-	color: var(--pl-ink);
-	background: var(--pl-n1);
-}
-.ent-hero {
-	display: grid;
-	grid-template-columns: minmax(0, 1fr) auto;
-	gap: 16px 40px;
-	align-items: start;
-}
-.ent-id {
-	min-width: 0;
-}
-.ent-actions {
-	display: flex;
-	justify-content: flex-end;
-	align-items: center;
-	gap: 8px;
-}
-/* Too narrow for both beside the text: one above the other, main one first. */
-@media (min-width: 860px) and (max-width: 1179px) {
-	.ent-actions {
-		flex-direction: column;
-		align-items: stretch;
-		/* biome-ignore lint/correctness/noUnknownProperty: new; Tab follows what is seen */
-		reading-flow: flex-visual;
-	}
-	.ent-actions .prompt-split {
-		order: -1;
-	}
-	.ent-actions .prompt-split-copy {
-		flex: 1;
-	}
-}
-.ent-aka {
-	margin-top: 12px;
-}
-.ent-def {
-	margin-top: 10px;
-	font-size: var(--pl-text-xl);
-	line-height: 1.5;
-	font-weight: var(--pl-weight-text);
-	max-width: 58ch;
-	color: var(--pl-ink-soft);
-	text-wrap: pretty;
-}
-.ent-def strong {
-	font-weight: var(--pl-weight-strong);
-	color: var(--pl-ink);
-}
-.ent-btn {
-	display: inline-flex;
-	align-items: center;
-	justify-content: center;
-	min-height: 40px;
-	padding: 6px 16px;
-	border: 1px solid var(--pl-line-strong);
-	border-radius: 10px;
-	background: var(--pl-paper);
-	color: var(--pl-ink);
-	font-weight: var(--pl-weight-label);
-	font-size: var(--pl-text-md);
-	white-space: nowrap;
-	box-shadow: var(--pl-shadow-sm);
-}
-.ent-btn:hover {
-	border-color: var(--pl-line-hover);
-	background: var(--pl-n1);
-}
-
 /* The article: headings in the margin, text beside them. */
 .ent-article {
 	padding-top: 8px;
@@ -311,7 +210,7 @@
 .ent .ent-turn a:hover {
 	background: var(--pl-n1);
 }
-.ent .ent-turn a:last-child {
+.ent .ent-turn a:not(:first-child) {
 	text-align: right;
 }
 .ent-aside {
@@ -344,30 +243,10 @@
 	.ent-wrap {
 		padding-inline: 16px;
 	}
-	.ent-back {
-		min-height: 40px;
-	}
 	.ent-fold {
 		display: block;
 		height: auto;
 		padding-bottom: 44px;
-	}
-	.ent-head {
-		grid-template-columns: minmax(0, 1fr);
-		padding-top: 22px;
-	}
-	.ent-hero {
-		grid-template-columns: minmax(0, 1fr);
-	}
-	.ent-actions {
-		flex-wrap: wrap;
-		justify-content: flex-start;
-		/* biome-ignore lint/correctness/noUnknownProperty: new; Tab follows what is seen */
-		reading-flow: flex-visual;
-	}
-	/* From left to right here, so the main one comes first. */
-	.ent-actions .prompt-split {
-		order: -1;
 	}
 	.ent-near {
 		grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -378,13 +257,6 @@
 	}
 }
 @media (max-width: 599px) {
-	.ent-actions .prompt-split,
-	.ent-actions .examples-link {
-		width: 100%;
-	}
-	.ent-actions .prompt-split-copy {
-		flex: 1;
-	}
 	.ent-rows > div {
 		grid-template-columns: minmax(0, 1fr);
 	}
@@ -399,7 +271,6 @@
 	}
 }
 @media (forced-colors: active) {
-	.ent-btn,
 	.ent-confused .cut,
 	.ent-near .cut {
 		border-color: CanvasText;

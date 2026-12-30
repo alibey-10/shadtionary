@@ -1,6 +1,7 @@
 import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
+import { categories } from "@/components/entry/comparisons";
 import comparisons from "@/contstants/comparisons.json";
 import entries from "@/contstants/data.json";
 import styles from "@/contstants/styles.json";
@@ -117,6 +118,15 @@ describe.each(entries)("$slug", (entry) => {
 it("every comparison has an article and every article a comparison", () => {
 	expect(slugsIn("comparisons")).toEqual([...comparisonSlugs].sort());
 	expect(new Set(comparisonSlugs).size).toBe(comparisonSlugs.length);
+});
+
+it("comparisons are listed by category, and no category is empty", () => {
+	const listed = comparisons.map((comparison) => comparison.category);
+	expect([...new Set(listed)]).toEqual(categories.map(({ id }) => id));
+	// Each category in one piece, so that Next follows the page.
+	expect(listed).toEqual(
+		categories.flatMap(({ id }) => listed.filter((other) => other === id)),
+	);
 });
 
 describe.each(comparisons)("$slug", (comparison) => {
