@@ -1,0 +1,116 @@
+.sty.s-y2k {
+	--display: "Sty Wide", sans-serif;
+	--ink: #2d3266;
+	--accent: #6f7cf0;
+	--r: 99px;
+	--k1: url(#sty-chrome);
+	--k2: url(#sty-chrome-b);
+	--k3: url(#sty-chrome-b);
+	--k4: url(#sty-chrome);
+	--ks: #6a74a8;
+	--kw: 1.4;
+	background: radial-gradient(
+		circle at 74% 34%,
+		#fff,
+		#dfe2ff 34%,
+		#bcc5ff 68%,
+		#a9a2f0
+	);
+}
+.sty.s-y2k .sh-copy {
+	top: 72px;
+}
+.sty.s-y2k .sh-title {
+	font-size: 26.5px;
+	font-weight: 700;
+	line-height: 1.16;
+	letter-spacing: -0.05em;
+	color: transparent;
+	background: linear-gradient(
+		#6d78b4 6%,
+		#2a3064 34%,
+		#171c46 47%,
+		#9aa6de 53%,
+		#4b5698 66%,
+		#232857 92%
+	);
+	background-size: 100% 31px;
+	-webkit-background-clip: text;
+	background-clip: text;
+	filter: drop-shadow(0 1px 0 #fff) drop-shadow(0 3px 4px rgb(40 40 110 / 0.3));
+	animation-name: ms-shine;
+	animation-direction: alternate;
+}
+@keyframes ms-shine {
+	from {
+		background-position: 0 -3px;
+	}
+	to {
+		background-position: 0 3px;
+	}
+}
+.sty.s-y2k .sh-logo {
+	font-size: 10px;
+	font-weight: 400;
+}
+.sty.s-y2k .sh-btn {
+	padding: 9px 14px;
+	background:
+		linear-gradient(rgb(255 255 255 / 0.85), rgb(255 255 255 / 0.15)) 50% 1.5px
+		/ 90% 42% no-repeat,
+		linear-gradient(#8f9bff, #4653d8 60%, #8ea6ff);
+	background-origin: border-box;
+	border: 1px solid #3d49bd;
+	box-shadow: 0 3px 7px rgb(50 50 150 / 0.35);
+}
+.sty.s-y2k .sh-btn.alt {
+	background: linear-gradient(#fff, #c7cee9 48%, #a7b1d8 52%, #f1f4ff);
+	border-color: #8a94c4;
+	box-shadow: 0 3px 7px rgb(50 50 150 / 0.22);
+}
+.sty.s-y2k .k {
+	filter: drop-shadow(0 6px 8px rgb(50 50 130 / 0.35));
+}
+.sty.s-y2k .spark {
+	width: 26px;
+	height: 26px;
+	background: #fff;
+	clip-path: polygon(
+		50% 0,
+		56% 44%,
+		100% 50%,
+		56% 56%,
+		50% 100%,
+		44% 56%,
+		0 50%,
+		44% 44%
+	);
+	animation-name: ms-twinkle;
+}
+.sty.s-y2k .s1 {
+	left: 276px;
+	top: 58px;
+	--m: 0.7;
+}
+.sty.s-y2k .s2 {
+	left: 408px;
+	top: 128px;
+	width: 36px;
+	height: 36px;
+}
+.sty.s-y2k .s3 {
+	left: 226px;
+	top: 48px;
+	width: 18px;
+	height: 18px;
+	--m: 0.85;
+}
+@keyframes ms-twinkle {
+	0%,
+	100% {
+		transform: scale(0.2) rotate(0);
+	}
+	50% {
+		transform: scale(1) rotate(45deg);
+	}
+}

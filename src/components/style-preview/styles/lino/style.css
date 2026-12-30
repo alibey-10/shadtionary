@@ -1,0 +1,106 @@
+.sty.s-lino {
+	--display: "Sty Carved", Impact, sans-serif;
+	--bg: #f1e7d0;
+	--ink: #17130f;
+	--accent: #17130f;
+	--on: #f1e7d0;
+	--logo: #c8321f;
+	--r: 0;
+	--k1: #c8321f;
+	--k2: #f1e7d0;
+	--k3: #f1e7d0;
+	--k4: #c8321f;
+	--ks: #17130f;
+	--kw: 3;
+	font-weight: 600;
+}
+.sty.s-lino .sh-nav {
+	right: 22px;
+}
+.sty.s-lino .sh-logo {
+	font-weight: 900;
+	font-size: 17px;
+}
+.sty.s-lino .sh-copy {
+	top: 52px;
+}
+.sty.s-lino .sh-title {
+	font-size: 53px;
+	font-weight: 900;
+	line-height: 0.86;
+	letter-spacing: -0.005em;
+}
+.sty.s-lino .sh-l {
+	display: inline-block;
+	rotate: calc((var(--i) * 7 - 20) * 0.03deg);
+	translate: 0 calc(var(--i) * 0.03px);
+}
+.sty.s-lino .sh-l:nth-child(2n) {
+	rotate: -1.6deg;
+	translate: 0 -0.8px;
+}
+.sty.s-lino .sh-art {
+	top: 36px;
+	transform: scale(0.95);
+}
+.sty.s-lino .k-halo {
+	fill: #17130f;
+	stroke: #17130f;
+	stroke-width: 15;
+	stroke-linejoin: round;
+}
+.sty.s-lino .k-halo.thin {
+	fill: none;
+	stroke-width: 26;
+	stroke-linecap: round;
+}
+.sty.s-lino :is(.k-tail, .k-edge) {
+	stroke: #f1e7d0;
+	stroke-width: 2.4;
+}
+.sty.s-lino .k-bow {
+	fill: #c8321f;
+	stroke: #f1e7d0;
+	stroke-width: 1.4;
+}
+.sty.s-lino .cuts {
+	fill: none;
+	stroke: #f1e7d0;
+	stroke-width: 2.2;
+	stroke-linecap: round;
+}
+.sty.s-lino .cuts.dark {
+	stroke: #17130f;
+}
+.sty.s-lino :is(.k, .print) {
+	animation-name: ms-boil;
+	animation-direction: normal;
+	animation-timing-function: steps(1);
+	animation-duration: 1.2s;
+}
+.sty.s-lino .print {
+	animation-duration: 2.4s;
+	transform-origin: 360px 140px;
+}
+.sty.s-lino .sh-btn {
+	clip-path: polygon(
+		1% 6%,
+		22% 0,
+		51% 4%,
+		80% 1%,
+		99% 5%,
+		100% 48%,
+		98% 95%,
+		66% 98%,
+		38% 95%,
+		12% 100%,
+		0 94%,
+		1.500% 50%
+	);
+	padding: 9px 14px;
+}
+.sty.s-lino .sh-btn.alt {
+	background: #c8321f;
+	color: #fff9ea;
+	box-shadow: none;
+}

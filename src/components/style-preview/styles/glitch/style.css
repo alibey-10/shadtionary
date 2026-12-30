@@ -1,0 +1,133 @@
+.sty.s-glitch {
+	--display: "Helvetica Neue", Helvetica, Arial, sans-serif;
+	--bg: #0b0b0e;
+	--ink: #f6f6f8;
+	--accent: #f6f6f8;
+	--on: #0b0b0e;
+	--r: 0;
+}
+.sty.s-glitch .sh-title {
+	position: relative;
+	font-size: 43px;
+	font-weight: 700;
+	line-height: 0.98;
+	letter-spacing: -0.05em;
+}
+.sty.s-glitch .sh-run {
+	position: relative;
+	animation-name: ms-tear;
+	animation-timing-function: steps(1);
+}
+.sty.s-glitch .sh-run::before,
+.sty.s-glitch .sh-run::after {
+	content: attr(data-text);
+	position: absolute;
+	inset: 0;
+	background: #0b0b0e;
+	white-space: normal;
+	animation-name: ms-shift;
+	animation-timing-function: steps(1);
+}
+.sty.s-glitch .sh-run::before {
+	--x: -9px;
+	clip-path: polygon(-5% 17%, 110% 17%, 110% 30%, -5% 30%);
+	text-shadow:
+		-4px 0 #ff0033,
+		4px 0 #00c853;
+}
+.sty.s-glitch .sh-run::after {
+	--x: 10px;
+	clip-path: polygon(-5% 68%, 110% 68%, 110% 80%, -5% 80%);
+	text-shadow:
+		-4px 0 #ff0033,
+		4px 0 #2b4dff;
+}
+.sty.s-glitch .sh-run > .sh-line {
+	text-shadow:
+		1.4px 0 rgb(26 60 255 / 0.9),
+		-1.4px 0 rgb(255 0 51 / 0.9);
+}
+@keyframes ms-shift {
+	0%,
+	34%,
+	78%,
+	100% {
+		transform: translateX(var(--x));
+	}
+	12% {
+		transform: translateX(calc(var(--x) * -0.7));
+	}
+	20% {
+		transform: translateX(0);
+	}
+	66% {
+		transform: translateX(calc(var(--x) * 0.5));
+	}
+	90% {
+		transform: translateX(calc(var(--x) * -1.2));
+	}
+}
+@keyframes ms-tear {
+	14% {
+		transform: translateX(3px);
+	}
+	17%,
+	88% {
+		transform: none;
+	}
+	90% {
+		transform: translateX(-4px);
+	}
+	93% {
+		transform: none;
+	}
+}
+.sty.s-glitch .gun {
+	mix-blend-mode: screen;
+}
+.sty.s-glitch .slice {
+	animation-name: ms-shift;
+	animation-timing-function: steps(1);
+	animation-delay: calc(var(--i) * -0.11s);
+}
+.sty.s-glitch .stuck path {
+	animation-name: ms-stuck;
+	animation-timing-function: steps(1);
+}
+.sty.s-glitch .stuck path:nth-child(3n) {
+	--m: 0.7;
+}
+.sty.s-glitch .stuck path:nth-child(4n) {
+	animation-direction: reverse;
+}
+@keyframes ms-stuck {
+	0%,
+	100% {
+		transform: none;
+	}
+	16% {
+		transform: translateX(24px);
+	}
+	40% {
+		transform: translateX(-8px);
+	}
+	72% {
+		transform: translateX(8px);
+	}
+}
+.sty.s-glitch .scan {
+	background: repeating-linear-gradient(
+		rgb(255 255 255 / 0.05) 0 1px,
+		transparent 1px 3px
+	);
+}
+.sty.s-glitch .sh-btn {
+	box-shadow:
+		-3px 0 0 #ff0033,
+		3px 0 0 #1a3cff;
+}
+.sty.s-glitch .sh-btn.alt {
+	margin-left: 5px;
+	background: #0b0b0e;
+	box-shadow: inset 0 0 0 1.3px #f6f6f8;
+}

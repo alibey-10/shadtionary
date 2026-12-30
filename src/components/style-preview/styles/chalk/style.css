@@ -1,0 +1,109 @@
+.sty.s-chalk {
+	--display: "Sty Hand", cursive;
+	--dust: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='d' x='0' y='0' width='100%' height='100%'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' seed='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  4.6 0 0 0 -1.3'/></filter><rect width='180' height='180' filter='url(%23d)'/></svg>");
+	--bg: #23392f;
+	--ink: #f7f4ea;
+	--accent: #ffe08a;
+	--on: #23392f;
+	--logo: #ff9d94;
+	--r: 5px 8px 4px 9px;
+	--k1: url(#sty-chalk-a);
+	--k2: url(#sty-chalk-b);
+	--k3: url(#sty-chalk-b);
+	--k4: url(#sty-chalk-a);
+	--ks: #f7f4ea;
+	--kw: 2.6;
+	background: radial-gradient(ellipse at 40% 40%, #2d483c, #1d3128);
+}
+.sty.s-chalk .dusty {
+	-webkit-mask-image: var(--dust);
+	mask-image: var(--dust);
+}
+.sty.s-chalk .wipe {
+	border-radius: 50%;
+	background: radial-gradient(
+		closest-side,
+		rgb(240 245 235 / 0.17),
+		rgb(240 245 235 / 0)
+	);
+}
+.sty.s-chalk .wipe.a {
+	left: 170px;
+	top: 10px;
+	width: 300px;
+	height: 120px;
+	rotate: -12deg;
+}
+.sty.s-chalk .wipe.b {
+	left: -40px;
+	top: 120px;
+	width: 380px;
+	height: 130px;
+	rotate: 8deg;
+}
+.sty.s-chalk .frame {
+	inset: 0;
+	border: 8px solid #a8743f;
+	border-image: linear-gradient(160deg, #c99257, #8a5a2c 50%, #b27d46) 1;
+	box-shadow: inset 0 0 0 9px rgb(0 0 0 / 0);
+}
+.sty.s-chalk .stick {
+	bottom: 6px;
+	height: 6px;
+	border-radius: 3px;
+	background: linear-gradient(#fff, #cfcabb);
+	box-shadow: 0 2px 2px rgb(40 20 0 / 0.5);
+}
+.sty.s-chalk .stick.a {
+	left: 230px;
+	width: 30px;
+}
+.sty.s-chalk .stick.b {
+	left: 266px;
+	width: 20px;
+	background: linear-gradient(#ffb9b1, #e07d72);
+}
+.sty.s-chalk .sh-nav {
+	left: 26px;
+	right: 26px;
+	top: 16px;
+}
+.sty.s-chalk .sh-logo {
+	font-weight: 400;
+	font-size: 17px;
+}
+.sty.s-chalk .sh-copy {
+	left: 26px;
+	top: 56px;
+}
+.sty.s-chalk .sh-title {
+	font-size: 48px;
+	font-weight: 400;
+	line-height: 0.92;
+	letter-spacing: -0.01em;
+	-webkit-mask-image: var(--dust);
+	mask-image: var(--dust);
+}
+.sty.s-chalk .sh-text {
+	margin-top: 16px;
+}
+.sty.s-chalk .sh-acts {
+	margin-top: 13px;
+}
+.sty.s-chalk .sh-btn.alt {
+	border-radius: 9px 5px 10px 4px;
+	box-shadow: inset 0 0 0 1.6px #f7f4ea;
+}
+.sty.s-chalk .lines path {
+	stroke-width: 2.3;
+	stroke-dasharray: 1;
+	animation-name: ms-stem;
+}
+.sty.s-chalk .sh-art {
+	right: 18px;
+	top: 34px;
+	transform: scale(0.92);
+}
+.sty.s-chalk .k {
+	animation-duration: 4s;
+}

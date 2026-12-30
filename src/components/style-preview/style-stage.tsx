@@ -1,8 +1,8 @@
 import * as React from "react";
 
 import { cn } from "@/lib/utils";
-import { drawDither } from "./style-dither";
 import { StyleHero } from "./style-hero";
+import { drawDither } from "./styles/dither/draw";
 
 export type StyleItem = {
 	slug: string;
@@ -26,8 +26,8 @@ type StyleStageProps = {
 
 /**
  * Looping, non-interactive preview of a visual style: the shared hero section
- * (`StyleHero`) in that style. Most styles are pure CSS (`style-preview.css`);
- * `dither` draws its kite to a canvas each frame.
+ * (`StyleHero`) in that style. Each style is a folder in `styles`, and most only
+ * need CSS and a still drawing; `dither` draws its kite to a canvas each frame.
  */
 export function StyleStage({ item, rate, paused, className }: StyleStageProps) {
 	const ref = React.useRef<HTMLDivElement>(null);

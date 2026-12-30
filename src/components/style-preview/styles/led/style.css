@@ -1,0 +1,101 @@
+.sty.s-led {
+	--display: "Sty Pixel", monospace;
+	--text: var(--mono);
+	--ink: #ffa23a;
+	--accent: #ffa23a;
+	--on: #160b04;
+	--r: 2px;
+	--off: radial-gradient(circle, #3a1c0b 1.3px, transparent 1.6px);
+	--bg: #100804;
+	font-size: 8.6px;
+	line-height: 1.6;
+}
+.sty.s-led .sh-nav {
+	font-size: 8.5px;
+	font-weight: 500;
+}
+.sty.s-led .sh-logo {
+	font: 700 11px var(--mono);
+}
+.sty.s-led .sh-copy {
+	left: 0;
+	top: 44px;
+	width: 456px;
+}
+.sty.s-led .sh-title {
+	height: 56px;
+	background: var(--off) 0 0 / 4px 4px;
+	border-block: 1px solid #3a1c0b;
+	font-size: 32px;
+	font-weight: 400;
+	line-height: 32px;
+	letter-spacing: 0;
+	overflow: hidden;
+}
+.sty.s-led .sh-run {
+	display: flex;
+	width: max-content;
+	height: 56px;
+	padding-top: 12px;
+	mask: radial-gradient(circle, #000 1.6px, transparent 1.9px) 0 0 / 4px 4px;
+	animation-name: ms-led;
+	animation-timing-function: steps(192);
+	/* A still picture, 60% into the loop, shows the start of the words. */
+	animation-delay: calc(var(--base) * -0.4);
+}
+.sty.s-led :is(.sh-line, .sh-run)::after {
+	content: " ";
+	white-space: pre;
+}
+.sty.s-led .sh-run::after {
+	content: "  " attr(data-text) "   ";
+}
+@keyframes ms-led {
+	from {
+		transform: translateX(0);
+	}
+	to {
+		transform: translateX(-768px);
+	}
+}
+.sty.s-led .sh-text,
+.sty.s-led .sh-acts {
+	margin-left: 22px;
+}
+.sty.s-led .sh-text {
+	margin-top: 20px;
+	width: 236px;
+}
+.sty.s-led .sh-btn {
+	font-size: 9px;
+}
+.sty.s-led .sh-art {
+	right: 12px;
+	top: 112px;
+	width: 172px;
+	height: 136px;
+	background: var(--off) 0 0 / 4px 4px;
+}
+.sty.s-led .k {
+	height: 136px;
+	overflow: hidden;
+	stroke-width: 5;
+	stroke-linecap: round;
+	animation-timing-function: steps(1);
+	animation-name: ms-lamp;
+	animation-duration: 2.4s;
+}
+@keyframes ms-lamp {
+	50% {
+		opacity: 0.86;
+	}
+}
+.sty.s-led :is(.k1, .k4) {
+	stroke: #ffa23a;
+}
+.sty.s-led :is(.k2, .k3) {
+	stroke: #d9480f;
+}
+.sty.s-led .k5 {
+	stroke: #ffd08a;
+}

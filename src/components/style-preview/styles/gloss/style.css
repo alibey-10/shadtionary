@@ -1,0 +1,72 @@
+.sty.s-gloss {
+	--ink: #1d1a4d;
+	--accent: #2b6bff;
+	--r: 99px;
+	--k1: url(#sty-gel-a);
+	--k2: url(#sty-gel-b);
+	--k3: url(#sty-gel-c);
+	--k4: url(#sty-gel-d);
+	--ks: #8f86c4;
+	--kw: 3;
+	/* A studio without a corner: wall and floor run into each other. */
+	background:
+		radial-gradient(ellipse at 78% 34%, #fff, transparent 46%),
+		linear-gradient(#e9e6fb, #dcd6f8 66%, #cfc6f3 80%, #e6e0fc);
+}
+.sty.s-gloss :is(.k-spar, .k-edge, .k-line) {
+	display: none;
+}
+.sty.s-gloss .k-p {
+	stroke-width: 7;
+	stroke-linejoin: round;
+	filter: url(#sty-gloss);
+}
+.sty.s-gloss .k1 {
+	stroke: var(--k1);
+}
+.sty.s-gloss .k2 {
+	stroke: var(--k2);
+}
+.sty.s-gloss .k3 {
+	stroke: var(--k3);
+}
+.sty.s-gloss .k4 {
+	stroke: var(--k4);
+}
+.sty.s-gloss .k-tail {
+	stroke: #6d63d6;
+}
+.sty.s-gloss .k-bow {
+	fill: #ff5c8f;
+	stroke: #ff5c8f;
+	stroke-width: 4;
+	stroke-linejoin: round;
+}
+.sty.s-gloss .lamps {
+	fill: #fff;
+	stroke: #fff;
+	stroke-width: 2.4;
+	stroke-linejoin: round;
+	opacity: 0.72;
+	filter: blur(0.5px);
+}
+.sty.s-gloss .sh-btn {
+	padding: 9px 15px;
+	background:
+		radial-gradient(
+			ellipse at 50% 0,
+			rgb(255 255 255 / 0.85),
+			rgb(255 255 255 / 0.1) 72%
+		)
+		50% 1.5px / 88% 42% no-repeat,
+		linear-gradient(#4f93ff, #1a53e0 58%, #3f86ff);
+	box-shadow:
+		inset 0 -2px 4px rgb(0 10 110 / 0.45),
+		0 6px 10px rgb(40 50 190 / 0.34);
+}
+.sty.s-gloss .sh-btn.alt {
+	background: linear-gradient(#fff, #e2dcf8 58%, #fff);
+	box-shadow:
+		inset 0 -2px 3px rgb(60 40 140 / 0.2),
+		0 6px 10px rgb(60 40 140 / 0.2);
+}

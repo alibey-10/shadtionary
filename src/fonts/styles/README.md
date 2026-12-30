@@ -1,7 +1,7 @@
 # Typefaces of the style previews
 
 Used only by the style previews; the `@font-face` rules are in
-`src/components/style-preview/style-preview.css`. Each file holds
+`src/components/style-preview/base.css`. Each file holds
 the printable ASCII characters and nothing else, as served by Google Fonts
 (`&text=`). If the hero's words ever need more, download the file again with them.
 

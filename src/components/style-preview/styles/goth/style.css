@@ -1,0 +1,100 @@
+.sty.s-goth {
+	--display: "Sty Blackletter", Georgia, serif;
+	--text: Georgia, "Times New Roman", serif;
+	--ink: #e9dfd4;
+	--accent: #8e1220;
+	--on: #fff;
+	--logo: #c2283a;
+	--r: 0;
+	--k1: #1a0d14;
+	--k2: #8e1220;
+	--k3: #8e1220;
+	--k4: #1a0d14;
+	--ks: #08060a;
+	--kw: 3;
+	background: radial-gradient(circle at 30% 60%, #24141f, #0b080d 70%);
+}
+.sty.s-goth .sh-copy {
+	top: 55px;
+}
+.sty.s-goth .sh-title {
+	font-size: 47px;
+	font-weight: 400;
+	line-height: 0.9;
+	letter-spacing: -0.01em;
+}
+.sty.s-goth .sh-logo {
+	font-weight: 400;
+	font-size: 17px;
+}
+.sty.s-goth .sh-nav {
+	right: 196px;
+	gap: 11px;
+}
+.sty.s-goth .sh-text::before {
+	content: "";
+	display: block;
+	width: 120px;
+	height: 5px;
+	margin-bottom: 9px;
+	background:
+		linear-gradient(#8e1220, #8e1220) 0 50% / 100% 1px no-repeat,
+		conic-gradient(from 45deg at 50% 50%, #c2283a 0 100%) 50% 50% / 5px 5px
+		no-repeat;
+}
+.sty.s-goth .sh-btn {
+	clip-path: polygon(
+		0 0,
+		100% 0,
+		calc(100% - 6px) 50%,
+		100% 100%,
+		0 100%,
+		6px 50%
+	);
+	padding-inline: 16px;
+}
+.sty.s-goth .sh-btn.alt {
+	background: #35212e;
+	box-shadow: none;
+}
+.sty.s-goth .sh-art {
+	right: 12px;
+	transform: scale(0.84);
+	top: 44px;
+}
+.sty.s-goth .k-edge {
+	stroke: #e9dfd4;
+	stroke-width: 1.4;
+}
+.sty.s-goth .k-bow {
+	fill: #8e1220;
+}
+.sty.s-goth .bat {
+	animation-name: ms-float;
+	animation-direction: alternate;
+	transform-box: fill-box;
+	transform-origin: center;
+	--m: 0.4;
+}
+.sty.s-goth .fog {
+	position: absolute;
+	inset: 60% -30% -20%;
+	background:
+		radial-gradient(
+			ellipse at 30% 60%,
+			rgb(200 180 190 / 0.18),
+			transparent 45%
+		),
+		radial-gradient(ellipse at 70% 70%, rgb(200 180 190 / 0.2), transparent 50%);
+	animation-name: ms-fog;
+	animation-direction: alternate;
+	pointer-events: none;
+}
+@keyframes ms-fog {
+	from {
+		transform: translateX(-60px);
+	}
+	to {
+		transform: translateX(60px);
+	}
+}

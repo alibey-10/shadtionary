@@ -1,0 +1,69 @@
+.sty.s-tech {
+	--text: var(--mono);
+	--ink: #222;
+	--bg: #fdfdfc;
+	--logo: none;
+	--r: 0;
+	--kw: 1.2;
+	font-size: 8.6px;
+	line-height: 1.6;
+}
+.sty.s-tech .sh-title {
+	font-weight: 400;
+	letter-spacing: -0.035em;
+}
+.sty.s-tech .sh-copy {
+	padding-left: 10px;
+	border-left: 0.8px solid #999;
+	width: 232px;
+}
+.sty.s-tech .sh-copy::before,
+.sty.s-tech .sh-copy::after {
+	content: "";
+	position: absolute;
+	left: -4px;
+	width: 8px;
+	height: 0.8px;
+	background: #999;
+}
+.sty.s-tech .sh-copy::before {
+	top: 0;
+}
+.sty.s-tech .sh-copy::after {
+	bottom: 0;
+}
+.sty.s-tech .sh-text {
+	width: 222px;
+	font-size: 8.2px;
+}
+.sty.s-tech .sh-logo {
+	font: 500 10.5px var(--mono);
+}
+.sty.s-tech .sh-logo svg {
+	stroke: #222;
+	overflow: visible;
+}
+.sty.s-tech .sh-btn {
+	font-size: 8.5px;
+	font-weight: 600;
+	background: repeating-linear-gradient(
+		-45deg,
+		#fdfdfc 0 2.6px,
+		#dcdcda 2.6px 3.4px
+	);
+	color: #222;
+	box-shadow: inset 0 0 0 1px #222;
+}
+.sty.s-tech .sh-btn.alt {
+	background: none;
+	box-shadow: none;
+	outline: 0.8px dashed #888;
+	outline-offset: -1px;
+}
+.sty.s-tech :is(.k1, .k4) {
+	fill: url(#sty-hatch);
+	animation-name: ms-note;
+}
+.sty.s-tech .notes circle {
+	fill: #222;
+}

@@ -1,0 +1,91 @@
+.sty.s-aero {
+	--display: "Sty Clear", "Segoe UI", sans-serif;
+	--bg: #7fd0f7;
+	--ink: #063a6b;
+	--accent: #3f9e14;
+	--logo: #ff8a1a;
+	--r: 99px;
+	--k1: url(#sty-candy-a);
+	--k2: url(#sty-candy-b);
+	--k3: url(#sty-candy-b);
+	--k4: url(#sty-candy-a);
+	--ks: #fff;
+	--kw: 2.4;
+	font-weight: 600;
+}
+.sty.s-aero .sh-nav {
+	left: 12px;
+	right: 12px;
+	top: 8px;
+	height: 28px;
+	padding: 0 14px;
+	border-radius: 8px;
+	background: linear-gradient(
+		rgb(255 255 255 / 0.85),
+		rgb(255 255 255 / 0.5) 49%,
+		rgb(190 232 255 / 0.55) 51%,
+		rgb(255 255 255 / 0.75)
+	);
+	box-shadow:
+		inset 0 0 0 1px rgb(255 255 255 / 0.9),
+		0 0 0 1px rgb(6 58 107 / 0.35),
+		0 3px 7px rgb(6 58 107 / 0.3);
+}
+.sty.s-aero .sh-copy {
+	top: 60px;
+}
+.sty.s-aero .sh-title {
+	font-size: 40px;
+	font-weight: 700;
+	letter-spacing: -0.04em;
+	color: #fff;
+	text-shadow:
+		0 1px 2px rgb(4 60 120 / 0.9),
+		0 0 12px rgb(4 80 160 / 0.7);
+}
+.sty.s-aero .sh-btn {
+	padding: 9px 15px;
+	background:
+		linear-gradient(rgb(255 255 255 / 0.75), rgb(255 255 255 / 0.2)) 50% 1.5px /
+		90% 45% no-repeat,
+		linear-gradient(#5fb52a, #2f7d0a 52%, #57b01c);
+	text-shadow: 0 1px 2px rgb(10 50 0 / 0.8);
+	box-shadow:
+		inset 0 0 0 1px rgb(255 255 255 / 0.45),
+		0 0 0 1px #2a6d0c,
+		0 3px 6px rgb(6 58 107 / 0.45);
+}
+.sty.s-aero .sh-btn.alt {
+	color: #063a6b;
+	text-shadow: 0 1px 0 rgb(255 255 255 / 0.8);
+	background:
+		linear-gradient(#fff, rgb(255 255 255 / 0.35)) 50% 1.5px / 90% 45% no-repeat,
+		linear-gradient(#c9ecff, #79c7f3 52%, #c5efff);
+	box-shadow:
+		inset 0 0 0 1px rgb(255 255 255 / 0.8),
+		0 0 0 1px #2b7fb8,
+		0 3px 6px rgb(6 58 107 / 0.35);
+}
+.sty.s-aero .k {
+	filter: drop-shadow(0 5px 5px rgb(6 58 107 / 0.35));
+}
+.sty.s-aero .gel {
+	fill: #fff;
+	opacity: 0.42;
+}
+.sty.s-aero .k-bow {
+	fill: #ff8a1a;
+	stroke: #fff;
+	stroke-width: 1;
+}
+.sty.s-aero .sh-art {
+	right: 18px;
+	top: 36px;
+	transform: scale(0.88);
+}
+.sty.s-aero .bubble {
+	animation-name: ms-bob;
+	animation-direction: alternate;
+	animation-delay: calc(var(--i) * -0.9s);
+	--m: 0.6;
+}

@@ -1,0 +1,88 @@
+.sty.s-clay {
+	--display: "Sty Rounded", ui-rounded, sans-serif;
+	--text: var(--display);
+	--bg: #e9e3f8;
+	--ink: #46366f;
+	--accent: #ff8fab;
+	--on: #5a1f38;
+	--r: 99px;
+	--k1: #ff8fab;
+	--k2: #8bd3ff;
+	--k3: #ffd36e;
+	--k4: #ff8fab;
+	--ks: #b9a3ea;
+	--kw: 6;
+}
+.sty.s-clay .sh-title {
+	font-weight: 700;
+	font-size: 41px;
+	letter-spacing: -0.01em;
+}
+.sty.s-clay .sh-nav {
+	left: 14px;
+	right: 14px;
+	top: 10px;
+	height: 28px;
+	padding: 0 14px 0 12px;
+	border-radius: 99px;
+	background: #f7f3ff;
+	box-shadow:
+		inset -3px -4px 6px rgb(90 60 160 / 0.16),
+		inset 3px 3px 5px #fff,
+		0 5px 10px rgb(90 60 160 / 0.16);
+}
+.sty.s-clay .floor {
+	left: 0;
+	right: 0;
+	bottom: 0;
+	height: 34px;
+	background: #dcd3f1;
+}
+.sty.s-clay .sh-btn {
+	padding: 9px 14px;
+	font-weight: 600;
+	box-shadow:
+		inset -3px -4px 6px rgb(120 30 80 / 0.24),
+		inset 3px 3px 5px rgb(255 255 255 / 0.65),
+		0 5px 9px rgb(90 60 160 / 0.26);
+}
+.sty.s-clay .sh-btn.alt {
+	background: #fff;
+	box-shadow:
+		inset -3px -4px 6px rgb(90 60 160 / 0.18),
+		inset 3px 3px 5px #fff,
+		0 5px 9px rgb(90 60 160 / 0.2);
+}
+.sty.s-clay .k-p {
+	stroke-width: 9;
+	stroke-linejoin: round;
+	filter: url(#sty-clay);
+	scale: 0.98;
+}
+.sty.s-clay .k-bow {
+	stroke-width: 5;
+	stroke: var(--k1);
+	stroke-linejoin: round;
+}
+.sty.s-clay .k-line {
+	stroke-width: 2.5;
+}
+.sty.s-clay .k {
+	transform-origin: 40% 100%;
+	animation-name: ms-squash;
+	animation-direction: normal;
+	animation-duration: var(--base);
+}
+@keyframes ms-squash {
+	0%,
+	100% {
+		transform: translateY(5px) scale(1.07, 0.92);
+	}
+	14%,
+	86% {
+		transform: translateY(0) scale(0.97, 1.03);
+	}
+	50% {
+		transform: translateY(-9px) scale(1, 1);
+	}
+}

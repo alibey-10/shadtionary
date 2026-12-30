@@ -1,0 +1,82 @@
+.sty.s-toon {
+	--ink: #1e1e1e;
+	--accent: #f3b98e;
+	--on: #1e1e1e;
+	--logo: #9f92df;
+	--k1: #f9dcc0;
+	--k2: #c9c0f2;
+	--k3: #c9c0f2;
+	--k4: #f3b98e;
+	--kw: 2.6;
+	--r: 8px;
+	--bg: #f9f3ea;
+	background-image:
+		repeating-linear-gradient(
+			30deg,
+			transparent 0 15px,
+			rgb(120 90 60 / 0.09) 15px 16px
+		),
+		repeating-linear-gradient(
+			150deg,
+			transparent 0 15px,
+			rgb(120 90 60 / 0.09) 15px 16px
+		);
+}
+.sty.s-toon .inked path {
+	stroke: #1e1e1e;
+	stroke-width: 2.6;
+}
+.sty.s-toon .k-back {
+	fill: #1e1e1e;
+	stroke: #1e1e1e;
+	stroke-width: 3.5;
+}
+.sty.s-toon .k-bow {
+	stroke: #1e1e1e;
+	stroke-width: 1.8;
+	fill: #ff7a59;
+}
+.sty.s-toon .k-line {
+	display: none;
+}
+.sty.s-toon .wire {
+	fill: none;
+	stroke: #1e1e1e;
+	stroke-width: 2;
+	stroke-dasharray: 4 4;
+}
+.sty.s-toon .go {
+	fill: #ff7a59;
+	stroke: #1e1e1e;
+	stroke-width: 1.8;
+	offset-path: path("M34 142L72 120");
+	animation-name: ms-go;
+	animation-timing-function: linear;
+	--m: 0.5;
+}
+.sty.s-toon .go.down {
+	offset-path: path("M44 164L62 174");
+}
+@keyframes ms-go {
+	0% {
+		offset-distance: 0%;
+		opacity: 0;
+	}
+	15%,
+	80% {
+		opacity: 1;
+	}
+	100% {
+		offset-distance: 100%;
+		opacity: 0;
+	}
+}
+.sty.s-toon .sh-btn {
+	border: 2.4px solid #1e1e1e;
+	padding-block: 5px;
+	box-shadow: 0 4px 0 #1e1e1e;
+}
+.sty.s-toon .sh-btn.alt {
+	background: #fff;
+	box-shadow: 0 4px 0 #1e1e1e;
+}

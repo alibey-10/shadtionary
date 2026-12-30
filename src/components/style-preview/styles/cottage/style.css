@@ -1,0 +1,52 @@
+.sty.s-cottage {
+	--display: "Sty Storybook", Georgia, serif;
+	--text: Georgia, "Times New Roman", serif;
+	--ink: #42502f;
+	--accent: #a34b52;
+	--on: #fffaf0;
+	--logo: #a34b52;
+	--r: 8px;
+	--k1: url(#sty-gingham);
+	--k2: #fffaf0;
+	--k3: #fffaf0;
+	--k4: url(#sty-gingham);
+	--ks: #7c5b3b;
+	--kw: 2;
+	background: linear-gradient(#fbf1dc, #f9e7c6);
+}
+.sty.s-cottage .sh-copy {
+	top: 56px;
+}
+.sty.s-cottage .sh-title {
+	font-size: 39px;
+	font-weight: 400;
+	line-height: 1.04;
+	letter-spacing: -0.015em;
+}
+.sty.s-cottage .sh-logo {
+	font-weight: 400;
+	font-size: 14px;
+}
+.sty.s-cottage .sh-btn {
+	outline: 1px dashed #fffaf0;
+	outline-offset: -4px;
+	padding: 9px 13px;
+}
+.sty.s-cottage .sh-btn.alt {
+	background: #fffaf0;
+	outline-color: #a34b52;
+	box-shadow: none;
+}
+.sty.s-cottage .k-bow {
+	fill: #d98c8c;
+}
+.sty.s-cottage .linen {
+	inset: 0;
+	background:
+		repeating-linear-gradient(rgb(120 90 50 / 0.07) 0 1px, transparent 1px 3px),
+		repeating-linear-gradient(
+			90deg,
+			rgb(120 90 50 / 0.07) 0 1px,
+			transparent 1px 3px
+		);
+}

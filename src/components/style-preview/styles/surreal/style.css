@@ -1,0 +1,58 @@
+.sty.s-surreal {
+	--display: "Sty Serif", Georgia, serif;
+	--text: "Sty Serif", Georgia, serif;
+	--bg: #cfd9c6;
+	--ink: #2f2430;
+	--accent: #5a2f22;
+	--on: #fff3dc;
+	--logo: #b3402a;
+	--r: 1px;
+	--k1: #b3402a;
+	--ks: #3a2a2a;
+	--kw: 1;
+	font-size: 13px;
+	font-weight: 700;
+	line-height: 1.25;
+}
+.sty.s-surreal .sh-nav {
+	font-size: 11px;
+	font-weight: 700;
+}
+.sty.s-surreal .sh-logo {
+	font-size: 16px;
+}
+.sty.s-surreal .sh-copy {
+	top: 60px;
+}
+.sty.s-surreal .sh-title {
+	font-size: 46px;
+	font-weight: 600;
+	line-height: 0.94;
+	letter-spacing: -0.035em;
+}
+.sty.s-surreal .sh-text {
+	width: 216px;
+}
+.sty.s-surreal .sh-btn {
+	font-size: 12px;
+	padding-block: 6.5px;
+}
+.sty.s-surreal .k {
+	animation-duration: 6s;
+	filter: drop-shadow(0 0 0.6px rgb(40 20 20 / 0.7));
+}
+.sty.s-surreal .sh-art {
+	right: 8px;
+	top: 34px;
+	transform: scale(0.88);
+	transform-origin: 70% 0;
+}
+.sty.s-surreal .passing {
+	animation-name: ms-drift;
+	animation-direction: alternate;
+}
+.sty.s-surreal .adrift {
+	animation-name: ms-bob;
+	animation-direction: alternate;
+	--m: 0.6;
+}

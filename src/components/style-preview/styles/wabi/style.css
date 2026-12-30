@@ -1,0 +1,68 @@
+.sty.s-wabi {
+	--display: "Sty Serif", Georgia, serif;
+	--text: var(--display);
+	--ink: #40382f;
+	--accent: #40382f;
+	--on: #ece4d6;
+	--r: 9px 14px 8px 16px;
+	--k1: #a58468;
+	--k2: #7d7a66;
+	--k3: #8b8672;
+	--k4: #94705a;
+	--ks: #5a5046;
+	--kw: 1.4;
+	font-size: 12px;
+	font-weight: 600;
+	line-height: 1.35;
+	background:
+		radial-gradient(circle at 20% 20%, #e4dccd, transparent 60%),
+		radial-gradient(circle at 80% 90%, #c3b7a3, transparent 60%), #d6ccba;
+}
+.sty.s-wabi .sh-copy {
+	top: 82px;
+}
+.sty.s-wabi .sh-title {
+	font-size: 38px;
+	font-weight: 500;
+	line-height: 0.96;
+	letter-spacing: -0.02em;
+}
+.sty.s-wabi :is(.sh-nav, .sh-btn) {
+	font-size: 11px;
+}
+.sty.s-wabi .sh-logo {
+	font-size: 15px;
+	font-weight: 500;
+}
+.sty.s-wabi .sh-btn.alt {
+	box-shadow: none;
+	text-decoration: underline;
+	text-decoration-thickness: 1px;
+	text-underline-offset: 4px;
+}
+.sty.s-wabi .sh-art {
+	transform: scale(0.72);
+	top: 30px;
+}
+.sty.s-wabi .k {
+	animation-duration: 7s;
+}
+.sty.s-wabi .gold {
+	fill: none;
+	stroke: #d8a93a;
+	stroke-width: 1.8;
+	stroke-linejoin: round;
+}
+.sty.s-wabi .k-bow {
+	fill: #5a5046;
+}
+.sty.s-wabi .enso {
+	stroke-dasharray: 1;
+	animation-name: ms-stem;
+	animation-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+}
+.sty.s-wabi .noise {
+	mix-blend-mode: multiply;
+	opacity: 0.3;
+	animation: none;
+}

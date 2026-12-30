@@ -1,0 +1,93 @@
+.sty.s-swiss {
+	--display: "Helvetica Neue", Helvetica, Arial, sans-serif;
+	--text: var(--display);
+	--bg: #f4f3ee;
+	--ink: #111;
+	--accent: #e3001b;
+	--r: 0;
+	--k1: #e3001b;
+	--k2: #111;
+	--k3: #111;
+	--k4: #e3001b;
+	background-image: repeating-linear-gradient(
+		90deg,
+		transparent 0 102px,
+		rgb(0 0 0 / 0.13) 102px 103px
+	);
+	background-position: 22px 0;
+}
+.sty.s-swiss .sh-nav {
+	gap: 0;
+	border-bottom: 2px solid #111;
+}
+.sty.s-swiss .sh-link {
+	width: 103px;
+}
+.sty.s-swiss .sh-nav > :last-child {
+	width: 60px;
+}
+.sty.s-swiss .sh-logo {
+	margin-right: 0;
+	width: 145px;
+}
+.sty.s-swiss .sh-copy {
+	top: 48px;
+}
+.sty.s-swiss .sh-title {
+	font-size: 46px;
+	font-weight: 700;
+	line-height: 0.95;
+	letter-spacing: -0.05em;
+}
+.sty.s-swiss .sh-text {
+	width: 196px;
+	margin-top: 14px;
+}
+.sty.s-swiss .sh-btn {
+	padding-inline: 10px;
+}
+.sty.s-swiss .sh-btn.alt {
+	box-shadow: none;
+	text-decoration: underline;
+	text-underline-offset: 3px;
+}
+.sty.s-swiss :is(.k-spar, .k-edge, .k-line) {
+	display: none;
+}
+.sty.s-swiss .rule {
+	left: 22px;
+	right: 22px;
+	bottom: 24px;
+	height: 1px;
+	background: #111;
+}
+.sty.s-swiss .square {
+	left: 22px;
+	bottom: 14px;
+	width: 10px;
+	height: 10px;
+	background: #e3001b;
+	animation-name: ms-columns;
+	animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1);
+}
+@keyframes ms-columns {
+	0%,
+	15% {
+		transform: translateX(0);
+	}
+	25%,
+	40% {
+		transform: translateX(103px);
+	}
+	50%,
+	65% {
+		transform: translateX(206px);
+	}
+	75%,
+	90% {
+		transform: translateX(309px);
+	}
+	100% {
+		transform: translateX(0);
+	}
+}

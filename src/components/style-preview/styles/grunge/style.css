@@ -1,0 +1,102 @@
+.sty.s-grunge {
+	--ink: #e6ddca;
+	--bg: #24211e;
+	--accent: #b0271d;
+	--on: #fff4e2;
+	--logo: #d8392d;
+	--r: 0;
+	--k1: #b0271d;
+	--k2: #24211e;
+	--k3: #24211e;
+	--k4: #b0271d;
+	--ks: #100f0e;
+	--kw: 3.4;
+}
+.sty.s-grunge .sh-copy {
+	top: 53px;
+}
+.sty.s-grunge .sh-title {
+	font-size: 52px;
+	font-weight: 900;
+	font-stretch: 62%;
+	line-height: 0.9;
+	letter-spacing: -0.01em;
+	text-transform: uppercase;
+	filter: url(#sty-worn);
+}
+.sty.s-grunge .sh-text {
+	width: 220px;
+	font:
+		600 9px / 1.5 "Courier New",
+		var(--mono);
+}
+.sty.s-grunge .sh-btn {
+	rotate: -1deg;
+	clip-path: polygon(
+		0 6%,
+		22% 0,
+		51% 7%,
+		80% 0,
+		100% 5%,
+		98% 52%,
+		100% 95%,
+		70% 100%,
+		38% 94%,
+		12% 100%,
+		1% 95%,
+		2% 48%
+	);
+}
+.sty.s-grunge .sh-btn.alt {
+	background: #cfc6b2;
+	color: #24211e;
+	box-shadow: none;
+}
+.sty.s-grunge .sh-nav {
+	right: 22px;
+}
+.sty.s-grunge .k {
+	filter: url(#sty-worn);
+	animation-name: ms-boil;
+	animation-direction: normal;
+	animation-timing-function: steps(1);
+	animation-duration: 0.9s;
+}
+.sty.s-grunge .scratches {
+	fill: none;
+	stroke: #e6ddca;
+	stroke-width: 0.7;
+	opacity: 0.35;
+	animation-name: ms-scratch;
+	animation-timing-function: steps(1);
+}
+@keyframes ms-scratch {
+	33% {
+		transform: translate(9px, -6px) scaleX(-1);
+	}
+	66% {
+		transform: scaleY(-1);
+	}
+}
+.sty.s-grunge .strip {
+	left: 334px;
+	top: 27px;
+	width: 58px;
+	height: 15px;
+	rotate: -4deg;
+	background: rgb(226 214 170 / 0.85);
+	clip-path: polygon(
+		0 0,
+		97% 4%,
+		100% 30%,
+		97% 60%,
+		100% 100%,
+		3% 96%,
+		0 60%,
+		3% 30%
+	);
+}
+.sty.s-grunge .noise {
+	mix-blend-mode: multiply;
+	opacity: 0.4;
+}

@@ -1,0 +1,86 @@
+.sty.s-bau {
+	--display: "Sty Geometric", Futura, sans-serif;
+	--text: var(--display);
+	--bg: #efe8d8;
+	--ink: #111;
+	--accent: #d62828;
+	--r: 0;
+	--k1: #f4b400;
+	--k2: #111;
+	--k3: #1d4ed8;
+	--k4: #efe8d8;
+}
+.sty.s-bau .sh-title {
+	font-size: 43px;
+	line-height: 0.92;
+}
+.sty.s-bau .sh-text {
+	font-size: 11.5px;
+	line-height: 1.35;
+}
+.sty.s-bau :is(.k-spar, .k-edge) {
+	display: none;
+}
+.sty.s-bau .disc {
+	left: 276px;
+	top: 34px;
+	width: 156px;
+	height: 156px;
+	border-radius: 50%;
+	background: #d62828;
+	animation-name: ms-pulse;
+	animation-direction: alternate;
+}
+.sty.s-bau .half {
+	left: 378px;
+	top: 178px;
+	width: 78px;
+	height: 39px;
+	border-radius: 99px 99px 0 0;
+	background: #1d4ed8;
+	transform-origin: 50% 100%;
+	animation-name: ms-turn;
+	animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1);
+}
+@keyframes ms-turn {
+	0%,
+	25% {
+		transform: rotate(0);
+	}
+	50%,
+	75% {
+		transform: rotate(180deg);
+	}
+	100% {
+		transform: rotate(360deg);
+	}
+}
+.sty.s-bau .quarter {
+	left: 258px;
+	bottom: 0;
+	width: 54px;
+	height: 54px;
+	border-radius: 100% 0 0;
+	background: #f4b400;
+}
+.sty.s-bau .bar {
+	left: 0;
+	bottom: 0;
+	width: 258px;
+	height: 9px;
+	background: #111;
+	transform-origin: 0 0;
+	animation-name: ms-bar;
+	animation-direction: alternate;
+	animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1);
+}
+@keyframes ms-bar {
+	0%,
+	15% {
+		transform: scaleX(0.35);
+	}
+	85%,
+	100% {
+		transform: scaleX(1);
+	}
+}

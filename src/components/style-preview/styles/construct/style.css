@@ -1,0 +1,94 @@
+.sty.s-construct {
+	--display: "Sty Poster", Impact, sans-serif;
+	--bg: #ece0c6;
+	--ink: #17130f;
+	--accent: #17130f;
+	--on: #f6ecd6;
+	--logo: #c9211e;
+	--r: 0;
+	--k1: #f6ecd6;
+	--k2: #17130f;
+	--k3: #17130f;
+	--k4: #f6ecd6;
+	--ks: #17130f;
+	--kw: 2.4;
+	font-weight: 600;
+}
+.sty.s-construct .sh-logo {
+	font-weight: 400;
+}
+.sty.s-construct .sh-copy {
+	top: 82px;
+	left: 18px;
+	transform: rotate(-8deg);
+	transform-origin: 0 50%;
+}
+.sty.s-construct .sh-title {
+	font-size: 33px;
+	font-weight: 400;
+	line-height: 1.06;
+	letter-spacing: -0.02em;
+	text-transform: uppercase;
+}
+.sty.s-construct .sh-line + .sh-line {
+	width: fit-content;
+	margin-left: -40px;
+	padding: 1px 11px 1px 40px;
+	background: #c9211e;
+	color: #fff6e4;
+}
+.sty.s-construct .sh-text {
+	width: 206px;
+	margin-top: 10px;
+}
+.sty.s-construct .sh-acts {
+	margin-top: 12px;
+}
+.sty.s-construct .sh-btn.alt {
+	background: #ece0c6;
+	box-shadow: inset 0 0 0 2.4px #17130f;
+}
+.sty.s-construct .beam {
+	animation-name: ms-beam;
+	animation-timing-function: cubic-bezier(0.2, 0.9, 0.25, 1);
+}
+.sty.s-construct .beam.late {
+	animation-name: ms-beam-late;
+}
+@keyframes ms-beam {
+	0% {
+		transform: translate(26px, -20px);
+	}
+	18%,
+	88% {
+		transform: none;
+	}
+	100% {
+		transform: translate(26px, -20px);
+	}
+}
+@keyframes ms-beam-late {
+	0%,
+	8% {
+		transform: translate(-22px, 17px);
+	}
+	28%,
+	88% {
+		transform: none;
+	}
+	100% {
+		transform: translate(-22px, 17px);
+	}
+}
+.sty.s-construct .k-tail {
+	stroke: #f6ecd6;
+}
+.sty.s-construct .k-bow {
+	fill: #f6ecd6;
+}
+.sty.s-construct .k-line {
+	display: none;
+}
+.sty.s-construct .sh-art {
+	transform: scale(0.94);
+}

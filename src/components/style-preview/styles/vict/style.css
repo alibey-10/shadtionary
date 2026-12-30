@@ -1,0 +1,66 @@
+.sty.s-vict {
+	--display: "Sty Slab", Georgia, serif;
+	--text: Georgia, "Times New Roman", serif;
+	--bg: #f1e6cf;
+	--ink: #2b1a14;
+	--accent: #6a1522;
+	--on: #f8efdb;
+	--r: 2px;
+	--k1: url(#sty-etch-a);
+	--k2: url(#sty-etch-b);
+	--k3: url(#sty-etch-b);
+	--k4: url(#sty-etch-a);
+	--ks: #2b1a14;
+	--kw: 1.7;
+	line-height: 1.4;
+}
+.sty.s-vict .sh-nav {
+	left: 44px;
+	right: 44px;
+	top: 18px;
+	font-size: 9.5px;
+}
+.sty.s-vict .sh-logo {
+	font-weight: 400;
+	font-size: 9.5px;
+}
+.sty.s-vict .sh-copy {
+	left: 32px;
+	top: 66px;
+}
+.sty.s-vict .sh-title {
+	font-size: 23px;
+	font-weight: 400;
+	line-height: 1.28;
+	letter-spacing: -0.05em;
+	color: #6a1522;
+}
+.sty.s-vict .sh-btn {
+	box-shadow:
+		inset 0 0 0 1.5px #6a1522,
+		inset 0 0 0 2.5px #f8efdb;
+}
+.sty.s-vict .sh-btn.alt {
+	color: #6a1522;
+	box-shadow:
+		inset 0 0 0 1.5px #6a1522,
+		inset 0 0 0 2.5px #f1e6cf,
+		inset 0 0 0 3.2px #6a1522;
+}
+.sty.s-vict .sh-art {
+	transform: scale(0.8);
+	right: 20px;
+	top: 28px;
+}
+.sty.s-vict .k-bow {
+	fill: #6a1522;
+}
+.sty.s-vict .beads {
+	animation-name: ms-beads;
+	animation-timing-function: linear;
+}
+@keyframes ms-beads {
+	to {
+		stroke-dashoffset: -37.2;
+	}
+}

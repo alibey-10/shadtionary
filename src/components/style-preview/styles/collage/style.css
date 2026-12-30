@@ -1,0 +1,153 @@
+.sty.s-collage {
+	--ink: #1a1a1a;
+	--bg: #d8c3a0;
+	--accent: #1a1a1a;
+	--on: #f7f0df;
+	--r: 0;
+	--k1: #e63946;
+	--k2: #f7f0df;
+	--k3: #1a1a1a;
+	--k4: #ffd23f;
+	--ks: #1a1a1a;
+}
+.sty.s-collage .scrap {
+	filter: drop-shadow(0 1px 1.5px rgb(60 40 10 / 0.4));
+	animation-name: ms-boil;
+	animation-timing-function: steps(1);
+	--m: 1.6;
+}
+.sty.s-collage .news {
+	left: 262px;
+	top: 40px;
+	width: 130px;
+	height: 190px;
+	background:
+		linear-gradient(90deg, transparent 48%, #ece5d3 48% 52%, transparent 52%),
+		repeating-linear-gradient(#ece5d3 0 3.5px, #a9a291 3.5px 4.5px);
+	transform: rotate(-5deg);
+	clip-path: polygon(
+		0 2%,
+		20% 0,
+		44% 2%,
+		70% 0,
+		100% 3%,
+		98% 34%,
+		100% 60%,
+		97% 98%,
+		70% 100%,
+		46% 97%,
+		18% 100%,
+		2% 97%,
+		3% 60%,
+		0 30%
+	);
+}
+.sty.s-collage .blue {
+	left: 340px;
+	top: 118px;
+	width: 104px;
+	height: 116px;
+	background: #3f7fd0;
+	transform: rotate(7deg);
+	clip-path: polygon(
+		0 4%,
+		30% 0,
+		64% 3%,
+		100% 0,
+		97% 40%,
+		100% 98%,
+		60% 96%,
+		26% 100%,
+		2% 97%,
+		4% 50%
+	);
+}
+.sty.s-collage .dots {
+	left: 308px;
+	top: 44px;
+	width: 128px;
+	height: 128px;
+	border-radius: 50%;
+	background:
+		radial-gradient(#1a1a1a 36%, transparent 40%) 0 0 / 5px 5px,
+		#f7f0df;
+}
+.sty.s-collage .tape {
+	left: 344px;
+	top: 37px;
+	width: 56px;
+	height: 15px;
+	background: rgb(250 240 200 / 0.78);
+	transform: rotate(-9deg);
+}
+.sty.s-collage .k {
+	filter: drop-shadow(0 1.5px 1.5px rgb(60 40 10 / 0.5));
+	animation-name: ms-boil;
+	animation-direction: normal;
+	animation-timing-function: steps(1);
+	animation-duration: 0.9s;
+}
+.sty.s-collage .sh-title {
+	font-size: 28px;
+	letter-spacing: 0;
+}
+.sty.s-collage .sh-line {
+	margin-bottom: 4px;
+}
+.sty.s-collage .sh-word + .sh-word {
+	margin-left: 5px;
+}
+.sty.s-collage .sh-word + .sh-word::before {
+	content: none;
+}
+.sty.s-collage .sh-l {
+	display: inline-block;
+	margin-right: 1.5px;
+	padding: 2px 3.5px 3px;
+	background: #f7f0df;
+	rotate: -3deg;
+	box-shadow: 0 1px 1.5px rgb(60 40 10 / 0.4);
+}
+.sty.s-collage .sh-l:nth-child(2n) {
+	background: #ffd23f;
+	font-family: Georgia, serif;
+	rotate: 4deg;
+}
+.sty.s-collage .sh-l:nth-child(3n) {
+	background: #1a1a1a;
+	color: #f7f0df;
+	rotate: -2deg;
+	font-stretch: 75%;
+}
+.sty.s-collage .sh-l:nth-child(4n) {
+	background: #e63946;
+	color: #fff;
+	font-family: "Courier New", monospace;
+	rotate: 3deg;
+}
+.sty.s-collage .sh-text {
+	width: 214px;
+	padding: 5px 8px;
+	margin-top: 7px;
+	background: #f7f0df;
+	font:
+		500 10px / 1.45 Georgia,
+		serif;
+	transform: rotate(-0.8deg);
+	box-shadow: 0 1px 1.5px rgb(60 40 10 / 0.35);
+}
+.sty.s-collage .sh-acts {
+	margin-top: 12px;
+}
+.sty.s-collage .sh-btn {
+	rotate: -2deg;
+}
+.sty.s-collage .sh-btn.alt {
+	background: #f7f0df;
+	box-shadow: 0 1px 1.5px rgb(60 40 10 / 0.4);
+	rotate: 2deg;
+}
+.sty.s-collage .noise {
+	mix-blend-mode: multiply;
+	opacity: 0.18;
+}

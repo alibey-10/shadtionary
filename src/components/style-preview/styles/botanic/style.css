@@ -1,0 +1,79 @@
+.sty.s-botanic {
+	--display: "Sty Book", Georgia, serif;
+	--text: "Sty Book", Georgia, serif;
+	--bg: #f0e5c8;
+	--ink: #3d331d;
+	--accent: #5c6f3c;
+	--on: #fbf5e2;
+	--logo: #b9543f;
+	--r: 1px;
+	--k1: #e6a08c;
+	--k2: #efe0ae;
+	--k3: #c9d1a0;
+	--k4: #e6a08c;
+	--ks: #4a4026;
+	font-size: 12.5px;
+	line-height: 1.35;
+	background:
+		radial-gradient(circle at 92% 88%, rgb(150 105 40 / 0.3), transparent 32%),
+		radial-gradient(circle at 4% 96%, rgb(150 105 40 / 0.25), transparent 26%),
+		radial-gradient(circle at 58% 8%, rgb(150 105 40 / 0.14), transparent 18%),
+		#f0e5c8;
+}
+.sty.s-botanic .sh-nav {
+	left: 26px;
+	right: 26px;
+	top: 18px;
+	font-size: 11px;
+	font-weight: 400;
+}
+.sty.s-botanic .sh-logo {
+	font-weight: 400;
+	font-size: 16px;
+}
+.sty.s-botanic .sh-copy {
+	left: 26px;
+	top: 62px;
+}
+.sty.s-botanic .sh-title {
+	font-size: 42px;
+	font-weight: 400;
+	line-height: 0.98;
+	letter-spacing: -0.02em;
+}
+.sty.s-botanic .sh-text {
+	width: 216px;
+	font-weight: 400;
+}
+.sty.s-botanic .sh-btn {
+	font-size: 12px;
+	font-weight: 400;
+	padding: 7px 12px;
+}
+.sty.s-botanic .sh-btn.alt {
+	box-shadow:
+		inset 0 0 0 0.8px #3d331d,
+		inset 0 0 0 2.4px #f0e5c8,
+		inset 0 0 0 2.9px #3d331d;
+}
+.sty.s-botanic .sh-art {
+	right: 34px;
+	top: 34px;
+	transform: scale(0.94);
+}
+.sty.s-botanic .k {
+	animation-duration: 7s;
+}
+.sty.s-botanic .figs {
+	font:
+		italic 9px / 1 "Sty Book",
+		Georgia,
+		serif;
+	fill: #3d331d;
+}
+.sty.s-botanic .plant {
+	transform-box: fill-box;
+	transform-origin: 50% 100%;
+	animation-name: ms-lilt;
+	animation-direction: alternate;
+}

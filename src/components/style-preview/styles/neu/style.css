@@ -1,0 +1,97 @@
+.sty.s-neu {
+	--bg: #e3e9f2;
+	--ink: #3a4660;
+	--accent: #3a62d8;
+	--r: 12px;
+	--k1: #dfe6f0;
+	--k2: #eef3f9;
+	--k3: #eef3f9;
+	--k4: #3a62d8;
+	--ks: #aab6c9;
+	--kw: 2;
+}
+.sty.s-neu .sh-nav {
+	left: 14px;
+	right: 14px;
+	top: 11px;
+	height: 28px;
+	padding: 0 14px;
+	border-radius: 14px;
+	box-shadow:
+		4px 4px 9px #bcc6d6,
+		-4px -4px 9px #fff;
+}
+.sty.s-neu .sh-title {
+	font-weight: 700;
+}
+.sty.s-neu .sh-copy {
+	top: 62px;
+}
+.sty.s-neu .sh-btn {
+	padding: 9px 14px;
+	background: #e3e9f2;
+	color: #2f55c4;
+	box-shadow:
+		4px 4px 8px #b9c4d5,
+		-4px -4px 8px #fff;
+	animation-name: ms-soft;
+}
+.sty.s-neu .sh-btn.alt {
+	color: #3a4660;
+	box-shadow:
+		inset 3px 3px 6px #b9c4d5,
+		inset -3px -3px 6px #fff;
+	animation-name: none;
+}
+@keyframes ms-soft {
+	0%,
+	34%,
+	62%,
+	100% {
+		box-shadow:
+			4px 4px 8px #b9c4d5,
+			-4px -4px 8px #fff,
+			inset 0 0 0 #b9c4d5,
+			inset 0 0 0 #fff;
+	}
+	42%,
+	54% {
+		box-shadow:
+			0 0 0 #b9c4d5,
+			0 0 0 #fff,
+			inset 3px 3px 6px #b9c4d5,
+			inset -3px -3px 6px #fff;
+	}
+}
+.sty.s-neu .dish {
+	left: 0;
+	top: 14px;
+	width: 172px;
+	height: 172px;
+	border-radius: 50%;
+	background: linear-gradient(145deg, #eef3fa, #d9e1ec);
+	box-shadow:
+		9px 9px 18px #b6c1d2,
+		-9px -9px 18px #fff;
+}
+.sty.s-neu .well {
+	left: 16px;
+	top: 30px;
+	width: 140px;
+	height: 140px;
+	border-radius: 50%;
+	box-shadow:
+		inset 6px 6px 12px #b9c4d5,
+		inset -6px -6px 12px #fff;
+}
+.sty.s-neu .k {
+	scale: 0.86;
+	filter: drop-shadow(3px 4px 4px rgb(130 145 170 / 0.6))
+		drop-shadow(-2px -2px 3px #fff);
+}
+.sty.s-neu :is(.k-spar, .k-edge, .k-line) {
+	display: none;
+}
+.sty.s-neu .k-bow {
+	fill: #3a62d8;
+}

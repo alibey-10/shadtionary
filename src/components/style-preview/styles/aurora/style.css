@@ -1,0 +1,86 @@
+.sty.s-aurora {
+	--ink: #fff;
+	--accent: #fff;
+	--on: #141a4a;
+	--bg: #070a22;
+	--r: 99px;
+	--k1: url(#sty-veil-a);
+	--k2: url(#sty-veil-b);
+	--k3: url(#sty-veil-c);
+	--k4: url(#sty-veil-d);
+	--ks: rgb(255 255 255 / 0.75);
+	--kw: 1.2;
+}
+/* Soft by their gradient, not by a blur, so moving them costs little. */
+.sty.s-aurora .veil {
+	border-radius: 50%;
+	background: radial-gradient(
+		closest-side,
+		var(--c),
+		color-mix(in srgb, var(--c) 62%, transparent) 34%,
+		color-mix(in srgb, var(--c) 20%, transparent) 68%,
+		transparent
+	);
+	animation-name: ms-veil;
+	animation-direction: alternate;
+}
+.sty.s-aurora .v1 {
+	--c: #10c9ae;
+	left: -120px;
+	top: -190px;
+	width: 520px;
+	height: 330px;
+	rotate: -14deg;
+}
+.sty.s-aurora .v2 {
+	--c: #3d6bff;
+	left: 120px;
+	top: -90px;
+	width: 420px;
+	height: 300px;
+	rotate: 24deg;
+	animation-direction: alternate-reverse;
+	--m: 0.8;
+}
+.sty.s-aurora .v3 {
+	--c: #8a35f2;
+	left: 210px;
+	top: 20px;
+	width: 380px;
+	height: 330px;
+	--m: 1.2;
+}
+.sty.s-aurora .v4 {
+	--c: #f0479f;
+	left: 90px;
+	top: 158px;
+	width: 440px;
+	height: 230px;
+	rotate: -10deg;
+	animation-direction: alternate-reverse;
+}
+.sty.s-aurora .v5 {
+	--c: #35c3f0;
+	left: 236px;
+	top: 34px;
+	width: 190px;
+	height: 150px;
+	--m: 0.7;
+}
+@keyframes ms-veil {
+	from {
+		transform: translate(-22px, -12px) scale(1);
+	}
+	to {
+		transform: translate(30px, 20px) scale(1.14);
+	}
+}
+.sty.s-aurora :is(.k-spar, .k-edge) {
+	display: none;
+}
+.sty.s-aurora .k-bow {
+	fill: #fff;
+}
+.sty.s-aurora .sh-btn.alt {
+	background: rgb(255 255 255 / 0.12);
+}

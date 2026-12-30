@@ -1,0 +1,51 @@
+.sty.s-boho {
+	--display: "Sty Folk", Georgia, serif;
+	--bg: #f3e3cf;
+	--ink: #6b2f1c;
+	--accent: #a9482a;
+	--on: #fff6e8;
+	--r: 99px 99px 6px 6px;
+	--k1: url(#sty-weave);
+	--k2: #e3a857;
+	--k3: #7d8f69;
+	--k4: url(#sty-weave);
+	--ks: #6b2f1c;
+	--kw: 2.6;
+}
+.sty.s-boho .sh-title {
+	font-size: 37px;
+	font-weight: 400;
+	line-height: 1.02;
+	letter-spacing: -0.02em;
+}
+.sty.s-boho .sh-logo {
+	font-weight: 400;
+	font-size: 13.5px;
+}
+.sty.s-boho .sh-btn {
+	padding: 9px 14px 7px;
+}
+.sty.s-boho .rug {
+	transform-origin: 363px 40px;
+	animation-name: ms-hang;
+	animation-direction: alternate;
+}
+@keyframes ms-hang {
+	from {
+		transform: skewX(-0.8deg);
+	}
+	to {
+		transform: skewX(0.8deg);
+	}
+}
+.sty.s-boho .sunny {
+	transform-origin: 236px 54px;
+	animation-name: ms-spin;
+	animation-timing-function: linear;
+	--m: 4;
+}
+.sty.s-boho .k-bow {
+	fill: #fff6e8;
+	stroke: #6b2f1c;
+	stroke-width: 1.4;
+}

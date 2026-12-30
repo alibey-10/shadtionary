@@ -1,0 +1,42 @@
+.sty.s-memphis {
+	--ink: #111;
+	--accent: #ff4d8d;
+	--on: #111;
+	--k1: #ffd23f;
+	--k2: #ff4d8d;
+	--k3: #ff4d8d;
+	--k4: #fff;
+	--kw: 3;
+	background:
+		radial-gradient(rgb(0 0 0 / 0.2) 1px, transparent 1.6px) 0 0 / 14px 14px,
+		#ffe3ee;
+}
+.sty.s-memphis .sh-title {
+	font-size: 37px;
+	font-weight: 900;
+	font-stretch: 112%;
+	text-shadow: 2.5px 2.5px 0 #ffd23f;
+}
+.sty.s-memphis .sh-line + .sh-line {
+	color: #2456d6;
+}
+.sty.s-memphis .sh-btn {
+	border: 2px solid #111;
+	padding-block: 5.5px;
+	border-radius: 99px;
+}
+.sty.s-memphis .sh-btn.alt {
+	background: #ffd23f;
+	border-radius: 0;
+	box-shadow: none;
+}
+.sty.s-memphis .float {
+	transform-box: fill-box;
+	transform-origin: center;
+	animation-name: ms-float;
+	animation-direction: alternate;
+}
+.sty.s-memphis .back {
+	animation-direction: alternate-reverse;
+	--m: 0.8;
+}

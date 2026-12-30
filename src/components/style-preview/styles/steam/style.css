@@ -1,0 +1,113 @@
+.sty.s-steam {
+	--display: "Sty Saloon", Georgia, serif;
+	--text: Georgia, "Times New Roman", serif;
+	--ink: #f3e2bd;
+	--accent: #c98f3c;
+	--on: #20130a;
+	--r: 4px;
+	--k1: #a4552a;
+	--k2: #e9d3a0;
+	--k3: #5a3018;
+	--k4: #c98f3c;
+	--ks: #f0cf85;
+	--kw: 2.4;
+	background:
+		radial-gradient(circle at 25% 40%, #4a2c18, transparent 60%), #20130a;
+}
+.sty.s-steam .sh-title {
+	font-size: 35px;
+	font-weight: 400;
+	line-height: 1.04;
+	letter-spacing: -0.02em;
+	color: transparent;
+	background:
+		linear-gradient(#fdeab0, #c98f3c 55%, #8c5720 72%, #f0cf85) 0 0 / 100%
+		36.4px;
+	-webkit-background-clip: text;
+	background-clip: text;
+	filter: drop-shadow(0 1.5px 0 #000);
+}
+.sty.s-steam .sh-logo {
+	font-weight: 400;
+}
+.sty.s-steam .sh-copy {
+	top: 58px;
+	width: 236px;
+}
+.sty.s-steam .sh-btn {
+	background: linear-gradient(#f3d48a, #c08a38);
+	box-shadow: inset 0 0 0 1px #6e4313;
+}
+.sty.s-steam .sh-btn.alt {
+	background: #3a2210;
+	box-shadow: inset 0 0 0 1.4px #c98f3c;
+}
+.sty.s-steam .sh-art {
+	transform: scale(0.64);
+	right: 6px;
+	top: 38px;
+}
+.sty.s-steam .k-line {
+	display: none;
+}
+.sty.s-steam .gear {
+	stroke: #3a2210;
+	stroke-width: 1;
+	animation-name: ms-spin;
+	animation-timing-function: linear;
+	--m: 2;
+}
+.sty.s-steam .gear.slow {
+	--m: 4.4;
+}
+.sty.s-steam .gear.back {
+	animation-direction: reverse;
+}
+.sty.s-steam .rim {
+	fill: none;
+	stroke: #6e4313;
+	stroke-width: 2;
+	opacity: 0.7;
+}
+.sty.s-steam .needle {
+	animation-name: ms-needle;
+	animation-direction: alternate;
+	--m: 0.3;
+}
+@keyframes ms-needle {
+	from {
+		transform: rotate(-40deg);
+	}
+	to {
+		transform: rotate(52deg);
+	}
+}
+.sty.s-steam .puff {
+	left: 236px;
+	bottom: 8px;
+	width: 34px;
+	height: 34px;
+	border-radius: 50%;
+	background: rgb(255 244 224 / 0.6);
+	filter: blur(9px);
+	animation-name: ms-puff;
+	animation-timing-function: ease-out;
+	--m: 0.6;
+}
+.sty.s-steam .puff.late {
+	left: 408px;
+	animation-delay: -1.4s;
+}
+@keyframes ms-puff {
+	0% {
+		opacity: 0;
+		transform: translateY(0) scale(0.5);
+	}
+	25% {
+		opacity: 1;
+	}
+	100% {
+		opacity: 0;
+		transform: translateY(-90px) scale(1.9);
+	}
+}

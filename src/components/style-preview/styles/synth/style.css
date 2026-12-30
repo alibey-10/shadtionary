@@ -1,0 +1,131 @@
+.sty.s-synth {
+	--ink: #ffe6f7;
+	--accent: #ff2e88;
+	--r: 2px;
+	--k1: #2b0a55;
+	--k2: #4a1080;
+	--k3: #4a1080;
+	--k4: #2b0a55;
+	--ks: #3df2ff;
+	--kw: 2.2;
+	background: linear-gradient(#14002e, #4a0d67 45%, #a81a6b 68%, #ff8a3d 74%);
+}
+.sty.s-synth .sh-copy {
+	top: 56px;
+}
+.sty.s-synth .sh-title {
+	font-size: 36px;
+	font-weight: 900;
+	font-stretch: 114%;
+	font-style: italic;
+	color: transparent;
+	background: linear-gradient(
+		#fff 8%,
+		#8be9ff 40%,
+		#23308f 52%,
+		#ff5fb4 60%,
+		#ffe1f2 94%
+	);
+	background-size: 100% 36px;
+	-webkit-background-clip: text;
+	background-clip: text;
+	padding-right: 8px;
+	filter: drop-shadow(0 0 1px #fff) drop-shadow(0 0 7px rgb(255 46 136 / 0.8));
+}
+.sty.s-synth .sh-text {
+	font-weight: 600;
+}
+.sty.s-synth .sh-logo {
+	font-style: italic;
+	font-weight: 900;
+	font-stretch: 115%;
+}
+.sty.s-synth .sh-btn {
+	background: #d3126a;
+	box-shadow: 0 0 11px #ff2e88;
+}
+.sty.s-synth .sh-btn.alt {
+	background: #1d0540;
+	color: #9ff8ff;
+	box-shadow:
+		inset 0 0 0 1.4px #3df2ff,
+		0 0 8px rgb(61 242 255 / 0.6);
+}
+.sty.s-synth .k {
+	filter: drop-shadow(0 0 5px rgb(61 242 255 / 0.8));
+}
+.sty.s-synth .k-bow {
+	fill: #3df2ff;
+}
+.sty.s-synth .sun {
+	left: 286px;
+	top: 40px;
+	width: 148px;
+	height: 148px;
+	border-radius: 50%;
+	background: linear-gradient(#ffe259, #ff2e88 80%);
+	mask-image: linear-gradient(
+		#000 46%,
+		transparent 46% 49%,
+		#000 49% 57%,
+		transparent 57% 61%,
+		#000 61% 69%,
+		transparent 69% 74%,
+		#000 74% 81%,
+		transparent 81% 87%,
+		#000 87%
+	);
+}
+.sty.s-synth .hills {
+	left: 0;
+	right: 0;
+	top: 158px;
+	height: 34px;
+	background: #2a0a4a;
+	clip-path: polygon(
+		0 60%,
+		8% 30%,
+		16% 70%,
+		26% 20%,
+		36% 65%,
+		44% 45%,
+		56% 90%,
+		64% 50%,
+		74% 25%,
+		84% 60%,
+		92% 35%,
+		100% 70%,
+		100% 100%,
+		0 100%
+	);
+}
+.sty.s-synth .road {
+	position: absolute;
+	left: -60%;
+	right: -60%;
+	top: 191px;
+	bottom: -60%;
+	background:
+		linear-gradient(#ff2e88 2px, transparent 2px) 0 0 / 100% 26px,
+		linear-gradient(90deg, #ff2e88 2px, transparent 2px) 0 0 / 40px 100%,
+		#12002a;
+	transform: perspective(180px) rotateX(58deg);
+	transform-origin: 50% 0;
+	animation-name: ms-road;
+	animation-timing-function: linear;
+}
+@keyframes ms-road {
+	to {
+		background-position:
+			0 26px,
+			0 0;
+	}
+}
+.sty.s-synth .edge {
+	left: 0;
+	right: 0;
+	top: 190px;
+	height: 2px;
+	background: #ffb3d9;
+	box-shadow: 0 0 10px #ff2e88;
+}

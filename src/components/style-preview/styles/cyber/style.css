@@ -1,0 +1,117 @@
+.sty.s-cyber {
+	--display: "Sty Tech", sans-serif;
+	--ink: #e9f7ff;
+	--accent: #fcee0a;
+	--on: #0b0618;
+	--r: 0;
+	--k1: #ff2a8a;
+	--k2: #1a0b30;
+	--k3: #1a0b30;
+	--k4: #ff2a8a;
+	--ks: #19e3ff;
+	--kw: 2.4;
+	background: linear-gradient(#0d0720, #3b1257 58%, #a01f6c);
+}
+.sty.s-cyber :is(.sh-copy, .sh-nav) {
+	z-index: 1;
+}
+.sty.s-cyber .haze {
+	position: absolute;
+	inset: 0;
+	background: linear-gradient(
+		90deg,
+		rgb(11 6 24 / 0.88) 40%,
+		rgb(11 6 24 / 0.1) 72%
+	);
+}
+.sty.s-cyber .signs {
+	filter: drop-shadow(0 0 5px #ff2a8a);
+	animation-name: ms-flicker;
+	animation-timing-function: linear;
+}
+.sty.s-cyber .sh-title {
+	font-size: 40px;
+	font-weight: 700;
+	line-height: 0.98;
+	text-transform: uppercase;
+	color: #fcee0a;
+	text-shadow:
+		2px 0 #ff2a8a,
+		-2px 0 #19e3ff;
+	animation-name: ms-glitch;
+	animation-timing-function: steps(1);
+}
+@keyframes ms-glitch {
+	0% {
+		transform: none;
+		clip-path: none;
+	}
+	70% {
+		transform: translateX(-4px) skewX(-8deg);
+		text-shadow:
+			5px 0 #ff2a8a,
+			-5px 0 #19e3ff;
+	}
+	74% {
+		transform: translateX(3px);
+		clip-path: polygon(
+			0 0,
+			100% 0,
+			100% 38%,
+			96% 38%,
+			96% 58%,
+			100% 58%,
+			100% 100%,
+			0 100%
+		);
+	}
+	78% {
+		transform: none;
+		clip-path: none;
+	}
+}
+.sty.s-cyber .sh-btn {
+	padding: 8px 14px;
+	clip-path: polygon(0 0, 100% 0, 100% 62%, calc(100% - 8px) 100%, 0 100%);
+}
+.sty.s-cyber .sh-btn.alt {
+	background: #19e3ff;
+	color: #0b0618;
+	box-shadow: none;
+}
+.sty.s-cyber .k {
+	filter: drop-shadow(0 0 7px rgb(25 227 255 / 0.8));
+}
+.sty.s-cyber .k-line {
+	display: none;
+}
+.sty.s-cyber .rain {
+	position: absolute;
+	inset: -40% -20%;
+	background:
+		linear-gradient(transparent 60%, rgb(200 235 255 / 0.55)) 0 0 / 23px 74px,
+		linear-gradient(transparent 70%, rgb(200 235 255 / 0.4)) 11px 30px / 37px
+		96px;
+	mask: repeating-linear-gradient(90deg, #000 0 1px, transparent 1px 11.5px);
+	rotate: 9deg;
+	animation-name: ms-rain;
+	animation-timing-function: linear;
+	animation-duration: 0.7s;
+}
+@keyframes ms-rain {
+	to {
+		background-position:
+			0 74px,
+			11px 126px;
+	}
+}
+.sty.s-cyber .tag {
+	position: absolute;
+	right: 14px;
+	bottom: 10px;
+	padding: 3px 6px;
+	font: 600 7.5px / 1 var(--mono);
+	color: #19e3ff;
+	background: #0b0618;
+	border-left: 2px solid #ff2a8a;
+}

@@ -1,0 +1,85 @@
+.sty.s-nb {
+	--bg: #c4f1e0;
+	--ink: #111;
+	--accent: #ff6b9d;
+	--on: #111;
+	--k1: #ffd23f;
+	--k2: #7c9cff;
+	--k3: #7c9cff;
+	--k4: #ff6b9d;
+	--kw: 3;
+}
+.sty.s-nb .sh-nav {
+	left: 0;
+	right: 0;
+	top: 0;
+	height: 34px;
+	padding: 0 22px;
+	background: #fff;
+	border-bottom: 3px solid #111;
+	font-weight: 700;
+}
+.sty.s-nb .sh-title {
+	font-weight: 900;
+}
+.sty.s-nb .sh-line + .sh-line {
+	width: fit-content;
+	margin: 1px 0 0 -3px;
+	padding: 0 7px 3px;
+	background: #ffd23f;
+	border: 3px solid #111;
+}
+.sty.s-nb .sh-text {
+	font-weight: 600;
+}
+.sty.s-nb .sh-btn {
+	border: 3px solid #111;
+	padding: 5px 10px;
+	font-weight: 800;
+	box-shadow: 4px 4px 0 #111;
+	animation-name: ms-press;
+	animation-timing-function: ease-out;
+}
+.sty.s-nb .sh-btn.alt {
+	background: #fff;
+	box-shadow: 4px 4px 0 #111;
+	animation-name: none;
+}
+@keyframes ms-press {
+	0%,
+	30%,
+	50%,
+	100% {
+		transform: translate(0, 0);
+		box-shadow: 4px 4px 0 #111;
+	}
+	36%,
+	44% {
+		transform: translate(4px, 4px);
+		box-shadow: 0 0 0 #111;
+	}
+}
+.sty.s-nb .sh-art {
+	right: 26px;
+	top: 52px;
+	width: 144px;
+	height: 174px;
+	background: #fff;
+	border: 3px solid #111;
+	border-radius: 10px;
+	box-shadow: 7px 7px 0 #111;
+	overflow: hidden;
+}
+.sty.s-nb .star {
+	position: absolute;
+	right: 8px;
+	top: 40px;
+	width: 48px;
+	fill: #ffd23f;
+	stroke: #111;
+	stroke-width: 6;
+	stroke-linejoin: round;
+	animation-name: ms-spin;
+	animation-timing-function: linear;
+	animation-duration: 9s;
+}

@@ -1,0 +1,98 @@
+.sty.s-stained {
+	--display: "Sty Folk", Georgia, serif;
+	--bg: #17131c;
+	--ink: #221a2b;
+	--accent: #b3202e;
+	--logo: #ffbf3a;
+	--r: 3px;
+	--k1: #d8323e;
+	--k2: #8f3fc0;
+	--k3: #3aa0dc;
+	--k4: #d8323e;
+	--ks: #17131c;
+	--kw: 4.6;
+}
+.sty.s-stained .sh-nav {
+	top: 7px;
+	color: #fdf0cf;
+}
+.sty.s-stained .sh-logo {
+	font-weight: 400;
+	font-size: 14px;
+}
+.sty.s-stained .sh-copy {
+	left: 26px;
+	top: 60px;
+	width: 226px;
+}
+.sty.s-stained .sh-title {
+	font-size: 38px;
+	font-weight: 400;
+	line-height: 1.04;
+	letter-spacing: -0.01em;
+}
+.sty.s-stained .sh-l {
+	color: #b3202e;
+	-webkit-text-stroke: 2.6px #17131c;
+	paint-order: stroke fill;
+}
+.sty.s-stained .sh-word:nth-child(2) .sh-l {
+	color: #1c7a52;
+}
+.sty.s-stained .sh-word:nth-child(3) .sh-l,
+.sty.s-stained .sh-line + .sh-line .sh-word:first-child .sh-l {
+	color: #1c4fb4;
+}
+.sty.s-stained .sh-word .sh-l {
+	filter: brightness(1.25);
+}
+.sty.s-stained .sh-btn {
+	background: linear-gradient(120deg, #a51a28, #cf3341 50%, #a51a28);
+	box-shadow: 0 0 0 3px #17131c;
+}
+.sty.s-stained .sh-btn.alt {
+	margin-left: 5px;
+	background: linear-gradient(120deg, #ffcf5a, #ffe6a0 50%, #ffc742);
+	box-shadow: 0 0 0 3px #17131c;
+}
+.sty.s-stained .k {
+	animation-duration: 6s;
+}
+.sty.s-stained .k-line {
+	stroke-width: 2.2;
+}
+.sty.s-stained .k-bow {
+	stroke: #17131c;
+	stroke-width: 2;
+	fill: #fff1c4;
+}
+.sty.s-stained .sh-art {
+	transform: scale(0.9);
+}
+.sty.s-stained .light {
+	position: absolute;
+	inset: 36px 0 0;
+	background:
+		radial-gradient(
+			circle at 50% 50%,
+			rgb(255 255 235 / 0.75),
+			rgb(255 255 255 / 0) 30%
+		)
+		0 0 / 200% 200%,
+		linear-gradient(rgb(255 255 255 / 0.12), rgb(0 0 30 / 0.3));
+	mix-blend-mode: soft-light;
+	animation-name: ms-daylight;
+	animation-direction: alternate;
+}
+@keyframes ms-daylight {
+	from {
+		background-position:
+			10% 30%,
+			0 0;
+	}
+	to {
+		background-position:
+			0% 70%,
+			0 0;
+	}
+}

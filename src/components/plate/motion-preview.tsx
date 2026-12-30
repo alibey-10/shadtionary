@@ -5,11 +5,8 @@ import {
 } from "@/components/style-preview/style-stage";
 import { TransitionStage } from "@/components/transition-preview/transition-stage";
 import { MOTION, type MotionItem, type MotionKind, shotOf } from "@/lib/motion";
-import "@/components/style-preview/style-preview.css";
-import "@/components/style-preview/style-preview-screens.css";
-import "@/components/style-preview/style-preview-crafts.css";
-import "@/components/style-preview/style-preview-aesthetics.css";
-import "@/components/style-preview/style-preview-surfaces.css";
+import "@/components/style-preview/base.css";
+import "@/components/style-preview/style-css";
 import "@/components/transition-preview/transition-preview.css";
 import "./motion-preview.css";
 

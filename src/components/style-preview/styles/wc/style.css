@@ -1,0 +1,110 @@
+.sty.s-wc {
+	--display: "Sty Serif", Georgia, serif;
+	--text: var(--display);
+	--ink: #23324a;
+	--bg: #fbf8f1;
+	--accent: #3d7ea6;
+	--k1: #e76f6a;
+	--k2: #f3b95f;
+	--k3: #5aa9d6;
+	--k4: #e76f6a;
+	--ks: #23324a;
+	--kw: 1.1;
+	font-size: 12px;
+	line-height: 1.3;
+	font-weight: 600;
+}
+.sty.s-wc .sh-title {
+	font-size: 45px;
+	font-weight: 700;
+	line-height: 0.9;
+	letter-spacing: -0.02em;
+}
+.sty.s-wc :is(.sh-nav, .sh-btn) {
+	font-size: 11px;
+}
+.sty.s-wc .sh-logo {
+	font-size: 16px;
+}
+.sty.s-wc .paint {
+	position: absolute;
+	inset: 0;
+	filter: url(#sty-wc);
+}
+.sty.s-wc .paint i {
+	border-radius: 50%;
+	mix-blend-mode: multiply;
+	opacity: 0.42;
+	box-shadow: inset 0 0 12px rgb(0 40 80 / 0.35);
+	animation-name: ms-bleed;
+	animation-direction: alternate;
+}
+.sty.s-wc .p1 {
+	left: 262px;
+	top: 44px;
+	width: 176px;
+	height: 150px;
+	background: #7cc0e4;
+}
+.sty.s-wc .p2 {
+	left: 6px;
+	top: 98px;
+	width: 180px;
+	height: 38px;
+	background: #f7c873;
+	animation-direction: alternate-reverse;
+}
+.sty.s-wc .p3 {
+	left: 300px;
+	top: 178px;
+	width: 180px;
+	height: 80px;
+	background: #9ccf9a;
+}
+@keyframes ms-bleed {
+	from {
+		transform: scale(0.94);
+	}
+	to {
+		transform: scale(1.05) translate(2%, 1%);
+	}
+}
+.sty.s-wc .k-p {
+	opacity: 0.78;
+	mix-blend-mode: multiply;
+}
+.sty.s-wc .k {
+	filter: url(#sty-wet);
+}
+.sty.s-wc :is(.k-spar, .k-line) {
+	display: none;
+}
+.sty.s-wc .k-edge {
+	opacity: 0.5;
+}
+.sty.s-wc .sh-btn {
+	position: relative;
+	background: none;
+	color: #fff;
+}
+.sty.s-wc .sh-btn::before {
+	content: "";
+	position: absolute;
+	inset: 0;
+	z-index: -1;
+	border-radius: 9px;
+	background: #2f6f98;
+	filter: url(#sty-wet);
+}
+.sty.s-wc .sh-btn.alt {
+	color: var(--ink);
+	box-shadow: none;
+}
+.sty.s-wc .sh-btn.alt::before {
+	background: rgb(243 185 95 / 0.55);
+}
+.sty.s-wc .noise {
+	mix-blend-mode: multiply;
+	opacity: 0.16;
+	animation: none;
+}
