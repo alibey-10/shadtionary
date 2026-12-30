@@ -68,7 +68,7 @@ export function MotionGallery({
 				) : null}
 				<h1>
 					{kind === "styles"
-						? `One page, ${items.length} visual styles`
+						? `${items.length} Visual Styles Built for AI Agents`
 						: "“Make it smooth” is not a transition"}
 				</h1>
 				<p>{intro}</p>
