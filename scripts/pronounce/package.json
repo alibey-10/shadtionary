@@ -1,0 +1,11 @@
+{
+  "name": "shadtionary-pronounce",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "generate": "bun generate.mjs"
+  },
+  "dependencies": {
+    "kokoro-js": "1.2.1"
+  }
+}

@@ -3,6 +3,7 @@ import * as React from "react";
 import { CopyButton } from "@/components/copy-button";
 import { MotionControls, useSpeed } from "@/components/motion-controls";
 import { PromptButton, promptsOf } from "@/components/prompt-button";
+import { SayButton } from "@/components/say-button";
 import { BarGlass } from "@/components/site-glass";
 import { Synonyms } from "@/components/synonyms";
 import { splitAka } from "@/lib/words";
@@ -225,7 +226,15 @@ export function MotionPlate({
 				) : null}
 				<div className="mdetail lifted">
 					<div className="mdetail-info mhead" aria-live="polite">
-						<h2>{item.name}</h2>
+						{kind === "styles" ? (
+							<div className="say-line">
+								<h2>{item.name}</h2>
+								{"\u00a0"}
+								<SayButton slug={item.slug} name={item.name} onSwitch />
+							</div>
+						) : (
+							<h2>{item.name}</h2>
+						)}
 						<Synonyms
 							items={splitAka(item.aka)}
 							variant="chips"

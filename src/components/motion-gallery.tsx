@@ -6,6 +6,7 @@ import { MovingWord } from "@/components/moving-word";
 import { MotionPreview, usePlayback } from "@/components/plate/motion-preview";
 import { MOTION, type MotionItem, type MotionKind, shotOf } from "@/lib/motion";
 import "@/components/plate/plate.css";
+import { SayButton } from "@/components/say-button";
 import { StyleSky } from "@/components/style-sky";
 import { Synonyms } from "@/components/synonyms";
 import { TransitionSky } from "@/components/transition-sky";
@@ -145,11 +146,16 @@ function Card({
 					</button>
 				) : null}
 			</div>
-			<h3 className="lcard-name">
-				<Link to={detailTo} params={{ slug: detailSlug }}>
-					{item.name}
-				</Link>
-			</h3>
+			<div className="lcard-head">
+				<h3 className="lcard-name">
+					<Link to={detailTo} params={{ slug: detailSlug }}>
+						{item.name}
+					</Link>
+				</h3>
+				{kind === "styles" ? (
+					<SayButton slug={item.slug} name={item.name} className="ghost" />
+				) : null}
+			</div>
 			<Synonyms
 				items={splitAka(item.aka)}
 				variant="chips"
