@@ -123,7 +123,7 @@ A named way in which A becomes B and stays B on the web, whether that is a whole
 _Avoid_: Animation, effect, cut
 
 **Transition preview**:
-The looping, read-only animation on a Transition card, showing a view A changing into a view B and, mostly, back. Each view is one big letter, rows with a letter each when parts of a view move, or the thing itself when the motion is inside a page. The list plays all at one slower pace; the **Transition page** and the **Quick view** play at the duration in the prompt. Every color has one meaning, see `design.md`.
+The animation on a Transition card, showing a view A changing into a view B and, mostly, back. Each view is one big letter, rows with a letter each when parts of a view move, or the thing itself when the motion is inside a page. Cards in the list rest on their telling frame until hovered or played at one slower pace; the **Transition page** and the **Quick view** play at the duration in the prompt. Every color has one meaning, see `design.md`.
 _Avoid_: Demo, Style preview
 
 **Transition page**:
@@ -135,7 +135,7 @@ _Avoid_: Detail view, showcase
 _Avoid_: Home view, slideshow
 
 **Transition notes**:
-The same as **Style notes**, for a Transition: `src/contstants/transition-notes.json`. A new Transition needs its notes; the tests fail without them.
+The same as **Style notes**, for a Transition: `src/contstants/transition-notes.json`, plus four `fixes` ("Not quite right?" follow-up prompts for common mistakes). A new Transition needs its notes and fixes; the tests fail without them.
 _Avoid_: Repeating the description, praise
 
 **Page motion**:

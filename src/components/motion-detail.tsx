@@ -6,6 +6,7 @@ import { Crumbs } from "@/components/crumbs";
 import { Section } from "@/components/entry/prose";
 import { WordLinks } from "@/components/entry/word-links";
 import { MotionControls, useSpeed } from "@/components/motion-controls";
+import { MotionFixes } from "@/components/motion-fixes";
 import { BrowserChrome } from "@/components/plate/browser-chrome";
 import "@/components/plate/clay-rim.css";
 import {
@@ -153,6 +154,12 @@ export function MotionDetail({
 						<Fit title="Less good for" icon={Cancel01Icon} list={notes.avoid} />
 					</div>
 				</Section>
+
+				{kind === "transitions" && notes.fixes?.length ? (
+					<Section title="Not quite right?">
+						<MotionFixes fixes={notes.fixes} />
+					</Section>
+				) : null}
 
 				{item.how ? (
 					<Section title="Built with">

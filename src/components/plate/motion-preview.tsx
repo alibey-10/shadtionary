@@ -66,7 +66,7 @@ export const rest = (el: Element | null, item: MotionItem) =>
 	seek(el, still(item));
 
 /** Starts a transition again, just before it moves. */
-const restart = (el: Element | null) => seek(el, 0.27 * PASS);
+export const restart = (el: Element | null) => seek(el, 0.27 * PASS);
 
 /** Skips the wait on a view that holds still, to just before it changes. */
 export function skipWait(el: Element | null, slug: string) {

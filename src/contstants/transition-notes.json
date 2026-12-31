@@ -36,6 +36,24 @@
 				"slug": "blur-fade",
 				"text": "Blur fade also softens both views, so they look out of focus while they change."
 			}
+		],
+		"fixes": [
+			{
+				"problem": "Pages flash white in between",
+				"prompt": "Crossfade both pages on top of each other in the same spot so opacity overlaps evenly instead of fading out to a blank background first."
+			},
+			{
+				"problem": "Feels too slow when clicking around",
+				"prompt": "Shorten the crossfade to 150ms to 200ms with ease-in-out so quick navigation never feels sluggish."
+			},
+			{
+				"problem": "Text looks double-exposed halfway",
+				"prompt": "If both pages are dense text, switch to a short fade through where the old view fades out first before the new one fades in."
+			},
+			{
+				"problem": "Page jumps slightly while fading",
+				"prompt": "Lock both views to the same top position during the crossfade and reserve height so layout never shifts as opacity changes."
+			}
 		]
 	},
 	"fade-through": {
@@ -74,6 +92,24 @@
 			{
 				"slug": "shared-axis",
 				"text": "Shared axis fades too, but both views shift in one direction."
+			}
+		],
+		"fixes": [
+			{
+				"problem": "Looks like an abrupt blink",
+				"prompt": "Slow the fade through slightly to 300ms total and overlap the fade-in softly so the brief empty beat never reads like a harsh blink."
+			},
+			{
+				"problem": "Old and new views overlap anyway",
+				"prompt": "Finish fading the outgoing view to opacity 0 during the first 100ms before starting the incoming view fade and scale."
+			},
+			{
+				"problem": "Growth feels too bouncy or dramatic",
+				"prompt": "Start the incoming view at scale 0.92 with ease-out and no overshoot so the settle feels calm rather than bouncy."
+			},
+			{
+				"problem": "Feels wrong for step-by-step flow",
+				"prompt": "Use a shared axis slide instead of fade through when tabs have a clear left-to-right order so direction shows."
 			}
 		]
 	},
@@ -114,6 +150,24 @@
 				"slug": "text-morph",
 				"text": "Text morph keeps the letters both words share. Blur fade replaces the whole word at once."
 			}
+		],
+		"fixes": [
+			{
+				"problem": "Lags or stutters on mobile",
+				"prompt": "Lower the blur radius to 4px to 6px and animate only small elements like a single word or badge, not the whole page."
+			},
+			{
+				"problem": "Edge looks harshly cropped while blurred",
+				"prompt": "Add a few pixels of padding and remove overflow clipping around the text so the blur halo fades out naturally."
+			},
+			{
+				"problem": "Text jumps to a new width",
+				"prompt": "Reserve the width of the widest word or stack old and new text in the same grid cell so surrounding copy stays still."
+			},
+			{
+				"problem": "Feels foggy or hard to read",
+				"prompt": "Finish sharpening the incoming view faster over 250ms with ease-out so the text is crisp as soon as the eye lands on it."
+			}
 		]
 	},
 	"fade-up": {
@@ -152,6 +206,24 @@
 			{
 				"slug": "stagger",
 				"text": "Stagger is about timing: its parts often fade up, but one after another."
+			}
+		],
+		"fixes": [
+			{
+				"problem": "Stays invisible when scrolling fast",
+				"prompt": "Trigger the observer early with a small negative bottom margin and reveal each section within 300ms so fast scrolling never shows blank gaps."
+			},
+			{
+				"problem": "Replays every time I scroll back up",
+				"prompt": "Unobserve each section after it fades in once so content that has already appeared stays visible when scrolling up."
+			},
+			{
+				"problem": "Slides up too far and feels jumpy",
+				"prompt": "Reduce the starting offset to 12px instead of a large distance so the entrance feels calm and grounded."
+			},
+			{
+				"problem": "Above-the-fold text waits to appear",
+				"prompt": "Leave hero content visible on load and apply fade up only to sections that begin below the first screen."
 			}
 		]
 	},
@@ -192,6 +264,24 @@
 				"slug": "shared-axis",
 				"text": "Shared axis moves both views a short distance and fades them, instead of crossing the whole screen."
 			}
+		],
+		"fixes": [
+			{
+				"problem": "Gap shows between the two screens",
+				"prompt": "Translate both views together edge to edge from 0% to -100% and 100% to 0% using the exact same 300ms duration and easing."
+			},
+			{
+				"problem": "Back slides the wrong direction",
+				"prompt": "Reverse the horizontal direction when going back so the previous view enters from the left and pushes the current one out right."
+			},
+			{
+				"problem": "Shows a horizontal scrollbar while moving",
+				"prompt": "Clip the transition wrapper horizontally with overflow-x: clip so off-screen slides never cause the page width to grow."
+			},
+			{
+				"problem": "Feels too heavy on wide desktop screens",
+				"prompt": "Keep full-width push for carousels and phones, or switch to a subtle 30px shared axis shift on wide desktop layouts."
+			}
 		]
 	},
 	"slide-over": {
@@ -230,6 +320,24 @@
 			{
 				"slug": "bottom-sheet",
 				"text": "A bottom sheet comes from below and leaves a strip of the page behind it visible."
+			}
+		],
+		"fixes": [
+			{
+				"problem": "Old page stays flat and bright",
+				"prompt": "Shift the outgoing view 30% to the left and fade a soft dim layer over it while the incoming view slides in above."
+			},
+			{
+				"problem": "Missing depth between the two views",
+				"prompt": "Add a soft left-edge shadow to the incoming view so it clearly reads as sitting on top of the previous screen."
+			},
+			{
+				"problem": "Lands too fast and slams at the end",
+				"prompt": "Use cubic-bezier(0.32, 0.72, 0, 1) over 350ms so the incoming screen starts briskly and settles gently."
+			},
+			{
+				"problem": "Back button does not reverse it",
+				"prompt": "Play the reverse on back navigation so the top view slides off right while the underlying view returns from -30% to 0%."
 			}
 		]
 	},
@@ -270,6 +378,24 @@
 				"slug": "footer-reveal",
 				"text": "In a footer reveal, the page lifts up while you scroll. An uncover goes to the side after a tap."
 			}
+		],
+		"fixes": [
+			{
+				"problem": "Old view goes behind the new one",
+				"prompt": "Keep the outgoing view on a higher z-index above the incoming view so it visibly peels away to reveal the screen underneath."
+			},
+			{
+				"problem": "Waiting view pops in instead of sitting still",
+				"prompt": "Mount the underlying view at full opacity underneath before starting the slide so it is already waiting when uncovered."
+			},
+			{
+				"problem": "Edge feels flat as it slides away",
+				"prompt": "Add a soft shadow along the left edge of the leaving view and subtly clear a dim layer on the view beneath."
+			},
+			{
+				"problem": "Going forward feels inconsistent",
+				"prompt": "Pair uncover with slide over on forward navigation so opening slides a screen on top and going back lifts it away."
+			}
 		]
 	},
 	"shared-axis": {
@@ -308,6 +434,24 @@
 			{
 				"slug": "fade-through",
 				"text": "Fade through has no direction: the new view grows a little instead of moving sideways."
+			}
+		],
+		"fixes": [
+			{
+				"problem": "Moves too far and looks like a full slide",
+				"prompt": "Shorten the shift to 30px on both sides so the motion stays subtle and never feels like a full-width page push."
+			},
+			{
+				"problem": "Old and new text collide halfway",
+				"prompt": "Fade the outgoing step out completely during the first third of the 300ms transition before bringing the next step in."
+			},
+			{
+				"problem": "Back goes the same direction as Next",
+				"prompt": "Flip the sign of the 30px offset on back navigation so stepping backward moves left to right instead of right to left."
+			},
+			{
+				"problem": "Outer page jumps in height",
+				"prompt": "Keep both views inside a relative container or smoothly adjust height so the form footer never snaps mid-step."
 			}
 		]
 	},
@@ -348,6 +492,24 @@
 				"slug": "slide-over",
 				"text": "Slide over brings a whole page in from the side and covers everything."
 			}
+		],
+		"fixes": [
+			{
+				"problem": "Vanishes when I close it",
+				"prompt": "Animate closing the bottom sheet too: slide it back down to the bottom edge in 250ms, ease-in, while the dimmed page returns to 100% scale."
+			},
+			{
+				"problem": "Feels too slow",
+				"prompt": "Shorten the open to 280ms and close to 200ms with cubic-bezier(0.32, 0.72, 0, 1) so the sheet feels brisk and settles cleanly."
+			},
+			{
+				"problem": "Covers the whole desktop screen",
+				"prompt": "Keep the bottom sheet within max-width 480px centered on desktop, or switch to a 150ms centered Scale in above 768px."
+			},
+			{
+				"problem": "Background page still scrolls behind it",
+				"prompt": "Lock body scroll while the bottom sheet is open and close it on backdrop click, Escape, or swipe down."
+			}
 		]
 	},
 	"push-menu": {
@@ -386,6 +548,24 @@
 			{
 				"slug": "push",
 				"text": "A push replaces the whole view. Here part of the old page stays."
+			}
+		],
+		"fixes": [
+			{
+				"problem": "Menu covers the page instead of pushing it",
+				"prompt": "Translate both the page wrapper and the menu together by the same distance so the menu edge stays attached to the page."
+			},
+			{
+				"problem": "Visible part of the page stays clickable",
+				"prompt": "Dim the exposed page slice and turn a click or tap anywhere on it into closing the menu back to the left."
+			},
+			{
+				"problem": "Background scrolls sideways when open",
+				"prompt": "Clip horizontal overflow on the outer shell and lock vertical scrolling on the page while the menu is open."
+			},
+			{
+				"problem": "Movement stutters on mobile devices",
+				"prompt": "Animate only transform: translateX on the page and menu layers instead of animating left or margin-left."
 			}
 		]
 	},
@@ -426,6 +606,24 @@
 				"slug": "toast-stacking",
 				"text": "Toasts are small and stack up by themselves as messages come in."
 			}
+		],
+		"fixes": [
+			{
+				"problem": "Sections never stick while scrolling",
+				"prompt": "Remove overflow: hidden on ancestor wrappers so position: sticky works, and give each card an increasing top offset of about 40px."
+			},
+			{
+				"problem": "Tall section cuts off before I read it",
+				"prompt": "Keep each stacked section shorter than the viewport height so the user never gets trapped below the bottom edge."
+			},
+			{
+				"problem": "Cards pile up flat with no depth",
+				"prompt": "Scale each covered section gently down to 95% with scroll progress and add a subtle top shadow on incoming cards."
+			},
+			{
+				"problem": "Feels choppy when scrolling fast",
+				"prompt": "Drive the sticky scale directly from scroll progress using animation-timeline: view() with no time-based duration or easing."
+			}
 		]
 	},
 	"footer-reveal": {
@@ -464,6 +662,24 @@
 			{
 				"slug": "stacking-sections",
 				"text": "There, the next section slides on top. Here, it is underneath and holds still."
+			}
+		],
+		"fixes": [
+			{
+				"problem": "Footer scrolls normally instead of waiting",
+				"prompt": "Give the footer position: sticky with bottom: 0 and place the main page above it with a higher z-index and solid background."
+			},
+			{
+				"problem": "Tall footer cuts off its bottom links",
+				"prompt": "When the footer is taller than the viewport, turn off sticky reveal and let it scroll normally so every link stays reachable."
+			},
+			{
+				"problem": "Main page looks transparent over footer",
+				"prompt": "Set an opaque background color on the page wrapper and add a soft shadow along its bottom edge as it lifts off the footer."
+			},
+			{
+				"problem": "Feels laggy or disconnected from scroll",
+				"prompt": "Remove any transition duration or easing so the reveal stays locked directly to the scrollbar in both directions."
 			}
 		]
 	},
@@ -504,6 +720,24 @@
 				"slug": "reorder",
 				"text": "In a reorder, the items themselves change places. Here only the highlight does."
 			}
+		],
+		"fixes": [
+			{
+				"problem": "Highlight blinks instead of gliding",
+				"prompt": "Render one shared indicator element for the whole tab row and move it with transform instead of toggling a background on each tab."
+			},
+			{
+				"problem": "Wrong width on longer tab labels",
+				"prompt": "Measure the active tab offsetLeft and width dynamically and update the indicator size on resize and font load."
+			},
+			{
+				"problem": "Jumps from the corner on first load",
+				"prompt": "Place the indicator immediately at the active tab on initial render and enable the 250ms transition only after the first switch."
+			},
+			{
+				"problem": "Arrow keys do not move it",
+				"prompt": "Wire keyboard Left and Right navigation on the tablist to update the active tab so the indicator slides on keyboard changes too."
+			}
 		]
 	},
 	"icon-swap": {
@@ -542,6 +776,24 @@
 			{
 				"slug": "button-loading",
 				"text": "Button loading waits in the middle until something is done. An icon swap happens at once."
+			}
+		],
+		"fixes": [
+			{
+				"problem": "Button jumps width during the swap",
+				"prompt": "Stack both icons in the same CSS grid cell inside a fixed-size button so the outer button dimensions never shift."
+			},
+			{
+				"problem": "Both icons appear side by side",
+				"prompt": "Give both icons grid-area: 1 / 1 and toggle opacity, scale, and blur in place instead of rendering them sequentially."
+			},
+			{
+				"problem": "Swap feels stiff like a hard cut",
+				"prompt": "Scale the outgoing icon down to 0.5 with a light blur as it fades out while the incoming icon grows from 0.5 over 200ms ease-out."
+			},
+			{
+				"problem": "Screen reader misses the new state",
+				"prompt": "Update aria-label or aria-pressed on the button when swapping icons so assistive tech announces the changed action."
 			}
 		]
 	},
@@ -582,6 +834,24 @@
 				"slug": "skeleton-reveal",
 				"text": "A skeleton stands in for content that loads. Here the button itself shows the wait."
 			}
+		],
+		"fixes": [
+			{
+				"problem": "Button changes width and shifts neighbors",
+				"prompt": "Place the label, spinner, and check inside the same grid cell so the button always holds the width of its widest state."
+			},
+			{
+				"problem": "Spinner flashes too fast on quick saves",
+				"prompt": "Keep the spinner visible for at least 600ms before showing the check so fast network responses do not flicker."
+			},
+			{
+				"problem": "Users can click twice while saving",
+				"prompt": "Set aria-disabled or disabled on the button during loading and ignore repeat clicks until the request finishes."
+			},
+			{
+				"problem": "Stays stuck on check after error or success",
+				"prompt": "Return to the label after 2 seconds on success, and restore it immediately with an inline error message if saving fails."
+			}
 		]
 	},
 	"list-add": {
@@ -620,6 +890,24 @@
 			{
 				"slug": "expand",
 				"text": "An expanded row was already there and gets taller. Here a whole row is new."
+			}
+		],
+		"fixes": [
+			{
+				"problem": "Rows below jump instead of sliding",
+				"prompt": "Wrap each row in a CSS grid animating grid-template-rows from 0fr to 1fr over 300ms ease-out so neighbors glide into place."
+			},
+			{
+				"problem": "Deleted row vanishes abruptly",
+				"prompt": "Keep the row mounted until its 300ms fade and collapse finish, then remove it from state once the transition ends."
+			},
+			{
+				"problem": "Glitches when deleting two fast",
+				"prompt": "Key each row by a stable unique ID and let every exiting row track its own collapse independently without cancelling neighbors."
+			},
+			{
+				"problem": "Content squishes while expanding",
+				"prompt": "Put overflow: hidden on the inner wrapper inside the 0fr-to-1fr grid track so row text clips cleanly instead of squashing."
 			}
 		]
 	},
@@ -660,6 +948,24 @@
 				"slug": "stacking-sections",
 				"text": "Stacking sections are large, and pile up while you scroll."
 			}
+		],
+		"fixes": [
+			{
+				"problem": "Toasts cover each other completely",
+				"prompt": "Offset each older toast slightly upward and scale it down 5% per step behind the newest toast, showing at most three at once."
+			},
+			{
+				"problem": "Cannot read older notifications",
+				"prompt": "Expand the stack into an evenly spaced vertical list on hover or keyboard focus so every visible toast can be read easily."
+			},
+			{
+				"problem": "Closing the front toast makes others jump",
+				"prompt": "Animate remaining toasts forward smoothly over 350ms ease-out as soon as the front toast slides down and dismisses."
+			},
+			{
+				"problem": "Hovering disappears mid-dismissal",
+				"prompt": "Pause auto-dismiss timers while the pointer rests on the toast stack or focus is inside any toast."
+			}
 		]
 	},
 	"skeleton-reveal": {
@@ -698,6 +1004,24 @@
 			{
 				"slug": "blur-fade",
 				"text": "A blur fade starts from a blurred view of real content, not from grey shapes."
+			}
+		],
+		"fixes": [
+			{
+				"problem": "Content jumps when data arrives",
+				"prompt": "Match every skeleton placeholder width, height, and spacing to the real element it replaces so nothing shifts on swap."
+			},
+			{
+				"problem": "All lines pop in harshly at once",
+				"prompt": "Crossfade each real element over its skeleton in the same grid cell from top to bottom over 300ms total with ease-out."
+			},
+			{
+				"problem": "Refreshes blank out existing content",
+				"prompt": "Use the skeleton reveal only on the first load; on background refreshes, keep existing content visible until new data arrives."
+			},
+			{
+				"problem": "Skeleton pulses too aggressively",
+				"prompt": "Keep any loading shimmer subtle and slow, and crossfade gently into the real card as soon as data is ready."
 			}
 		]
 	},
@@ -738,6 +1062,24 @@
 				"slug": "split-text",
 				"text": "In a split text reveal, words come in once. Rolling digits replace what was there."
 			}
+		],
+		"fixes": [
+			{
+				"problem": "Whole number shakes sideways while rolling",
+				"prompt": "Apply font-variant-numeric: tabular-nums so every digit occupies the exact same width and neighboring digits stay still."
+			},
+			{
+				"problem": "Unchanged digits spin unnecessarily",
+				"prompt": "Animate only the digit columns whose value actually changed so a change from 41 to 42 rolls only the final digit."
+			},
+			{
+				"problem": "Lower numbers roll the wrong way",
+				"prompt": "Reverse the strip travel direction when the new digit is smaller than the old one so decreases roll smoothly downward."
+			},
+			{
+				"problem": "Screen reader reads every rolling digit",
+				"prompt": "Hide the animated digit strips with aria-hidden and expose only the final formatted number to screen readers."
+			}
 		]
 	},
 	"text-morph": {
@@ -776,6 +1118,24 @@
 			{
 				"slug": "rolling-digits",
 				"text": "Rolling digits move up and down in a window and suit numbers."
+			}
+		],
+		"fixes": [
+			{
+				"problem": "Button resizes as the word changes",
+				"prompt": "Reserve the width of the longer label so the button never pushes nearby controls while morphing between words."
+			},
+			{
+				"problem": "Shared letters jump instead of gliding",
+				"prompt": "Assign matching keys or layout IDs to letters both words share so they glide into their new spots over 300ms ease-in-out."
+			},
+			{
+				"problem": "New and old letters pile on top",
+				"prompt": "Fade removed letters out cleanly and fade added letters in separately without blocking the path of shared letters."
+			},
+			{
+				"problem": "Screen reader spells out single letters",
+				"prompt": "Mark the per-letter spans aria-hidden and keep a clean accessible label or visually hidden full word for assistive tech."
 			}
 		]
 	},
@@ -816,6 +1176,24 @@
 				"slug": "stagger",
 				"text": "Stagger is any row of parts with a delay between them. This is one for words, with an edge that hides them."
 			}
+		],
+		"fixes": [
+			{
+				"problem": "Bottom of g, y, or p gets clipped",
+				"prompt": "Add slight bottom padding to each clipped word mask so descenders never get cut off when words rest in place."
+			},
+			{
+				"problem": "Feels slow on a long headline",
+				"prompt": "Shorten the stagger delay between words so the entire headline finishes rising in roughly 800ms or less."
+			},
+			{
+				"problem": "Screen reader pauses after every word",
+				"prompt": "Keep the real headline text readable as one sentence with an aria-label or sr-only copy while hiding split spans from assistive tech."
+			},
+			{
+				"problem": "Replays awkwardly on resize or wrap",
+				"prompt": "Play the word-by-word reveal once on initial view and skip re-splitting or replaying when the viewport resizes."
+			}
 		]
 	},
 	"zoom": {
@@ -854,6 +1232,24 @@
 			{
 				"slug": "container-transform",
 				"text": "In a container transform, one card grows into the next view. A zoom scales both views as a whole."
+			}
+		],
+		"fixes": [
+			{
+				"problem": "Feels too intense or dizzying",
+				"prompt": "Keep the scale range subtle: grow the outgoing view only to 115% and start the incoming view at 85% over 300ms ease-out."
+			},
+			{
+				"problem": "Back zooms in again instead of out",
+				"prompt": "Reverse both scale values on back navigation so returning to the previous level feels like stepping back out."
+			},
+			{
+				"problem": "Scrollbars appear briefly while scaling",
+				"prompt": "Clip the transition container with overflow: hidden so the 115% outgoing view never triggers temporary scrollbars."
+			},
+			{
+				"problem": "Blurs text during the zoom",
+				"prompt": "Avoid leaving a lingering scale transform after the animation finishes, and keep the transition crisp at 300ms."
 			}
 		]
 	},
@@ -894,6 +1290,24 @@
 				"slug": "zoom",
 				"text": "Zoom scales both views and replaces the whole screen."
 			}
+		],
+		"fixes": [
+			{
+				"problem": "Adds a bouncy overshoot",
+				"prompt": "Remove any spring overshoot or bounce and scale smoothly from 0.95 to 1 with ease-out over 150ms."
+			},
+			{
+				"problem": "Vanishes abruptly on close",
+				"prompt": "Animate closing in reverse too: fade out and shrink back to 0.95 while the backdrop fades away smoothly."
+			},
+			{
+				"problem": "Starts too small and looks jumpy",
+				"prompt": "Raise the starting scale to 0.95 so the dialog feels calm and refined rather than flying in from far away."
+			},
+			{
+				"problem": "Menu feels detached from its button",
+				"prompt": "Switch to origin-aware scale anchored to the corner nearest the button for dropdowns and popovers."
+			}
 		]
 	},
 	"origin-scale": {
@@ -932,6 +1346,24 @@
 			{
 				"slug": "circle-reveal",
 				"text": "Circle reveal can start at a button too, but it uncovers a whole view through a growing circle."
+			}
+		],
+		"fixes": [
+			{
+				"problem": "Grows from the center instead of button",
+				"prompt": "Set transform-origin to the exact corner nearest the trigger button so the menu visibly unfolds from what was clicked."
+			},
+			{
+				"problem": "Flips upward from the wrong corner",
+				"prompt": "Update transform-origin dynamically to the bottom corner whenever collision detection flips the menu above the trigger."
+			},
+			{
+				"problem": "Starts way too small and feels cartoonish",
+				"prompt": "Start at scale 0.95 with opacity 0 and ease-out over 150ms instead of shrinking below 0.9."
+			},
+			{
+				"problem": "Closes by disappearing instantly",
+				"prompt": "Reverse the scale and fade on close so the panel tucks back smoothly into its trigger corner."
 			}
 		]
 	},
@@ -972,6 +1404,24 @@
 				"slug": "page-curl",
 				"text": "In a page curl, the page bends or folds from its corner. A flip turns a stiff card."
 			}
+		],
+		"fixes": [
+			{
+				"problem": "Looks flat with no 3D depth",
+				"prompt": "Add perspective (around 1000px) on the outer wrapper so the 180-degree rotateY turn shows real depth instead of squashing."
+			},
+			{
+				"problem": "Front text shows mirrored on the back",
+				"prompt": "Apply backface-visibility: hidden to both faces and pre-rotate the back face 180 degrees so only one face shows at a time."
+			},
+			{
+				"problem": "Flickers halfway through the turn",
+				"prompt": "Give the inner card transform-style: preserve-3d and place both faces in the exact same spot with matching border radius."
+			},
+			{
+				"problem": "Hidden back face still steals clicks",
+				"prompt": "Toggle pointer-events or inert on the side facing away so links and buttons only respond on the visible face."
+			}
 		]
 	},
 	"cube": {
@@ -1010,6 +1460,24 @@
 			{
 				"slug": "push",
 				"text": "A push moves flat views side by side, without any depth."
+			}
+		],
+		"fixes": [
+			{
+				"problem": "Gap opens between the two turning faces",
+				"prompt": "Set transform-origin on the shared inner edge (right edge for outgoing, left edge for incoming) and translate both faces together."
+			},
+			{
+				"problem": "Sides look flat and hard to read",
+				"prompt": "Add a gentle dimming layer to the face turning away so the lighting reinforces the 3D corner."
+			},
+			{
+				"problem": "Turns off screen or gets clipped harshly",
+				"prompt": "Set perspective on the parent container and leave enough z-depth room so the corner does not clip sharply against the viewport."
+			},
+			{
+				"problem": "Back turns the wrong way",
+				"prompt": "Reverse the rotation direction on previous navigation so going back swings the cube smoothly to the right."
 			}
 		]
 	},
@@ -1050,6 +1518,24 @@
 				"slug": "uncover",
 				"text": "An uncover slides the page away flat, without a fold."
 			}
+		],
+		"fixes": [
+			{
+				"problem": "Looks glitchy trying to fake bent paper",
+				"prompt": "Keep the CSS version as a clean flat diagonal fold with a straight crease, or ask before switching to canvas or WebGL for true bending."
+			},
+			{
+				"problem": "No shadow makes the fold invisible",
+				"prompt": "Add a subtle gradient shadow along the diagonal crease so the lifted corner separates clearly from the page underneath."
+			},
+			{
+				"problem": "Front content bleeds onto the page back",
+				"prompt": "Cover the folded triangle with a clean solid blank back color in light and dark mode so text does not bleed backward."
+			},
+			{
+				"problem": "Feels too fast to read as paper",
+				"prompt": "Keep the turn around 700ms with ease-in-out and reverse the corner fold smoothly when navigating back."
+			}
 		]
 	},
 	"circle-reveal": {
@@ -1088,6 +1574,24 @@
 			{
 				"slug": "origin-scale",
 				"text": "Origin-aware scale makes a small panel bigger. Circle reveal uncovers a view that already has its full size."
+			}
+		],
+		"fixes": [
+			{
+				"problem": "Circle starts from the center, not button",
+				"prompt": "Compute the click or button center coordinates and pass them into clip-path: circle() as the exact origin point."
+			},
+			{
+				"problem": "Stops before reaching the far corner",
+				"prompt": "Calculate the final radius using hypot to the farthest viewport corner so the circle covers every pixel before finishing."
+			},
+			{
+				"problem": "Both views jump under the circle",
+				"prompt": "Disable default View Transitions crossfade opacity and animate only clip-path on the incoming snapshot."
+			},
+			{
+				"problem": "Switching back jumps instead of shrinking",
+				"prompt": "Play the reverse transition on toggle back so the circle shrinks cleanly back into the button center."
 			}
 		]
 	},
@@ -1128,6 +1632,24 @@
 				"slug": "push",
 				"text": "A push moves the views themselves. In a wipe, only the line moves."
 			}
+		],
+		"fixes": [
+			{
+				"problem": "Views slide instead of staying still",
+				"prompt": "Keep both views stationary in the same spot and animate only clip-path: inset() on the incoming layer."
+			},
+			{
+				"problem": "Hard edge feels too harsh on photos",
+				"prompt": "Switch to a soft wipe using an animated mask gradient if you want a feathered edge across photos instead of a razor cut."
+			},
+			{
+				"problem": "Back wipes from the same left side",
+				"prompt": "Reverse the inset side on back navigation so switching back sweeps cleanly from right to left."
+			},
+			{
+				"problem": "Causes layout reflow while wiping",
+				"prompt": "Animate clip-path rather than width so text never re-wraps and frames stay smooth."
+			}
 		]
 	},
 	"soft-wipe": {
@@ -1166,6 +1688,24 @@
 			{
 				"slug": "crossfade",
 				"text": "A crossfade changes the whole view at once, without a direction."
+			}
+		],
+		"fixes": [
+			{
+				"problem": "Gradient snaps instead of animating",
+				"prompt": "Move mask-position across a wider gradient or register the stop with @property so the browser interpolates the soft edge smoothly."
+			},
+			{
+				"problem": "Soft band looks too narrow or invisible",
+				"prompt": "Widen the feathered gradient band to about a quarter of the image width so the transition reads clearly as a soft melt."
+			},
+			{
+				"problem": "Flickers on Safari or older browsers",
+				"prompt": "Include the -webkit-mask-image and -webkit-mask-position rules alongside the standard properties and fall back to crossfade."
+			},
+			{
+				"problem": "Slides the image instead of melting it",
+				"prompt": "Keep both images pinned at position: absolute with identical sizing so only the mask edge moves across."
 			}
 		]
 	},
@@ -1206,6 +1746,24 @@
 				"slug": "wipe",
 				"text": "A wipe goes straight from the old view to the new one, without a panel in between."
 			}
+		],
+		"fixes": [
+			{
+				"problem": "Curtain vanishes during page navigation",
+				"prompt": "Render the curtain outside the swapped page layout using client-side routing or the View Transitions API so it survives the swap."
+			},
+			{
+				"problem": "New page flashes before full cover",
+				"prompt": "Wait until the panel fully covers the viewport before swapping the content, then slide the curtain off to reveal it."
+			},
+			{
+				"problem": "Blocks clicks after leaving the screen",
+				"prompt": "Set pointer-events: none on the curtain once it exits so links underneath respond immediately."
+			},
+			{
+				"problem": "Feels too slow between frequent clicks",
+				"prompt": "Keep the total cover-and-reveal cycle at 800ms or shorter, and reverse direction from right to left on back navigation."
+			}
 		]
 	},
 	"curved-curtain": {
@@ -1244,6 +1802,24 @@
 			{
 				"slug": "circle-reveal",
 				"text": "A circle reveal shows the next page inside the round edge, without a cover."
+			}
+		],
+		"fixes": [
+			{
+				"problem": "Curve stays bent after covering screen",
+				"prompt": "Flatten the leading edge curve as the cover reaches full height so it covers all four corners cleanly while the page swaps."
+			},
+			{
+				"problem": "Cover disappears mid-route change",
+				"prompt": "Keep the overlay mounted outside the changing route container so it stays on screen across the content swap."
+			},
+			{
+				"problem": "Bottom edge cuts straight on exit",
+				"prompt": "Give the exiting lower edge the same subtle bulge as it leaves through the top so entry and exit feel matched."
+			},
+			{
+				"problem": "Takes too long before page is usable",
+				"prompt": "Keep the entire cycle around 900ms ease-in-out and turn off pointer-events immediately as soon as the exit finishes."
 			}
 		]
 	},
@@ -1284,6 +1860,24 @@
 				"slug": "tile-reveal",
 				"text": "Tile reveal covers the page with a grid of tiles that grow in place."
 			}
+		],
+		"fixes": [
+			{
+				"problem": "Thin seams show between columns",
+				"prompt": "Slightly overlap each panel width by 1px or use matching background color so sub-pixel gaps never leak the page behind."
+			},
+			{
+				"problem": "Page swaps before the last bar arrives",
+				"prompt": "Delay the content swap until the final staggered column fully reaches the top edge, then exit them in the same order."
+			},
+			{
+				"problem": "Columns move too slowly in sequence",
+				"prompt": "Keep the stagger gap tight around 50ms per panel so all five bars finish covering and uncovering within 1000ms total."
+			},
+			{
+				"problem": "Overlays swallow clicks after finishing",
+				"prompt": "Hide the panel container or apply pointer-events: none as soon as the last column leaves the viewport."
+			}
 		]
 	},
 	"blinds": {
@@ -1322,6 +1916,24 @@
 			{
 				"slug": "tile-reveal",
 				"text": "Tile reveal uses squares that grow in a diagonal wave."
+			}
+		],
+		"fixes": [
+			{
+				"problem": "Gaps stay open between closed slats",
+				"prompt": "Give each slat a tiny extra height overlap when scaled to 1 so hairline cracks of the old page never peek through."
+			},
+			{
+				"problem": "Slats stagger instead of moving together",
+				"prompt": "Run scaleY on all eight slats with the exact same timing and zero delay so they close and open in unison like blinds."
+			},
+			{
+				"problem": "Page changes before slats fully close",
+				"prompt": "Swap content strictly at the midpoint when all slats touch at full cover, then shrink them back open in the second half."
+			},
+			{
+				"problem": "Leaves an invisible click-blocking layer",
+				"prompt": "Set pointer-events: none on the blinds overlay after the slats reopen so the page stays interactive."
 			}
 		]
 	},
@@ -1362,6 +1974,24 @@
 				"slug": "uncover",
 				"text": "Uncover slides the old view away in one piece, to one side."
 			}
+		],
+		"fixes": [
+			{
+				"problem": "Thin seam shows down the center at rest",
+				"prompt": "Keep the two clipped copies slightly overlapped by 1px while closed, or show the single unsplit view until opening starts."
+			},
+			{
+				"problem": "Screen reader reads the intro twice",
+				"prompt": "Mark the duplicate half aria-hidden so assistive tech reads the intro screen content only once."
+			},
+			{
+				"problem": "Background view is blank as doors open",
+				"prompt": "Mount and lay out the destination view underneath before sliding the two halves apart so it is revealed immediately."
+			},
+			{
+				"problem": "Cannot close the doors cleanly",
+				"prompt": "Reverse both halves back toward the center on back navigation using the same 600ms ease-in-out timing."
+			}
 		]
 	},
 	"tile-reveal": {
@@ -1400,6 +2030,24 @@
 			{
 				"slug": "shape-reveal",
 				"text": "Shape reveal has one shape that grows. Tile reveal has dozens of small ones."
+			}
+		],
+		"fixes": [
+			{
+				"problem": "Thin grid lines leak through full cover",
+				"prompt": "Scale each tile slightly past 1 (such as 1.04) at full cover so sub-pixel rounding never leaves hairline gaps between squares."
+			},
+			{
+				"problem": "Feels laggy on large desktop monitors",
+				"prompt": "Use fewer, larger tiles and animate only transform: scale on each square so the GPU composites the wave smoothly."
+			},
+			{
+				"problem": "Diagonal wave runs too slowly",
+				"prompt": "Cap the total stagger spread so the entire cover, swap, and uncover sequence completes within 900ms."
+			},
+			{
+				"problem": "Content swaps while tiles are still growing",
+				"prompt": "Wait until the bottom-right corner tile reaches full size before swapping the underlying route and starting the exit wave."
 			}
 		]
 	},
@@ -1440,6 +2088,24 @@
 				"slug": "zoom",
 				"text": "Zoom makes the views bigger. In a shape reveal, only the opening grows."
 			}
+		],
+		"fixes": [
+			{
+				"problem": "Diamond corners do not reach screen edges",
+				"prompt": "Extend the final clip-path: polygon() points well beyond 100% so the expanded shape clears every corner on wide and tall screens."
+			},
+			{
+				"problem": "Logo mask looks blurry when scaled up",
+				"prompt": "Use an inline SVG shape or high-resolution vector mask so edges stay razor-sharp as the mask expands to full screen."
+			},
+			{
+				"problem": "Transition feels sluggish or stuck",
+				"prompt": "Trim excess final size so the visible growth fills the screen cleanly across the full 600ms ease-in-out duration."
+			},
+			{
+				"problem": "Going back pops instead of shrinking",
+				"prompt": "Reverse the polygon or mask size on back navigation so the shape closes back toward the center."
+			}
 		]
 	},
 	"liquid-distortion": {
@@ -1478,6 +2144,24 @@
 			{
 				"slug": "soft-wipe",
 				"text": "A soft wipe has one edge that crosses the picture, and nothing is bent."
+			}
+		],
+		"fixes": [
+			{
+				"problem": "Ripples distort page text and buttons",
+				"prompt": "Apply the WebGL displacement shader strictly to the image canvas itself, never across body copy, buttons, or navigation."
+			},
+			{
+				"problem": "Blank screen where WebGL is unavailable",
+				"prompt": "Detect missing WebGL context creation and fall back automatically to a clean 300ms opacity crossfade."
+			},
+			{
+				"problem": "Keeps draining battery while sitting idle",
+				"prompt": "Cancel requestAnimationFrame as soon as the 1000ms transition settles and resume only when switching pictures again."
+			},
+			{
+				"problem": "Picture stays warped at the end",
+				"prompt": "Drive displacement strength to exactly 0 at both t = 0 and t = 1 so the resting image is completely still and sharp."
 			}
 		]
 	},
@@ -1518,6 +2202,24 @@
 				"slug": "container-transform",
 				"text": "In a container transform, the whole card stretches into the page, not only its picture."
 			}
+		],
+		"fixes": [
+			{
+				"problem": "Browser skips the animation completely",
+				"prompt": "Give each card image a unique view-transition-name using its item ID, and ensure only one element on screen holds that name at a time."
+			},
+			{
+				"problem": "Image stretches to wrong proportions",
+				"prompt": "Match the aspect ratio of source and target images or use object-fit: cover with clean clipping so photos never squash."
+			},
+			{
+				"problem": "Other content pops harshly",
+				"prompt": "Crossfade the surrounding page content over the same 350ms ease-in-out window while the shared image travels."
+			},
+			{
+				"problem": "Going back does not fly home",
+				"prompt": "Keep the same unique view-transition-name on the returning list card so navigating back sends the image smoothly back to its slot."
+			}
 		]
 	},
 	"container-transform": {
@@ -1556,6 +2258,24 @@
 			{
 				"slug": "scale-in",
 				"text": "Scale in opens a panel from its own center. It has no card that it grows out of."
+			}
+		],
+		"fixes": [
+			{
+				"problem": "Text inside stretches like rubber",
+				"prompt": "Never scale text directly; animate the container box size or clip-path while fading the card content out and the new content in."
+			},
+			{
+				"problem": "Sharp corners snap at the end",
+				"prompt": "Interpolate border-radius smoothly from the card radius to the full panel radius over the same 350ms duration."
+			},
+			{
+				"problem": "Two cards collide with the same name",
+				"prompt": "Assign a unique view-transition-name or layoutId per card using its ID so clicking one opens only that box."
+			},
+			{
+				"problem": "Close drops suddenly instead of shrinking",
+				"prompt": "Keep the originating card mounted and visible in scroll view so closing shrinks the panel right back into where it started."
 			}
 		]
 	},
@@ -1596,6 +2316,24 @@
 				"slug": "split-text",
 				"text": "Split text reveal does the same with words, which rise from behind an edge."
 			}
+		],
+		"fixes": [
+			{
+				"problem": "Long lists take forever to finish",
+				"prompt": "Tighten the delay between items for longer lists and cap total stagger time near 540ms so users never wait for bottom rows."
+			},
+			{
+				"problem": "Still uses deprecated Motion staggerChildren",
+				"prompt": "Use delayChildren: stagger(0.08) in Motion instead of the deprecated staggerChildren prop."
+			},
+			{
+				"problem": "Closing replays slowly one by one",
+				"prompt": "Fade all items out together on close instead of staggering the exit so dismissing feels snappy."
+			},
+			{
+				"problem": "Items pop in from too far away",
+				"prompt": "Keep each item rise short at 8px with opacity over 300ms ease-out so the cascade feels calm and unified."
+			}
 		]
 	},
 	"expand": {
@@ -1635,6 +2373,24 @@
 				"slug": "bottom-sheet",
 				"text": "A bottom sheet shows details on top of the page, so nothing below has to make room."
 			}
+		],
+		"fixes": [
+			{
+				"problem": "Content jumps open instead of animating",
+				"prompt": "Animate grid-template-rows from 0fr to 1fr over 250ms ease-in-out instead of toggling display: none or animating height: auto."
+			},
+			{
+				"problem": "Text overflows the row while collapsed",
+				"prompt": "Add overflow: hidden on the inner wrapper inside the grid row so content clips cleanly at every frame."
+			},
+			{
+				"problem": "Question title shifts down as it opens",
+				"prompt": "Keep the trigger heading pinned outside the expanding grid track so only the answer panel grows below it."
+			},
+			{
+				"problem": "Hidden links stay tabbable when closed",
+				"prompt": "Add inert or visibility: hidden when collapsed so keyboard focus skips closed accordion answers."
+			}
 		]
 	},
 	"reorder": {
@@ -1673,6 +2429,24 @@
 			{
 				"slug": "list-add",
 				"text": "In list add and remove, a gap opens or closes. In a reorder, the same items change places."
+			}
+		],
+		"fixes": [
+			{
+				"problem": "Items blink and jump when sorted",
+				"prompt": "Key every item by a stable unique ID rather than its array index so FLIP or Motion layout tracks where each row actually moved."
+			},
+			{
+				"problem": "Rows resize awkwardly while gliding",
+				"prompt": "Use transform-only movement (layout=\"position\" in Motion) when items share the same width so text does not distort mid-move."
+			},
+			{
+				"problem": "Active row goes behind neighbors",
+				"prompt": "Raise z-index on the dragged or moving item so it glides cleanly over stationary rows instead of clipping behind them."
+			},
+			{
+				"problem": "First render animates from top-left corner",
+				"prompt": "Skip layout animation on initial mount and enable the 250ms ease-in-out glide only after the list order changes."
 			}
 		]
 	}

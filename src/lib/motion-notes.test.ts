@@ -8,7 +8,7 @@ import type { MotionNotes } from "./motion-notes.functions";
 describe.each<[string, Record<string, MotionNotes>, { slug: string }[]]>([
 	["styles", styleNotes, styles],
 	["transitions", transitionNotes, transitions],
-])("%s", (_kind, notes, items) => {
+])("%s", (kind, notes, items) => {
 	const slugs = items.map((item) => item.slug);
 
 	it("has notes for every one of them, and for nothing else", () => {
@@ -20,12 +20,34 @@ describe.each<[string, Record<string, MotionNotes>, { slug: string }[]]>([
 		uses,
 		avoid,
 		confused,
+		fixes,
 	}) => {
 		it("fills every part of the page", () => {
 			expect(signs).toHaveLength(4);
 			expect(uses).toHaveLength(3);
 			expect(avoid).toHaveLength(2);
 			expect(confused).toHaveLength(2);
+		});
+
+		it("has four tailored follow-up fixes for transitions only", () => {
+			if (kind === "styles") {
+				expect(fixes).toBeUndefined();
+				return;
+			}
+			expect(fixes).toHaveLength(4);
+			const problems = new Set<string>();
+			for (const fix of fixes ?? []) {
+				expect(fix.problem.length, fix.problem).toBeGreaterThanOrEqual(6);
+				expect(fix.problem.length, fix.problem).toBeLessThanOrEqual(48);
+				expect(fix.problem, fix.problem).not.toMatch(/[—*`.]/);
+				expect(problems.has(fix.problem), fix.problem).toBe(false);
+				problems.add(fix.problem);
+
+				expect(fix.prompt.length, fix.prompt).toBeGreaterThanOrEqual(35);
+				expect(fix.prompt.length, fix.prompt).toBeLessThanOrEqual(240);
+				expect(fix.prompt, fix.prompt).toMatch(/\.$/);
+				expect(fix.prompt, fix.prompt).not.toMatch(/[—*`]/);
+			}
 		});
 
 		it("is only confused with others that exist", () => {
