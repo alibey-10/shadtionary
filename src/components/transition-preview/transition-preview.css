@@ -6,18 +6,19 @@
  * Sizes in px are for a stage 456px wide, which motion-preview.css scales.
  *
  * Every color has one meaning, in all previews and in light and dark mode:
- * the view before is plain, the one after is tinted, solid orange is what to
+ * the view before is plain, the one after is a deeper cream, soft ink is what to
  * follow (a cover, or the part that travels), and behind the views it is grey.
+ * They are all between the ink of a letter and the paper behind it: no accent.
  */
 .trx {
 	--before: var(--pl-field);
-	--after: var(--pl-at);
-	--follow: var(--pl-a);
-	--behind: var(--pl-n2);
+	--after: color-mix(in oklab, var(--pl-n1), var(--pl-n2));
+	--follow: var(--pl-n4);
+	--behind: var(--pl-n3);
 	/* What lies below something else. Brown, as grey looks blue on this paper. */
-	--veil: rgb(96 66 34 / 0.36);
+	--veil: rgb(66 58 40 / 0.4);
 	--bar: color-mix(in oklab, var(--pl-ink) 16%, transparent);
-	--bar-after: color-mix(in oklab, var(--pl-a-text) 32%, transparent);
+	--bar-after: color-mix(in oklab, var(--pl-ink) 28%, transparent);
 	position: relative;
 	aspect-ratio: 16 / 9;
 	overflow: hidden;
@@ -26,6 +27,8 @@
 }
 /* The page is dark already: fade it back instead of making it black. */
 .dark .trx {
+	--after: var(--pl-n2);
+	--behind: color-mix(in oklab, var(--pl-n2), var(--pl-n3));
 	--veil: color-mix(in srgb, var(--pl-paper) 68%, transparent);
 }
 .trx * {
@@ -88,8 +91,9 @@
 	font-size: 173px;
 	color: var(--pl-ink);
 }
-.trx .b .letter {
-	color: var(--pl-a-text);
+/* What to follow is light in the dark, so its letter turns dark there. */
+.trx :is(.lead .tag, .morph) b {
+	color: var(--pl-field);
 }
 .trx .veil {
 	--fill: var(--veil);
@@ -152,7 +156,9 @@
 	--fill: var(--follow);
 	z-index: 3;
 }
+/* A cover fills the whole picture, so it is a step quieter. */
 .trx :is(.curtain, .col, .tile) {
+	--fill: var(--pl-n3);
 	border-radius: 0;
 }
 

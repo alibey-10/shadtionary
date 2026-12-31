@@ -1,8 +1,8 @@
 /* The background of the Transitions page's header (transition-sky.tsx). Like that
-   of Styles it stays out of the words' way: the views beside the title, the
-   frames between them below its ends and beside the text. */
+   of Styles it stays out of the words' way: the pages at rest stand beside the
+   title, and those that turn go below its ends and beside the text. */
 
-/* 0 at rest, 1 when every frame has moved on to the place of the next. */
+/* 0 at rest, 1 when every sheet has moved on to the place of the next. */
 @property --go {
 	syntax: "<number>";
 	inherits: true;
@@ -11,10 +11,10 @@
 .ghead:has(.tsky) {
 	/* The title's size, which decides how much room there is beside it. */
 	--title: clamp(36px, 4.3vw, 60px);
-	--view: clamp(88px, 11.4vw, 180px);
-	/* From the middle of the page to the middle of a view. */
-	--away: calc(var(--title) * 7.6 + var(--view) * 0.63);
-	--view-top: calc(var(--above) + var(--title) * 0.5);
+	--sheet: clamp(84px, 11.6vw, 190px);
+	/* From the middle of the page to the middle of a sheet at rest. */
+	--away: calc(var(--title) * 7.6 + var(--sheet) * 0.56);
+	--rest-top: calc(var(--above) + 43px + var(--title) * 0.3);
 	/* Up to the middle of the button, which is 48px high. */
 	--hold: calc(var(--below) + 24px);
 	position: relative;
@@ -25,159 +25,177 @@
 	font-size: var(--title);
 }
 .tsky {
-	--ink: var(--pl-n3);
 	--go: 0;
+	/* The sheets are the cards of the list below: a mat with a view in it. */
+	--mat: var(--pl-paper);
+	--front: var(--pl-field);
+	/* The view after, as in transition-preview.css. */
+	--back: color-mix(in oklab, var(--pl-n1), var(--pl-n2));
+	--shade: 58 50 32;
+	--rim: 23 22 17;
+	--rim-a: 0.15;
+	--lit: rgb(255 255 255 / 0.95);
+	--cast-a: 1;
 	position: absolute;
 	inset: 0 -28px -1px;
 	z-index: -1;
 	overflow: hidden;
 	border-bottom: 1px solid var(--pl-line);
 	pointer-events: none;
-	transition: --go 0.7s cubic-bezier(0.65, 0, 0.35, 1);
+	transition: --go 0.9s cubic-bezier(0.65, 0, 0.35, 1);
 }
-.ghead:has(.gflip:is(:hover, :focus-visible)) .tsky {
+.dark .tsky {
+	--mat: #2a2822;
+	--back: var(--pl-n2);
+	--shade: 6 5 3;
+	--rim: 255 246 222;
+	--rim-a: 0.12;
+	--lit: rgb(255 246 222 / 0.16);
+	--cast-a: 2.8;
+}
+/* Not before they are in place. */
+.ghead:has(.gflip:is(:hover, :focus-visible)) .tsky:not([data-arrives]) {
 	--go: 1;
 }
 
-/* From the middle of a view to the button, however far apart they are. */
+/* From the middle of a page at rest to the middle of the button. */
 .tsky-way {
+	--side: 1;
 	position: absolute;
-	top: var(--view-top);
-	right: calc(50% + 90px);
+	top: var(--rest-top);
+	right: 50%;
 	bottom: var(--hold);
-	width: calc(var(--away) - 90px);
+	width: var(--away);
+	container-type: size;
 }
-.tsky-way[data-side="after"] {
+.tsky-way[data-of="B"] {
+	--side: -1;
+	--front: var(--back);
 	right: auto;
-	left: calc(50% + 90px);
-}
-.tsky-line {
-	position: absolute;
-	inset: 0;
-	width: 100%;
-	height: 100%;
-	overflow: visible;
-	fill: none;
-	stroke: var(--ink);
-	opacity: 0.7;
-}
-.tsky-line path {
-	vector-effect: non-scaling-stroke;
-	stroke-width: 1.25;
-	stroke-dasharray: 1.25 6;
-	stroke-linecap: round;
-}
-[data-side="after"] > .tsky-line {
-	transform: scaleX(-1);
+	left: 50%;
 }
 
-/* A frame at --t of the way. It gets smaller toward the button, so that it never
-   comes near the text. */
-.tsky-frame,
-.tsky-view {
-	--t: 0;
-	--u: calc(1 - var(--t));
-	--x: calc(
-		18 *
-		var(--u) *
-		var(--u) *
-		var(--t) +
-		156 *
-		var(--u) *
-		var(--t) *
-		var(--t) +
-		100 *
-		var(--t) *
-		var(--t) *
-		var(--t)
-	);
-	--y: calc(
-		180 *
-		var(--u) *
-		var(--u) *
-		var(--t) +
-		300 *
-		var(--u) *
-		var(--t) *
-		var(--t) +
-		100 *
-		var(--t) *
-		var(--t) *
-		var(--t)
-	);
-	/* How much of the change is done: half of it on each side. */
-	--p: calc(var(--t) / 2);
-	position: absolute;
-	top: calc(var(--y) * 1%);
-	left: calc(var(--x) * 1%);
-	width: calc(var(--view) * var(--u) * (1 - 0.5 * var(--t)));
-	aspect-ratio: 16 / 9;
-	translate: -50% -50%;
-	border: 1.25px solid var(--ink);
-	border-radius: calc(2px + 8px * var(--u));
-	background: color-mix(
-		in oklab,
-		var(--pl-at) calc(var(--p) * 100%),
-		var(--pl-field)
-	);
-	overflow: hidden;
-	container-type: inline-size;
-}
-.tsky-frame {
+/* A sheet at --t of the way. It goes down first, below the end of the title, then
+   along the text. Meanwhile it turns, until only its edge is left at the button. */
+.tsky-sheet {
 	--t: calc(var(--at) + (var(--to) - var(--at)) * var(--go));
-	/* Fainter toward the button, but solid, so that they cover each other. */
-	--faint: calc(70% - 25% * var(--t));
-	border-color: color-mix(in oklab, var(--ink) var(--faint), var(--pl-field));
-}
-[data-side="after"] > :is(.tsky-frame, .tsky-view) {
-	--p: calc(1 - var(--t) / 2);
-	left: auto;
-	right: calc(var(--x) * 1%);
-	translate: 50% -50%;
-}
-/* What travels: a small picture before, a large one after. */
-.tsky b {
+	--u: calc(1 - var(--t));
+	/* A cubic curve; --b, --c and --d are the weights of its points. */
+	--b: calc(3 * var(--u) * var(--u) * var(--t));
+	--c: calc(3 * var(--u) * var(--t) * var(--t));
+	--d: calc(var(--t) * var(--t) * var(--t));
+	--x: calc(var(--b) * var(--x1) + var(--c) * var(--x2) + var(--d));
+	/* Level at the end, so that a sheet is hidden behind the button at once. */
+	--y: calc(var(--b) * var(--y1) + var(--c) * var(--y2) + var(--d));
+	/* One that lies on the page at rest has no shadow yet, as there would be two. */
+	--off: min(1, calc(var(--t) * 26));
+	--dark: calc(var(--cast-a) * var(--off));
+	--turn: calc(24deg + 62deg * var(--t));
+	--size: calc(0.13 + 0.87 * var(--u) * var(--u));
 	position: absolute;
-	left: calc(8% - 2% * var(--p));
-	top: calc(23% - 3% * var(--p));
-	display: grid;
-	place-content: center;
-	width: calc(9% + 79% * var(--p));
-	height: calc(16% + 34% * var(--p));
-	border-radius: 2px;
-	background: var(--pl-am);
-	color: #f7f5ec;
-	font-size: calc((6.4 + 15.6 * var(--p)) * 1cqw);
-	font-weight: 800;
-	line-height: 1;
+	top: 0;
+	left: 0;
+	width: var(--sheet);
+	aspect-ratio: 4 / 5;
+	margin: calc(var(--sheet) * -0.625) 0 0 calc(var(--sheet) * -0.5);
+	padding: calc(var(--sheet) * 0.036);
+	border-radius: calc(var(--sheet) * 0.085);
+	background: var(--mat);
+	box-shadow:
+		0 0 0 0.75px rgb(var(--rim) / calc(var(--rim-a) * var(--off))),
+		inset 0 1px 0 var(--lit),
+		0 1px 1.5px rgb(var(--shade) / calc(0.16 * var(--dark))),
+		0 5px 9px -2px rgb(var(--shade) / calc(0.15 * var(--dark))),
+		0 24px 26px -16px rgb(var(--shade) / calc(0.3 * var(--dark)));
+	transform: translate(calc(var(--x) * 100cqw), calc(var(--y) * 100cqh))
+		scale(var(--size)) perspective(calc(var(--sheet) * 4.2))
+		rotateY(var(--turn));
 }
-.tsky-frame b {
-	background: color-mix(in oklab, var(--pl-am) var(--faint), var(--pl-field));
+.tsky-sheet:last-child {
+	--off: 1;
 }
-.tsky-view svg {
+[data-of="B"] > .tsky-sheet {
+	left: 100%;
+	transform: translate(calc(var(--x) * -100cqw), calc(var(--y) * 100cqh))
+		scale(var(--size)) perspective(calc(var(--sheet) * 4.2))
+		rotateY(calc(var(--turn) * -1));
+}
+/* The light comes from the reader, so a sheet gets darker as it turns away, and
+   most at the edge that is farthest. */
+.tsky-sheet::after {
+	content: "";
 	position: absolute;
 	inset: 0;
-	width: 100%;
+	border-radius: inherit;
+	background: linear-gradient(
+		calc(90deg * var(--side)),
+		rgb(var(--shade) / 0.02),
+		rgb(var(--shade) / 0.3)
+	);
+	opacity: calc(0.3 + 0.7 * var(--t));
+}
+.tsky-page {
+	position: relative;
+	display: grid;
+	place-items: center;
 	height: 100%;
-	fill: none;
-	stroke: var(--pl-n2);
-	stroke-width: 4.5;
+	border-radius: calc(var(--sheet) * 0.052);
+	background: var(--front);
+	box-shadow: inset 0 0 0 0.75px rgb(var(--rim) / var(--rim-a));
+	overflow: hidden;
 }
-.tsky-view svg .after {
-	stroke: var(--pl-am);
+.tsky-page b {
+	font-size: calc(var(--sheet) * 0.62);
+	font-weight: 800;
+	line-height: 1;
+	color: var(--pl-ink);
 }
-.tsky-view svg :is(.lead, .rows, .tags, circle) {
-	fill: var(--pl-n2);
-	stroke: none;
+/* The hint of a header, as in the list: a name and a button. */
+.tsky-page i {
+	position: absolute;
+	inset: 7% 8% auto;
+	height: calc(var(--sheet) * 0.05);
+	background:
+		radial-gradient(circle closest-side, currentColor 92%, transparent) right /
+		calc(var(--sheet) * 0.05) 100% no-repeat,
+		linear-gradient(currentColor, currentColor) left / 34% 64% no-repeat;
+	color: color-mix(in oklab, var(--pl-ink) 22%, transparent);
 }
-.tsky-view svg .lead {
-	fill: var(--pl-at);
+
+/* Once, on arriving here: the button gives a little, then all sheets come out of
+   it and unfold to their places, those that go farthest first. The keyframes are
+   in transition-sky.tsx. */
+@media (prefers-reduced-motion: no-preference) {
+	.tsky[data-arrives] .tsky-sheet,
+	.tsky[data-arrives] .tsky-sheet::after {
+		--q: calc(1 - var(--at));
+		animation-name: tsky-in;
+		animation-duration: 1.7s;
+		animation-delay: calc(0.3s + var(--after) * 24ms);
+		animation-timing-function: linear;
+		animation-fill-mode: backwards;
+	}
+	.tsky[data-arrives] .tsky-sheet::after {
+		animation-name: tsky-light;
+	}
+	.ghead:has(.tsky[data-arrives]) .gflip {
+		animation-name: tsky-give;
+		animation-duration: 0.62s;
+		animation-delay: 0.16s;
+	}
 }
-.tsky-view svg .rows {
-	fill: var(--pl-n1);
-}
-.tsky-view svg circle.after {
-	fill: var(--pl-am);
+@keyframes tsky-give {
+	0% {
+		scale: 1;
+		animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1);
+	}
+	32% {
+		scale: 0.965;
+		animation-timing-function: cubic-bezier(0.23, 1, 0.32, 1);
+	}
+	100% {
+		scale: 1;
+	}
 }
 
 @media (max-width: 859px) {
@@ -195,7 +213,7 @@
 	.tsky {
 		transition: none;
 	}
-	.ghead:has(.gflip:is(:hover, :focus-visible)) .tsky {
+	.ghead:has(.gflip:is(:hover, :focus-visible)) .tsky:not([data-arrives]) {
 		--go: 0;
 	}
 }
