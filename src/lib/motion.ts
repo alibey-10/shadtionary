@@ -38,11 +38,22 @@ export const MOTION: Record<
 		one: "transition",
 		categories: transitionsData.categories,
 		items: transitionsData.transitions,
-		left: ["fade", "slide", "scale"],
-		right: ["reveal", "choreo"],
+		left: ["fade", "slide", "inside"],
+		right: ["scale", "reveal", "choreo"],
 		first: QUICK_VIEW_FIRST.transitions,
 	},
 };
+
+/**
+ * What every transition needs and no prompt has to repeat. It is added in one
+ * place, and the panel under "Copy prompt" shows the whole text, so what people
+ * read is exactly what they copy.
+ */
+export const ALWAYS =
+	"If it is interrupted halfway, turn around from where it is or finish at once, and never block clicks while it runs. For people who ask for less motion (prefers-reduced-motion), use a short fade or no motion at all.";
+/** The prompt of a transition, as it is shown and copied. */
+export const copyOf = ({ prompt }: MotionItem) => `${prompt}\n\n${ALWAYS}`;
+
 export const firstOf = (kind: MotionKind) => MOTION[kind].first;
 
 /** Finds a picture again on the page that opens from it. */

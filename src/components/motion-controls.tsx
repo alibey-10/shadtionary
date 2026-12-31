@@ -2,7 +2,8 @@ import { PauseIcon, PlayIcon } from "@hugeicons/core-free-icons";
 import { HugeiconsIcon } from "@hugeicons/react";
 import * as React from "react";
 import { Flight } from "@/components/motion-flight";
-import { skipWait } from "@/components/plate/motion-preview";
+import { type Pace, paceOf, skipWait } from "@/components/plate/motion-preview";
+import type { MotionItem } from "@/lib/motion";
 import "./motion-controls.css";
 
 const SPEEDS = [
@@ -11,17 +12,34 @@ const SPEEDS = [
 	{ name: "Fast", short: "2×", rate: 2 },
 ];
 
-/** The speed a visitor chose for a transition, and the `rate` to play it at. */
-export function useSpeed() {
+/** For what follows the scroll and has no time of its own: a calm turn of the wheel. */
+const SCROLL = 1600;
+
+/**
+ * The speed a visitor chose for a transition, and the `rate` to play it at. At
+ * the normal speed it takes as long as its prompt says (`ms`).
+ */
+export function useSpeed(
+	stage: React.RefObject<HTMLDivElement | null>,
+	{ slug, ms }: MotionItem,
+) {
 	const [speed, setSpeed] = React.useState(1);
 	const [moving, setMoving] = React.useState(false);
+	const [read, setRead] = React.useState<{ of: string; pace: Pace }>();
+	// Read again for each one, once it is drawn. A style has no pace.
+	React.useEffect(() => {
+		if (stage.current?.querySelector(".trx"))
+			setRead({ of: slug, pace: paceOf(stage.current, slug) });
+	}, [stage, slug]);
+	const pace = read?.of === slug ? read.pace : null;
 	return {
 		speed,
 		setSpeed,
 		setMoving,
-		// Slow motion is for what moves. The views before and after would hold
-		// still for eight seconds, so they keep their usual time.
-		rate: speed < 1 && !moving ? 1 : speed,
+		pace,
+		// Only what moves is slow or fast. The views before and after hold still
+		// long enough to be seen, so they keep their usual time.
+		rate: moving && pace ? (speed * pace.lasts) / (ms ?? SCROLL) : 1,
 	};
 }
 
@@ -31,13 +49,13 @@ export function useSpeed() {
  */
 export function MotionControls({
 	stage,
-	slug,
+	item: { slug, ms },
 	paused,
 	setPaused,
-	tempo: { speed, setSpeed, setMoving },
+	tempo: { speed, setSpeed, setMoving, pace },
 }: {
 	stage: React.RefObject<HTMLDivElement | null>;
-	slug: string;
+	item: MotionItem;
 	paused?: boolean;
 	setPaused: (paused: boolean) => void;
 	tempo: ReturnType<typeof useSpeed>;
@@ -61,7 +79,8 @@ export function MotionControls({
 			<Flight
 				stage={stage}
 				slug={slug}
-				speed={speed}
+				pace={pace}
+				time={ms && ms / speed}
 				paused={paused}
 				onScrub={() => setPaused(true)}
 				onMoving={setMoving}

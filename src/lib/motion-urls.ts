@@ -19,6 +19,12 @@ const ITEMS_BY_KIND: Record<MotionUrlKind, readonly MotionUrlItem[]> = {
 	transitions: transitionsData.transitions,
 };
 
+/** Transitions that had another name, by the slug they had. Their links still work. */
+export const RENAMED: Record<string, string> = {
+	pop: "scale-in",
+	sheet: "bottom-sheet",
+};
+
 export const kebab = (name: string) =>
 	name
 		.toLowerCase()
@@ -48,6 +54,7 @@ export function resolveMotionItem(
 	needsRedirect: boolean;
 } | null {
 	const items = ITEMS_BY_KIND[kind];
+	const renamed = kind === "transitions" ? RENAMED[kebab(param)] : undefined;
 	const exact = items.find((item) => motionUrlSlug(kind, item) === param);
 	if (exact) {
 		return { item: exact, canonicalSlug: param, needsRedirect: false };
@@ -57,7 +64,7 @@ export function resolveMotionItem(
 	if (!key) return null;
 
 	const fallback =
-		items.find((item) => item.slug === param) ??
+		items.find((item) => item.slug === (renamed ?? param)) ??
 		items.find(
 			(item) => motionUrlSlug(kind, item) === key || kebab(item.slug) === key,
 		);
@@ -84,7 +91,9 @@ export function motionPageTitle(
 	item: { name: string },
 ): string {
 	const section = kind === "styles" ? "Visual styles" : "UI transitions";
-	return `${motionPageName(kind, item)} - ${section} - Shadtionary`;
+	const title = `${motionPageName(kind, item)} - ${section} - Shadtionary`;
+	// A long name leaves room for a shorter word after it.
+	return title.length <= 60 ? title : title.replace("UI trans", "Trans");
 }
 
 function clampDescription(text: string, maxLength = 160): string {

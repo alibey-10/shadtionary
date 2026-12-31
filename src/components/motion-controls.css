@@ -45,7 +45,7 @@
 		padding: 0;
 		white-space: nowrap;
 	}
-	.mctl .mfly-time > :last-child::before {
+	.mctl .mfly-time > :nth-child(2)::before {
 		content: "/";
 		margin-inline: 4px;
 	}

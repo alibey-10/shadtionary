@@ -609,7 +609,7 @@ const descriptions: Record<"component" | "style" | "transition", string[][]> = {
 		["page slides left", "push"],
 		["fade between pages", "crossfade"],
 		["fade in from below", "fade-up"],
-		["page curls", "flip"],
+		["page curls", "page-curl"],
 		["app opens from the icon", "shared-element"],
 		["going back animation", "uncover"],
 		["next page comes from the right", "push"],
@@ -623,14 +623,31 @@ const descriptions: Record<"component" | "style" | "transition", string[][]> = {
 		["screen turns like a dice", "cube"],
 		["black circle closes", "circle-reveal"],
 		["puzzle pieces cover the page", "tile-reveal"],
-		["popup grows a bit when opening", "pop"],
+		["popup grows a bit when opening", "scale-in"],
 		["color curtain across the screen", "curtain"],
-		["page flips like a book", "flip"],
+		["page flips like a book", "page-curl"],
 		["image morphs into another", "shared-element"],
-		["page slides up", "sheet"],
+		["page slides up", "bottom-sheet"],
 		["fade to black then next page", "fade-through"],
 		["wipe from left to right", "wipe"],
 		["animation that opens a dropdown", "origin-scale"],
+		["highlight glides to the next tab", "tab-indicator"],
+		["play button turns into pause", "icon-swap"],
+		["spinner inside the button then a check", "button-loading"],
+		["new row pushes the others down", "list-add"],
+		["messages pile up in the corner", "toast-stacking"],
+		["grey shapes turn into the real content", "skeleton-reveal"],
+		["digits roll like an odometer", "rolling-digits"],
+		["copy turns into copied letter by letter", "text-morph"],
+		["words rise one by one from behind a line", "split-text"],
+		["card stretches into the whole page", "container-transform"],
+		["page moves aside for the menu", "push-menu"],
+		["cards stack up while scrolling", "stacking-sections"],
+		["footer hidden behind the page", "footer-reveal"],
+		["paper folds over at the corner", "page-curl"],
+		["window blinds close and open", "blinds"],
+		["photo melts into the next one like water", "liquid-distortion"],
+		["wave shape covers the page", "curved-curtain"],
 	],
 };
 const noEntryYet = [
@@ -708,6 +725,59 @@ describe("search", () => {
 		]) {
 			expect(slugs(query)[0], query).toBe(slug);
 		}
+	});
+
+	it("starts with calm defaults when someone asks for a page transition", () => {
+		const loud = new Set(
+			searchIndex.flatMap((item) =>
+				item.kind === "transition" && item.item.category === "reveal"
+					? item.slug
+					: [],
+			),
+		);
+		for (const query of [
+			"page transition",
+			"page transitions",
+			"smooth transition between pages",
+			"smooth page transition",
+		]) {
+			const found = slugs(query);
+			expect(found.slice(0, 2), query).toEqual(["crossfade", "slide-over"]);
+			expect(
+				found.slice(0, 3).filter((slug) => loud.has(slug)),
+				query,
+			).toEqual([]);
+		}
+	});
+
+	it.each([
+		["tabs animation", ["tab-indicator"]],
+		["toast animation", ["toast-stacking", "fade-up"]],
+		["modal animation", ["scale-in", "container-transform"]],
+		["list animation", ["list-add", "reorder", "stagger"]],
+		["button turns into check", ["button-loading", "icon-swap"]],
+		["number counting up", ["rolling-digits"]],
+		["accordion animation", ["expand"]],
+		["pop", ["scale-in"]],
+		["number ticker", ["rolling-digits"]],
+		["scroll reveal", ["fade-up"]],
+		["drag to reorder", ["reorder"]],
+	])("answers “%s” with a fitting transition near the top", (query, fitting) => {
+		const top = search(query).hits.slice(0, 3);
+		expect(
+			top.some(
+				({ item }) => item.kind === "transition" && fitting.includes(item.slug),
+			),
+			top.map(({ item }) => item.slug).join(),
+		).toBe(true);
+	});
+
+	it("means the thing by a name that a component and a transition share", () => {
+		expect(slugs("bottom sheet").slice(0, 2)).toEqual([
+			"drawer",
+			"bottom-sheet",
+		]);
+		expect(slugs("bottom sheet animation")[0]).toBe("bottom-sheet");
 	});
 
 	it("does not explain a match on the name itself", () => {

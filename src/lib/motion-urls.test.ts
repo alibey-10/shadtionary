@@ -8,6 +8,7 @@ import {
 	motionUrlSlug,
 	quickViewMeta,
 	quickViewSearch,
+	RENAMED,
 	resolveMotionItem,
 } from "./motion-urls";
 
@@ -33,12 +34,12 @@ describe("motion-urls", () => {
 		);
 	});
 
-	it("produces unique slugs for all 26 transitions", () => {
-		expect(transitionsData.transitions).toHaveLength(26);
+	it("produces unique slugs for all 43 transitions", () => {
+		expect(transitionsData.transitions).toHaveLength(43);
 		const slugs = transitionsData.transitions.map((item) =>
 			motionUrlSlug("transitions", item),
 		);
-		expect(new Set(slugs).size).toBe(26);
+		expect(new Set(slugs).size).toBe(43);
 		expect(
 			motionPath("transitions", { slug: "crossfade", name: "Crossfade" }),
 		).toBe("/transitions/crossfade");
@@ -72,6 +73,17 @@ describe("motion-urls", () => {
 		expect(casedTransition?.canonicalSlug).toBe("circle-reveal");
 	});
 
+	it("leads the old names of transitions to the new ones", () => {
+		for (const [old, now] of Object.entries(RENAMED)) {
+			const resolved = resolveMotionItem("transitions", old);
+			expect(resolved?.canonicalSlug, old).toBe(now);
+			expect(resolved?.needsRedirect, old).toBe(true);
+			expect(quickViewSearch("transitions")({ item: old }).item).toBe(now);
+		}
+		// Styles have a "pop" of their own.
+		expect(resolveMotionItem("styles", "pop")?.item.slug).toBe("pop");
+	});
+
 	it("returns null for unknown slugs", () => {
 		expect(resolveMotionItem("styles", "does-not-exist")).toBeNull();
 		expect(resolveMotionItem("transitions", "does-not-exist")).toBeNull();
@@ -91,8 +103,9 @@ describe("motion-urls", () => {
 
 	it("titles every transition page as name Transition - UI transitions - Shadtionary", () => {
 		for (const item of transitionsData.transitions) {
+			const section = item.name.length > 18 ? "Transitions" : "UI transitions";
 			expect(motionPageTitle("transitions", item)).toBe(
-				`${item.name} Transition - UI transitions - Shadtionary`,
+				`${item.name} Transition - ${section} - Shadtionary`,
 			);
 		}
 	});
