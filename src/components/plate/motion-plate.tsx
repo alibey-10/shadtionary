@@ -1,4 +1,3 @@
-import { Link } from "@tanstack/react-router";
 import * as React from "react";
 import { CopyButton } from "@/components/copy-button";
 import { MotionControls, useSpeed } from "@/components/motion-controls";
@@ -252,12 +251,7 @@ export function MotionPlate({
 						</CopyButton>
 					)}
 				</div>
-				<div className="mall">
-					<Link to={`/${kind}`} className="pbtn">
-						See all {kind}
-					</Link>
-					<p className="mhint">Arrow keys move through the names</p>
-				</div>
+				<p className="mhint">Arrow keys move through the names</p>
 			</div>
 			{column(set.left, "left")}
 			{column(set.right, "right")}

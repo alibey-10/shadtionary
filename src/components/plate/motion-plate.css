@@ -74,8 +74,7 @@
 	color: var(--pl-active-fg);
 	font-weight: var(--pl-weight-label);
 }
-.mname:focus-visible,
-.mall a:focus-visible {
+.mname:focus-visible {
 	outline: 3px solid var(--pl-a);
 	outline-offset: 2px;
 }
@@ -145,14 +144,8 @@
 .mbar {
 	display: none;
 }
-/* The way to the list, in the middle under the card. */
-.mall {
-	display: grid;
-	justify-items: center;
-	margin-top: 4px;
-}
 .mhint {
-	margin-top: 10px;
+	justify-self: center;
 	font-size: var(--pl-text-sm);
 	color: var(--pl-n4);
 	visibility: hidden;
@@ -196,12 +189,8 @@
 	}
 	.mstick,
 	.motion .mctl,
-	.mdetail,
-	.mall {
+	.mdetail {
 		flex: 0 0 100%;
-	}
-	.mall {
-		margin: 0;
 	}
 	.mstick {
 		padding-bottom: 10px;

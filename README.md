@@ -73,7 +73,7 @@ The components are drawn on 29 pages in four sections:
       <p><b>97 visual styles</b><br>Each one moves, with one prompt for a web page and one for a video.</p>
     </td>
     <td width="50%" valign="top">
-      <a href="https://shadtionary.com/transitions"><img alt="Six transitions, each caught halfway: Push, Slide over, Sheet, Pop, Origin-aware scale and Cube" src="docs/readme/transitions.webp"></a>
+      <a href="https://shadtionary.com/transitions"><img alt="Six transitions, each caught halfway: Push, Slide over, Bottom sheet, Scale in, Origin-aware scale and Cube" src="docs/readme/transitions.webp"></a>
       <p><b>43 transitions</b><br>Play them, slow them down or drag through them, then copy the prompt.</p>
     </td>
   </tr>
