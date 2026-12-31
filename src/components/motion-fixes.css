@@ -1,0 +1,96 @@
+/* Common follow-up fixes on a transition page. Everything here is prefixed `mfix-`. */
+
+.mfix {
+	display: grid;
+	gap: 14px;
+	max-width: 780px;
+}
+.mfix-lead {
+	font-size: var(--pl-text-md);
+	color: var(--pl-n4);
+	text-wrap: pretty;
+}
+.mfix-list {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 8px;
+}
+.mfix-btn {
+	min-height: 42px;
+	padding: 9px 13px;
+	border: 1px solid var(--pl-line-strong);
+	border-radius: 10px;
+	background: var(--pl-paper);
+	color: var(--pl-ink-soft);
+	font-size: var(--pl-text-md);
+	font-weight: var(--pl-weight-label);
+	text-align: left;
+	line-height: 1.35;
+	transition:
+		border-color 0.15s,
+		background-color 0.15s,
+		color 0.15s;
+}
+.mfix-btn:hover {
+	border-color: var(--pl-line-hover);
+	color: var(--pl-ink);
+}
+.mfix-btn[aria-pressed="true"] {
+	border-color: var(--pl-a);
+	background: color-mix(in oklab, var(--pl-paper) 92%, var(--pl-at));
+	color: var(--pl-ink);
+	box-shadow: 0 0 0 1px var(--pl-a);
+}
+.dark .mfix-btn[aria-pressed="true"] {
+	background: color-mix(in oklab, var(--pl-paper) 84%, var(--pl-at));
+}
+.mfix-out {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 14px 18px;
+	padding: 14px 16px;
+	border: 1px solid var(--pl-line);
+	border-radius: 12px;
+	background: var(--pl-paper);
+	box-shadow: var(--pl-shadow-sm);
+}
+.mfix-prompt {
+	font-size: var(--pl-text-md);
+	line-height: 1.5;
+	color: var(--pl-ink-soft);
+	text-wrap: pretty;
+	user-select: text;
+}
+.mfix-copy {
+	flex: none;
+}
+.mfix-copy-label {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+}
+
+@media (max-width: 599px) {
+	.mfix-list {
+		grid-template-columns: minmax(0, 1fr);
+	}
+	.mfix-out {
+		flex-direction: column;
+		align-items: flex-start;
+	}
+}
+@media (prefers-reduced-motion: reduce) {
+	.mfix-btn {
+		transition: none;
+	}
+}
+@media (forced-colors: active) {
+	.mfix-btn[aria-pressed="true"] {
+		outline: 2px solid Highlight;
+		outline-offset: 0;
+	}
+	.mfix-out {
+		border-color: CanvasText;
+	}
+}
