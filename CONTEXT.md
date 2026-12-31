@@ -115,15 +115,15 @@ One Style on the `/styles` page: **Style preview**, name, "Also called" names, a
 _Avoid_: Entry card, listing card
 
 **Transition**:
-A named way one web page, view or state hands off to the next (e.g. Crossfade, Shared element), listed on the `/transitions` page and stored in `transitions.json` (ADR-0008). Web-only: video-edit transitions are out of scope.
+A named way in which A becomes B and stays B on the web, whether that is a whole page, a view or something inside a page (e.g. Crossfade, Shared element, Sliding tab indicator), listed on the `/transitions` page and stored in `transitions.json` (ADR-0008). What returns to where it was or never ends (shake, press feedback, parallax, loops) is not one, and video-edit transitions are out of scope.
 _Avoid_: Animation, effect, cut
 
 **Transition preview**:
-The looping, read-only animation on a Transition card, showing a view A changing into a view B and back. Each view is one big letter, or rows with a letter each when parts of a view move. Every color has one meaning, see `design.md`.
+The looping, read-only animation on a Transition card, showing a view A changing into a view B and, mostly, back. Each view is one big letter, rows with a letter each when parts of a view move, or the thing itself when the motion is inside a page. The list plays all at one slower pace; the **Transition page** and the **Quick view** play at the duration in the prompt. Every color has one meaning, see `design.md`.
 _Avoid_: Demo, Style preview
 
 **Transition page**:
-`/transitions/{slug}`, rendered by `MotionDetail` like a **Style page**: the name, the **Transition preview** and the prompt in the first screen, then the **Transition notes** and what it is built with.
+`/transitions/{slug}`, rendered by `MotionDetail` like a **Style page**: the name, the **Transition preview** and the prompt in the first screen, then the **Transition notes**, what it is built with and "Where you meet it", the components it belongs to (`MOTION_OF` in `src/lib/entry-motion.ts`). Those components link back under "How it moves".
 _Avoid_: Detail view, showcase
 
 **Quick view**:

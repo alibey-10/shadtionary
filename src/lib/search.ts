@@ -501,6 +501,13 @@ const KIND_HINT: Partial<Record<SearchKind, RegExp>> = {
 	transition: /\b(animations?|transitions?|animates?|effect)\b/i,
 };
 
+/** Every name of a component, such as "bottom sheet", another name of the Drawer. */
+const componentNames = new Set(
+	prepared
+		.filter(({ item }) => item.kind === "component")
+		.flatMap(({ title, aliases }) => [...title, ...aliases].map((p) => p.text)),
+);
+
 /** "tabs or toggle group", "difference between a modal and a drawer" */
 const COMPARING = /\b(vs|versus|or|difference|differ|compared?)\b/i;
 
@@ -561,14 +568,18 @@ export function search(text: string): SearchResult {
 			const score = scoreItem(entry, query, asked);
 			// A comparison is the answer to a question about two words.
 			const { kind } = entry.item;
+			const hinted = KIND_HINT[kind]?.test(text);
 			const factor =
 				kind === "comparison"
 					? comparing
 						? 1.3
 						: 0.8
-					: KIND_HINT[kind]?.test(text)
+					: hinted
 						? 1.25
-						: 1;
+						: // The thing itself is meant, unless they ask how it moves.
+							kind === "transition" && componentNames.has(query.text)
+							? 0.85
+							: 1;
 			return { entry, score: Math.min(100, score * factor) };
 		})
 		.sort((a, b) => b.score - a.score);

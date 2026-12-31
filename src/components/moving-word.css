@@ -6,7 +6,7 @@
 	overflow: hidden;
 	perspective: 500px;
 	vertical-align: bottom;
-	/* Room for what hangs below the line and for a word that pops. */
+	/* Room for what hangs below the line and for a word that grows. */
 	padding: 0.15em 0.12em 0.25em;
 	margin: -0.15em -0.12em -0.25em;
 	color: var(--pl-a-text);
@@ -72,18 +72,17 @@
 		clip-path: inset(-20% 0 -20% 100%);
 	}
 }
-@keyframes mword-pop-in {
-	0%,
-	25% {
-		opacity: 0;
-		transform: scale(0.5);
+/* Opens from its middle line, like a row that makes room. */
+@keyframes mword-expand-in {
+	from {
+		clip-path: inset(60% -10% 40%);
+		transform: scaleY(0.6);
 	}
-	70% {
-		opacity: 1;
-		transform: scale(1.12);
+	to {
+		clip-path: inset(-20% -10%);
 	}
 }
-@keyframes mword-pop-out {
+@keyframes mword-expand-out {
 	30%,
 	100% {
 		opacity: 0;

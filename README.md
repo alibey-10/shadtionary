@@ -74,7 +74,7 @@ The components are drawn on 29 pages in four sections:
     </td>
     <td width="50%" valign="top">
       <a href="https://shadtionary.com/transitions"><img alt="Six transitions, each caught halfway: Push, Slide over, Sheet, Pop, Origin-aware scale and Cube" src="docs/readme/transitions.webp"></a>
-      <p><b>26 transitions</b><br>Play them, slow them down or drag through them, then copy the prompt.</p>
+      <p><b>43 transitions</b><br>Play them, slow them down or drag through them, then copy the prompt.</p>
     </td>
   </tr>
 </table>

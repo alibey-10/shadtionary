@@ -10,7 +10,7 @@ import "@/components/lifted.css";
 import { BrowserChrome } from "./browser-chrome";
 import "./clay-rim.css";
 import "./motion-plate.css";
-import { firstOf, itemFor, MOTION, type MotionKind } from "@/lib/motion";
+import { copyOf, itemFor, MOTION, type MotionKind } from "@/lib/motion";
 import { MotionPreview, usePlayback } from "./motion-preview";
 
 /** How long the pointer rests on a name before it counts as looking at it. */
@@ -34,9 +34,9 @@ export function MotionPlate({
 	const [shown, setShown] = React.useState(slug);
 	const item = itemFor(kind, shown);
 	const { paused, setPaused } = usePlayback();
-	const tempo = useSpeed();
 	const root = React.useRef<HTMLDivElement>(null);
 	const stage = React.useRef<HTMLDivElement>(null);
+	const tempo = useSpeed(stage, item);
 	const line = React.useRef<SVGGElement>(null);
 
 	// The URL leads when it changes from outside: a link, or the back button.
@@ -213,11 +213,20 @@ export function MotionPlate({
 							/>
 						</div>
 					)}
+					{/* On a phone, where the names scroll past the picture. */}
+					{kind === "transitions" ? (
+						<div className="mbar">
+							<h2 aria-live="polite">{item.name}</h2>
+							<CopyButton text={copyOf(item)} className="pbtn solid">
+								Copy<span className="sr-only"> the prompt for {item.name}</span>
+							</CopyButton>
+						</div>
+					) : null}
 				</div>
 				{kind === "transitions" ? (
 					<MotionControls
 						stage={stage}
-						slug={item.slug}
+						item={item}
 						paused={paused}
 						setPaused={setPaused}
 						tempo={tempo}
@@ -238,21 +247,17 @@ export function MotionPlate({
 						// A key, so that an open panel closes with the style it was of.
 						<PromptButton key={item.slug} side="top" text={promptsOf(item)} />
 					) : (
-						<CopyButton text={item.prompt} className="pbtn solid">
+						<CopyButton text={copyOf(item)} className="pbtn solid">
 							Copy prompt<span className="sr-only"> for {item.name}</span>
 						</CopyButton>
 					)}
 				</div>
-			</div>
-			<div className="mall">
-				<Link
-					to={`/${kind}`}
-					hash={item.slug === firstOf(kind) ? undefined : item.slug}
-					className="pbtn"
-				>
-					See all {set.items.length} side by side
-				</Link>
-				<p className="mhint">Arrow keys move through the names</p>
+				<div className="mall">
+					<Link to={`/${kind}`} className="pbtn">
+						See all {kind}
+					</Link>
+					<p className="mhint">Arrow keys move through the names</p>
+				</div>
 			</div>
 			{column(set.left, "left")}
 			{column(set.right, "right")}

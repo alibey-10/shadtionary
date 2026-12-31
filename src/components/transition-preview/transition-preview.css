@@ -2,6 +2,10 @@
  * Animated previews for the Transitions page (/transitions).
  * Timeline per pass: hold A 0–35%, transition 35–65%, hold B 65–100%.
  * Animations alternate, so every loop shows forward, then back navigation.
+ * Two things never run backwards (a button that has saved, content that has
+ * loaded). They play once over both passes instead, and end with a short fade.
+ * How long a pass takes is only for the lists: where one is shown alone, its
+ * change is played in the time that its prompt asks for (motion-controls.tsx).
  * Selectors are scoped to `.trx`; keyframes are prefixed with `tx-`.
  * Sizes in px are for a stage 456px wide, which motion-preview.css scales.
  *
@@ -152,12 +156,12 @@
 	--fill: var(--follow);
 }
 
-.trx :is(.morph, .curtain, .col, .tile) {
+.trx :is(.morph, .curtain, .col, .tile, .slat, .cover) {
 	--fill: var(--follow);
 	z-index: 3;
 }
 /* A cover fills the whole picture, so it is a step quieter. */
-.trx :is(.curtain, .col, .tile) {
+.trx :is(.curtain, .col, .tile, .slat, .cover) {
 	--fill: var(--pl-n3);
 	border-radius: 0;
 }
@@ -204,14 +208,14 @@
 		opacity: 1;
 		animation-timing-function: cubic-bezier(0.4, 0, 1, 1);
 	}
-	50%,
+	45%,
 	100% {
 		opacity: 0;
 	}
 }
 @keyframes tx-ft-in {
 	0%,
-	50% {
+	45% {
 		opacity: 0;
 		transform: scale(0.92);
 		animation-timing-function: cubic-bezier(0, 0, 0.2, 1);
@@ -300,13 +304,24 @@
 }
 .t-slide-over .b {
 	box-shadow: -8px 0 24px rgb(0 0 0 / 0.18);
-	animation-name: tx-push-b;
+	animation-name: tx-over;
+}
+@keyframes tx-over {
+	0%,
+	35% {
+		transform: translateX(105%);
+		animation-timing-function: cubic-bezier(0.32, 0.72, 0, 1);
+	}
+	65%,
+	100% {
+		transform: translateX(0);
+	}
 }
 @keyframes tx-under {
 	0%,
 	35% {
 		transform: translateX(0);
-		animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1);
+		animation-timing-function: cubic-bezier(0.32, 0.72, 0, 1);
 	}
 	65%,
 	100% {
@@ -590,19 +605,19 @@
 .t-stagger .b > * {
 	--late: 0;
 	animation-name: tx-rise;
-	animation-delay: calc(var(--late) * var(--base, 3s) * 0.06 / var(--rate, 1));
+	animation-delay: calc(var(--late) * var(--base, 3s) * 0.053 / var(--rate, 1));
 }
 .t-stagger .b > .row {
 	--late: calc(var(--i) + 1);
 }
 @keyframes tx-rise {
 	0%,
-	38% {
+	35% {
 		opacity: 0;
 		transform: translateY(calc(var(--y, 0%) + 14px));
 		animation-timing-function: cubic-bezier(0, 0, 0.2, 1);
 	}
-	52%,
+	55%,
 	100% {
 		opacity: 1;
 		transform: translateY(var(--y, 0%));
@@ -663,23 +678,23 @@
 	}
 }
 
-.t-sheet {
+.t-bottom-sheet {
 	background: var(--behind);
 }
-.t-sheet .veil {
+.t-bottom-sheet .veil {
 	animation-name: tx-sheet-dim;
 }
-.t-sheet .a {
+.t-bottom-sheet .a {
 	animation-name: tx-sheet-back;
 }
-.t-sheet .b {
+.t-bottom-sheet .b {
 	opacity: 1;
 	inset: 16% 0 0;
 	border-radius: 12px 12px 0 0;
 	box-shadow: 0 -6px 20px rgb(0 0 0 / 0.18);
 	animation-name: tx-sheet-up;
 }
-.t-sheet .b .letter {
+.t-bottom-sheet .b .letter {
 	font-size: 146px;
 }
 @keyframes tx-sheet-dim {
@@ -718,19 +733,19 @@
 	}
 }
 
-.t-pop .veil {
-	animation-name: tx-pop-dim;
+.t-scale-in .veil {
+	animation-name: tx-scale-in-dim;
 }
-.t-pop .b .letter {
+.t-scale-in .b .letter {
 	font-size: 96px;
 }
-.t-pop .b {
+.t-scale-in .b {
 	inset: 17% 24%;
 	border-radius: 10px;
 	box-shadow: 0 12px 30px rgb(0 0 0 / 0.2);
-	animation-name: tx-pop;
+	animation-name: tx-scale-in;
 }
-@keyframes tx-pop-dim {
+@keyframes tx-scale-in-dim {
 	0%,
 	35% {
 		opacity: 0;
@@ -741,7 +756,7 @@
 		opacity: 1;
 	}
 }
-@keyframes tx-pop {
+@keyframes tx-scale-in {
 	0%,
 	35% {
 		opacity: 0;
@@ -770,11 +785,12 @@
 .t-origin-scale .b .letter {
 	font-size: 87px;
 }
+/* A prompt asks for 95%, which nobody would see here. */
 @keyframes tx-origin {
 	0%,
 	35% {
 		opacity: 0;
-		transform: scale(0.6);
+		transform: scale(0.8);
 		animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
 	}
 	52%,
@@ -859,7 +875,7 @@
 	bottom: 0;
 	width: 20.5%;
 	animation-name: tx-col;
-	animation-delay: calc(var(--i) * var(--base, 3s) * 0.015 / var(--rate, 1));
+	animation-delay: calc(var(--i) * var(--base, 3s) * 0.02 / var(--rate, 1));
 }
 .t-column-wipe .b {
 	animation-name: tx-cut;
@@ -870,7 +886,7 @@
 		transform: translateY(101%);
 		animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1);
 	}
-	43%,
+	41%,
 	57% {
 		transform: translateY(0);
 		animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1);
@@ -957,18 +973,18 @@
 }
 
 /* Lower rows than elsewhere, which leaves room for one to grow. */
-.t-expand .card {
+:is(.t-expand, .t-list-add) .card {
 	height: 17%;
 }
-.t-expand .tag {
+:is(.t-expand, .t-list-add) .tag {
 	top: 22.1%;
 	width: 7.2%;
 	height: 12.8%;
 }
-.t-expand .tag b {
+:is(.t-expand, .t-list-add) .tag b {
 	font-size: 24px;
 }
-.t-expand .bar {
+:is(.t-expand, .t-list-add) .bar {
 	left: 19%;
 	top: 26%;
 }
@@ -1069,5 +1085,1233 @@
 	65%,
 	100% {
 		transform: translateY(25%);
+	}
+}
+
+/* ---------- Inside a page: drawn as the thing itself ---------- */
+
+.t-tab-indicator .tabs {
+	position: absolute;
+	inset: 9% 8% auto;
+	height: 27%;
+	padding: 6px;
+	display: grid;
+	grid-template-columns: repeat(3, 1fr);
+	place-items: center;
+	border-radius: 18px;
+	background: var(--after);
+	font-size: 34px;
+	font-weight: 750;
+	line-height: 1;
+	color: var(--pl-ink);
+}
+/* The pill shows the same names in its own color, and they hold still. */
+.t-tab-indicator .pill {
+	position: absolute;
+	top: 6px;
+	bottom: 6px;
+	left: 6px;
+	width: calc((100% - 12px) / 3);
+	overflow: hidden;
+	border-radius: 13px;
+	background: var(--follow);
+	color: var(--pl-field);
+	animation-name: tx-pill;
+}
+.t-tab-indicator .pill > div {
+	width: 300%;
+	height: 100%;
+	display: grid;
+	grid-template-columns: repeat(3, 1fr);
+	place-items: center;
+	animation-name: tx-pill-names;
+}
+.t-tab-indicator .pane {
+	position: absolute;
+	inset: 44% 8% 8%;
+	border-radius: 14px;
+	background: var(--pl-n1);
+}
+.t-tab-indicator .pane .letter {
+	top: 0;
+	font-size: 92px;
+}
+/* What a tab shows is there at once, while the pill is still on its way. */
+.t-tab-indicator .next {
+	background: var(--after);
+	animation-name: tx-pane;
+}
+@keyframes tx-pane {
+	0%,
+	35% {
+		opacity: 0;
+	}
+	43%,
+	100% {
+		opacity: 1;
+	}
+}
+@keyframes tx-pill {
+	0%,
+	35% {
+		transform: translateX(0);
+		animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1);
+	}
+	65%,
+	100% {
+		transform: translateX(100%);
+	}
+}
+@keyframes tx-pill-names {
+	0%,
+	35% {
+		transform: translateX(0);
+		animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1);
+	}
+	65%,
+	100% {
+		transform: translateX(-33.3333%);
+	}
+}
+
+.t-icon-swap .round {
+	position: absolute;
+	left: 50%;
+	top: 53%;
+	width: 168px;
+	height: 168px;
+	margin: -84px;
+	border-radius: 50%;
+	background: var(--after);
+}
+.t-icon-swap svg {
+	position: absolute;
+	inset: 24%;
+	fill: var(--follow);
+}
+.t-icon-swap .old {
+	animation-name: tx-icon-out;
+}
+.t-icon-swap .new {
+	animation-name: tx-icon-in;
+}
+@keyframes tx-icon-out {
+	0%,
+	35% {
+		opacity: 1;
+		filter: blur(0);
+		transform: scale(1);
+		animation-timing-function: cubic-bezier(0.33, 0, 0.67, 1);
+	}
+	65%,
+	100% {
+		opacity: 0;
+		filter: blur(6px);
+		transform: scale(0.5);
+	}
+}
+@keyframes tx-icon-in {
+	0%,
+	35% {
+		opacity: 0;
+		filter: blur(6px);
+		transform: scale(0.5);
+		animation-timing-function: cubic-bezier(0.33, 0, 0.67, 1);
+	}
+	65%,
+	100% {
+		opacity: 1;
+		filter: blur(0);
+		transform: scale(1);
+	}
+}
+
+/* These two play once over both passes, as neither runs backwards. */
+.trx:is(.t-button-loading, .t-skeleton-reveal) * {
+	animation-duration: calc(var(--base, 3s) * 2 / var(--rate, 1));
+	animation-direction: normal;
+}
+.t-button-loading .press {
+	position: absolute;
+	left: 50%;
+	top: 53%;
+	width: 268px;
+	height: 98px;
+	margin: -49px -134px;
+	display: grid;
+	place-items: center;
+	border-radius: 24px;
+	background: var(--follow);
+	font-size: 46px;
+	font-weight: 700;
+	line-height: 1;
+	color: var(--pl-field);
+}
+.t-button-loading .press > * {
+	grid-area: 1 / 1;
+}
+.t-button-loading .press > span {
+	animation-name: tx-label;
+}
+.t-button-loading svg {
+	display: block;
+	width: 54px;
+	height: 54px;
+	fill: none;
+	stroke: currentColor;
+	stroke-width: 3;
+	stroke-linecap: round;
+	stroke-linejoin: round;
+}
+.t-button-loading .ring {
+	opacity: 0.3;
+}
+.t-button-loading .wheel {
+	animation-name: tx-wheel;
+}
+.t-button-loading .wheel svg {
+	animation-name: tx-spin;
+}
+.t-button-loading .check {
+	width: 62px;
+	height: 62px;
+	animation-name: tx-check;
+}
+@keyframes tx-label {
+	0%,
+	17.5% {
+		opacity: 1;
+		transform: scale(1);
+		animation-timing-function: ease-out;
+	}
+	20.5%,
+	73% {
+		opacity: 0;
+		transform: scale(0.9);
+		animation-timing-function: ease-out;
+	}
+	77%,
+	100% {
+		opacity: 1;
+		transform: scale(1);
+	}
+}
+@keyframes tx-wheel {
+	0%,
+	17.5% {
+		opacity: 0;
+		transform: scale(0.8);
+		animation-timing-function: ease-out;
+	}
+	20.5%,
+	29.5% {
+		opacity: 1;
+		transform: scale(1);
+		animation-timing-function: ease-out;
+	}
+	32.5%,
+	100% {
+		opacity: 0;
+		transform: scale(0.8);
+	}
+}
+@keyframes tx-spin {
+	0%,
+	17.5% {
+		transform: rotate(0);
+	}
+	32.5%,
+	100% {
+		transform: rotate(540deg);
+	}
+}
+@keyframes tx-check {
+	0%,
+	29.5% {
+		opacity: 0;
+		transform: scale(0.8);
+		animation-timing-function: ease-out;
+	}
+	32.5%,
+	71% {
+		opacity: 1;
+		transform: scale(1);
+		animation-timing-function: ease-out;
+	}
+	74%,
+	100% {
+		opacity: 0;
+		transform: scale(0.9);
+	}
+}
+
+.t-list-add .r1 {
+	--y: 19.5%;
+	animation-name: tx-gap;
+}
+.t-list-add .r2 {
+	--y: 39%;
+	animation-name: tx-gap;
+}
+.t-list-add .fresh {
+	position: absolute;
+	inset: 0;
+	transform-origin: 50% 48%;
+	animation-name: tx-fresh;
+}
+.t-list-add .fresh .row {
+	--y: 19.5%;
+}
+@keyframes tx-gap {
+	0%,
+	35% {
+		transform: translateY(var(--y));
+		animation-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+	}
+	56%,
+	100% {
+		transform: translateY(calc(var(--y) + 19.5%));
+	}
+}
+@keyframes tx-fresh {
+	0%,
+	43% {
+		opacity: 0;
+		transform: scale(0.94);
+		animation-timing-function: ease-out;
+	}
+	65%,
+	100% {
+		opacity: 1;
+		transform: scale(1);
+	}
+}
+
+.t-toast-stacking .toast {
+	position: absolute;
+	left: 14%;
+	right: 14%;
+	top: 57%;
+	height: 34%;
+	border-radius: 14px;
+	background: var(--pl-n1);
+	box-shadow:
+		0 0 0 1px var(--pl-line-strong),
+		0 8px 20px rgb(0 0 0 / 0.1);
+	transform-origin: 50% 0;
+}
+.t-toast-stacking .lead {
+	background: var(--after);
+}
+.t-toast-stacking .tag {
+	left: 5%;
+	top: 20%;
+	width: 52px;
+	height: 60%;
+	border-radius: 9px;
+}
+.t-toast-stacking .tag b {
+	font-size: 32px;
+}
+.t-toast-stacking .bar {
+	left: 26%;
+	top: 28%;
+	width: 48%;
+	height: 13%;
+}
+.t-toast-stacking .two {
+	top: 57%;
+	width: 32%;
+}
+.t-toast-stacking .veil {
+	border-radius: 14px;
+}
+.t-toast-stacking .t0 {
+	animation-name: tx-toast-last;
+}
+.t-toast-stacking .t1 {
+	animation-name: tx-toast-back;
+}
+.t-toast-stacking .t2 {
+	animation-name: tx-toast-new;
+}
+.t-toast-stacking .t0 .veil {
+	animation-name: tx-toast-dimmer;
+}
+.t-toast-stacking .t1 .veil {
+	animation-name: tx-toast-dim;
+}
+.t-toast-stacking .t2 .veil {
+	display: none;
+}
+@keyframes tx-toast-new {
+	0%,
+	35% {
+		transform: translateY(135%);
+		animation-timing-function: cubic-bezier(0.23, 1, 0.32, 1);
+	}
+	65%,
+	100% {
+		transform: translateY(0);
+	}
+}
+@keyframes tx-toast-back {
+	0%,
+	35% {
+		transform: translateY(0) scale(1);
+		animation-timing-function: cubic-bezier(0.23, 1, 0.32, 1);
+	}
+	65%,
+	100% {
+		transform: translateY(-31%) scale(0.92);
+	}
+}
+@keyframes tx-toast-last {
+	0%,
+	35% {
+		transform: translateY(-31%) scale(0.92);
+		animation-timing-function: cubic-bezier(0.23, 1, 0.32, 1);
+	}
+	65%,
+	100% {
+		transform: translateY(-60%) scale(0.84);
+	}
+}
+@keyframes tx-toast-dim {
+	0%,
+	35% {
+		opacity: 0;
+		animation-timing-function: cubic-bezier(0.23, 1, 0.32, 1);
+	}
+	65%,
+	100% {
+		opacity: 0.4;
+	}
+}
+@keyframes tx-toast-dimmer {
+	0%,
+	35% {
+		opacity: 0.4;
+		animation-timing-function: cubic-bezier(0.23, 1, 0.32, 1);
+	}
+	65%,
+	100% {
+		opacity: 0.8;
+	}
+}
+
+.t-skeleton-reveal .bone {
+	--fill: var(--pl-n2);
+	border-radius: 8px;
+}
+.t-skeleton-reveal .pic {
+	left: 7%;
+	top: 13%;
+	width: 38%;
+	height: 74%;
+	border-radius: 14px;
+}
+.t-skeleton-reveal .name {
+	left: 51%;
+	top: 15%;
+	width: 38%;
+	height: 17%;
+}
+.t-skeleton-reveal .line {
+	left: 51%;
+	top: 40%;
+	width: 30%;
+	height: 9%;
+}
+.t-skeleton-reveal .two {
+	top: 54%;
+	width: 41%;
+}
+.t-skeleton-reveal .price {
+	left: 51%;
+	top: 72%;
+	width: 21%;
+	height: 15%;
+}
+.t-skeleton-reveal i.real {
+	--fill: var(--follow);
+}
+.t-skeleton-reveal .real b {
+	font-size: 104px;
+	color: var(--pl-field);
+}
+.t-skeleton-reveal span.real {
+	position: absolute;
+	display: flex;
+	align-items: center;
+	font-size: 26px;
+	font-weight: 500;
+	line-height: 1;
+	white-space: nowrap;
+	color: var(--follow);
+}
+.t-skeleton-reveal .real.name {
+	font-size: 47px;
+	font-weight: 750;
+	letter-spacing: -0.02em;
+	color: var(--pl-ink);
+}
+.t-skeleton-reveal .real.price {
+	font-size: 36px;
+	font-weight: 700;
+	color: var(--pl-ink);
+}
+/* From top to bottom, each a little later. */
+.t-skeleton-reveal .bone {
+	animation-name: tx-bone;
+}
+.t-skeleton-reveal .real {
+	animation-name: tx-real;
+}
+.t-skeleton-reveal .name {
+	animation-delay: calc(var(--base, 3s) * 0.07 / var(--rate, 1));
+}
+.t-skeleton-reveal .line {
+	animation-delay: calc(var(--base, 3s) * 0.12 / var(--rate, 1));
+}
+.t-skeleton-reveal .two {
+	animation-delay: calc(var(--base, 3s) * 0.15 / var(--rate, 1));
+}
+.t-skeleton-reveal .price {
+	animation-delay: calc(var(--base, 3s) * 0.19 / var(--rate, 1));
+}
+@keyframes tx-real {
+	0%,
+	17.5% {
+		opacity: 0;
+		animation-timing-function: ease-out;
+	}
+	23%,
+	68% {
+		opacity: 1;
+		animation-timing-function: ease-in-out;
+	}
+	72%,
+	100% {
+		opacity: 0;
+	}
+}
+@keyframes tx-bone {
+	0%,
+	17.5% {
+		opacity: 1;
+		animation-timing-function: ease-out;
+	}
+	23%,
+	68% {
+		opacity: 0;
+		animation-timing-function: ease-in-out;
+	}
+	72%,
+	100% {
+		opacity: 1;
+	}
+}
+
+.t-rolling-digits .count {
+	position: absolute;
+	inset: 0;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	gap: 12px;
+}
+.t-rolling-digits .wheelbox {
+	position: relative;
+	width: 108px;
+	height: 160px;
+	overflow: hidden;
+	border-radius: 16px;
+	background: var(--after);
+}
+/* The window is round like a drum, so its upper and lower edges are darker. */
+.t-rolling-digits .wheelbox::after {
+	content: "";
+	position: absolute;
+	inset: 0;
+	background: linear-gradient(var(--shade), transparent 26% 74%, var(--shade));
+	--shade: color-mix(in srgb, var(--veil) 55%, transparent);
+}
+.t-rolling-digits .reel {
+	font-size: 132px;
+	font-weight: 750;
+	font-variant-numeric: tabular-nums;
+	text-align: center;
+	color: var(--pl-ink);
+}
+.t-rolling-digits .reel span {
+	display: block;
+	height: 160px;
+	line-height: 160px;
+}
+.t-rolling-digits .d1 {
+	animation-name: tx-roll-one;
+}
+.t-rolling-digits .d2 {
+	animation-name: tx-roll;
+}
+@keyframes tx-roll-one {
+	0%,
+	35% {
+		transform: translateY(0);
+		animation-timing-function: cubic-bezier(0.45, 0, 0.15, 1);
+	}
+	65%,
+	100% {
+		transform: translateY(-50%);
+	}
+}
+@keyframes tx-roll {
+	0%,
+	35% {
+		transform: translateY(0);
+		animation-timing-function: cubic-bezier(0.45, 0, 0.15, 1);
+	}
+	65%,
+	100% {
+		transform: translateY(-87.5%);
+	}
+}
+
+.t-text-morph .label {
+	position: absolute;
+	left: 50%;
+	top: 53%;
+	width: 356px;
+	height: 126px;
+	margin: -63px -178px;
+	display: grid;
+	place-content: center;
+	border-radius: 28px;
+	background: var(--after);
+	font-size: 88px;
+	font-weight: 700;
+	line-height: 1;
+	font-kerning: none;
+	color: var(--follow);
+}
+.t-text-morph :is(.stays, .goes, .comes) {
+	display: inline-block;
+}
+.t-text-morph .stays {
+	position: relative;
+	color: var(--pl-ink);
+	animation-name: tx-glide;
+}
+.t-text-morph .goes {
+	position: absolute;
+	left: 100%;
+	top: 0;
+	color: var(--follow);
+	animation-name: tx-goes;
+}
+.t-text-morph .comes {
+	animation-name: tx-comes;
+}
+/* Half of what "ied" is wider than "y". */
+@keyframes tx-glide {
+	0%,
+	35% {
+		transform: translateX(0.41em);
+		animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1);
+	}
+	65%,
+	100% {
+		transform: translateX(0);
+	}
+}
+@keyframes tx-goes {
+	0%,
+	35% {
+		opacity: 1;
+		filter: blur(0);
+		animation-timing-function: ease-out;
+	}
+	50%,
+	100% {
+		opacity: 0;
+		filter: blur(5px);
+	}
+}
+@keyframes tx-comes {
+	0%,
+	45% {
+		opacity: 0;
+		filter: blur(5px);
+		transform: translateX(0.2em);
+		animation-timing-function: ease-out;
+	}
+	65%,
+	100% {
+		opacity: 1;
+		filter: blur(0);
+		transform: translateX(0);
+	}
+}
+
+.t-split-text .title {
+	position: absolute;
+	left: 6%;
+	top: 22%;
+	font-size: 57px;
+	font-weight: 750;
+	line-height: 1.12;
+	letter-spacing: -0.025em;
+	white-space: nowrap;
+	color: var(--pl-ink);
+}
+.t-split-text .slot {
+	display: inline-block;
+	overflow: hidden;
+	vertical-align: bottom;
+}
+.t-split-text .slot > span {
+	display: block;
+	animation-name: tx-slot;
+	animation-delay: calc(var(--i) * var(--base, 3s) * 0.034 / var(--rate, 1));
+}
+.t-split-text .b1 {
+	left: 6%;
+	top: 77%;
+	width: 56%;
+}
+.t-split-text .b2 {
+	left: 6%;
+	top: 87%;
+	width: 40%;
+}
+@keyframes tx-slot {
+	0%,
+	35% {
+		transform: translateY(105%);
+		animation-timing-function: cubic-bezier(0.23, 1, 0.32, 1);
+	}
+	57.5%,
+	100% {
+		transform: translateY(0);
+	}
+}
+
+/* ---------- Between pages and views ---------- */
+
+.t-container-transform .tile-card {
+	--fill: var(--pl-n1);
+	width: 27%;
+	height: 33%;
+	border-radius: 9px;
+}
+.t-container-transform .box {
+	position: absolute;
+	z-index: 3;
+	overflow: hidden;
+	background: var(--follow);
+	box-shadow: 0 10px 26px rgb(0 0 0 / 0.16);
+	animation-name: tx-box;
+}
+.t-container-transform .old {
+	font-size: 58px;
+	color: var(--pl-field);
+	animation-name: tx-se-out;
+}
+.t-container-transform .new {
+	position: absolute;
+	inset: 0;
+	background: var(--after);
+	--bar: var(--bar-after);
+	animation-name: tx-box-new;
+}
+.t-container-transform .new .letter {
+	animation-name: tx-box-letter;
+}
+@keyframes tx-box {
+	0%,
+	35% {
+		left: 36.5%;
+		top: 58%;
+		width: 27%;
+		height: 33%;
+		border-radius: 9px;
+		animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1);
+	}
+	65%,
+	100% {
+		left: 0;
+		top: 0;
+		width: 100%;
+		height: 100%;
+		border-radius: 0;
+	}
+}
+@keyframes tx-box-new {
+	0%,
+	42% {
+		opacity: 0;
+		animation-timing-function: ease-in-out;
+	}
+	58%,
+	100% {
+		opacity: 1;
+	}
+}
+@keyframes tx-box-letter {
+	0%,
+	35% {
+		transform: scale(0.33);
+		animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1);
+	}
+	65%,
+	100% {
+		transform: scale(1);
+	}
+}
+
+.t-push-menu .a {
+	z-index: 2;
+	animation-name: tx-aside;
+}
+.t-push-menu .b {
+	opacity: 1;
+	width: 60%;
+	animation-name: tx-menu;
+}
+/* The three lines that open it. */
+.t-push-menu .burger {
+	left: 6%;
+	top: 7%;
+	width: 34px;
+	height: 24px;
+	border-radius: 0;
+	background: repeating-linear-gradient(
+		var(--follow) 0 4px,
+		transparent 4px 10px
+	);
+}
+.t-push-menu .bar {
+	left: 13%;
+	top: 25%;
+	width: 58%;
+	height: 7.5%;
+	border-radius: 5px;
+}
+.t-push-menu .m0 {
+	--fill: var(--follow);
+}
+.t-push-menu .m1 {
+	top: 41%;
+	width: 44%;
+}
+.t-push-menu .m2 {
+	top: 57%;
+	width: 66%;
+}
+.t-push-menu .m3 {
+	top: 73%;
+	width: 36%;
+}
+@keyframes tx-aside {
+	0%,
+	35% {
+		transform: translateX(0);
+		animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1);
+	}
+	65%,
+	100% {
+		transform: translateX(60%);
+	}
+}
+@keyframes tx-menu {
+	0%,
+	35% {
+		transform: translateX(-100%);
+		animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1);
+	}
+	65%,
+	100% {
+		transform: translateX(0);
+	}
+}
+
+/* The scroll bar, where scrolling is what moves everything. */
+.trx .thumb {
+	--fill: var(--follow);
+	z-index: 4;
+	right: 1.6%;
+	top: 5%;
+	width: 1.6%;
+	height: 30%;
+	border-radius: 4px;
+}
+.t-stacking-sections .sec {
+	position: absolute;
+	inset: 7% 7% auto;
+	height: 74%;
+	border-radius: 14px;
+	background: var(--pl-n1);
+	box-shadow:
+		0 0 0 1px var(--pl-line-strong),
+		0 -4px 16px rgb(0 0 0 / 0.08);
+	transform-origin: 50% 0;
+}
+.t-stacking-sections .sec .bar {
+	left: 5%;
+	top: 6%;
+	width: 24%;
+	height: 5%;
+}
+.t-stacking-sections .letter {
+	font-size: 120px;
+}
+.t-stacking-sections .s1 {
+	top: 17%;
+	background: var(--after);
+}
+.t-stacking-sections .s2 {
+	--bar: var(--bar-after);
+	top: 27%;
+	background: var(--pl-n2);
+}
+.t-stacking-sections .s0 {
+	animation-name: tx-sec-a;
+}
+.t-stacking-sections .s1 {
+	animation-name: tx-sec-b;
+}
+.t-stacking-sections .s2 {
+	animation-name: tx-sec-c;
+}
+.t-stacking-sections .thumb {
+	animation-name: tx-thumb;
+}
+@keyframes tx-sec-a {
+	0%,
+	35% {
+		transform: scale(1);
+	}
+	50% {
+		transform: scale(0.95);
+	}
+	65%,
+	100% {
+		transform: scale(0.9);
+	}
+}
+@keyframes tx-sec-b {
+	0%,
+	35% {
+		transform: translateY(118%) scale(1);
+		animation-timing-function: ease-in-out;
+	}
+	50% {
+		transform: translateY(0) scale(1);
+	}
+	65%,
+	100% {
+		transform: translateY(0) scale(0.95);
+	}
+}
+@keyframes tx-sec-c {
+	0%,
+	50% {
+		transform: translateY(105%);
+		animation-timing-function: ease-in-out;
+	}
+	65%,
+	100% {
+		transform: translateY(0);
+	}
+}
+@keyframes tx-thumb {
+	0%,
+	35% {
+		transform: translateY(0);
+		animation-timing-function: ease-in-out;
+	}
+	65%,
+	100% {
+		transform: translateY(200%);
+	}
+}
+
+.t-footer-reveal .b {
+	top: 42%;
+	opacity: 1;
+}
+.t-footer-reveal .b .letter {
+	inset: 0 58% 0 4%;
+	font-size: 112px;
+}
+.t-footer-reveal .b .bar {
+	width: 16%;
+	height: 7%;
+}
+.t-footer-reveal .a {
+	z-index: 2;
+	box-shadow: 0 8px 26px rgb(0 0 0 / 0.24);
+	animation-name: tx-lift;
+}
+.t-footer-reveal .thumb {
+	top: 36%;
+	animation-name: tx-thumb-end;
+}
+@keyframes tx-lift {
+	0%,
+	35% {
+		transform: translateY(0);
+		animation-timing-function: ease-in-out;
+	}
+	65%,
+	100% {
+		transform: translateY(-58%);
+	}
+}
+@keyframes tx-thumb-end {
+	0%,
+	35% {
+		transform: translateY(0);
+		animation-timing-function: ease-in-out;
+	}
+	65%,
+	100% {
+		transform: translateY(96%);
+	}
+}
+
+/*
+ * A flat fold. The crease is the line x + y = s, which runs over the page as s
+ * goes from 740px to -100px. The page is cut off along it, and the flap is the
+ * back of what was cut off: the same page, mirrored in the crease.
+ */
+.t-page-curl .b {
+	opacity: 1;
+}
+.t-page-curl .a {
+	animation-name: tx-curl;
+}
+.t-page-curl .flap {
+	position: absolute;
+	inset: 0;
+	overflow: hidden;
+	background: var(--pl-n1);
+	transform-origin: 0 0;
+	animation-name: tx-flap;
+}
+.dark .t-page-curl .flap {
+	background: var(--pl-n3);
+}
+/* Light and shadow along the crease: on the flap, and on the page below. */
+.t-page-curl .crease {
+	left: 0;
+	top: 0;
+	width: 1400px;
+	height: 110px;
+	border-radius: 0;
+	background: linear-gradient(
+		color-mix(in srgb, var(--pl-n3) 70%, transparent),
+		transparent 28%,
+		transparent
+	);
+	transform-origin: 0 0;
+	animation-name: tx-crease;
+}
+.t-page-curl .b .crease {
+	height: 60px;
+	background: linear-gradient(var(--veil), transparent);
+}
+@keyframes tx-curl {
+	0%,
+	35% {
+		clip-path: polygon(-1000px -1000px, 1740px -1000px, -1000px 1740px);
+		animation-timing-function: cubic-bezier(0.45, 0, 0.55, 1);
+	}
+	65%,
+	100% {
+		clip-path: polygon(-1000px -1000px, 900px -1000px, -1000px 900px);
+	}
+}
+@keyframes tx-flap {
+	0%,
+	35% {
+		transform: translate(740px, 740px) rotate(90deg) scaleX(-1);
+		clip-path: polygon(2000px 2000px, 2000px -1260px, -1260px 2000px);
+		animation-timing-function: cubic-bezier(0.45, 0, 0.55, 1);
+	}
+	65%,
+	100% {
+		transform: translate(-100px, -100px) rotate(90deg) scaleX(-1);
+		clip-path: polygon(2000px 2000px, 2000px -2100px, -2100px 2000px);
+	}
+}
+@keyframes tx-crease {
+	0%,
+	35% {
+		transform: translate(370px, 370px) rotate(-45deg) translateX(-700px);
+		animation-timing-function: cubic-bezier(0.45, 0, 0.55, 1);
+	}
+	65%,
+	100% {
+		transform: translate(-50px, -50px) rotate(-45deg) translateX(-700px);
+	}
+}
+
+.t-blinds .slat {
+	left: 0;
+	width: 100%;
+	height: 12.8%;
+	animation-name: tx-slat;
+}
+.t-blinds .b {
+	animation-name: tx-cut;
+}
+@keyframes tx-slat {
+	0%,
+	35% {
+		transform: scaleY(0);
+		animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1);
+	}
+	48%,
+	52% {
+		transform: scaleY(1);
+		animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1);
+	}
+	65%,
+	100% {
+		transform: scaleY(0);
+	}
+}
+
+.t-curved-curtain .b {
+	animation-name: tx-cut;
+}
+.t-curved-curtain .cover {
+	inset: 0;
+	animation-name: tx-cover;
+}
+/* An oval on each edge, of which half sticks out. */
+.t-curved-curtain .cap {
+	left: -12%;
+	width: 124%;
+	height: 56%;
+	border-radius: 50%;
+}
+.t-curved-curtain .up {
+	top: -28%;
+	animation-name: tx-cap-up;
+}
+.t-curved-curtain .down {
+	bottom: -28%;
+	animation-name: tx-cap-down;
+}
+@keyframes tx-cover {
+	0%,
+	35% {
+		transform: translateY(101%);
+		animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1);
+	}
+	48%,
+	52% {
+		transform: translateY(0);
+		animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1);
+	}
+	65%,
+	100% {
+		transform: translateY(-101%);
+	}
+}
+@keyframes tx-cap-up {
+	0%,
+	35% {
+		transform: scaleY(0);
+		animation-timing-function: ease-out;
+	}
+	41.5% {
+		transform: scaleY(1);
+		animation-timing-function: ease-in;
+	}
+	48%,
+	100% {
+		transform: scaleY(0);
+	}
+}
+@keyframes tx-cap-down {
+	0%,
+	52% {
+		transform: scaleY(0);
+		animation-timing-function: ease-out;
+	}
+	58.5% {
+		transform: scaleY(1);
+		animation-timing-function: ease-in;
+	}
+	65%,
+	100% {
+		transform: scaleY(0);
+	}
+}
+
+.t-liquid-distortion .b {
+	animation-name: tx-in;
+}
+.t-liquid-distortion .strip {
+	position: absolute;
+	left: -8%;
+	width: 116%;
+	overflow: hidden;
+	animation-name: tx-ripple;
+}
+.t-liquid-distortion .letter {
+	inset: auto 0;
+	height: 256px;
+	font-size: 200px;
+}
+/*
+ * The wave runs down as it swells, and is gone when the picture has changed.
+ * Each strip leans as much as the wave does at its height (0.0331 is how far the
+ * wave turns in 1px), so that together they make one smooth line.
+ */
+@keyframes tx-ripple {
+	0%,
+	35% {
+		transform: matrix(1, 0, 0, 1, 0, 0);
+		animation-timing-function: ease-in;
+	}
+	43% {
+		transform: matrix(
+			1,
+			0,
+			calc(var(--cos) * 17 * 0.0331),
+			1,
+			calc(var(--sin) * 17),
+			0
+		);
+	}
+	50% {
+		transform: matrix(
+			1,
+			0,
+			calc(var(--sin) * -27 * 0.0331),
+			1,
+			calc(var(--cos) * 27),
+			0
+		);
+	}
+	57% {
+		transform: matrix(
+			1,
+			0,
+			calc(var(--cos) * -17 * 0.0331),
+			1,
+			calc(var(--sin) * -17),
+			0
+		);
+		animation-timing-function: ease-out;
+	}
+	65%,
+	100% {
+		transform: matrix(1, 0, 0, 1, 0, 0);
 	}
 }

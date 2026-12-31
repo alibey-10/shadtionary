@@ -5,6 +5,7 @@ import { WordHeader, WordNames } from "@/components/plate/word-header";
 import entries from "@/contstants/data.json";
 import { urls } from "@/contstants/urls";
 import type { EntryArticle } from "@/lib/content.parse";
+import { firstSentence, motionOf } from "@/lib/entry-motion";
 import {
 	akaOf,
 	partFor,
@@ -16,6 +17,7 @@ import {
 import { comparisonsWith, subjectsOf } from "./comparisons";
 import { Cut, CutSource } from "./cut";
 import { Inline, Rows, Section } from "./prose";
+import { WordLinks } from "./word-links";
 import "./entry.css";
 
 type Entry = (typeof entries)[number];
@@ -54,6 +56,7 @@ export function EntryPage({
 	const confused = comparisonsWith(slug);
 	const others = confused.flatMap((c) => c.entries).filter((s) => s !== slug);
 	const near = neighboursOf(slug);
+	const motions = motionOf(slug);
 	const at = byTitle.findIndex((e) => e.slug === slug);
 	const previous = byTitle[at - 1];
 	const next = byTitle[at + 1];
@@ -91,6 +94,19 @@ export function EntryPage({
 				<Section title="Other names">
 					<OtherNames names={article.names} aka={word.aka} tags={entry.tags} />
 				</Section>
+
+				{motions.length ? (
+					<Section title="How it moves">
+						<WordLinks
+							to="/transitions/$slug"
+							words={motions.map((motion) => ({
+								slug: motion.slug,
+								name: motion.name,
+								text: firstSentence(motion.desc),
+							}))}
+						/>
+					</Section>
+				) : null}
 
 				{confused.length ? (
 					<Section title="Easily confused with">

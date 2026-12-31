@@ -10,7 +10,8 @@ import { StyleSky } from "@/components/style-sky";
 import { Synonyms } from "@/components/synonyms";
 import { TransitionSky } from "@/components/transition-sky";
 import { useNear } from "@/hooks/use-near";
-import { motionUrlSlug } from "@/lib/motion-urls";
+import { firstSentence } from "@/lib/entry-motion";
+import { motionUrlSlug, RENAMED } from "@/lib/motion-urls";
 import { isShot } from "@/lib/page-motion";
 import { splitAka } from "@/lib/words";
 import "./lifted.css";
@@ -35,7 +36,12 @@ export function MotionGallery({
 	// The server never sees the hash, so the card is marked after hydration.
 	const hash = useLocation({ select: (location) => location.hash });
 	const [target, setTarget] = React.useState("");
-	React.useEffect(() => setTarget(hash), [hash]);
+	React.useEffect(() => {
+		const renamed = kind === "transitions" ? RENAMED[hash] : undefined;
+		setTarget(renamed ?? hash);
+		// The browser looks for the old name, and does not find it.
+		if (renamed) document.getElementById(renamed)?.scrollIntoView();
+	}, [hash, kind]);
 
 	const cards = (list: MotionItem[]) => (
 		<ul>
@@ -124,7 +130,12 @@ function Card({
 	const detailTo = kind === "styles" ? "/styles/$slug" : "/transitions/$slug";
 	const detailSlug = motionUrlSlug(kind, item);
 	return (
-		<li ref={ref} id={item.slug} className="lcard lifted" data-target={target}>
+		<li
+			ref={ref}
+			id={item.slug}
+			className={item.for ? "lcard lifted gfive" : "lcard lifted"}
+			data-target={target}
+		>
 			<div className="lcard-shot">
 				{near ? (
 					<MotionPreview kind={kind} slug={item.slug} paused={paused} />
@@ -156,7 +167,14 @@ function Card({
 				label={false}
 				className="gaka"
 			/>
-			<p className="gdesc">{item.desc}</p>
+			{item.for ? (
+				<>
+					<p className="gdesc whole">{firstSentence(item.desc)}</p>
+					<p className="gfor">For {item.for}</p>
+				</>
+			) : (
+				<p className="gdesc">{item.desc}</p>
+			)}
 		</li>
 	);
 }

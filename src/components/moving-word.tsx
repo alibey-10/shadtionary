@@ -4,7 +4,7 @@ import "./moving-word.css";
 type Vars = React.CSSProperties & Record<`--${string}`, string | number>;
 
 /** Transitions from the list that are also something a view does. */
-export const MOVES = ["push", "flip", "zoom", "wipe", "pop"] as const;
+export const MOVES = ["push", "flip", "zoom", "wipe", "expand"] as const;
 
 /** Every word once, then back to the first, where it stays. */
 const ROUND = [...MOVES, MOVES[0]];

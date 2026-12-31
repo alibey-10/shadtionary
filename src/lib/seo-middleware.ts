@@ -1,6 +1,7 @@
 import entries from "@/contstants/data.json";
 import styles from "@/contstants/styles.json";
 import transitions from "@/contstants/transitions.json";
+import { RENAMED } from "./motion-urls";
 
 export const CANONICAL_HOST = "shadtionary.com";
 export const CANONICAL_ORIGIN = `https://${CANONICAL_HOST}`;
@@ -35,7 +36,9 @@ function motionPageOf(kind: string, item: unknown): string | undefined {
 		const found = styles.styles.find(same);
 		return found && `/styles/${kebab(found.name)}`;
 	}
-	const found = transitions.transitions.find(same);
+	const found =
+		transitions.transitions.find(({ slug }) => slug === RENAMED[key]) ??
+		transitions.transitions.find(same);
 	return found && `/transitions/${found.slug}`;
 }
 
@@ -93,6 +96,7 @@ function canonicalMotionPathname(pathname: string): string | null {
 	const found = transitions.transitions.find(
 		(transition) =>
 			transition.slug === segment ||
+			transition.slug === RENAMED[key] ||
 			(key !== "" &&
 				(transition.slug === key || kebab(transition.name) === key)),
 	);
