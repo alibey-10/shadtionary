@@ -149,6 +149,25 @@ describe("seo-middleware", () => {
 			).toBeNull();
 		});
 
+		it("leads renamed transitions to their new address", () => {
+			const at = (path: string) =>
+				getSeoRedirect(new Request(`https://shadtionary.com${path}`));
+			for (const [old, now] of [
+				["pop", "scale-in"],
+				["sheet", "bottom-sheet"],
+			]) {
+				const res = at(`/transitions/${old}`);
+				expect(res?.status).toBe(301);
+				expect(res?.headers.get("location")).toBe(
+					`https://shadtionary.com/transitions/${now}`,
+				);
+				expect(canonicalPathFor("/transitions/quick-view", { item: old })).toBe(
+					`/transitions/${now}`,
+				);
+				expect(at(`/transitions/${now}`)).toBeNull();
+			}
+		});
+
 		it("leads the old addresses of the quick views to their pages", () => {
 			const at = (path: string) =>
 				getSeoRedirect(

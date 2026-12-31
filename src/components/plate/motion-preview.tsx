@@ -10,13 +10,20 @@ import "@/components/style-preview/style-css";
 import "@/components/transition-preview/transition-preview.css";
 import "./motion-preview.css";
 
-/** One pass of a transition, from the first view to the second. */
+/**
+ * One pass of a transition, from the first view to the second, as the lists play
+ * it. All of them change over about the same second there, however short they
+ * are in real life: a list is for telling them apart, and a change of 150ms is
+ * over before the eye has found its card. Where one is shown alone, it takes the
+ * time its prompt asks for (`useSpeed`).
+ */
 const PASS = 3000;
 /** Transitions whose parts start one after another take longer to finish. */
 const LATE: Record<string, number> = {
-	stagger: 0.76,
-	"column-wipe": 0.74,
+	stagger: 0.72,
+	"column-wipe": 0.76,
 	"tile-reveal": 0.74,
+	"split-text": 0.72,
 };
 /** The stretch of a pass where something moves; the rest holds still. */
 const moves = (slug: string) => [0.32, LATE[slug] ?? 0.68];
@@ -24,12 +31,22 @@ const moves = (slug: string) => [0.32, LATE[slug] ?? 0.68];
 /** Halfway through, most transitions say what they do; these say it sooner or later. */
 const TELLING: Record<string, number> = {
 	curtain: 0.42,
-	"column-wipe": 0.39,
+	"curved-curtain": 0.405,
+	blinds: 0.41,
+	"column-wipe": 0.4,
 	"tile-reveal": 0.37,
-	stagger: 0.53,
-	"fade-through": 0.52,
+	"page-curl": 0.46,
+	stagger: 0.5,
+	"split-text": 0.47,
+	"fade-through": 0.5,
 	"shared-axis": 0.52,
 	"fade-up": 0.48,
+	"slide-over": 0.41,
+	"bottom-sheet": 0.4,
+	"toast-stacking": 0.38,
+	"stacking-sections": 0.57,
+	"skeleton-reveal": 0.5,
+	"list-add": 0.49,
 };
 /** The moment to show, in ms, while an example does not play. */
 const still = (item: MotionItem) =>
@@ -77,9 +94,9 @@ export function progress(el: Element | null, slug: string): number {
 
 /** How a transition moves, over the stretch that `progress` runs through. */
 export type Pace = {
-	/** How fast the views change, 0 to 1, one for every 15ms. */
+	/** How fast the views change, 0 to 1, at moments the same time apart. */
 	ticks: number[];
-	/** In ms at normal speed: until something moves, for how long, and in all. */
+	/** In ms, as in the lists: until something moves, for how long, and in all. */
 	starts: number;
 	lasts: number;
 	whole: number;
@@ -115,7 +132,9 @@ export function paceOf(el: Element | null, slug: string): Pace {
 	for (const a of animations(el)) {
 		const effect = a.effect as KeyframeEffect;
 		const { delay = 0, duration } = effect.getComputedTiming();
-		const late = delay / Number(duration);
+		const late = delay / PASS;
+		// What never runs backwards plays once over both passes.
+		const passes = Number(duration) / PASS;
 		const frames = effect.getKeyframes();
 		const names = Object.keys(Object.assign({}, ...frames)).filter(
 			(key) => !NOT_STYLES.includes(key),
@@ -124,15 +143,15 @@ export function paceOf(el: Element | null, slug: string): Pace {
 			const next = frames[i + 1];
 			if (!next) break;
 			const { computedOffset, easing } = frame;
-			const start = computedOffset + late;
-			const length = next.computedOffset - computedOffset;
+			const start = computedOffset * passes + late;
+			const length = (next.computedOffset - computedOffset) * passes;
 			// Chrome leaves out custom properties. Then the easing tells: only what
 			// moves has one.
 			const same = names.length
 				? names.every((name) => frame[name] === next[name])
 				: easing === "linear";
 			// Nothing changes, or all of it at once, out of sight.
-			if (same || length < 0.01) continue;
+			if (same || length < 0.01 || start >= 1) continue;
 			first = Math.min(first, start);
 			last = Math.max(last, start + length);
 

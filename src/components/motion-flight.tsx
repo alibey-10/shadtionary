@@ -1,10 +1,5 @@
 import * as React from "react";
-import {
-	type Pace,
-	paceOf,
-	progress,
-	scrub,
-} from "@/components/plate/motion-preview";
+import { type Pace, progress, scrub } from "@/components/plate/motion-preview";
 import "./motion-flight.css";
 
 /** Ticks until the page has read the animation. */
@@ -20,14 +15,18 @@ const seconds = (ms: number) => `${(ms / 1000).toFixed(2)} s`;
 export function Flight({
 	stage,
 	slug,
-	speed,
+	pace,
+	time,
 	paused,
 	onScrub,
 	onMoving,
 }: {
 	stage: React.RefObject<HTMLDivElement | null>;
 	slug: string;
-	speed: number;
+	/** Null until the page has read the animation. */
+	pace: Pace | null;
+	/** How long it takes, in ms. Undefined if it follows the scroll. */
+	time?: number;
 	paused?: boolean;
 	onScrub: () => void;
 	/** Something starts or stops to move. */
@@ -36,9 +35,6 @@ export function Flight({
 	const root = React.useRef<HTMLDivElement>(null);
 	const input = React.useRef<HTMLInputElement>(null);
 	const clock = React.useRef<HTMLSpanElement>(null);
-	const [pace, setPace] = React.useState<Pace | null>(null);
-
-	React.useEffect(() => setPace(paceOf(stage.current, slug)), [stage, slug]);
 
 	const show = React.useCallback(
 		(at: number) => {
@@ -50,15 +46,15 @@ export function Flight({
 			style.setProperty("--at", String(at));
 			style.setProperty("--lift", String(here));
 			style.setProperty("--tilt", `${Math.round(slope * 40)}deg`);
-			const past = Math.max(0, Math.min(lasts, at * whole - starts));
-			clock.current.textContent = seconds(past / speed);
+			const past = Math.max(0, Math.min(1, (at * whole - starts) / lasts));
+			if (time) clock.current.textContent = seconds(past * time);
 			input.current.value = String(at);
 			input.current.setAttribute(
 				"aria-valuetext",
 				paused ? `${Math.round(at * 100)}% of the way` : "Playing",
 			);
 		},
-		[pace, speed, paused],
+		[pace, time, paused],
 	);
 
 	React.useEffect(() => {
@@ -147,8 +143,11 @@ export function Flight({
 				}}
 			/>
 			<div className="mfly-time" aria-hidden="true">
-				<span ref={clock}>{seconds(0)}</span>
-				<span>{pace ? seconds(pace.lasts / speed) : null}</span>
+				{/* A key, as the script writes into the first of them. */}
+				<span ref={clock} key={time ? "time" : "scroll"}>
+					{time ? seconds(0) : "Follows the scroll"}
+				</span>
+				{time ? <span>{seconds(time)}</span> : null}
 			</div>
 		</div>
 	);

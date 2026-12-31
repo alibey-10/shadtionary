@@ -99,7 +99,7 @@
 		"uses": [
 			"Text that swaps in place, like a changing word in a headline",
 			"Headlines and images on landing pages as they load",
-			"Button labels that change, such as Save to Saved"
+			"Pictures in a slideshow without a direction"
 		],
 		"avoid": [
 			"Large areas on slow phones, because blur is heavy to draw",
@@ -111,8 +111,8 @@
 				"text": "A crossfade keeps both views sharp the whole time."
 			},
 			{
-				"slug": "soft-wipe",
-				"text": "Soft wipe has one soft edge that moves across. Blur fade changes the whole view at once."
+				"slug": "text-morph",
+				"text": "Text morph keeps the letters both words share. Blur fade replaces the whole word at once."
 			}
 		]
 	},
@@ -146,8 +146,8 @@
 		],
 		"confused": [
 			{
-				"slug": "sheet",
-				"text": "A sheet travels all the way from the bottom edge and covers the page. Fade up moves a few pixels."
+				"slug": "bottom-sheet",
+				"text": "A bottom sheet travels all the way from the lower edge and covers the page. Fade up moves a few pixels."
 			},
 			{
 				"slug": "stagger",
@@ -228,8 +228,8 @@
 				"text": "In a push, both views move side by side at the same speed, and nothing overlaps."
 			},
 			{
-				"slug": "sheet",
-				"text": "A sheet comes from the bottom and leaves a strip of the page behind it visible."
+				"slug": "bottom-sheet",
+				"text": "A bottom sheet comes from below and leaves a strip of the page behind it visible."
 			}
 		]
 	},
@@ -267,8 +267,8 @@
 				"text": "Slide over is the opposite: the new view arrives on top and covers the old one."
 			},
 			{
-				"slug": "curtain",
-				"text": "A curtain is an extra panel that comes and goes. In an uncover, the old view itself slides away."
+				"slug": "footer-reveal",
+				"text": "In a footer reveal, the page lifts up while you scroll. An uncover goes to the side after a tap."
 			}
 		]
 	},
@@ -311,7 +311,7 @@
 			}
 		]
 	},
-	"sheet": {
+	"bottom-sheet": {
 		"signs": [
 			{
 				"name": "Up from the bottom",
@@ -341,12 +341,480 @@
 		],
 		"confused": [
 			{
-				"slug": "pop",
-				"text": "Pop opens a dialog in the middle of the screen, and it hardly moves."
+				"slug": "scale-in",
+				"text": "Scale in opens a dialog in the middle of the screen, and it hardly moves."
 			},
 			{
 				"slug": "slide-over",
 				"text": "Slide over brings a whole page in from the side and covers everything."
+			}
+		]
+	},
+	"push-menu": {
+		"signs": [
+			{
+				"name": "The page moves aside",
+				"text": "It slides over by more than half and does not get smaller"
+			},
+			{
+				"name": "Part of it stays",
+				"text": "A strip of the page remains in view and leads back"
+			},
+			{
+				"name": "Nothing is covered",
+				"text": "The menu takes the room that the page leaves"
+			},
+			{
+				"name": "One piece",
+				"text": "Menu and page move at the same speed, as if they were attached"
+			}
+		],
+		"uses": [
+			"Main menus on a phone",
+			"Side bars in chat and mail apps",
+			"Filters next to a list on a tablet"
+		],
+		"avoid": [
+			"Wide desktop pages, where the whole window moves for a few links",
+			"Menus with two or three items, where a dropdown is quicker"
+		],
+		"confused": [
+			{
+				"slug": "slide-over",
+				"text": "Slide over puts the new view on top of the old one. A push menu lies next to it."
+			},
+			{
+				"slug": "push",
+				"text": "A push replaces the whole view. Here part of the old page stays."
+			}
+		]
+	},
+	"stacking-sections": {
+		"signs": [
+			{
+				"name": "It follows the scroll",
+				"text": "Nothing plays by itself, and it stops when you stop"
+			},
+			{
+				"name": "Each section sticks",
+				"text": "It rises to its place near the top and stays there"
+			},
+			{
+				"name": "The next one covers it",
+				"text": "It slides up over the earlier ones like a card on a pile"
+			},
+			{
+				"name": "Edges stay in view",
+				"text": "A strip of every earlier card shows, a little smaller"
+			}
+		],
+		"uses": [
+			"Three to five features on a landing page",
+			"Projects in a portfolio",
+			"Steps that build on each other"
+		],
+		"avoid": [
+			"Sections taller than the screen, whose end nobody gets to see",
+			"Long lists, where it feels as if scrolling is stuck"
+		],
+		"confused": [
+			{
+				"slug": "bottom-sheet",
+				"text": "A bottom sheet opens after a tap and can be closed. This follows the scroll."
+			},
+			{
+				"slug": "toast-stacking",
+				"text": "Toasts are small and stack up by themselves as messages come in."
+			}
+		]
+	},
+	"footer-reveal": {
+		"signs": [
+			{
+				"name": "The page lifts",
+				"text": "Its lower edge moves up, often with a soft shadow"
+			},
+			{
+				"name": "The footer waits",
+				"text": "It is behind the page all the time and does not move"
+			},
+			{
+				"name": "Only at the very end",
+				"text": "Nothing of it can be seen until the last bit of scrolling"
+			},
+			{
+				"name": "It follows the scroll",
+				"text": "Scrolling back up covers it again"
+			}
+		],
+		"uses": [
+			"Marketing sites with a large closing footer",
+			"Portfolios that end with a way to get in touch",
+			"Campaign pages with one last picture"
+		],
+		"avoid": [
+			"Footers taller than the screen, whose top cannot be reached",
+			"Apps and long documents, where people want the links and not a surprise"
+		],
+		"confused": [
+			{
+				"slug": "uncover",
+				"text": "An uncover moves a whole page to the side after a tap. This one follows the scroll."
+			},
+			{
+				"slug": "stacking-sections",
+				"text": "There, the next section slides on top. Here, it is underneath and holds still."
+			}
+		]
+	},
+	"tab-indicator": {
+		"signs": [
+			{
+				"name": "One highlight for all",
+				"text": "There is a single pill or line, and it moves from tab to tab"
+			},
+			{
+				"name": "It fits every tab",
+				"text": "It gets wider or narrower on the way, to the width of the new label"
+			},
+			{
+				"name": "The labels hold still",
+				"text": "They only change their color as the highlight passes"
+			},
+			{
+				"name": "The shortest way",
+				"text": "It slides straight past the tabs in between, in about a quarter of a second"
+			}
+		],
+		"uses": [
+			"Tabs above a panel",
+			"A choice of two to five, such as Month and Year",
+			"The current page in a menu or side bar"
+		],
+		"avoid": [
+			"Tabs that wrap onto two lines, where the highlight crosses other labels",
+			"Long menus, where it has far to travel"
+		],
+		"confused": [
+			{
+				"slug": "shared-element",
+				"text": "A shared element connects two views. The tab indicator stays in one small row."
+			},
+			{
+				"slug": "reorder",
+				"text": "In a reorder, the items themselves change places. Here only the highlight does."
+			}
+		]
+	},
+	"icon-swap": {
+		"signs": [
+			{
+				"name": "Two icons, one spot",
+				"text": "Both share the same center, so nothing around them moves"
+			},
+			{
+				"name": "Smaller and blurred",
+				"text": "The old icon shrinks and loses focus while it fades"
+			},
+			{
+				"name": "Both at once",
+				"text": "The new one grows while the old one is still leaving, so the button is never empty"
+			},
+			{
+				"name": "Very short",
+				"text": "About 200ms, as people press these buttons often"
+			}
+		],
+		"uses": [
+			"Play and pause",
+			"Copy that turns into a check",
+			"A sun and a moon to change the theme"
+		],
+		"avoid": [
+			"Icons that look almost alike, where the change is not noticed",
+			"Buttons where the icon is the only sign of a serious change, which need a label too"
+		],
+		"confused": [
+			{
+				"slug": "text-morph",
+				"text": "Text morph moves the letters that stay. Icons have no parts in common, so they swap as a whole."
+			},
+			{
+				"slug": "button-loading",
+				"text": "Button loading waits in the middle until something is done. An icon swap happens at once."
+			}
+		]
+	},
+	"button-loading": {
+		"signs": [
+			{
+				"name": "Three states in one place",
+				"text": "Label, spinner and check take turns inside the button"
+			},
+			{
+				"name": "The width stays",
+				"text": "The button is as wide with a spinner as with its label"
+			},
+			{
+				"name": "A wait in the middle",
+				"text": "The spinner turns until the work is done, which takes as long as it takes"
+			},
+			{
+				"name": "Ends with an answer",
+				"text": "A check says that it worked, then the label comes back"
+			}
+		],
+		"uses": [
+			"Saving a form or settings",
+			"Paying and sending, where nobody should press twice",
+			"Downloads that take a moment to prepare"
+		],
+		"avoid": [
+			"Work that takes longer than about ten seconds, which needs a progress bar",
+			"Things that are done at once, where a spinner only flickers"
+		],
+		"confused": [
+			{
+				"slug": "icon-swap",
+				"text": "An icon swap has two states and no waiting."
+			},
+			{
+				"slug": "skeleton-reveal",
+				"text": "A skeleton stands in for content that loads. Here the button itself shows the wait."
+			}
+		]
+	},
+	"list-add": {
+		"signs": [
+			{
+				"name": "A gap opens",
+				"text": "The rows below slide down to make room"
+			},
+			{
+				"name": "The new row fades in",
+				"text": "It appears inside the gap and does not fly in from outside"
+			},
+			{
+				"name": "Removing is the reverse",
+				"text": "The row fades first, then the rows below close the gap"
+			},
+			{
+				"name": "The rest stays calm",
+				"text": "Rows above do not move at all"
+			}
+		],
+		"uses": [
+			"Adding and checking off to-dos",
+			"Removing a product from a cart",
+			"New messages or comments in a list"
+		],
+		"avoid": [
+			"Feeds that get many new rows a minute, which never hold still",
+			"Text people are reading, when a new row above pushes it away"
+		],
+		"confused": [
+			{
+				"slug": "reorder",
+				"text": "In a reorder nothing is added or removed. The same items change places."
+			},
+			{
+				"slug": "expand",
+				"text": "An expanded row was already there and gets taller. Here a whole row is new."
+			}
+		]
+	},
+	"toast-stacking": {
+		"signs": [
+			{
+				"name": "The newest in front",
+				"text": "It slides in over the others and can be read in full"
+			},
+			{
+				"name": "Older ones step back",
+				"text": "Each gets a little smaller and dimmer and moves up behind the front one"
+			},
+			{
+				"name": "Only edges show",
+				"text": "A thin strip of each older message says how many there are"
+			},
+			{
+				"name": "It spreads out",
+				"text": "Pointing at the stack shows all messages below each other"
+			}
+		],
+		"uses": [
+			"Several files that finish uploading",
+			"Actions people repeat quickly, such as deleting mails",
+			"Apps with messages from more than one place"
+		],
+		"avoid": [
+			"Errors people have to act on, which should not end up at the back",
+			"More than three at a time, where a list of notifications is clearer"
+		],
+		"confused": [
+			{
+				"slug": "list-add",
+				"text": "In a list, a new row takes room of its own. In a stack, all messages share one place."
+			},
+			{
+				"slug": "stacking-sections",
+				"text": "Stacking sections are large, and pile up while you scroll."
+			}
+		]
+	},
+	"skeleton-reveal": {
+		"signs": [
+			{
+				"name": "Grey shapes first",
+				"text": "Simple blocks show where a picture and lines of text will be"
+			},
+			{
+				"name": "Each in its place",
+				"text": "A picture replaces a block and a line replaces a bar, at the same size"
+			},
+			{
+				"name": "No jump",
+				"text": "Nothing on the page moves when the content arrives"
+			},
+			{
+				"name": "One way only",
+				"text": "Content does not turn back into grey shapes"
+			}
+		],
+		"uses": [
+			"Cards and lists that load their data",
+			"Profile pages and dashboards",
+			"Pictures that take a moment to arrive"
+		],
+		"avoid": [
+			"Content that is there within a fifth of a second, where the grey only flashes",
+			"Waits without a known layout, where a spinner is more honest"
+		],
+		"confused": [
+			{
+				"slug": "crossfade",
+				"text": "A crossfade swaps two finished views. Here the first one is only a sketch of the second."
+			},
+			{
+				"slug": "blur-fade",
+				"text": "A blur fade starts from a blurred view of real content, not from grey shapes."
+			}
+		]
+	},
+	"rolling-digits": {
+		"signs": [
+			{
+				"name": "Each digit on its own",
+				"text": "Every place has a small window with a strip of digits behind it"
+			},
+			{
+				"name": "They roll, not fade",
+				"text": "The digits in between fly past on the way to the new one"
+			},
+			{
+				"name": "Some do not move",
+				"text": "A place whose digit stays the same holds still"
+			},
+			{
+				"name": "Up or down",
+				"text": "A higher number rolls one way and a lower number the other"
+			}
+		],
+		"uses": [
+			"Prices that change with an option, such as monthly or yearly",
+			"Scores, likes and follower counts",
+			"Totals in a cart or on a dashboard"
+		],
+		"avoid": [
+			"Numbers people compare or copy, which should not move",
+			"Values that change every second, such as a clock with many digits"
+		],
+		"confused": [
+			{
+				"slug": "text-morph",
+				"text": "Text morph moves letters sideways to a new place. Digits roll up and down in theirs."
+			},
+			{
+				"slug": "split-text",
+				"text": "In a split text reveal, words come in once. Rolling digits replace what was there."
+			}
+		]
+	},
+	"text-morph": {
+		"signs": [
+			{
+				"name": "Shared letters stay",
+				"text": "The letters in both words are never gone, not even for a moment"
+			},
+			{
+				"name": "They glide sideways",
+				"text": "Each moves from its place in the old word to its place in the new one"
+			},
+			{
+				"name": "The others fade",
+				"text": "Letters that are not needed leave, and new ones appear between the rest"
+			},
+			{
+				"name": "Very short words",
+				"text": "It works with one or two words, not with sentences"
+			}
+		],
+		"uses": [
+			"Copy to Copied",
+			"Save to Saved, or Follow to Following",
+			"A step name that changes, such as Step 1 to Step 2"
+		],
+		"avoid": [
+			"Two words without letters in common, which only look scrambled",
+			"Whole sentences, where nobody can follow the letters"
+		],
+		"confused": [
+			{
+				"slug": "blur-fade",
+				"text": "A blur fade replaces the whole word. In a text morph, some letters never leave."
+			},
+			{
+				"slug": "rolling-digits",
+				"text": "Rolling digits move up and down in a window and suit numbers."
+			}
+		]
+	},
+	"split-text": {
+		"signs": [
+			{
+				"name": "A hidden edge",
+				"text": "Each word is cut off along a line that you cannot see"
+			},
+			{
+				"name": "Word after word",
+				"text": "Each starts a moment after the one before it, in reading order"
+			},
+			{
+				"name": "A long way up",
+				"text": "The words rise by their whole height, not just a few pixels"
+			},
+			{
+				"name": "No fading",
+				"text": "What is already above the edge is solid"
+			}
+		],
+		"uses": [
+			"The headline of a landing page",
+			"The title of a case study or an article",
+			"One short quote on a page of its own"
+		],
+		"avoid": [
+			"Paragraphs, because people want to read and not wait",
+			"Headlines on pages that are opened many times a day"
+		],
+		"confused": [
+			{
+				"slug": "fade-up",
+				"text": "Fade up moves a whole block a few pixels and fades it. Here each word comes out of an edge."
+			},
+			{
+				"slug": "stagger",
+				"text": "Stagger is any row of parts with a delay between them. This is one for words, with an edge that hides them."
 			}
 		]
 	},
@@ -380,16 +848,16 @@
 		],
 		"confused": [
 			{
-				"slug": "pop",
-				"text": "Pop scales only a small dialog, and the page behind it stays."
+				"slug": "scale-in",
+				"text": "Scale in changes the size of a small dialog only, and the page behind it stays."
 			},
 			{
-				"slug": "shared-element",
-				"text": "In a shared element transition, one part grows into place, not the whole view."
+				"slug": "container-transform",
+				"text": "In a container transform, one card grows into the next view. A zoom scales both views as a whole."
 			}
 		]
 	},
-	"pop": {
+	"scale-in": {
 		"signs": [
 			{
 				"name": "A small change in size",
@@ -435,8 +903,8 @@
 				"text": "The corner nearest the button stays in place while the rest expands"
 			},
 			{
-				"name": "Fades as it grows",
-				"text": "It starts smaller and see-through, and is solid at full size"
+				"name": "Hardly smaller at first",
+				"text": "It starts at about 95% and see-through. The picture here starts smaller, to show where it grows from"
 			},
 			{
 				"name": "Next to its button",
@@ -458,8 +926,8 @@
 		],
 		"confused": [
 			{
-				"slug": "pop",
-				"text": "Pop grows from its own center and dims the page behind it."
+				"slug": "scale-in",
+				"text": "Scale in grows from its own center and dims the page behind it."
 			},
 			{
 				"slug": "circle-reveal",
@@ -501,8 +969,8 @@
 				"text": "A cube turns to the side next to it, and both sides show during the turn."
 			},
 			{
-				"slug": "expand",
-				"text": "Expand shows more below and keeps the rest visible. A flip replaces one side with the other."
+				"slug": "page-curl",
+				"text": "In a page curl, the page bends or folds from its corner. A flip turns a stiff card."
 			}
 		]
 	},
@@ -542,6 +1010,45 @@
 			{
 				"slug": "push",
 				"text": "A push moves flat views side by side, without any depth."
+			}
+		]
+	},
+	"page-curl": {
+		"signs": [
+			{
+				"name": "Starts at a corner",
+				"text": "The lower right corner lifts first, as if pulled by a finger"
+			},
+			{
+				"name": "You see the back",
+				"text": "The blank side of the paper folds over the page"
+			},
+			{
+				"name": "A fold that travels",
+				"text": "A line runs across the page, with a shadow along it"
+			},
+			{
+				"name": "The next page is there",
+				"text": "It lies underneath and does not move"
+			}
+		],
+		"uses": [
+			"Digital books and magazines",
+			"Menus and brochures people leaf through",
+			"Calendars with a page for each month"
+		],
+		"avoid": [
+			"Ordinary websites, where nobody expects paper",
+			"Paper that must bend smoothly without WebGL, because CSS only folds it flat"
+		],
+		"confused": [
+			{
+				"slug": "flip",
+				"text": "A flip turns a stiff card around its middle. A page folds over from its corner."
+			},
+			{
+				"slug": "uncover",
+				"text": "An uncover slides the page away flat, without a fold."
 			}
 		]
 	},
@@ -592,7 +1099,7 @@
 			},
 			{
 				"name": "Only the line moves",
-				"text": "Both views stay exactly in place"
+				"text": "Both views stay exactly in place, and no panel comes in between"
 			},
 			{
 				"name": "One direction",
@@ -701,10 +1208,49 @@
 			}
 		]
 	},
+	"curved-curtain": {
+		"signs": [
+			{
+				"name": "A curved edge",
+				"text": "The front of the cover bulges in the middle as it moves"
+			},
+			{
+				"name": "Flat at rest",
+				"text": "The curve goes flat when the cover has reached the top"
+			},
+			{
+				"name": "One solid cover",
+				"text": "A plain color hides the whole page for a moment"
+			},
+			{
+				"name": "In below, out above",
+				"text": "It rises from the bottom and leaves through the top"
+			}
+		],
+		"uses": [
+			"Creative studios and portfolios",
+			"Menus that cover the whole screen",
+			"Campaigns with one strong color"
+		],
+		"avoid": [
+			"Shops and tools, where people want the next page at once",
+			"Sites with a strict, straight look, where the curve stands out"
+		],
+		"confused": [
+			{
+				"slug": "curtain",
+				"text": "A curtain is a panel with straight edges, and it often comes from the side."
+			},
+			{
+				"slug": "circle-reveal",
+				"text": "A circle reveal shows the next page inside the round edge, without a cover."
+			}
+		]
+	},
 	"column-wipe": {
 		"signs": [
 			{
-				"name": "Vertical strips",
+				"name": "Solid vertical strips",
 				"text": "Several panels, often five, cover the page side by side"
 			},
 			{
@@ -737,6 +1283,45 @@
 			{
 				"slug": "tile-reveal",
 				"text": "Tile reveal covers the page with a grid of tiles that grow in place."
+			}
+		]
+	},
+	"blinds": {
+		"signs": [
+			{
+				"name": "Many thin slats",
+				"text": "Often six to twelve, across the whole page"
+			},
+			{
+				"name": "All at once",
+				"text": "Every slat closes at the same moment, so no side is first"
+			},
+			{
+				"name": "They stay in place",
+				"text": "Each one gets taller where it is, and does not travel"
+			},
+			{
+				"name": "The page changes unseen",
+				"text": "The swap happens when the slats touch"
+			}
+		],
+		"uses": [
+			"Picture slideshows",
+			"Sites with a look of film or old computers",
+			"Page changes in a portfolio"
+		],
+		"avoid": [
+			"Pages with much text, which flickers between the slats",
+			"Everyday navigation, where people have to wait for it twice"
+		],
+		"confused": [
+			{
+				"slug": "column-wipe",
+				"text": "Column wipe has a few wide columns that rise one after another."
+			},
+			{
+				"slug": "tile-reveal",
+				"text": "Tile reveal uses squares that grow in a diagonal wave."
 			}
 		]
 	},
@@ -857,6 +1442,45 @@
 			}
 		]
 	},
+	"liquid-distortion": {
+		"signs": [
+			{
+				"name": "The picture ripples",
+				"text": "Straight lines turn into waves, as if seen through water"
+			},
+			{
+				"name": "Strongest halfway",
+				"text": "It starts still, gets wild in the middle and ends still"
+			},
+			{
+				"name": "Two pictures melt",
+				"text": "The old one fades into the new one while both are bent"
+			},
+			{
+				"name": "Only the picture",
+				"text": "Text and buttons around it stay sharp"
+			}
+		],
+		"uses": [
+			"Slideshows of large photos",
+			"Pictures in a portfolio that change when pointed at",
+			"Launch pages for music, fashion or drinks"
+		],
+		"avoid": [
+			"Whole pages and text, which cannot be read or bent this way",
+			"Simple phones and long lists, because it needs WebGL"
+		],
+		"confused": [
+			{
+				"slug": "blur-fade",
+				"text": "A blur fade is soft all over. Here the picture stays sharp and is bent."
+			},
+			{
+				"slug": "soft-wipe",
+				"text": "A soft wipe has one edge that crosses the picture, and nothing is bent."
+			}
+		]
+	},
 	"shared-element": {
 		"signs": [
 			{
@@ -878,8 +1502,8 @@
 		],
 		"uses": [
 			"Opening a product or a photo from a grid",
-			"Small players and cards that grow to full screen",
-			"A marker that slides from one tab to the next"
+			"An album cover that moves from a small player into the full one",
+			"A profile picture that moves to the top of its page"
 		],
 		"avoid": [
 			"Views that have no element in common",
@@ -891,8 +1515,47 @@
 				"text": "Reorder moves items within one view. A shared element connects two views."
 			},
 			{
-				"slug": "expand",
-				"text": "Expand makes room for more on the same page, and pushes the rest down."
+				"slug": "container-transform",
+				"text": "In a container transform, the whole card stretches into the page, not only its picture."
+			}
+		]
+	},
+	"container-transform": {
+		"signs": [
+			{
+				"name": "The box travels",
+				"text": "The card itself moves and grows, with its edges in view all the way"
+			},
+			{
+				"name": "The contents swap",
+				"text": "What was on the card fades out while the new content fades in"
+			},
+			{
+				"name": "The corners change",
+				"text": "Round corners go straight as the box reaches the edges of the screen"
+			},
+			{
+				"name": "Back into its card",
+				"text": "Closing it shrinks it to the place it came from"
+			}
+		],
+		"uses": [
+			"A card in a grid that opens its page",
+			"A button that becomes a small form or popover",
+			"A small player that grows to full screen"
+		],
+		"avoid": [
+			"Rows with a lot of text, which gets hard to read as it stretches",
+			"Links that lead to an unrelated page"
+		],
+		"confused": [
+			{
+				"slug": "shared-element",
+				"text": "In a shared element transition, only a part such as the picture travels, and the rest fades."
+			},
+			{
+				"slug": "scale-in",
+				"text": "Scale in opens a panel from its own center. It has no card that it grows out of."
 			}
 		]
 	},
@@ -930,8 +1593,8 @@
 				"text": "Fade up is how one part moves. Stagger is the delay between several parts."
 			},
 			{
-				"slug": "column-wipe",
-				"text": "Column wipe also starts one piece after another, but its strips cover the page."
+				"slug": "split-text",
+				"text": "Split text reveal does the same with words, which rise from behind an edge."
 			}
 		]
 	},
@@ -965,12 +1628,12 @@
 		],
 		"confused": [
 			{
-				"slug": "shared-element",
-				"text": "A shared element travels into another view. An expanded row stays where it is."
+				"slug": "list-add",
+				"text": "In list add and remove, a whole new row takes up the room. An expanded row was there before."
 			},
 			{
-				"slug": "sheet",
-				"text": "A sheet shows details on top of the page, so nothing below has to make room."
+				"slug": "bottom-sheet",
+				"text": "A bottom sheet shows details on top of the page, so nothing below has to make room."
 			}
 		]
 	},
@@ -1008,8 +1671,8 @@
 				"text": "A shared element moves from one view into another. Reorder stays within one list."
 			},
 			{
-				"slug": "stagger",
-				"text": "Stagger brings new items in. Reorder moves items that were already there."
+				"slug": "list-add",
+				"text": "In list add and remove, a gap opens or closes. In a reorder, the same items change places."
 			}
 		]
 	}

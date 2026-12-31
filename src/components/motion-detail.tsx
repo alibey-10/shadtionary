@@ -4,6 +4,7 @@ import { Link } from "@tanstack/react-router";
 import * as React from "react";
 import { Crumbs } from "@/components/crumbs";
 import { Section } from "@/components/entry/prose";
+import { WordLinks } from "@/components/entry/word-links";
 import { MotionControls, useSpeed } from "@/components/motion-controls";
 import { BrowserChrome } from "@/components/plate/browser-chrome";
 import "@/components/plate/clay-rim.css";
@@ -16,11 +17,18 @@ import { PromptButton, promptsOf } from "@/components/prompt-button";
 import { SayButton } from "@/components/say-button";
 import { Synonyms } from "@/components/synonyms";
 import { useNear } from "@/hooks/use-near";
-import { MOTION, type MotionItem, type MotionKind, shotOf } from "@/lib/motion";
+import { metIn } from "@/lib/entry-motion";
+import {
+	copyOf,
+	MOTION,
+	type MotionItem,
+	type MotionKind,
+	shotOf,
+} from "@/lib/motion";
 import type { MotionNotes } from "@/lib/motion-notes.functions";
 import { motionPageName, motionUrlSlug } from "@/lib/motion-urls";
 import { isShot } from "@/lib/page-motion";
-import { splitAka } from "@/lib/words";
+import { descriptionOf, splitAka, titleOf } from "@/lib/words";
 import "@/components/entry/entry.css";
 import "./motion-detail.css";
 
@@ -74,6 +82,7 @@ export function MotionDetail({
 	const previous = items[at - 1];
 	const next = items[at + 1];
 	const neighbours = neighboursOf(kind, item);
+	const components = kind === "transitions" ? metIn(slug) : [];
 
 	return (
 		<div className="ent mdet">
@@ -98,7 +107,7 @@ export function MotionDetail({
 					<PromptButton
 						align="start"
 						className="mdet-prompt"
-						text={kind === "styles" ? promptsOf(item) : item.prompt}
+						text={kind === "styles" ? promptsOf(item) : copyOf(item)}
 					/>
 				</div>
 
@@ -148,6 +157,19 @@ export function MotionDetail({
 				{item.how ? (
 					<Section title="Built with">
 						<p>{item.how}</p>
+					</Section>
+				) : null}
+
+				{components.length ? (
+					<Section title="Where you meet it">
+						<WordLinks
+							to="/content/$slug"
+							words={components.map((component) => ({
+								slug: component,
+								name: titleOf(component),
+								text: descriptionOf(component) ?? "",
+							}))}
+						/>
 					</Section>
 				) : null}
 
@@ -226,7 +248,7 @@ function Player({ item }: { item: MotionItem }) {
 	const { slug } = item;
 	const stage = React.useRef<HTMLDivElement>(null);
 	const { paused, setPaused } = usePlayback();
-	const tempo = useSpeed();
+	const tempo = useSpeed(stage, item);
 	return (
 		<>
 			<Shot>
@@ -242,7 +264,7 @@ function Player({ item }: { item: MotionItem }) {
 			</Shot>
 			<MotionControls
 				stage={stage}
-				slug={slug}
+				item={item}
 				paused={paused}
 				setPaused={setPaused}
 				tempo={tempo}
