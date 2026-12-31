@@ -14,6 +14,7 @@ import {
 	usePlayback,
 } from "@/components/plate/motion-preview";
 import { PromptButton, promptsOf } from "@/components/prompt-button";
+import { SayButton } from "@/components/say-button";
 import { Synonyms } from "@/components/synonyms";
 import { useNear } from "@/hooks/use-near";
 import { metIn } from "@/lib/entry-motion";
@@ -90,7 +91,15 @@ export function MotionDetail({
 					<Crumbs to={page.list} title={page.title} category={category} />
 
 					<header className="mdet-id">
-						<h1>{motionPageName(kind, { name })}</h1>
+						{kind === "styles" ? (
+							<div className="say-line">
+								<h1>{motionPageName(kind, { name })}</h1>
+								{"\u00a0"}
+								<SayButton slug={slug} name={item.name} />
+							</div>
+						) : (
+							<h1>{motionPageName(kind, { name })}</h1>
+						)}
 						<p className="mdet-def">{item.desc}</p>
 						<Synonyms items={splitAka(item.aka)} className="mdet-aka" />
 					</header>

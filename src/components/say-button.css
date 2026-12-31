@@ -1,0 +1,29 @@
+/* Says a name, right after it in its heading's line. The line has the size of the
+   heading, which sets the gap and the height of the button. */
+.say-line {
+	text-wrap: balance;
+}
+.say-line > :is(h1, h2) {
+	display: inline;
+}
+.say {
+	width: 40px;
+	min-height: 40px;
+	padding: 0;
+	vertical-align: middle;
+	letter-spacing: 0;
+}
+.mdetail .say {
+	margin-left: 8px;
+}
+.say[data-state="playing"],
+.pbtn.ghost.say[data-state="playing"] {
+	color: var(--pl-a-text);
+}
+@media (min-width: 860px) {
+	.mdetail .say {
+		width: 32px;
+		min-height: 32px;
+		border-radius: 8px;
+	}
+}
