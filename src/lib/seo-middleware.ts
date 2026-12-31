@@ -1,6 +1,7 @@
 import entries from "@/contstants/data.json";
 import styles from "@/contstants/styles.json";
 import transitions from "@/contstants/transitions.json";
+import { CONTENT_SIGNAL } from "./ai-crawlers";
 
 export const CANONICAL_HOST = "shadtionary.com";
 export const CANONICAL_ORIGIN = `https://${CANONICAL_HOST}`;
@@ -146,6 +147,9 @@ export function applySeoHeaders(request: Request, response: Response): void {
 		}
 		if (!headers.has("Referrer-Policy")) {
 			headers.set("Referrer-Policy", "strict-origin-when-cross-origin");
+		}
+		if (!headers.has("Content-Signal")) {
+			headers.set("Content-Signal", CONTENT_SIGNAL);
 		}
 
 		const url = new URL(request.url);

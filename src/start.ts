@@ -3,7 +3,16 @@ import {
 	createMiddleware,
 	createStart,
 } from "@tanstack/react-start";
+import { getAiCrawlerBlock } from "@/lib/ai-crawlers";
 import { applySeoHeaders, getSeoRedirect } from "@/lib/seo-middleware";
+
+const aiCrawlerMiddleware = createMiddleware().server(
+	async ({ next, request }) => {
+		const blocked = getAiCrawlerBlock(request);
+		if (blocked) return blocked;
+		return next();
+	},
+);
 
 const csrfMiddleware = createCsrfMiddleware({
 	filter: (ctx) => ctx.handlerType === "serverFn",
@@ -18,5 +27,5 @@ const seoMiddleware = createMiddleware().server(async ({ next, request }) => {
 });
 
 export const startInstance = createStart(() => ({
-	requestMiddleware: [csrfMiddleware, seoMiddleware],
+	requestMiddleware: [aiCrawlerMiddleware, csrfMiddleware, seoMiddleware],
 }));

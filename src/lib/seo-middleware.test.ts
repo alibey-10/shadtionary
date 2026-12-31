@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import styles from "@/contstants/styles.json";
 import transitions from "@/contstants/transitions.json";
+import { CONTENT_SIGNAL } from "./ai-crawlers";
 import {
 	applySeoHeaders,
 	CANONICAL_HOST,
@@ -208,6 +209,7 @@ describe("seo-middleware", () => {
 			expect(prodHttps.headers.get("Referrer-Policy")).toBe(
 				"strict-origin-when-cross-origin",
 			);
+			expect(prodHttps.headers.get("Content-Signal")).toBe(CONTENT_SIGNAL);
 
 			const prodHttp = new Response("ok", {
 				headers: { "Content-Type": "text/html" },
@@ -259,23 +261,28 @@ describe("seo-middleware", () => {
 			);
 		});
 
-		it("does not cache 404 responses or override existing Cache-Control", () => {
+		it("does not cache 404 responses or override existing Cache-Control or Content-Signal", () => {
 			const notFound = new Response("<html>404</html>", {
 				status: 404,
 				headers: { "Content-Type": "text/html; charset=utf-8" },
 			});
 			applySeoHeaders(new Request("https://shadtionary.com/missing"), notFound);
 			expect(notFound.headers.get("Cache-Control")).toBeNull();
+			expect(notFound.headers.get("Content-Signal")).toBe(CONTENT_SIGNAL);
 
 			const custom = new Response("<html></html>", {
 				status: 200,
 				headers: {
 					"Content-Type": "text/html; charset=utf-8",
 					"Cache-Control": "no-store",
+					"Content-Signal": "search=yes, ai-input=yes, ai-train=no",
 				},
 			});
 			applySeoHeaders(new Request("https://shadtionary.com/"), custom);
 			expect(custom.headers.get("Cache-Control")).toBe("no-store");
+			expect(custom.headers.get("Content-Signal")).toBe(
+				"search=yes, ai-input=yes, ai-train=no",
+			);
 		});
 	});
 });
