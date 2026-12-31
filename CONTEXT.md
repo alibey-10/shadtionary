@@ -127,7 +127,7 @@ The animation on a Transition card, showing a view A changing into a view B and,
 _Avoid_: Demo, Style preview
 
 **Transition page**:
-`/transitions/{slug}`, rendered by `MotionDetail` like a **Style page**: the name, the **Transition preview** and the prompt in the first screen, then the **Transition notes**, what it is built with and "Where you meet it", the components it belongs to (`MOTION_OF` in `src/lib/entry-motion.ts`). Those components link back under "How it moves".
+`/transitions/{slug}`, rendered by `MotionDetail` like a **Style page**: the name, the **Transition preview** and the prompt in the first screen, then the **Transition notes**, what it is built with, "Where you meet it" (the components it belongs to, `MOTION_OF` in `src/lib/entry-motion.ts`), and synced side-by-side comparisons under "Easily confused with". Those components link back under "How it moves".
 _Avoid_: Detail view, showcase
 
 **Quick view**:

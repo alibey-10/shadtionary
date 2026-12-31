@@ -123,6 +123,20 @@ describe("MotionGallery", () => {
 		expect(second.getAttribute("data-paused")).toBe("false");
 	});
 
+	it("shows the uncut first sentence on transition cards without the For line", () => {
+		const { container } = render(
+			<MotionGallery kind="transitions" intro="Watch and copy." />,
+		);
+		const card = container.querySelector("#crossfade");
+		expect(card).not.toBeNull();
+		expect(card?.classList.contains("gfive")).toBe(false);
+		expect(card?.querySelector(".gfor")).toBeNull();
+		expect(card?.querySelector(".gdesc.whole")?.textContent).toBe(
+			"The old view fades out while the new one fades in over it.",
+		);
+		expect(container.querySelectorAll(".gfor")).toHaveLength(0);
+	});
+
 	it("keeps style cards playing by default when reduced motion is off", () => {
 		render(<MotionGallery kind="styles" intro="Browse styles." />);
 		const preview = screen.getByTestId("preview-styles-flat");

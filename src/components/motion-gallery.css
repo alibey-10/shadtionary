@@ -211,22 +211,10 @@
 	line-clamp: 2;
 	overflow: hidden;
 }
-/* A transition says what it does and what it is for, and neither is cut off. */
-.lcard.gfive {
-	--parts: 5;
-}
+/* A transition says what it does in one full sentence, never cut off. */
 .lcard .gdesc.whole {
 	display: block;
 	overflow: visible;
-	text-wrap: pretty;
-}
-.gfor {
-	align-self: start;
-	margin-top: 6px;
-	font-size: var(--pl-text-md);
-	line-height: 1.4;
-	font-weight: var(--pl-weight-label);
-	color: var(--pl-ink);
 	text-wrap: pretty;
 }
 @media (max-width: 1159px) {

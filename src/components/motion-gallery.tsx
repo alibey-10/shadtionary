@@ -161,7 +161,7 @@ function Card({
 		<li
 			ref={ref}
 			id={item.slug}
-			className={item.for ? "lcard lifted gfive" : "lcard lifted"}
+			className="lcard lifted"
 			data-target={target}
 			onPointerEnter={
 				kind === "transitions"
@@ -219,11 +219,8 @@ function Card({
 				label={false}
 				className="gaka"
 			/>
-			{item.for ? (
-				<>
-					<p className="gdesc whole">{firstSentence(item.desc)}</p>
-					<p className="gfor">For {item.for}</p>
-				</>
+			{kind === "transitions" ? (
+				<p className="gdesc whole">{firstSentence(item.desc)}</p>
 			) : (
 				<p className="gdesc">{item.desc}</p>
 			)}

@@ -5,6 +5,7 @@ import * as React from "react";
 import { Crumbs } from "@/components/crumbs";
 import { Section } from "@/components/entry/prose";
 import { WordLinks } from "@/components/entry/word-links";
+import { MotionCompare } from "@/components/motion-compare";
 import { MotionControls, useSpeed } from "@/components/motion-controls";
 import { MotionFixes } from "@/components/motion-fixes";
 import { BrowserChrome } from "@/components/plate/browser-chrome";
@@ -181,15 +182,23 @@ export function MotionDetail({
 				) : null}
 
 				<Section title="Easily confused with">
-					<ul className="mdet-confused">
-						{notes.confused.map(({ slug: other, text }) => (
-							<li key={other}>
-								<MotionLink kind={kind} slug={other}>
-									{text}
-								</MotionLink>
-							</li>
-						))}
-					</ul>
+					{kind === "transitions" ? (
+						<MotionCompare
+							key={item.slug}
+							item={item}
+							confused={notes.confused}
+						/>
+					) : (
+						<ul className="mdet-confused">
+							{notes.confused.map(({ slug: other, text }) => (
+								<li key={other}>
+									<MotionLink kind={kind} slug={other}>
+										{text}
+									</MotionLink>
+								</li>
+							))}
+						</ul>
+					)}
 				</Section>
 
 				{category ? (
