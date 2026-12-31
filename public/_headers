@@ -1,3 +1,6 @@
+/*
+  Content-Signal: search=yes, ai-input=no, ai-train=no
+
 # These file names change with their content, so browsers can keep them.
 /assets/*
   Cache-Control: public, max-age=31536000, immutable
