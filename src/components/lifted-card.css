@@ -35,11 +35,11 @@
 	padding-inline: 8px;
 }
 .lcard[data-target="true"],
-.lcard:has(> .lcard-name a:focus-visible) {
+.lcard:has(.lcard-name a:focus-visible) {
 	outline: 3px solid var(--pl-a);
 	outline-offset: 3px;
 }
-.lcard:has(> .lcard-name a:hover) {
+.lcard:has(.lcard-name a:hover) {
 	background: var(--card-hover);
 	box-shadow: var(--lift-hover);
 }
@@ -81,7 +81,7 @@
 /* High contrast themes drop backgrounds, so outline the targeted card. */
 @media (forced-colors: active) {
 	.lcard[data-target="true"],
-	.lcard:has(> .lcard-name a:focus-visible) {
+	.lcard:has(.lcard-name a:focus-visible) {
 		outline-color: Highlight;
 	}
 }

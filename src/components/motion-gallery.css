@@ -148,6 +148,33 @@
 	border-color: var(--pl-line-hover);
 	background: var(--pl-n1);
 }
+/* The name, and at the far right the button that says it. */
+.lcard-head {
+	display: flex;
+	justify-content: space-between;
+	align-items: flex-start;
+	gap: 12px;
+	margin-top: 12px;
+}
+.lcard-head .lcard-name {
+	margin-top: 0;
+}
+/* Above the link that covers the card. It takes no height from the row, and its
+   icon, not its edge, is in line with the text below. */
+.lcard-head .say {
+	position: relative;
+	z-index: 2;
+	flex: none;
+	margin: -9px -10px -9px 0;
+}
+@media (min-width: 860px) {
+	.lcard-head .say {
+		width: 32px;
+		min-height: 32px;
+		margin: -5px -6px -5px 0;
+		border-radius: 8px;
+	}
+}
 .lcard .gaka {
 	margin-top: 6px;
 	align-self: start;

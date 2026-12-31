@@ -106,12 +106,16 @@ _Avoid_: Detail view, showcase
 What a Style page says beyond the **Style card**, stored in `src/contstants/style-notes.json` by `slug`: four signs to recognize it by, three things it is good for, two it is less good for, and two Styles it is confused with. Loaded for one Style at a time (`loadMotionNotes`), so that the other pages do not carry them. A new Style needs its notes; the tests fail without them.
 _Avoid_: Repeating the description, praise
 
+**Style clip**:
+The recorded name of a Style, `public/say/styles/{slug}.mp3`, played by `SayButton` (`src/components/say-button.tsx`) next to the name on a **Style page**, on a **Style card** and in the **Quick view**, which also says each name as you switch to it. Made by `scripts/pronounce/generate.mjs` with a voice that runs on your own computer; names it reads wrongly are spelled in IPA there. A new Style needs its clip; the tests fail without it.
+_Avoid_: The browser's own speech, which says many names wrongly and differs per device
+
 **Style prompt**:
 The short phrase that a reader copies from a style's own page (or the **Quick view**) and pastes into an AI animation or video tool.
 _Avoid_: Description, caption
 
 **Style card**:
-One Style on the `/styles` page: **Style preview**, name, "Also called" names, and description. The whole card links to the style's full page. The **Style prompt** lives on that full page, not on the card. Grouped by category.
+One Style on the `/styles` page: **Style preview**, name, "Also called" names, and description. The whole card links to the style's full page, except the button at the far right of the name, which plays the **Style clip**. The **Style prompt** lives on that full page, not on the card. Grouped by category.
 _Avoid_: Entry card, listing card
 
 **Transition**:

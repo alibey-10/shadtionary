@@ -17,7 +17,7 @@
 .mdet-top + .ent-article > .ent-section:first-child {
 	border-top: 0;
 }
-.mdet-id h1 {
+.mdet-id :is(h1, .say-line) {
 	font-size: clamp(36px, 4vw, 64px);
 	line-height: 1.02;
 	font-weight: var(--pl-weight-title);
