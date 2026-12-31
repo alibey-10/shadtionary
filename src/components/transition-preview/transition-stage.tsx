@@ -223,7 +223,7 @@ function Row({
 }: {
 	at: number;
 	letter: string;
-	/** One to follow, so it is orange. */
+	/** One to follow, so it stands out. */
 	lead?: boolean;
 	children?: React.ReactNode;
 }) {
