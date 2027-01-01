@@ -5,7 +5,9 @@ import * as React from "react";
 import { Crumbs } from "@/components/crumbs";
 import { Section } from "@/components/entry/prose";
 import { WordLinks } from "@/components/entry/word-links";
+import { MotionCompare } from "@/components/motion-compare";
 import { MotionControls, useSpeed } from "@/components/motion-controls";
+import { MotionFixes } from "@/components/motion-fixes";
 import { BrowserChrome } from "@/components/plate/browser-chrome";
 import "@/components/plate/clay-rim.css";
 import {
@@ -154,6 +156,12 @@ export function MotionDetail({
 					</div>
 				</Section>
 
+				{kind === "transitions" && notes.fixes?.length ? (
+					<Section title="Not quite right?">
+						<MotionFixes fixes={notes.fixes} />
+					</Section>
+				) : null}
+
 				{item.how ? (
 					<Section title="Built with">
 						<p>{item.how}</p>
@@ -174,15 +182,23 @@ export function MotionDetail({
 				) : null}
 
 				<Section title="Easily confused with">
-					<ul className="mdet-confused">
-						{notes.confused.map(({ slug: other, text }) => (
-							<li key={other}>
-								<MotionLink kind={kind} slug={other}>
-									{text}
-								</MotionLink>
-							</li>
-						))}
-					</ul>
+					{kind === "transitions" ? (
+						<MotionCompare
+							key={item.slug}
+							item={item}
+							confused={notes.confused}
+						/>
+					) : (
+						<ul className="mdet-confused">
+							{notes.confused.map(({ slug: other, text }) => (
+								<li key={other}>
+									<MotionLink kind={kind} slug={other}>
+										{text}
+									</MotionLink>
+								</li>
+							))}
+						</ul>
+					)}
 				</Section>
 
 				{category ? (

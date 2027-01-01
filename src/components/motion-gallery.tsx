@@ -3,7 +3,12 @@ import { HugeiconsIcon } from "@hugeicons/react";
 import { Link, useLocation } from "@tanstack/react-router";
 import * as React from "react";
 import { MovingWord } from "@/components/moving-word";
-import { MotionPreview, usePlayback } from "@/components/plate/motion-preview";
+import {
+	MotionPreview,
+	rest,
+	restart,
+	usePlayback,
+} from "@/components/plate/motion-preview";
 import { MOTION, type MotionItem, type MotionKind, shotOf } from "@/lib/motion";
 import "@/components/plate/plate.css";
 import { SayButton } from "@/components/say-button";
@@ -31,8 +36,8 @@ export function MotionGallery({
 	intro: string;
 }) {
 	const { items, categories } = MOTION[kind];
-	const { paused } = usePlayback();
-	/** With everything paused, the one example that plays anyway. */
+	const { paused: reduced } = usePlayback();
+	/** At most one example playing through its Play button at a time. */
 	const [solo, setSolo] = React.useState<string | null>(null);
 	// The server never sees the hash, so the card is marked after hydration.
 	const hash = useLocation({ select: (location) => location.hash });
@@ -53,9 +58,10 @@ export function MotionGallery({
 					item={item}
 					eager={items.indexOf(item) < EAGER}
 					target={target === item.slug}
-					paused={paused && solo !== item.slug}
+					reduced={reduced}
+					isSolo={solo === item.slug}
 					onSolo={
-						paused
+						kind === "transitions" || reduced
 							? () => setSolo(solo === item.slug ? null : item.slug)
 							: undefined
 					}
@@ -113,7 +119,8 @@ function Card({
 	item,
 	eager,
 	target,
-	paused,
+	reduced,
+	isSolo,
 	onSolo,
 }: {
 	kind: MotionKind;
@@ -121,36 +128,75 @@ function Card({
 	eager: boolean;
 	/** The page was opened on this one, through a link to `#slug`. */
 	target: boolean;
-	paused?: boolean;
-	/** Plays or pauses just this one; only while everything else is paused. */
+	reduced?: boolean;
+	isSolo: boolean;
+	/** Plays or pauses just this one; always present for transitions, and under reduced motion for styles. */
 	onSolo?: () => void;
 }) {
 	const [ref, near] = useNear<HTMLLIElement>(
 		eager || isShot(shotOf(kind, item)),
 	);
+	const stage = React.useRef<HTMLDivElement>(null);
+	const [over, setOver] = React.useState(false);
+	const wasPlaying = React.useRef(false);
+	const playing =
+		kind === "transitions" ? isSolo || (reduced === false && over) : undefined;
+	const cardPaused = kind === "transitions" ? !playing : reduced && !isSolo;
+
+	React.useLayoutEffect(() => {
+		if (kind !== "transitions") return;
+		if (!near) {
+			wasPlaying.current = false;
+			return;
+		}
+		const active = Boolean(playing);
+		if (active && !wasPlaying.current) restart(stage.current);
+		else if (!active && wasPlaying.current) rest(stage.current, item);
+		wasPlaying.current = active;
+	}, [kind, near, playing, item]);
+
 	const detailTo = kind === "styles" ? "/styles/$slug" : "/transitions/$slug";
 	const detailSlug = motionUrlSlug(kind, item);
 	return (
 		<li
 			ref={ref}
 			id={item.slug}
-			className={item.for ? "lcard lifted gfive" : "lcard lifted"}
+			className="lcard lifted"
 			data-target={target}
+			onPointerEnter={
+				kind === "transitions"
+					? (e) => {
+							if (e.pointerType === "mouse") setOver(true);
+						}
+					: undefined
+			}
+			onPointerLeave={kind === "transitions" ? () => setOver(false) : undefined}
 		>
 			<div className="lcard-shot">
 				{near ? (
-					<MotionPreview kind={kind} slug={item.slug} paused={paused} />
+					<MotionPreview
+						ref={kind === "transitions" ? stage : undefined}
+						kind={kind}
+						slug={item.slug}
+						paused={cardPaused}
+					/>
 				) : (
 					<div className="mprev" />
 				)}
 				{onSolo ? (
 					<button
 						type="button"
-						aria-label={`${paused ? "Play" : "Pause"} ${item.name}`}
+						className={
+							kind === "transitions" && !reduced && !isSolo
+								? "lcard-play-quiet"
+								: undefined
+						}
+						aria-label={`${cardPaused ? "Play" : "Pause"} ${item.name}`}
+						aria-pressed={!cardPaused}
 						onClick={onSolo}
 					>
 						<HugeiconsIcon
-							icon={paused ? PlayIcon : PauseIcon}
+							icon={cardPaused ? PlayIcon : PauseIcon}
 							size={18}
 							strokeWidth={2.2}
 						/>
@@ -173,11 +219,8 @@ function Card({
 				label={false}
 				className="gaka"
 			/>
-			{item.for ? (
-				<>
-					<p className="gdesc whole">{firstSentence(item.desc)}</p>
-					<p className="gfor">For {item.for}</p>
-				</>
+			{kind === "transitions" ? (
+				<p className="gdesc whole">{firstSentence(item.desc)}</p>
 			) : (
 				<p className="gdesc">{item.desc}</p>
 			)}

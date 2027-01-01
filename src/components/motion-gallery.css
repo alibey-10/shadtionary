@@ -148,6 +148,19 @@
 	border-color: var(--pl-line-hover);
 	background: var(--pl-n1);
 }
+/* On a mouse, pointing at a transition card plays it, so the button stays
+   out of the way until the keyboard lands on it. On touchscreens it stays
+   visible so each card can be played without leaving the list. */
+@media (hover: hover) {
+	.lcard-shot > button.lcard-play-quiet {
+		opacity: 0;
+		pointer-events: none;
+	}
+	.lcard-shot > button.lcard-play-quiet:focus-visible {
+		opacity: 1;
+		pointer-events: auto;
+	}
+}
 /* The name, and at the far right the button that says it. */
 .lcard-head {
 	display: flex;
@@ -198,22 +211,10 @@
 	line-clamp: 2;
 	overflow: hidden;
 }
-/* A transition says what it does and what it is for, and neither is cut off. */
-.lcard.gfive {
-	--parts: 5;
-}
+/* A transition says what it does in one full sentence, never cut off. */
 .lcard .gdesc.whole {
 	display: block;
 	overflow: visible;
-	text-wrap: pretty;
-}
-.gfor {
-	align-self: start;
-	margin-top: 6px;
-	font-size: var(--pl-text-md);
-	line-height: 1.4;
-	font-weight: var(--pl-weight-label);
-	color: var(--pl-ink);
 	text-wrap: pretty;
 }
 @media (max-width: 1159px) {
