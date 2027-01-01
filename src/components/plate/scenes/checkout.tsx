@@ -53,10 +53,13 @@ function CartPart() {
 					</span>
 					<span
 						data-s={i ? undefined : "Quantity"}
+						data-in={i ? undefined : "number-field"}
 						data-side="top"
 						className="qty"
 					>
 						<button
+							data-in-s={i ? undefined : "Minus button"}
+							data-side="left"
 							type="button"
 							aria-label={`One ${GOODS[of].name.toLowerCase()} less`}
 							disabled={n < 2}
@@ -64,8 +67,12 @@ function CartPart() {
 						>
 							<Icon of="minus" size={13} />
 						</button>
-						<span>{n}</span>
+						<span data-in-s={i ? undefined : "Number"} data-side="top">
+							{n}
+						</span>
 						<button
+							data-in-s={i ? undefined : "Plus button"}
+							data-side="right"
 							type="button"
 							aria-label={`One ${GOODS[of].name.toLowerCase()} more`}
 							disabled={n > 8}
@@ -437,8 +444,8 @@ function FormPart() {
 			<div data-s="Address fields" data-side="left" data-ax="0" className="adr">
 				{field("name", "Full name")}
 				{field("street", "Street")}
-				{field("town", "Town")}
-				{field("zip", "Postcode")}
+				{field("town", "City")}
+				{field("zip", "ZIP code")}
 			</div>
 			<b className="big">Delivery</b>
 			<div
@@ -483,7 +490,7 @@ function FormPart() {
 			<div data-s="Payment section" data-side="left" className="fx pay">
 				<b className="big">Payment</b>
 				<span className="fx gap">
-					<Icon of="card" size={19} /> Card ending in 4242
+					<Icon of="card" size={19} /> Credit card ending in 4242
 				</span>
 			</div>
 			<button
@@ -498,7 +505,7 @@ function FormPart() {
 	);
 }
 
-const WAYS = ["Card", "Bank transfer", "Pay later"];
+const WAYS = ["Credit card", "Bank transfer", "Pay later"];
 const NOTES = [
 	"",
 	"You get our bank details by email. The kite leaves when the money is here.",

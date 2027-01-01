@@ -25,7 +25,7 @@ Use one card per item, such as a product, an article or a person, so people can 
 
 Use a card for **separate items of the same kind** that share one layout:
 
-- **Products** — photo, name and price
+- **Products** — photo, name and price; in a shop this is a [Product Card](/content/product-card)
 - **Articles** — picture, headline and a short intro
 - **Dashboards** — one number or chart in each box
 - **People** — photo, name and job

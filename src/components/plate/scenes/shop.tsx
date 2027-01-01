@@ -1,5 +1,5 @@
 import * as React from "react";
-import { KITE_COLORS, Kite } from "./kite";
+import { Kite, SAILS } from "./kite";
 import { escapeTo, useOnVisit } from "./on-visit";
 import "./shop.css";
 
@@ -145,7 +145,13 @@ function Rating({
 	const id = React.useId();
 	const shown = mine || AVERAGE;
 	return (
-		<fieldset data-p="star-rating" data-ax="1.02" className="rate">
+		<fieldset
+			data-p="star-rating"
+			data-s="Rating"
+			data-side="left"
+			data-ax="1.02"
+			className="rate"
+		>
 			<legend className="sr-only">Rate the Kestrel</legend>
 			<div data-s="Stars" data-side="top" className="strs">
 				{[1, 2, 3, 4, 5].map((n) => (
@@ -436,90 +442,126 @@ export function Shop() {
 					</div>
 				</div>
 				<div className="buy">
-					<div>
-						<div className="sc-h3">Kestrel</div>
-						<Rating mine={mine} setMine={setMine} />
-						<p>
-							A steady kite for beaches and hills. Good for a first flight, and
-							still fun after a hundred.
-						</p>
-					</div>
-					<fieldset data-p="radio-group" className="opt radios">
-						<legend data-s="Legend">Sail color</legend>
-						{KITE_COLORS.map((k, i) => (
-							<label key={k.name}>
-								<input
-									type="radio"
-									name={`${id}sail`}
-									checked={color === i}
-									onChange={() => setColor(i)}
+					<div data-p="buy-box" data-ax="1.02" data-ay=".06" className="bb">
+						<div>
+							<div className="what">
+								<div data-s="Product name" data-side="left" className="sc-h3">
+									Kestrel
+								</div>
+								<b data-s="Price" data-side="right">
+									${SIZES[size].price}
+								</b>
+							</div>
+							<Rating mine={mine} setMine={setMine} />
+							<p>
+								A steady kite for beaches and hills. Good for a first flight,
+								and still fun after a hundred.
+							</p>
+						</div>
+						<fieldset
+							data-p="swatch-picker"
+							data-s="Options"
+							data-side="right"
+							className="opt sails"
+						>
+							<legend>Sail</legend>
+							{SAILS.map(({ name, a, b, out }, i) => (
+								<label
+									key={name}
 									data-s={
 										i === color
-											? "Indicator"
-											: i === (color ? 0 : 1)
-												? "RadioGroupItem"
-												: undefined
+											? "Selected swatch"
+											: out
+												? "Sold-out swatch"
+												: i === (color === 1 ? 2 : 1)
+													? "Swatch"
+													: undefined
 									}
-								/>
-								<span data-s={i === 2 ? "Label" : undefined}>{k.name}</span>
-							</label>
-						))}
-					</fieldset>
-					<div className="opt">
-						<div className="lab" id={`${id}size`}>
-							Size
-						</div>
-						{/* biome-ignore lint/a11y/useSemanticElements: a fieldset would need its own legend */}
-						<div
-							data-p="toggle-group"
-							className="tg"
-							role="group"
-							aria-labelledby={`${id}size`}
-						>
-							{SIZES.map((s, i) => (
-								<button
-									key={s.name}
-									type="button"
-									data-s={i === 1 ? "ToggleGroupItem" : undefined}
-									aria-pressed={size === i}
-									onClick={() => setSize(i)}
+									data-side={i === color || out ? "top" : "bottom"}
+									data-out={out ? "" : undefined}
 								>
-									<svg
-										data-s={i === 0 ? "Icon" : undefined}
-										viewBox="0 0 20 20"
-										width="18"
-										aria-hidden="true"
-									>
-										<path
-											d={`M10 ${10 - s.icon}L${10 + s.icon * 0.8} ${10 - s.icon * 0.2}L10 ${10 + s.icon}L${10 - s.icon * 0.8} ${10 - s.icon * 0.2}Z`}
-											fill="none"
-											stroke="currentColor"
-											strokeWidth="1.8"
-											strokeLinejoin="round"
-										/>
-									</svg>
-									<span data-s={i === 2 ? "Label" : undefined}>{s.name}</span>
-								</button>
+									<input
+										type="radio"
+										name={`${id}sail`}
+										aria-label={out ? `${name}, sold out` : name}
+										disabled={out}
+										checked={color === i}
+										onChange={() => setColor(i)}
+									/>
+									<i
+										className="pic"
+										style={{
+											background: `linear-gradient(135deg, ${a} 50%, ${b} 50%)`,
+										}}
+									/>
+								</label>
 							))}
+							<span data-s="Color name" data-side="right">
+								{SAILS[color].name}
+							</span>
+						</fieldset>
+						<div className="opt">
+							<div className="lab" id={`${id}size`}>
+								Size
+							</div>
+							{/* biome-ignore lint/a11y/useSemanticElements: a fieldset would need its own legend */}
+							<div
+								data-p="toggle-group"
+								className="tg"
+								role="group"
+								aria-labelledby={`${id}size`}
+							>
+								{SIZES.map((s, i) => (
+									<button
+										key={s.name}
+										type="button"
+										data-s={i === 1 ? "ToggleGroupItem" : undefined}
+										aria-pressed={size === i}
+										onClick={() => setSize(i)}
+									>
+										<svg
+											data-s={i === 0 ? "Icon" : undefined}
+											viewBox="0 0 20 20"
+											width="18"
+											aria-hidden="true"
+										>
+											<path
+												d={`M10 ${10 - s.icon}L${10 + s.icon * 0.8} ${10 - s.icon * 0.2}L10 ${10 + s.icon}L${10 - s.icon * 0.8} ${10 - s.icon * 0.2}Z`}
+												fill="none"
+												stroke="currentColor"
+												strokeWidth="1.8"
+												strokeLinejoin="round"
+											/>
+										</svg>
+										<span data-s={i === 2 ? "Label" : undefined}>{s.name}</span>
+									</button>
+								))}
+							</div>
 						</div>
-					</div>
-					<button data-p="button" type="button" className="add">
-						<svg
-							data-s="Icon"
-							viewBox="0 0 20 20"
-							width="20"
-							aria-hidden="true"
+						<button
+							data-s="Add button"
+							data-in="button"
+							data-side="right"
+							type="button"
+							className="add"
 						>
-							<path
-								d="M3.5 6.5h13l1 11h-15ZM6.8 9V5.2a3.2 3.2 0 0 1 6.4 0V9"
-								fill="none"
-								stroke="currentColor"
-								strokeWidth="2"
-								strokeLinejoin="round"
-							/>
-						</svg>
-						<span data-s="Label">Add to bag, ${SIZES[size].price}</span>
-					</button>
+							<svg
+								data-in-s="Icon"
+								viewBox="0 0 20 20"
+								width="20"
+								aria-hidden="true"
+							>
+								<path
+									d="M3.5 6.5h13l1 11h-15ZM6.8 9V5.2a3.2 3.2 0 0 1 6.4 0V9"
+									fill="none"
+									stroke="currentColor"
+									strokeWidth="2"
+									strokeLinejoin="round"
+								/>
+							</svg>
+							<span data-in-s="Label">Add to bag, ${SIZES[size].price}</span>
+						</button>
+					</div>
 					<div data-p="accordion" data-ay=".362" className="acc">
 						{FAQ.map(([q, a], i) => (
 							<div
@@ -569,10 +611,11 @@ export function Shop() {
 					<div
 						key={c.name}
 						className="cd"
-						data-p={i === 0 ? "card" : undefined}
+						data-p={i === 0 ? "product-card" : undefined}
 					>
 						<svg
-							data-s="Media"
+							data-s="Picture"
+							data-side="left"
 							viewBox="0 0 120 112"
 							className="pic"
 							aria-hidden="true"
@@ -636,11 +679,14 @@ export function Shop() {
 							</g>
 						</svg>
 						<div className="cb">
-							<div data-s="Header" className="ch">
-								<b data-s="Title">{c.name}</b>
-								<span data-s="Description">{c.text}</span>
+							<div className="ch">
+								<b data-s="Name" data-side="top">
+									{c.name}
+								</b>
+								<span>{c.text}</span>
 								<button
-									data-s="Action"
+									data-s="Save button"
+									data-side="right"
 									type="button"
 									aria-label={`Save the ${c.name.toLowerCase()}`}
 									aria-pressed={saved[i]}
@@ -650,7 +696,7 @@ export function Shop() {
 								>
 									<svg viewBox="0 0 20 20" width="20" aria-hidden="true">
 										<path
-											d="M5 2.5H15V17.5L10 13.5L5 17.5Z"
+											d="M10 17S2.5 12.5 2.5 7.5a3.8 3.8 0 0 1 7.5-1.5 3.8 3.8 0 0 1 7.5 1.5c0 5-7.5 9.5-7.5 9.5Z"
 											fill={saved[i] ? "currentColor" : "none"}
 											stroke="currentColor"
 											strokeWidth="2"
@@ -659,9 +705,13 @@ export function Shop() {
 									</svg>
 								</button>
 							</div>
-							<div data-s="Footer" className="cf">
-								<b>{c.price}</b>
-								<button type="button">Add to bag</button>
+							<div className="cf">
+								<b data-s="Price" data-side="bottom">
+									{c.price}
+								</b>
+								<button data-s="Add button" data-side="right" type="button">
+									Add to bag
+								</button>
 							</div>
 						</div>
 					</div>

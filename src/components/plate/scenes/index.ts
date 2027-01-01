@@ -101,19 +101,24 @@ export const SCENES: Scene[] = [
 				"breadcrumb",
 				"carousel",
 				"tabs",
-				"card",
+				"product-card",
 			],
 			right: [
 				"site-header",
 				"search-bar",
+				"buy-box",
 				"star-rating",
-				"radio-group",
+				"swatch-picker",
 				"toggle-group",
-				"button",
 				"accordion",
 			],
 			inside: {
 				"site-header": { Navbar: "navigation-menu" },
+				"buy-box": {
+					Rating: "star-rating",
+					Options: "swatch-picker",
+					"Add button": "button",
+				},
 			},
 		},
 		() => import("./shop").then((m) => m.Shop),
@@ -162,6 +167,7 @@ export const SCENES: Scene[] = [
 			right: ["quick-view", "wishlist-button", "product-recommendations"],
 			inside: {
 				"product-card": { Rating: "star-rating" },
+				"product-recommendations": { Product: "product-card" },
 			},
 		},
 		() => import("./products").then((m) => m.Products),
@@ -190,6 +196,7 @@ export const SCENES: Scene[] = [
 				"order-summary",
 			],
 			inside: {
+				"shopping-cart": { Quantity: "number-field" },
 				"checkout-form": { "Delivery options": "radio-cards" },
 			},
 		},
@@ -709,6 +716,10 @@ export const sceneOf = new Map<string, string>([
 	["accordion", "app-layout"],
 	["card", "app-layout"],
 	["avatar-group", "account"],
+	// On the boards of E-commerce they are larger and show more of their parts.
+	["product-card", "products"],
+	["buy-box", "details"],
+	["swatch-picker", "details"],
 	// Fields and Content show them too, but only AI apps have them.
 	["prompt-input", "ai"],
 	["reasoning-steps", "ai"],

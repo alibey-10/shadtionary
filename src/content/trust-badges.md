@@ -31,7 +31,7 @@ Use trust badges when **a small worry could stop someone from buying**:
 
 Avoid trust badges when they explain what the product does (use a feature grid), when they show who your customers are (use a logo cloud), or when the promise is not true for every order.
 
-**Three or four** are enough. **Put the condition next to it**: "Free delivery" needs its "From $50". **Real words** work better than a golden seal nobody knows.
+**Three or four** are enough. **Put the condition next to it**: "Free delivery" needs its "From $150". **Real words** work better than a golden seal nobody knows.
 
 ## In a prompt
 

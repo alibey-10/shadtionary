@@ -127,6 +127,19 @@ describe("labelled pages", () => {
 		expect(Object.keys(SECTIONS[0].pages)[0]).toBe("shop");
 	});
 
+	it("use the shop's own names in the shop", () => {
+		const names = namesOn(SCENES[0]);
+		for (const slug of ["product-card", "buy-box", "swatch-picker"])
+			expect(names).toContain(slug);
+		// What these are in general is on the boards of App UI.
+		for (const slug of ["card", "radio-group", "button"])
+			expect(names).not.toContain(slug);
+		// Links to them lead to their board, where they are larger.
+		expect(sceneFor("product-card")?.id).toBe("products");
+		expect(sceneFor("buy-box")?.id).toBe("details");
+		expect(sceneFor("swatch-picker")?.id).toBe("details");
+	});
+
 	it("are called a page once", () => {
 		expect(SCENES.map(pageName).filter((n) => /page page/.test(n))).toEqual([]);
 		expect(titleFor({ page: "landing" })).toBe(

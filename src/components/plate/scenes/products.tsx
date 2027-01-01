@@ -277,6 +277,7 @@ function RecommendPart() {
 						<div
 							key={of}
 							data-s={i ? undefined : "Product"}
+							data-in={i ? undefined : "product-card"}
 							data-side="left"
 							data-ax="0"
 							data-ay=".88"
@@ -286,16 +287,22 @@ function RecommendPart() {
 								of={of}
 								on={i % 2 ? "n1" : "n2"}
 								data-s={i ? undefined : "Picture"}
+								data-in-s={i ? undefined : "Picture"}
 								data-side="left"
 							/>
 							<div className="fx">
 								<span>
-									<b data-s={i === 1 ? "Name" : undefined} data-side="bottom">
+									<b
+										data-s={i === 1 ? "Name" : undefined}
+										data-in-s={i ? undefined : "Name"}
+										data-side={i ? "bottom" : "left"}
+									>
 										{GOODS[of].name}
 									</b>
 									<br />
 									<span
 										data-s={i === 2 ? "Price" : undefined}
+										data-in-s={i ? undefined : "Price"}
 										data-side="bottom"
 									>
 										${GOODS[of].price}
@@ -303,6 +310,7 @@ function RecommendPart() {
 								</span>
 								<button
 									data-s={i === 3 ? "Add button" : undefined}
+									data-in-s={i ? undefined : "Add button"}
 									data-side="right"
 									type="button"
 									className="btn gap"
