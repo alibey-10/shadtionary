@@ -14,7 +14,7 @@ The **site header** is the whole strip across the top of a page, and the **navig
 
 The **same top strip on every page**:
 
-- **Company sites** — logo, main links and a "Get started" button
+- **Company sites** — logo, main links and a “Get started” button
 - **Apps** — logo, sections, search and your account
 - **Documentation** — logo, search and a version switcher
 - **Shops** — logo, categories, search and cart

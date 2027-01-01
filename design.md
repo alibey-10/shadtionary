@@ -8,6 +8,8 @@ Global styling — palette tokens, typography scale, spacing variables, and resp
 
 - Page titles (`<title>` and `og:title`) use a hyphen with spaces (` - `) between the page name and `Shadtionary`. Never use a dot (`·`, `•`, or `.`) as that divider, on any route, title helper, or 404/error state.
 
+- Two typefaces, two voices. Source Serif 4 (`--pl-font-word`) is the dictionary speaking: page and section titles, the words it names and their definitions. Archivo is the interface, the names around a Plate and everything drawn on it. Never set a button, label or example in the serif, or a page title in Archivo.
+
 ## Shared component header and fold
 
 The zoomed-in component view on the home Plate (`/?item={slug}`) and the full entry page (`/content/{slug}`) share the exact same header and below-Plate names bar via `WordHeader` and `WordNames` (`src/components/plate/word-header.tsx`).
@@ -16,7 +18,7 @@ The zoomed-in component view on the home Plate (`/?item={slug}`) and the full en
 
 - **Full-bleed bar (`.pbar`):** stretches edge to edge, aligned with the sticky site header above it and the Plate below it. Never wrap it in `.ent-wrap`.
 - **Three stacked rows on wide viewports:**
-  - **Row 1 — Title and optional corner action:** condensed component `<h1>` on the left; an optional action button sits in the top-right corner, vertically centered on the heading and stacked above `.entry-info` so it always receives clicks. The zoomed Plate places the outlined `Full entry →` link here. The full entry page leaves this slot empty and has no `Back to {scene}` breadcrumb.
+  - **Row 1 — Title and optional corner action:** component `<h1>` in the serif on the left; an optional action button sits in the top-right corner, vertically centered on the heading and stacked above `.entry-info` so it always receives clicks. The zoomed Plate places the outlined `Full entry →` link here. The full entry page leaves this slot empty and has no `Back to {scene}` breadcrumb.
   - **Row 2 — Definition (`.def`):** sits directly under `<h1>`, spanning under the corner column with a comfortable line length and reserved height so the Plate stays steady from word to word.
   - **Row 3 — Left-aligned tools (`.entry-tools`):** sits directly under the definition, never pushed into a right-hand hero column. On wide viewports, the ghost `See {name} examples` link leads visually with its label aligned flush to the title/definition left edge, followed by the primary `Copy prompt` split button. On narrow viewports, `Copy prompt` leads (full-width on small screens), followed by `See {name} examples` flush-left (and `Full entry` when present).
 - **Below the Plate (`.entry-names`):** `Also called` synonym chips and `Compare with …` links render in the quiet bar below `<PlateStage>` — centered beneath the stage on wide viewports, and left-aligned between the drawing and the numbered parts list on narrow viewports. They do not sit inside the header. Both folds reserve bottom space whenever `.entry-names` is present so the bar never clips or collides with what follows.

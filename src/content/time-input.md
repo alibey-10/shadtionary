@@ -1,4 +1,4 @@
-A time input is a form field for a time of day that uses the browser's own time picker. It shows slots such as --:-- and a small clock button.
+A time input is a form field for a time of day that uses the browser’s own time picker. It shows slots such as --:-- and a small clock button.
 
 The browser or phone supplies the picker, and shows a 12-hour or 24-hour clock to match the person's settings. If only some times are free, such as appointments, use a [Time Slot Picker](/content/time-slot-picker) instead.
 

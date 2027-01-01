@@ -14,7 +14,7 @@ A **tooltip** is a few words that appear on hover, a **hover card** is a small p
 
 A **short explanation** that people can do without:
 
-- **Buttons with only an icon** — "Bold", "Share", "Undo"
+- **Buttons with only an icon** — “Bold”, “Share”, “Undo”
 - **Text that is cut off** — the full file name or title
 - **Abbreviations** — what a short column name means
 

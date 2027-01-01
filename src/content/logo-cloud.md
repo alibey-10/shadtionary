@@ -1,4 +1,4 @@
-A logo cloud is a quiet group of company logos on a page, often under the words "Trusted by". It shows who uses, backs or works with a product.
+A logo cloud is a quiet group of company logos on a page, often under the words “Trusted by”. It shows who uses, backs or works with a product.
 
 The logos share one size and often one gray tone, so no single brand takes over. Unlike a [Marquee](/content/marquee), they stand still, so people can look for a name they know.
 

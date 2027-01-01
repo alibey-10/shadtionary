@@ -7,7 +7,7 @@ You can type in a **combobox** to make its list shorter, while a **select** only
 | **How you pick** | Type a few letters, then choose a match | Open the list, then choose |
 | **How to recognize it** | A text box with a cursor in it | A button-like field with a small down arrow |
 | **Good list length** | Dozens to thousands | About 5 to 15 |
-| **When nothing matches** | It has to say so, such as "No results" | Cannot happen |
+| **When nothing matches** | It has to say so, such as “No results” | Cannot happen |
 | **Built into the browser** | Partly: `<input list>` with `<datalist>` suggests, but accepts any text | Yes: `<select>` |
 
 ## Common use cases for Combobox

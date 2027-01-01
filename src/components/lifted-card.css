@@ -47,11 +47,12 @@
 	position: relative;
 }
 .lcard-name {
+	font-family: var(--pl-font-word);
 	margin-top: 12px;
-	font-size: 20px;
+	font-size: 22px;
 	line-height: 1.15;
-	font-weight: var(--pl-weight-title);
-	letter-spacing: -0.015em;
+	font-weight: var(--pl-weight-sub);
+	letter-spacing: var(--pl-track-sub);
 	color: var(--pl-ink);
 }
 .lcard-name a {

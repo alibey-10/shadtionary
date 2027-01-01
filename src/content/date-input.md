@@ -1,4 +1,4 @@
-A date input is a form field for one date that uses the browser's own date picker. It shows slots such as mm/dd/yyyy and a small calendar button.
+A date input is a form field for one date that uses the browser’s own date picker. It shows slots such as mm/dd/yyyy and a small calendar button.
 
 The browser or phone supplies the calendar, so it costs little work and feels familiar on a phone, but you cannot style that calendar. If you need date ranges or your own look, use a [Date Picker](/content/date-picker).
 

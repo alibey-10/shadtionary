@@ -47,6 +47,36 @@
   descent-override: 22.5%;
 }
 
+/* Source Serif 4, the voice of the dictionary itself. Its optical sizes are in the
+   file: sturdy in a definition, sharp in a title (src/fonts/OFL-source-serif.txt). */
+@font-face {
+  font-family: 'Source Serif 4';
+  src: url('./fonts/source-serif-latin.woff2') format('woff2');
+  font-style: normal;
+  font-weight: 400 600;
+  font-display: swap;
+}
+
+/* Georgia, sized like it, wider for text than for titles. */
+@font-face {
+  font-family: 'Source Serif Fallback';
+  src: local('Georgia');
+  font-style: normal;
+  font-weight: 100 499;
+  size-adjust: 102%;
+  ascent-override: 101.5%;
+  descent-override: 33%;
+}
+@font-face {
+  font-family: 'Source Serif Fallback';
+  src: local('Georgia');
+  font-style: normal;
+  font-weight: 500 900;
+  size-adjust: 91%;
+  ascent-override: 114%;
+  descent-override: 37%;
+}
+
 /* The palette: one accent, one ink, four greys, on warm paper. Everything on
    the site is drawn with these, so it all follows the theme together. */
 :root {
@@ -80,6 +110,17 @@
   --pl-weight-label: 560;
   --pl-weight-strong: 650;
   --pl-weight-title: 750;
+  /* Two voices. The serif is the dictionary speaking: its titles, the words it
+     names and what they mean. Archivo is the interface, and all that is drawn on
+     the plates, so an example never looks like the page around it. */
+  --pl-font-word: 'Source Serif 4', 'Source Serif Fallback', Georgia, serif;
+  --pl-weight-word: 550;
+  --pl-track-word: -0.02em;
+  /* below 32px, where its strokes are finer and need more air */
+  --pl-weight-sub: 600;
+  --pl-track-sub: -0.008em;
+  --pl-weight-def: 400;
+  --pl-text-def: 19px;
   /* the squared paper around a part seen close up */
   --pl-grid: rgb(23 22 17 / 0.07);
   --pl-grid-tint: rgb(23 22 17 / 0.025);
@@ -186,6 +227,13 @@
   --pl-pop: #211f1a;
   --pl-pop-side: #1a1814;
   --pl-pop-line: #38352c;
+}
+
+/* Definitions are a step smaller where there is less room. */
+@media (max-width: 859px), (max-height: 800px) {
+  :root {
+    --pl-text-def: 18px;
+  }
 }
 
 /* The shadcn/ui names for the same colors. */

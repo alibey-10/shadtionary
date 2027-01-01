@@ -1,4 +1,4 @@
-A **stepper** is the row of numbered steps that shows how far you are, and a **wizard** is the whole task you go through step by step. A wizard often has a stepper at the top, but it can use a progress bar or "Step 2 of 4" instead. A stepper can also appear on its own, for example to show the state of an order.
+A **stepper** is the row of numbered steps that shows how far you are, and a **wizard** is the whole task you go through step by step. A wizard often has a stepper at the top, but it can use a progress bar or “Step 2 of 4” instead. A stepper can also appear on its own, for example to show the state of an order.
 
 ## Key differences
 
@@ -6,7 +6,7 @@ A **stepper** is the row of numbered steps that shows how far you are, and a **w
 |---|-----------|----------|
 | **What it is** | A progress display | A complete flow with several screens |
 | **What is in it** | Numbers, step names and lines | Forms, explanations, Back and Next buttons |
-| **What it answers** | "How far am I?" | "What do I have to do now?" |
+| **What it answers** | “How far am I?” | “What do I have to do now?” |
 | **Remembers your answers** | No | Yes, until you finish |
 | **Can stand alone** | Yes | Yes, with or without a stepper |
 

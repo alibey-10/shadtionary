@@ -1,4 +1,4 @@
-A gauge chart is a half circle with a needle that points at one number, as on a car's dashboard. Colored zones say if it is good or bad.
+A gauge chart is a half circle with a needle that points at one number, as on a car’s dashboard. Colored zones say if it is good or bad.
 
 Everybody knows how to read it, because it looks like the thing in a car. It takes a lot of room for a single number, so use it for the one that matters most.
 

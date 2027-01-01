@@ -26,5 +26,5 @@ A **date input** uses the calendar built into your browser or phone, while a **d
 
 - **Trips and hotels** — arrival and departure in one calendar
 - **Appointments** — with full days grayed out
-- **Reports** — a period, with shortcuts such as "Last 7 days"
+- **Reports** — a period, with shortcuts such as “Last 7 days”
 - **Deadlines** — where the day of the week matters

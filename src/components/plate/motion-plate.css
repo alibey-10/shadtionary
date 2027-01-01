@@ -95,11 +95,11 @@
 	align-items: start;
 }
 .mdetail-info :is(h2, .say-line) {
-	font-size: clamp(22px, 2vw, 28px);
+	font-family: var(--pl-font-word);
+	font-size: clamp(24px, 2.2vw, 32px);
 	line-height: 1.1;
-	font-weight: var(--pl-weight-title);
-	font-stretch: 92%;
-	letter-spacing: -0.02em;
+	font-weight: var(--pl-weight-sub);
+	letter-spacing: var(--pl-track-sub);
 	color: var(--pl-ink);
 	outline: none;
 	scroll-margin-top: calc(var(--header-h) + 16px);
@@ -204,13 +204,14 @@
 		margin-top: 10px;
 	}
 	.mbar h2 {
+		font-family: var(--pl-font-word);
 		flex: 1;
 		min-width: 0;
 		overflow: hidden;
-		font-size: 20px;
+		font-size: 22px;
 		line-height: 1.2;
-		font-weight: var(--pl-weight-title);
-		letter-spacing: -0.02em;
+		font-weight: var(--pl-weight-sub);
+		letter-spacing: var(--pl-track-sub);
 		text-overflow: ellipsis;
 		white-space: nowrap;
 		color: var(--pl-ink);

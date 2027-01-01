@@ -18,18 +18,20 @@
 	border-top: 0;
 }
 .mdet-id :is(h1, .say-line) {
+	font-family: var(--pl-font-word);
 	font-size: clamp(36px, 4vw, 64px);
-	line-height: 1.02;
-	font-weight: var(--pl-weight-title);
-	letter-spacing: -0.03em;
+	line-height: 1.08;
+	font-weight: var(--pl-weight-word);
+	letter-spacing: var(--pl-track-word);
 	text-wrap: balance;
 }
 .mdet-def {
+	font-family: var(--pl-font-word);
 	margin-top: 16px;
-	font-size: var(--pl-text-xl);
-	line-height: 1.5;
-	font-weight: var(--pl-weight-text);
-	max-width: 58ch;
+	font-size: var(--pl-text-def);
+	line-height: 1.45;
+	font-weight: var(--pl-weight-def);
+	max-width: 29.3em;
 	color: var(--pl-ink-soft);
 	text-wrap: pretty;
 }
@@ -148,9 +150,11 @@
 	gap: 18px;
 }
 .mdet-confused .ent-word {
-	font-size: 18px;
+	font-family: var(--pl-font-word);
+	font-size: 20px;
 	line-height: 1.2;
-	letter-spacing: -0.01em;
+	font-weight: var(--pl-weight-sub);
+	letter-spacing: var(--pl-track-sub);
 }
 .mdet-note {
 	display: block;

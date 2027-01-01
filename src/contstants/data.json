@@ -292,7 +292,7 @@
 		"slug": "product-recommendations",
 		"title": "Product Recommendations",
 		"group": "shop",
-		"description": "Product recommendations are a row of other products that fit the one you are looking at, often called \"You may also like\".",
+		"description": "Product recommendations are a row of other products that fit the one you are looking at, often called “You may also like”.",
 		"alsoCalled": [
 			"related products",
 			"cross-sells",
@@ -1031,7 +1031,7 @@
 		"slug": "alert-dialog",
 		"title": "Alert Dialog",
 		"group": "overlays",
-		"description": "An alert dialog is a small box that stops you with one question, such as \"Delete this file?\", and stays until you answer it.",
+		"description": "An alert dialog is a small box that stops you with one question, such as “Delete this file?”, and stays until you answer it.",
 		"alsoCalled": ["confirmation dialog", "confirm dialog", "are-you-sure box"],
 		"tags": ["<AlertDialog />"]
 	},
@@ -1257,7 +1257,7 @@
 		"slug": "hamburger-menu",
 		"title": "Hamburger Menu",
 		"group": "menus",
-		"description": "A hamburger menu is a button with three lines that opens the site's links, mostly on phones.",
+		"description": "A hamburger menu is a button with three lines that opens the site’s links, mostly on phones.",
 		"alsoCalled": [
 			"burger menu",
 			"mobile menu",
@@ -1973,7 +1973,7 @@
 		"slug": "gauge-chart",
 		"title": "Gauge Chart",
 		"group": "comparisons",
-		"description": "A gauge chart is a half circle with a needle that points at one number, as on a car's dashboard.",
+		"description": "A gauge chart is a half circle with a needle that points at one number, as on a car’s dashboard.",
 		"alsoCalled": [
 			"gauge",
 			"speedometer",
@@ -2043,7 +2043,7 @@
 		"slug": "logo-cloud",
 		"title": "Logo Cloud",
 		"group": "sections",
-		"description": "A logo cloud is a quiet group of company logos on a page, often under the words \"Trusted by\".",
+		"description": "A logo cloud is a quiet group of company logos on a page, often under the words “Trusted by”.",
 		"alsoCalled": [
 			"logo wall",
 			"logo strip",
@@ -2358,7 +2358,7 @@
 		"slug": "time-input",
 		"title": "Time Input",
 		"group": "forms",
-		"description": "A time input is a form field for a time of day that uses the browser's own time picker.",
+		"description": "A time input is a form field for a time of day that uses the browser’s own time picker.",
 		"alsoCalled": ["time field", "native time picker"],
 		"tags": ["<input type=\"time\" />"]
 	},
@@ -2366,7 +2366,7 @@
 		"slug": "date-input",
 		"title": "Date Input",
 		"group": "forms",
-		"description": "A date input is a form field for one date that uses the browser's own date picker.",
+		"description": "A date input is a form field for one date that uses the browser’s own date picker.",
 		"alsoCalled": ["date field", "native date picker"],
 		"tags": ["<input type=\"date\" />"]
 	},
