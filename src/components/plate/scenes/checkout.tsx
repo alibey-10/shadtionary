@@ -441,9 +441,18 @@ function FormPart() {
 				{field("zip", "Postcode")}
 			</div>
 			<b className="big">Delivery</b>
-			<div data-s="Delivery options" data-side="right" className="spd">
+			<div
+				data-s="Delivery options"
+				data-in="radio-cards"
+				data-side="right"
+				className="spd"
+			>
 				{SPEEDS.map(([name, when, price], i) => (
-					<label key={name}>
+					<label
+						key={name}
+						data-in-s={now.speed === i ? "Selected card" : "Card"}
+						data-side="left"
+					>
 						<input
 							type="radio"
 							name={`${id}speed`}
@@ -453,9 +462,21 @@ function FormPart() {
 						<span>
 							<b>{name}</b>
 							<br />
-							<span className="dim">{when}</span>
+							<span
+								data-in-s={i ? undefined : "Description"}
+								data-side="bottom"
+								className="dim"
+							>
+								{when}
+							</span>
 						</span>
-						<b className="gap">${price}</b>
+						<b
+							data-in-s={i ? "Price" : undefined}
+							data-side="right"
+							className="gap"
+						>
+							${price}
+						</b>
 					</label>
 				))}
 			</div>

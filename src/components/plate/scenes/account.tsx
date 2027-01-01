@@ -62,14 +62,19 @@ function LoginPart() {
 				</div>
 				<div
 					data-s="Password field"
+					data-in="password-field"
 					data-side="left"
 					data-ax="0"
 					data-ay=".68"
 					className="fd"
 				>
-					<label htmlFor={`${id}password`}>Password</label>
+					<label data-in-s="Label" data-side="left" htmlFor={`${id}password`}>
+						Password
+					</label>
 					<div className="pw">
 						<input
+							data-in-s="Input"
+							data-side="left"
 							id={`${id}password`}
 							type={shown ? "text" : "password"}
 							autoComplete="off"
@@ -85,6 +90,7 @@ function LoginPart() {
 						/>
 						<button
 							data-s="Show password"
+							data-in-s="Show button"
 							data-side="right"
 							type="button"
 							aria-label={shown ? "Hide password" : "Show password"}
@@ -380,8 +386,13 @@ function TwoFactorPart() {
 						if (code.length === 6) setDone(true);
 					}}
 				>
-					<div data-s="QR code" data-side="left" className="tfa-qr">
-						<QrCode of="key" />
+					<div
+						data-s="QR code"
+						data-in="qr-code"
+						data-side="left"
+						className="tfa-qr"
+					>
+						<QrCode of="key" marks="in" />
 					</div>
 					<ol>
 						<li data-s="Step" data-side="right">

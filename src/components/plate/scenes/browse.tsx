@@ -217,9 +217,16 @@ function SuggestPart() {
 			data-ax="1"
 			data-ay=".09"
 		>
-			<div data-s="Search field" data-side="left" className="fld fr">
-				<Icon of="search" />
+			<div
+				data-s="Search field"
+				data-in="search-bar"
+				data-side="left"
+				className="fld fr"
+			>
+				<Icon of="search" data-in-s="Icon" data-side="left" />
 				<input
+					data-in-s="Input"
+					data-side="right"
 					ref={field}
 					role="combobox"
 					aria-label="Search the shop"
@@ -420,12 +427,19 @@ function HotspotsPart() {
 				/>
 			))}
 			{open < 0 ? null : (
-				<div data-s="Product card" data-side="left" className="box pc">
-					<Good of={DOTS[open][2]} />
+				<div
+					data-s="Product card"
+					data-in="product-card"
+					data-side="left"
+					className="box pc"
+				>
+					<Good of={DOTS[open][2]} data-in-s="Picture" data-side="left" />
 					<span>
-						<b>{good.name}</b>
+						<b data-in-s="Name" data-side="top">
+							{good.name}
+						</b>
 						<br />
-						<span data-s="Price" data-side="bottom">
+						<span data-s="Price" data-in-s="Price" data-side="bottom">
 							${good.price}
 						</span>
 					</span>

@@ -1,6 +1,6 @@
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
-import { sceneFor } from "@/components/plate/scenes";
+import { placeOf } from "@/components/plate/scenes";
 
 const VOID = /^(area|br|col|hr|img|input|link|meta|source|wbr)$/;
 const drawn = new Map<string, string[]>();
@@ -14,18 +14,22 @@ export async function drawnParts(
 	slug: string,
 	/** The page to look on, if it is there; else its first one. */
 	page?: string,
+	/** The component to look in, if it is opened from there. */
+	within?: string,
 ): Promise<string[]> {
-	const scene = sceneFor(slug, page);
+	const { scene, outer } = placeOf(slug, within, page);
 	if (!scene) return [];
-	const id = `${scene.id}/${slug}`;
+	const id = `${scene.id}/${outer ?? ""}/${slug}`;
 	const known = drawn.get(id);
 	if (known) return known;
 	if (!scene.loaded) await scene.load();
 	if (!scene.loaded) return [];
 
 	const html = renderToStaticMarkup(createElement(scene.loaded));
+	/** The component that each open tag is in, and the one around that. */
+	type Owner = { p?: string; up?: string; in?: string };
+	const owners: Owner[] = [];
 	const names = new Set<string>();
-	const owners: (string | undefined)[] = [];
 	for (const [, close, tag, attrs, selfClosed] of html.matchAll(
 		/<(\/?)([a-zA-Z][\w-]*)((?:\s+[^\s=>/]+(?:="[^"]*")?)*)\s*(\/?)>/g,
 	)) {
@@ -35,9 +39,15 @@ export async function drawnParts(
 		}
 		const attr = (name: string) =>
 			new RegExp(`\\sdata-${name}="([^"]*)"`).exec(attrs)?.[1];
-		const part = attr("s");
-		if (part && owners.at(-1) === slug) names.add(part);
-		if (!selfClosed && !VOID.test(tag)) owners.push(attr("p") ?? owners.at(-1));
+		const own = owners.at(-1) ?? {};
+		const isIt = own.p === slug && (!outer || own.up === outer);
+		const part =
+			(isIt && attr("s")) ||
+			(outer && own.p === outer && own.in === slug && attr("in-s"));
+		if (part) names.add(part);
+		if (selfClosed || VOID.test(tag)) continue;
+		const p = attr("p");
+		owners.push(p ? { p, up: own.p } : { ...own, in: attr("in") ?? own.in });
 	}
 	const list = [...names];
 	drawn.set(id, list);

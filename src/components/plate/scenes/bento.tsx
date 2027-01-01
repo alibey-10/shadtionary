@@ -211,8 +211,12 @@ const STAR =
 	"M10 1.5l2.6 5.5 6 .8-4.4 4.2 1.1 6L10 15.1 4.7 18l1.1-6L1.4 7.8l6-.8Z";
 
 /** A score as five stars. Say the number next to it: this is only a picture. */
-export const Stars = ({ of, size = 17 }: { of: number; size?: number }) => (
-	<span className="stars" aria-hidden="true">
+export const Stars = ({
+	of,
+	size = 17,
+	...rest
+}: { of: number; size?: number } & React.HTMLAttributes<HTMLSpanElement>) => (
+	<span className="stars" aria-hidden="true" {...rest}>
 		{[0, 1, 2, 3, 4].map((n) => (
 			<svg key={n} viewBox="0 0 20 20" width={size} aria-hidden="true">
 				<path d={STAR} fill="var(--pl-n3)" />

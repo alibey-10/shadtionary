@@ -417,7 +417,7 @@
 	box-shadow: none !important;
 	-webkit-text-fill-color: transparent;
 }
-.stage[data-close] [data-around] > [data-p]:not([data-around], [data-away]) {
+.stage[data-close] [data-around] > :not([data-around], [data-away]) {
 	-webkit-text-fill-color: currentcolor;
 }
 .stage[data-isolating][data-iso-deep] [data-around] {
@@ -427,7 +427,7 @@
 }
 .stage[data-isolating][data-iso-deep]
 	[data-around]
-	> [data-p]:not([data-around], [data-away]) {
+	> :not([data-around], [data-away]) {
 	-webkit-text-fill-color: currentcolor;
 }
 .stage[data-close] [data-away],
@@ -491,7 +491,8 @@
 	stroke: var(--pl-grid);
 }
 /* On the way there, this fades out what is next to it. */
-.stage[data-close] .pl-mat {
+/* It stays if the edge of the component around this one would show. */
+.stage[data-close]:not([data-nesting], [data-crosses]) .pl-mat {
 	visibility: hidden;
 }
 .pl-mat {
@@ -511,6 +512,22 @@
 .stage[data-framed]:not([data-hot]) .pl-ring,
 .stage[data-framed]:not([data-hot]) .pl-mat {
 	opacity: 0;
+}
+/* From a component to one inside it, and back up. The page stays out of sight,
+   and --deep goes from 0, the outer one, to 1, the one inside. */
+.stage[data-nesting] [data-fade] {
+	opacity: calc(1 - var(--deep, 0)) !important;
+	transition: none !important;
+}
+.stage[data-nesting] .pl-mat {
+	opacity: 1;
+	fill-opacity: var(--deep, 0);
+}
+.stage[data-nesting] .pl-ring {
+	opacity: var(--ring, 1);
+}
+.stage[data-nesting] .pl-grid {
+	opacity: var(--grid, 1);
 }
 .stage[data-quiz][data-hot] .pl-ring {
 	stroke: var(--pl-a);
@@ -540,7 +557,7 @@
 	stroke-width: 1.25;
 }
 /* Solid leads to a name that zooms in, dashed to one that only explains. */
-.pl-ld.sub path {
+.pl-ld:not([data-zooms]) path {
 	stroke-dasharray: 4 3;
 }
 /* The end is ink, and a drop grows out of its line. Neither has an outline of
@@ -575,13 +592,20 @@
 .stage[data-hot] .pl-ld.part[data-on] {
 	opacity: 1;
 }
-.stage[data-hot] .pl-ld[data-on] path {
+.stage:is([data-hot], [data-hot-in]) .pl-ld[data-on] path {
 	stroke: var(--pl-ink);
 	stroke-width: 1.75;
 }
-.stage[data-hot] .pl-ld[data-on] .pl-drop {
+.stage:is([data-hot], [data-hot-in]) .pl-ld[data-on] .pl-drop {
 	fill: var(--pl-ink);
 	stroke: var(--pl-ink);
+}
+/* Close up, the other names are still there to read, once they have come in. */
+.stage[data-hot-in] .pl-ld.sub:not([data-on]) {
+	opacity: calc(var(--sub, 1) * 0.25);
+}
+.stage[data-hot-in] .pl-lb.sub:not([data-on]) {
+	opacity: calc(var(--sub, 1) * 0.5);
 }
 .pl-lb {
 	position: absolute;
@@ -684,6 +708,29 @@
 	line-height: 1.38;
 	color: var(--pl-n4);
 	text-wrap: pretty;
+}
+/* A part that is a component of its own: all of its name and role zooms in. */
+.pl-lb.sub a {
+	pointer-events: auto;
+	cursor: zoom-in;
+}
+.pl-lb.sub a::after {
+	content: "";
+	position: absolute;
+	inset: -4px -6px;
+	border-radius: 8px;
+}
+.pl-lb.sub a:focus-visible {
+	outline: none;
+}
+.pl-lb.sub a:focus-visible::after {
+	outline: 3px solid var(--pl-a);
+}
+.stage:is([data-moving], :not([data-open])) .pl-lb.sub a {
+	pointer-events: none;
+}
+.pl-lb.sub svg {
+	display: none;
 }
 .pl-tag {
 	position: absolute;
@@ -867,6 +914,20 @@
 	}
 	.stage .pl-lb.sub:last-child {
 		border-bottom: 0;
+	}
+	/* There are no lines here, so an arrow says that it leads somewhere. */
+	.stage .pl-lb.sub[data-zooms] {
+		position: relative;
+		grid-template-columns: 22px 1fr 18px;
+		opacity: 1;
+	}
+	.pl-lb.sub[data-zooms] svg {
+		display: block;
+		align-self: center;
+		color: var(--pl-n4);
+	}
+	.pl-lb.sub a::after {
+		inset: 2px -8px;
 	}
 	.pl-pin,
 	.pl-part-no,

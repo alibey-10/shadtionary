@@ -51,13 +51,23 @@ function KanbanPart() {
 							<div
 								key={id}
 								data-s={id === "a" ? "Card" : undefined}
+								data-in={id === "a" ? "card" : undefined}
 								data-side="left"
 								className="cd"
 								draggable
 								onDragStart={() => setHeld(id)}
 							>
-								<b>{name}</b>
-								<div className="fx">
+								<b
+									data-in-s={id === "a" ? "Title" : undefined}
+									data-side="left"
+								>
+									{name}
+								</b>
+								<div
+									data-in-s={id === "a" ? "Footer" : undefined}
+									data-side="right"
+									className="fx"
+								>
 									<span
 										data-s={id === "b" ? "Label" : undefined}
 										data-side="left"
@@ -162,11 +172,22 @@ function OnboardingPart() {
 						<Icon of="cross" size={14} />
 					</button>
 				</div>
-				<div data-s="Progress" data-side="right" className="fx pg">
-					<i>
-						<i style={{ width: `${(done.length / 3) * 100}%` }} />
+				<div
+					data-s="Progress"
+					data-in="progress-bar"
+					data-side="right"
+					className="fx pg"
+				>
+					<i data-in-s="ProgressTrack" data-side="top" data-ax=".8">
+						<i
+							data-in-s="ProgressIndicator"
+							data-side="left"
+							style={{ width: `${(done.length / 3) * 100}%` }}
+						/>
 					</i>
-					<small>{done.length} of 3</small>
+					<small data-in-s="ProgressValue" data-side="right">
+						{done.length} of 3
+					</small>
 				</div>
 				{START.map((step, i) => (
 					<button
@@ -760,8 +781,10 @@ function FlightTable() {
 						? `${page * PER + 1} to ${page * PER + rows.length} of ${found.length}`
 						: "None found"}
 				</span>
-				<span data-s="Pagination" data-side="bottom">
+				<span data-s="Pagination" data-in="pagination" data-side="bottom">
 					<button
+						data-in-s="PaginationPrevious"
+						data-side="left"
 						type="button"
 						aria-label="Previous flights"
 						disabled={!page}
@@ -772,6 +795,8 @@ function FlightTable() {
 						</svg>
 					</button>
 					<button
+						data-in-s="PaginationNext"
+						data-side="right"
 						type="button"
 						aria-label="More flights"
 						disabled={page === last}

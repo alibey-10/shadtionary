@@ -4,12 +4,21 @@ import { Arrow } from "@/components/arrow";
 import { Synonyms } from "@/components/synonyms";
 import { quietFocus } from "@/lib/page-motion";
 import { akaOf, titleOf, toWord } from "@/lib/words";
+import { depthKey, outerOf, slugOf } from "./depth";
 import { guessSearch } from "./links";
 import { PageIndex, pageSearch } from "./page-index";
 import { PlateStage } from "./plate-stage";
 import { canQuiz } from "./quiz";
 import { type Game, QuizHeader, quizFor, startGame } from "./quiz-header";
-import { namesOn, pageName, SCENES, sceneFor, sceneOf } from "./scenes";
+import {
+	allInside,
+	namesOn,
+	pageName,
+	placeOf,
+	SCENES,
+	sceneFor,
+	sceneOf,
+} from "./scenes";
 import { WordHeader, WordNames } from "./word-header";
 import { WordIndex } from "./word-index";
 
@@ -30,8 +39,12 @@ export function Home() {
 			? undefined
 			: words.get(search.item);
 	const at = word ? undefined : search.at;
+	const place = word && placeOf(word.slug, search.in, search.page);
+	/** The component around the open one, if it was opened from there. */
+	const outer = place?.outer ?? null;
+	const open = word ? depthKey(word.slug, outer) : null;
 	const scene =
-		(word && sceneFor(word.slug, search.page)) ??
+		place?.scene ??
 		(at ? sceneFor(at, search.page) : undefined) ??
 		SCENES.find((s) => s.id === search.page) ??
 		SCENES[0];
@@ -90,33 +103,53 @@ export function Home() {
 
 	// Going back takes a moment, in which it must not be asked for twice.
 	const leaving = React.useRef(false);
-	const slug = word?.slug ?? null;
-	const was = React.useRef(slug);
+	const was = React.useRef(open);
 	React.useEffect(() => {
 		leaving.current = false;
 		const before = was.current;
-		was.current = slug;
-		if (before === slug || !top.current) return;
+		was.current = open;
+		if (before === open || !top.current) return;
 		const at = document.activeElement;
 		const lost = !at || at === document.body || Boolean(at.closest("[inert]"));
-		if (slug && (!before || lost))
+		// Back on the name that led deeper, or else on the title.
+		if (before && open === outerOf(before)) {
+			const name = open
+				? `.pl-lb.sub [data-opens="${slugOf(before)}"]`
+				: `.pl-lb.part[data-key="${before}"] a`;
+			const focus = () =>
+				top.current
+					?.querySelector<HTMLElement>(name)
+					?.focus({ preventScroll: true });
+			if (!open) return focus();
+			// The names of an open component's parts come a moment after it.
+			const id = requestAnimationFrame(focus);
+			return () => cancelAnimationFrame(id);
+		}
+		if (open && (!before || lost))
 			top.current.querySelector<HTMLElement>("h1")?.focus(quietFocus());
-		if (!slug && before)
-			top.current
-				.querySelector<HTMLElement>(`.pl-lb.part[data-key="${before}"] a`)
-				?.focus({ preventScroll: true });
-	}, [slug]);
+	}, [open]);
 
+	/** The address of a component on this page, or of the page itself. */
+	const searchFor = (key: string | null) => {
+		if (!key) return pageSearch(scene);
+		const around = outerOf(key) ?? undefined;
+		const item = slugOf(key);
+		return {
+			item,
+			in: around,
+			page: sceneOf.get(around ?? item) === scene.id ? undefined : scene.id,
+		};
+	};
+
+	/** Zooms in to a component, or back up one level. */
 	const openPart = (next: string | null) => {
 		if (next) {
+			// Stepping from part to part is one visit: Back leads up from there.
+			const beside = open !== null && outerOf(next) === outer;
 			navigate({
-				search: {
-					item: next,
-					page: sceneOf.get(next) === scene.id ? undefined : scene.id,
-				},
-				// Stepping from part to part is one visit: Back leads to the page.
-				replace: Boolean(word),
-				state: word ? (old) => old : { fromPage: true },
+				search: searchFor(next),
+				replace: beside,
+				state: beside ? (old) => old : { fromPage: true },
 				resetScroll: false,
 			});
 			return;
@@ -132,7 +165,7 @@ export function Home() {
 			router.history.back();
 		} else {
 			navigate({
-				search: pageSearch(scene),
+				search: searchFor(outer),
 				replace: true,
 				resetScroll: false,
 			});
@@ -146,26 +179,28 @@ export function Home() {
 			resetScroll: false,
 		});
 
-	const index = word ? names.indexOf(word.slug) : -1;
+	/** The open component and the ones it stands beside, for the arrow keys. */
+	const row = outer ? allInside(scene, outer) : names;
+	const index = word ? row.indexOf(word.slug) : -1;
 	const beside = (step: number) =>
-		names[(index + step + names.length) % names.length];
+		depthKey(row[(index + step + row.length) % row.length], outer);
 
 	const onKey = React.useEffectEvent((e: KeyboardEvent) => {
 		if (e.defaultPrevented || e.altKey || e.ctrlKey || e.metaKey) return;
 		const step = { ArrowLeft: -1, ArrowRight: 1 }[e.key];
 		// The open part may use the arrows itself, and so may anything outside.
 		const at = e.target as Element;
-		if (!step || at.closest(".pl-page,input,textarea,select,[contenteditable]"))
-			return;
+		if (!step || row.length < 2) return;
+		if (at.closest(".pl-page,input,textarea,select,[contenteditable]")) return;
 		if (at !== document.body && !top.current?.contains(at)) return;
 		e.preventDefault();
 		openPart(beside(step));
 	});
 	React.useEffect(() => {
-		if (!slug) return;
+		if (!open) return;
 		window.addEventListener("keydown", onKey);
 		return () => window.removeEventListener("keydown", onKey);
-	}, [slug]);
+	}, [open]);
 
 	const quiz = React.useMemo(
 		() => (playing && game ? quizFor(game) : null),
@@ -181,7 +216,7 @@ export function Home() {
 							word={word}
 							live
 							focusableTitle
-							back={`Back to ${scene.name}`}
+							back={`Back to ${outer ? titleOf(outer) : scene.name}`}
 							onBack={() => openPart(null)}
 							corner={
 								<Link
@@ -242,7 +277,7 @@ export function Home() {
 				<h2 className="sr-only">{pageName(scene)}</h2>
 				<PlateStage
 					scene={scene}
-					open={slug}
+					open={open}
 					onOpen={openPart}
 					parts={word?.parts}
 					drawn={drawn}

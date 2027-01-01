@@ -89,8 +89,16 @@ function BuyPart() {
 				<b data-s="Price" data-side="left" className="big">
 					${price}
 				</b>
-				<span data-s="Rating" data-side="right" className="fx gap rt">
-					<Stars of={4.6} /> 128
+				<span
+					data-s="Rating"
+					data-in="star-rating"
+					data-side="right"
+					className="fx gap rt"
+				>
+					<Stars of={4.6} data-in-s="Stars" data-side="left" />
+					<span data-in-s="Count" data-side="right">
+						128
+					</span>
 				</span>
 			</div>
 			{/* biome-ignore lint/a11y/useSemanticElements: a fieldset would need its own legend */}
@@ -113,8 +121,15 @@ function BuyPart() {
 				))}
 			</div>
 			<div className="fx act">
-				<span data-s="Quantity" data-side="left" className="qty">
+				<span
+					data-s="Quantity"
+					data-in="number-field"
+					data-side="left"
+					className="qty"
+				>
 					<button
+						data-in-s="Minus button"
+						data-side="left"
 						type="button"
 						aria-label="One less"
 						disabled={n < 2}
@@ -122,8 +137,12 @@ function BuyPart() {
 					>
 						<Icon of="minus" size={13} />
 					</button>
-					<span aria-live="polite">{n}</span>
+					<span data-in-s="Number" data-side="top" aria-live="polite">
+						{n}
+					</span>
 					<button
+						data-in-s="Plus button"
+						data-side="right"
 						type="button"
 						aria-label="One more"
 						disabled={n > 8}

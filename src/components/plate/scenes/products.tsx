@@ -34,9 +34,19 @@ function CardPart() {
 						$64
 					</b>
 				</div>
-				<p data-s="Rating" data-side="left" className="fx">
-					<Stars of={4.6} size={15} /> 4.6
-					<span className="dim">(128)</span>
+				<p
+					data-s="Rating"
+					data-in="star-rating"
+					data-side="left"
+					className="fx"
+				>
+					<Stars of={4.6} size={15} data-in-s="Stars" data-side="left" />
+					<span data-in-s="Score" data-side="top">
+						4.6
+					</span>
+					<span data-in-s="Count" data-side="right" className="dim">
+						(128)
+					</span>
 				</p>
 				<button
 					data-s="Add button"
