@@ -123,6 +123,16 @@
 			"pagePrompt": "Restyle this page as a collage: torn paper edges, cards taped on at slight angles, black-and-white halftone photos, newsprint textures and headings in mixed cut-out letters."
 		},
 		{
+			"slug": "scrap",
+			"category": "graphic",
+			"base": 6,
+			"name": "Scrapbook",
+			"aka": "Scrapbooking, photo album page, memory book, junk journal",
+			"desc": "A page from a family album: photos on patterned paper, washi tape, letter stickers, ticket stubs, pressed flowers and notes by hand.",
+			"prompt": "scrapbook page, printed photo in paper corners on gingham paper, washi tape, letter stickers, ticket stub, pressed daisy, twine around a wooden button, handwritten captions, pieces swaying gently, warm and personal",
+			"pagePrompt": "Restyle this page as a scrapbook: cream album paper, photos with white borders on patterned mats, washi tape, letter stickers, ticket stubs, pressed flowers and handwritten notes."
+		},
+		{
 			"slug": "minimal",
 			"category": "graphic",
 			"base": 8,
@@ -493,6 +503,16 @@
 			"pagePrompt": "Restyle this page as a hand-drawn notebook: ruled paper, wobbly pencil borders and underlines, doodled icons, marker highlights and a handwritten typeface for headings."
 		},
 		{
+			"slug": "concept",
+			"category": "drawn",
+			"base": 7,
+			"name": "Conceptual sketch",
+			"aka": "Design sketch, industrial design sketch, marker rendering",
+			"desc": "How a designer looks for an idea on paper: blue construction lines, fast ink, grey marker, one accent color and variants in the margin.",
+			"prompt": "industrial design concept sketch, blue pencil construction lines, loose confident ink strokes that cross at the corners, cool grey and one orange marker, small alternative ideas in the margin, lines drawing themselves",
+			"pagePrompt": "Restyle this page as a concept sketch: white layout paper, blue construction lines, ink lines that cross at the corners, grey marker with one orange, margin notes and small variants."
+		},
+		{
 			"slug": "graf",
 			"category": "drawn",
 			"base": 4,
@@ -633,6 +653,16 @@
 			"pagePrompt": "Restyle this page as cyberpunk: a dark rainy city in neon magenta and cyan, warning-yellow headings that glitch, panels with cut corners and small technical labels."
 		},
 		{
+			"slug": "cybercore",
+			"category": "retro",
+			"base": 5,
+			"name": "Cybercore",
+			"aka": "Cyber Y2K, tech-core, webcore, digital futurism",
+			"desc": "The machine as a fashion item, around the year 2000: clear blue plastic, circuit boards, cables, small windows and cold silver light.",
+			"prompt": "cybercore, translucent aqua plastic shell with circuit board inside, flat cables and plugs, small floating system windows, icy silver background, acid green status light, data pulses running along traces, year 2000 tech",
+			"pagePrompt": "Restyle this page as cybercore: icy silver, clear aqua plastic with circuits inside, cables and plugs, small system windows, one acid green light, square techno type and monospace text."
+		},
+		{
 			"slug": "vapor",
 			"category": "retro",
 			"base": 5,
@@ -723,6 +753,16 @@
 			"pagePrompt": "Restyle this page as Victorian print: burgundy and black ink on parchment, ornate double frames with corner ornaments, engraved pictures and shaded slab lettering."
 		},
 		{
+			"slug": "neocl",
+			"category": "eras",
+			"base": 9,
+			"name": "Neoclassical",
+			"aka": "Neoclassicism, Greek revival, Empire style",
+			"desc": "Ancient Greece and Rome, redrawn with a ruler around 1780: temple fronts, fluted columns, laurel and white relief on one quiet color.",
+			"prompt": "neoclassical design, white marble relief on Wedgwood blue, temple front with fluted Ionic columns, laurel garland, Greek key border, light moving slowly across the carving, calm and symmetrical",
+			"pagePrompt": "Restyle this page as neoclassical: white relief on one muted blue, a temple front with fluted columns, laurel garlands, a Greek key border and headings in Roman capitals."
+		},
+		{
 			"slug": "ukiyo",
 			"category": "eras",
 			"base": 7,
@@ -811,6 +851,16 @@
 			"desc": "Everything is cute: round shapes, soft pastels, and little faces on things that have none.",
 			"prompt": "kawaii style, cute pastel objects with tiny smiling faces, hearts and stars, soft bouncing",
 			"pagePrompt": "Restyle this page as kawaii: pastel pink, mint and lemon, very round shapes, tiny smiling faces on icons and pictures, hearts and stars, and soft rounded type."
+		},
+		{
+			"slug": "anthro",
+			"category": "mood",
+			"base": 4,
+			"name": "Anthropomorphic",
+			"aka": "Objects with faces, living objects, character mascots",
+			"desc": "Things that act like people: objects and animals with eyes, arms, legs and a temper of their own, who wave, walk and get tired.",
+			"prompt": "anthropomorphic character design, a kite with big eyes, eyebrows, white gloves and sneakers, waving and running, a cloud with full cheeks blowing wind, bold ink outlines, bright cartoon colors",
+			"pagePrompt": "Restyle this page as anthropomorphic: give the main object a face, gloves and sneakers, let clouds and buttons act like people, with bold outlines, bright color and round bold type."
 		},
 		{
 			"slug": "cottage",
@@ -953,6 +1003,16 @@
 			"pagePrompt": "Restyle this page as coquette: soft pink and cream, satin bows, white lace edges, strings of pearls, small roses, and romantic script lettering for headings."
 		},
 		{
+			"slug": "ether",
+			"category": "mood",
+			"base": 10,
+			"name": "Ethereal",
+			"aka": "Dreamy, airy, heavenly, angelic aesthetic",
+			"desc": "Almost weightless: pale light, mist and sheer veils, with soft edges and nothing heavy, like the moment just before you wake up.",
+			"prompt": "ethereal, pearl white and pale lavender, sheer silk veils floating in mist, glowing backlight, soft rays, tiny drifting particles, translucent layers, very slow and weightless",
+			"pagePrompt": "Restyle this page as ethereal: pearl white, pale blue and blush, mist and sheer veils, soft light from behind, see-through layers, light elegant serif type and plenty of air."
+		},
+		{
 			"slug": "kin",
 			"category": "typeui",
 			"base": 4,
@@ -961,6 +1021,16 @@
 			"desc": "The words are the main visual. Letters rise, slide or bounce in, often timed to music or a voiceover.",
 			"prompt": "bold kinetic typography, letters rise in with staggered timing",
 			"pagePrompt": "Restyle this page with kinetic typography: very large bold words as the main visual, almost no images, and headings whose letters rise into place one after another."
+		},
+		{
+			"slug": "luxtype",
+			"category": "typeui",
+			"base": 9,
+			"name": "Luxury typography",
+			"aka": "High-contrast serif, fashion typography, Didone type",
+			"desc": "The letters are the luxury: huge, with fat stems and hairlines, set so tight that they nearly touch, in one ink on beautiful paper.",
+			"prompt": "luxury typography, huge high-contrast Didone serif, hairline and fat strokes, very tight setting, flowing italic second line, one deep oxblood ink on blush paper, giant cropped letter drifting behind",
+			"pagePrompt": "Restyle this page with luxury typography: a huge, tight, high-contrast Didone headline from edge to edge, one line in italics, one dark ink on blush paper, and no photos or boxes."
 		},
 		{
 			"slug": "ui",
@@ -1001,6 +1071,16 @@
 			"desc": "Google's design system: sheets of paper stacked in layers, soft shadows that show their height, bold color and ripples on touch.",
 			"prompt": "material design interface, layered paper sheets with soft shadows, bold purple and teal, round floating button, ripple on tap",
 			"pagePrompt": "Restyle this page in Material Design: a bold color bar on top, white cards lifted by soft shadows, a round floating button, ripples on press, and Roboto for all text."
+		},
+		{
+			"slug": "darkui",
+			"category": "typeui",
+			"base": 6,
+			"name": "Dark mode UI",
+			"aka": "Dark theme, night mode, dark interface",
+			"desc": "An interface for the evening: dark greys instead of black, surfaces that get lighter the higher they lie, and one soft accent color.",
+			"prompt": "dark mode app interface, layered charcoal surfaces that get lighter towards the viewer, hairline borders, off-white text in three strengths, one soft blue accent, calm and precise, small panel floating up",
+			"pagePrompt": "Restyle this page as a dark mode UI: charcoal, never pure black, raised surfaces in lighter grey, hairline borders, off-white text in three strengths and one soft blue accent."
 		},
 		{
 			"slug": "hud",

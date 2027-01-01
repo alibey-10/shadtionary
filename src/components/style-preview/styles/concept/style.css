@@ -1,0 +1,165 @@
+.sty.s-concept {
+	--display: "Sty Draft", "Segoe Print", cursive;
+	--text: "Sty Draft", "Segoe Print", cursive;
+	--bg: #f7f6f2;
+	--ink: #1d1f23;
+	--accent: #ff7a3c;
+	--on: #1d1f23;
+	--r: 0;
+	--logo: #ff7a3c;
+	--pencil: #6fa6de;
+	font-size: 10.5px;
+	font-weight: 400;
+	line-height: 1.5;
+	background: linear-gradient(115deg, #fdfcf9 30%, #efeee9);
+}
+.sty.s-concept .sh-nav {
+	font-size: 10px;
+	font-weight: 400;
+}
+.sty.s-concept .sh-logo {
+	font-size: 14px;
+	font-weight: 400;
+}
+.sty.s-concept .sh-copy {
+	top: 63px;
+}
+/* The font has one weight; a second pass of the pen makes the headline. */
+.sty.s-concept .sh-title {
+	font-size: 38px;
+	font-weight: 400;
+	line-height: 42px;
+	letter-spacing: -0.045em;
+	-webkit-text-stroke: 0.9px currentColor;
+	text-shadow: 0.9px 0.5px 0 rgb(29 31 35 / 0.45);
+}
+.sty.s-concept .sh-text {
+	width: 222px;
+	margin-top: 10px;
+}
+.sty.s-concept .sh-acts {
+	gap: 16px;
+	margin-top: 16px;
+}
+/* Four lines that cross at the corners. */
+.sty.s-concept .sh-btn {
+	position: relative;
+	isolation: isolate;
+	padding: 8px 12px;
+	background: none;
+	font-size: 10.5px;
+	font-weight: 400;
+	-webkit-text-stroke: 0.25px currentColor;
+}
+.sty.s-concept .sh-btn.alt {
+	box-shadow: none;
+}
+.sty.s-concept .sh-btn::before {
+	content: "";
+	position: absolute;
+	z-index: -1;
+	inset: -5px -7px;
+	background:
+		linear-gradient(#1d1f23, #1d1f23) 0 5px / 98% 1.1px,
+		linear-gradient(#1d1f23, #1d1f23) 3px 6.5px / 92% 0.5px,
+		linear-gradient(#1d1f23, #1d1f23) 100% calc(100% - 5px) / 97% 1.2px,
+		linear-gradient(#1d1f23, #1d1f23) 7px 0 / 1.1px 95%,
+		linear-gradient(#1d1f23, #1d1f23) calc(100% - 7px) 100% / 1.2px 96%,
+		linear-gradient(#1d1f23, #1d1f23) calc(100% - 8.5px) 4px / 0.5px 80%;
+	background-repeat: no-repeat;
+	rotate: -0.5deg;
+}
+.sty.s-concept .sh-btn:not(.alt)::after {
+	content: "";
+	position: absolute;
+	z-index: -2;
+	inset: 1.5px -2.5px -1.5px 1px;
+	background: repeating-linear-gradient(
+		97deg,
+		#ff9a63 0 11px,
+		#ff7f3f 11px 13px
+	);
+	rotate: -1deg;
+}
+.sty.s-concept .sh-art {
+	inset: 0;
+	width: auto;
+	height: auto;
+}
+.sty.s-concept .pencil {
+	fill: none;
+	stroke: var(--pencil);
+	stroke-width: 0.7;
+	opacity: 0.75;
+}
+.sty.s-concept .ink {
+	fill: none;
+	stroke: #1d1f23;
+	stroke-width: 1.25;
+}
+.sty.s-concept .ink .thin {
+	stroke-width: 0.8;
+}
+.sty.s-concept .ink path {
+	/* A longer gap, or the ends would show as specks before a line starts. */
+	stroke-dasharray: 1 2;
+	animation-name: ms-draw;
+	animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1);
+}
+.sty.s-concept .felt {
+	fill: none;
+	stroke: #ff8a4c;
+	stroke-width: 8.6;
+	animation-name: ms-note;
+}
+.sty.s-concept .felt path {
+	opacity: 0.62;
+}
+.sty.s-concept .felt.grey {
+	stroke: #c3c9d0;
+}
+.sty.s-concept .felt.table {
+	stroke-width: 4.5;
+	stroke-linejoin: round;
+}
+.sty.s-concept .felt .deep {
+	stroke: #929aa4;
+}
+.sty.s-concept .gleam {
+	fill: none;
+	stroke: #fff;
+	stroke-width: 1.6;
+	stroke-linecap: round;
+	animation-name: ms-note;
+}
+.sty.s-concept .felt-flat {
+	fill: #ff8a4c;
+	opacity: 0.8;
+	transform: translate(1.2px, 0.8px);
+}
+.sty.s-concept .felt-flat.grey {
+	fill: #c3c9d0;
+}
+.sty.s-concept .idea {
+	fill: none;
+	stroke: #1d1f23;
+	stroke-width: 0.9;
+	stroke-linejoin: round;
+}
+.sty.s-concept .pick {
+	fill: none;
+	stroke: #e2521a;
+	stroke-width: 1.5;
+	stroke-linecap: round;
+	animation-name: ms-note;
+}
+.sty.s-concept .remark path {
+	fill: none;
+	stroke: #1d1f23;
+	stroke-width: 0.8;
+	stroke-linecap: round;
+}
+.sty.s-concept .remark text {
+	font: 9px var(--display);
+	fill: #1d1f23;
+}

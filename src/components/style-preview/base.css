@@ -189,6 +189,59 @@
 	font-weight: 800;
 	font-display: swap;
 }
+@font-face {
+	font-family: "Sty Roman";
+	src: url("../../fonts/styles/cinzel.woff2") format("woff2");
+	font-weight: 400 900;
+	font-display: swap;
+}
+@font-face {
+	font-family: "Sty Draft";
+	src: url("../../fonts/styles/architects.woff2") format("woff2");
+	font-display: swap;
+}
+@font-face {
+	font-family: "Sty Fashion";
+	src: url("../../fonts/styles/bodoni.woff2") format("woff2");
+	font-weight: 400 600;
+	font-display: swap;
+}
+@font-face {
+	font-family: "Sty Fashion";
+	src: url("../../fonts/styles/bodoni-italic.woff2") format("woff2");
+	font-style: italic;
+	font-weight: 400 600;
+	font-display: swap;
+}
+/* The same letters drawn for small sizes, with hairlines that hold. */
+@font-face {
+	font-family: "Sty Fashion Text";
+	src: url("../../fonts/styles/bodoni-text.woff2") format("woff2");
+	font-weight: 500 600;
+	font-display: swap;
+}
+@font-face {
+	font-family: "Sty Air";
+	src: url("../../fonts/styles/upright.woff2") format("woff2");
+	font-display: swap;
+}
+@font-face {
+	font-family: "Sty Cartoon";
+	src: url("../../fonts/styles/grandstander.woff2") format("woff2");
+	font-weight: 800;
+	font-display: swap;
+}
+@font-face {
+	font-family: "Sty Circuit";
+	src: url("../../fonts/styles/tektur.woff2") format("woff2");
+	font-weight: 700;
+	font-display: swap;
+}
+@font-face {
+	font-family: "Sty Marker";
+	src: url("../../fonts/styles/caveat-brush.woff2") format("woff2");
+	font-display: swap;
+}
 /* ---------- The hero, before any style ---------- */
 .sty {
 	--mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;

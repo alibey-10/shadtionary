@@ -1,0 +1,206 @@
+.sty.s-darkui {
+	--bg: #0f1012;
+	--s1: #17191c;
+	--s2: #1f2226;
+	--s3: #2a2e33;
+	--edge: rgb(255 255 255 / 0.09);
+	--ink: #e6e8eb;
+	--mid: #a4a9b1;
+	--low: #868c95;
+	--accent: #8ab4f8;
+	--on: #0d1b30;
+	--r: 7px;
+	--k1: #8ab4f8;
+	--k2: #3b5276;
+	--k3: #2c3d59;
+	--k4: #6d93d1;
+	--ks: #0f1012;
+	--kw: 1.6;
+}
+.sty.s-darkui::before {
+	content: "";
+	position: absolute;
+	inset: 0 0 auto;
+	height: 43px;
+	border-bottom: 1px solid var(--edge);
+}
+.sty.s-darkui .sh-link {
+	color: var(--mid);
+}
+.sty.s-darkui .sh-copy {
+	top: 74px;
+}
+.sty.s-darkui .sh-title {
+	font-size: 37px;
+	font-weight: 650;
+	line-height: 1.04;
+}
+.sty.s-darkui .sh-text {
+	margin-top: 11px;
+	color: var(--mid);
+}
+.sty.s-darkui .sh-btn {
+	font-weight: 650;
+}
+.sty.s-darkui .sh-btn.alt {
+	background: var(--s2);
+	box-shadow: inset 0 0 0 1px var(--edge);
+}
+.sty.s-darkui .sh-art {
+	left: 266px;
+	right: auto;
+	top: 56px;
+	width: 174px;
+	height: 186px;
+}
+.sty.s-darkui .panel {
+	position: absolute;
+	inset: 0;
+	padding: 0 8px;
+	border-radius: 12px;
+	background: var(--s1);
+	box-shadow:
+		inset 0 0 0 1px var(--edge),
+		0 14px 30px rgb(0 0 0 / 0.5);
+}
+.sty.s-darkui .bar {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	height: 28px;
+	padding-inline: 3px 0;
+}
+.sty.s-darkui .name {
+	font-size: 9.5px;
+	font-weight: 650;
+	line-height: 1;
+}
+.sty.s-darkui .mode {
+	position: relative;
+	display: flex;
+	gap: 6px;
+	padding: 3px 4px;
+	border-radius: 99px;
+	background: var(--bg);
+	box-shadow: inset 0 0 0 1px var(--edge);
+}
+.sty.s-darkui .mode svg {
+	position: relative;
+	z-index: 1;
+	width: 10px;
+	height: 10px;
+	fill: none;
+	stroke: var(--low);
+	stroke-width: 1.1;
+	stroke-linecap: round;
+	stroke-linejoin: round;
+}
+.sty.s-darkui .mode .on {
+	fill: var(--accent);
+	stroke: var(--accent);
+}
+.sty.s-darkui .knob {
+	left: 1.5px;
+	top: 1.5px;
+	width: 15px;
+	height: 13px;
+	border-radius: 99px;
+	background: var(--s3);
+	box-shadow: inset 0 0 0 0.6px rgb(255 255 255 / 0.12);
+	animation-name: ms-night;
+	animation-timing-function: cubic-bezier(0.3, 0, 0.1, 1);
+}
+@keyframes ms-night {
+	0%,
+	8% {
+		transform: none;
+	}
+	14%,
+	96% {
+		transform: translateX(16px);
+	}
+	100% {
+		transform: none;
+	}
+}
+.sty.s-darkui .well {
+	height: 98px;
+	overflow: hidden;
+	border-radius: 7px;
+	background: var(--bg);
+	box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.05);
+}
+.sty.s-darkui .well svg {
+	display: block;
+	width: 158px;
+	height: 127px;
+}
+.sty.s-darkui .grid {
+	fill: none;
+	stroke: rgb(255 255 255 / 0.05);
+	stroke-width: 1;
+}
+.sty.s-darkui .k-line,
+.sty.s-darkui .k-tail {
+	stroke: #56698a;
+	stroke-width: 1.4;
+}
+.sty.s-darkui .row {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	height: 24px;
+	margin-top: 3px;
+	padding-inline: 7px;
+	border-radius: 6px;
+	font-size: 9px;
+	font-weight: 600;
+	line-height: 1;
+}
+.sty.s-darkui .row.pointed {
+	background: var(--s2);
+}
+.sty.s-darkui .dim {
+	font-weight: 500;
+	color: var(--mid);
+}
+.sty.s-darkui .pop {
+	position: absolute;
+	left: -30px;
+	top: 58px;
+	width: 92px;
+	padding: 9px 9px 8px;
+	border-radius: 9px;
+	background: var(--s3);
+	box-shadow:
+		inset 0 0 0 1px rgb(255 255 255 / 0.12),
+		0 10px 22px rgb(0 0 0 / 0.6);
+	animation-name: ms-bob;
+	animation-direction: alternate;
+}
+.sty.s-darkui .pop b {
+	font-size: 12px;
+	font-weight: 700;
+}
+.sty.s-darkui .ok {
+	margin-left: 2px;
+	font-size: 8px;
+	font-weight: 550;
+	color: #8fd6a8;
+}
+.sty.s-darkui .bars {
+	display: flex;
+	align-items: flex-end;
+	gap: 2.4px;
+	height: 25px;
+	margin-top: 4px;
+}
+.sty.s-darkui .bars i {
+	position: static;
+	flex: 1;
+	border-radius: 1.5px;
+	background: #4a5058;
+}
+.sty.s-darkui .bars .now {
+	background: var(--accent);
+}

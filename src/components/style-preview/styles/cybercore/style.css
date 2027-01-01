@@ -1,0 +1,304 @@
+.sty.s-cybercore {
+	--display: "Sty Circuit", "Sty Wide", sans-serif;
+	--text: var(--mono);
+	--bg: #c3d6df;
+	--ink: #0b2836;
+	--accent: #0e3a4d;
+	--on: #dffaff;
+	--logo: #0c86ad;
+	--r: 3px;
+	font-size: 9.5px;
+	font-weight: 600;
+	line-height: 1.5;
+	background:
+		radial-gradient(circle at 79% 46%, #f5fcff, transparent 42%),
+		linear-gradient(155deg, #e4eff3, #b4cbd6 58%, #8eb0bf);
+}
+.sty.s-cybercore .traces {
+	fill: none;
+	stroke: #86a9b8;
+	stroke-width: 0.9;
+	opacity: 0.55;
+}
+.sty.s-cybercore .pads {
+	fill: #dbe9ef;
+	stroke: #86a9b8;
+	stroke-width: 0.9;
+	opacity: 0.8;
+}
+.sty.s-cybercore .pulses {
+	fill: none;
+	stroke: #04a9d6;
+	stroke-width: 1.4;
+	stroke-dasharray: 0.12 0.88;
+}
+.sty.s-cybercore .pulses path {
+	animation-name: ms-pulses;
+	animation-timing-function: linear;
+	--m: 0.6;
+}
+@keyframes ms-pulses {
+	from {
+		stroke-dashoffset: 0.12;
+	}
+	to {
+		stroke-dashoffset: -0.88;
+	}
+}
+.sty.s-cybercore .sh-nav {
+	left: 10px;
+	right: 10px;
+	top: 9px;
+	height: 26px;
+	padding: 0 12px;
+	border-radius: 4px 4px 12px 4px;
+	background: linear-gradient(#fff, #cbdbe3 46%, #b0c6d1 52%, #dbe7ed);
+	box-shadow:
+		inset 0 0 0 1px #6f909f,
+		inset 0 0 0 2px rgb(255 255 255 / 0.7);
+	font-size: 8.5px;
+	font-weight: 700;
+}
+.sty.s-cybercore .sh-logo {
+	font-size: 12.5px;
+	font-weight: 700;
+}
+.sty.s-cybercore .sh-copy {
+	top: 60px;
+}
+.sty.s-cybercore .sh-title {
+	font-size: 37px;
+	font-weight: 700;
+	line-height: 1.02;
+	letter-spacing: -0.045em;
+	text-shadow:
+		0 1px 0 #fff,
+		0 0 9px rgb(64 208 242 / 0.75);
+}
+.sty.s-cybercore .sh-text {
+	width: 216px;
+	margin-top: 12px;
+	font-size: 9px;
+}
+.sty.s-cybercore .sh-acts {
+	margin-top: 15px;
+}
+.sty.s-cybercore .sh-btn {
+	position: relative;
+	padding: 9px 13px 9px 23px;
+	border-radius: 4px 4px 11px 4px;
+	background: linear-gradient(#2a6a83, #0e3a4d 48%, #072936 52%, #145069);
+	box-shadow:
+		inset 0 0 0 1px #052330,
+		inset 0 0 0 2px rgb(150 236 255 / 0.4),
+		0 2px 5px rgb(11 40 54 / 0.35);
+	font-size: 9px;
+	letter-spacing: -0.02em;
+}
+.sty.s-cybercore .sh-btn.alt {
+	background: linear-gradient(#fff, #cbdbe3 46%, #b0c6d1 52%, #dbe7ed);
+	box-shadow:
+		inset 0 0 0 1px #6f909f,
+		inset 0 0 0 2px rgb(255 255 255 / 0.7),
+		0 2px 5px rgb(11 40 54 / 0.2);
+}
+.sty.s-cybercore .sh-btn::before {
+	content: "";
+	position: absolute;
+	left: 11px;
+	top: 50%;
+	width: 6px;
+	height: 6px;
+	margin-top: -3px;
+	border-radius: 50%;
+	background: #b8ff3d;
+	box-shadow: 0 0 5px #b8ff3d;
+	animation-name: ms-flicker;
+}
+.sty.s-cybercore .sh-btn.alt::before {
+	background: #7f9aa7;
+	box-shadow: inset 0 1px 1px #49626e;
+	animation: none;
+}
+.sty.s-cybercore .sh-art {
+	right: 12px;
+	top: 40px;
+}
+.sty.s-cybercore .disc {
+	fill: rgb(255 255 255 / 0.32);
+}
+.sty.s-cybercore .groove {
+	fill: none;
+	stroke: #7fa2b1;
+	stroke-width: 0.7;
+}
+.sty.s-cybercore .dial {
+	fill: none;
+	stroke: #5f8899;
+	stroke-width: 0.8;
+	animation-name: ms-spin;
+	animation-timing-function: linear;
+	--m: 4;
+}
+.sty.s-cybercore .arc {
+	stroke: #14a9d2;
+	stroke-width: 4;
+}
+.sty.s-cybercore .glow {
+	fill: #0f7fa5;
+	opacity: 0.45;
+	filter: drop-shadow(3px 7px 6px #0b4e68);
+}
+.sty.s-cybercore .inner {
+	fill: #e9fdff;
+	stroke: #e9fdff;
+	stroke-width: 0.9;
+}
+.sty.s-cybercore .inner path {
+	fill: none;
+	stroke: #06506c;
+	opacity: 0.75;
+}
+.sty.s-cybercore .inner circle {
+	stroke: #06506c;
+}
+.sty.s-cybercore .seam {
+	fill: none;
+	stroke: rgb(255 255 255 / 0.85);
+	stroke-width: 1.4;
+}
+.sty.s-cybercore .gloss {
+	fill: rgb(255 255 255 / 0.65);
+}
+.sty.s-cybercore .rim {
+	fill: none;
+	stroke: #0c5876;
+	stroke-width: 2;
+	stroke-linejoin: round;
+}
+.sty.s-cybercore .rim.inside {
+	stroke: rgb(255 255 255 / 0.75);
+	stroke-width: 0.8;
+}
+.sty.s-cybercore .legs {
+	stroke: #d5e3ea;
+	stroke-width: 1.8;
+}
+.sty.s-cybercore .chip {
+	fill: #0a2430;
+	stroke: #7fa2b1;
+	stroke-width: 0.7;
+}
+.sty.s-cybercore .mark {
+	fill: #b8ff3d;
+	filter: drop-shadow(0 0 2px #b8ff3d);
+	animation-name: ms-flicker;
+}
+.sty.s-cybercore .cable {
+	fill: none;
+	stroke: #0b4e68;
+	stroke-width: 4;
+	stroke-linecap: round;
+}
+.sty.s-cybercore .cable.core {
+	stroke: #8fe6fa;
+	stroke-width: 1.8;
+	stroke-dasharray: 3 1.6;
+	stroke-linecap: butt;
+}
+.sty.s-cybercore .wires {
+	fill: none;
+	stroke-width: 2.4;
+}
+.sty.s-cybercore .wires path:nth-child(1) {
+	stroke: #0b4e68;
+}
+.sty.s-cybercore .wires path:nth-child(2) {
+	stroke: #22b6db;
+}
+.sty.s-cybercore .wires path:nth-child(3) {
+	stroke: #f4fbfd;
+}
+.sty.s-cybercore .wires path:nth-child(4) {
+	stroke: #9ddc2f;
+}
+.sty.s-cybercore .plug {
+	stroke: #274b5a;
+	stroke-width: 1;
+	stroke-linejoin: round;
+}
+.sty.s-cybercore .pins {
+	fill: none;
+	stroke: #12313e;
+	stroke-width: 1.4;
+}
+.sty.s-cybercore .win {
+	position: absolute;
+	width: 70px;
+	padding: 2px;
+	border-radius: 3px;
+	background: rgb(230 247 252 / 0.72);
+	box-shadow:
+		0 0 0 1px #4f7a8c,
+		0 4px 9px rgb(11 40 54 / 0.28);
+	font: 700 7px / 1.35 var(--mono);
+}
+.sty.s-cybercore .win span {
+	display: block;
+	padding: 1.5px 4px;
+	background:
+		linear-gradient(#dffaff, #dffaff) calc(100% - 3px) 50% / 4px 4px no-repeat,
+		linear-gradient(90deg, #0e3a4d, #1a93b8);
+	color: #dffaff;
+	line-height: 1.2;
+}
+.sty.s-cybercore .win svg {
+	display: block;
+	width: 66px;
+	height: 32px;
+	margin-top: 2px;
+	background: #082632;
+}
+.sty.s-cybercore .win p {
+	margin: 0;
+	padding: 3px 4px 2px;
+}
+.sty.s-cybercore .win b {
+	padding: 0 3px;
+	background: #b8ff3d;
+}
+.sty.s-cybercore .win.one {
+	left: 263px;
+	top: 47px;
+	animation-name: ms-bob;
+	animation-direction: alternate;
+}
+.sty.s-cybercore .win.two {
+	left: 384px;
+	top: 192px;
+	width: 58px;
+	animation-name: ms-bob;
+	animation-direction: alternate-reverse;
+}
+.sty.s-cybercore .mesh {
+	fill: none;
+	stroke: #1c5468;
+	stroke-width: 0.6;
+}
+.sty.s-cybercore .wave {
+	fill: none;
+	stroke: #b8ff3d;
+	stroke-width: 1.2;
+	stroke-linejoin: round;
+}
+.sty.s-cybercore .marks {
+	fill: none;
+	stroke: #0b2836;
+	stroke-width: 0.9;
+}
+.sty.s-cybercore .scan {
+	background: repeating-linear-gradient(
+		rgb(11 40 54 / 0.05) 0 1px,
+		transparent 1px 3px
+	);
+}

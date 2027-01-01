@@ -77,7 +77,7 @@ describe("what the AI answers", () => {
 			"line-chart",
 		]);
 		// What comes near can also be a style or a transition.
-		expect(slugs(["missing:dark-mode"])).toEqual(["circle-reveal"]);
+		expect(slugs(["missing:dark-mode"])).toEqual(["darkui", "circle-reveal"]);
 	});
 });
 

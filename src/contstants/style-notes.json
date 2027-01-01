@@ -306,8 +306,47 @@
 				"text": "A punk zine is a collage in a bad mood: photocopied, high contrast, with ransom-note letters."
 			},
 			{
-				"slug": "paper",
-				"text": "Paper cutout uses clean colored sheets, with no photos or scraps."
+				"slug": "scrap",
+				"text": "A scrapbook tells a personal story, with whole photos, captions and keepsakes."
+			}
+		]
+	},
+	"scrap": {
+		"signs": [
+			{
+				"name": "Mounted photos",
+				"text": "White borders, paper corners and a patterned sheet behind them"
+			},
+			{
+				"name": "Tape and stickers",
+				"text": "Washi tape, puffy stars and letters stuck on one at a time"
+			},
+			{
+				"name": "Small keepsakes",
+				"text": "Tickets, stamps, buttons, ribbon and pressed flowers"
+			},
+			{
+				"name": "Handwriting",
+				"text": "Captions, dates and arrows tell who, where and when"
+			}
+		],
+		"uses": [
+			"Travel, family and wedding pages",
+			"Yearbooks, recaps and thank-you pages",
+			"Craft shops, schools and clubs"
+		],
+		"avoid": [
+			"Large shops and dashboards, where the pieces get in the way",
+			"Brands that want to look strict or technical"
+		],
+		"confused": [
+			{
+				"slug": "collage",
+				"text": "A collage cuts things up to make one new picture. A scrapbook keeps them whole, to remember a day."
+			},
+			{
+				"slug": "cottage",
+				"text": "Cottagecore is the life in the country. A scrapbook is a page of paper and can be about anything."
 			}
 		]
 	},
@@ -1751,6 +1790,45 @@
 			}
 		]
 	},
+	"concept": {
+		"signs": [
+			{
+				"name": "Lines that overshoot",
+				"text": "Strokes run past the corners and are drawn more than once"
+			},
+			{
+				"name": "Blue underdrawing",
+				"text": "Axes and guides stay visible below the ink"
+			},
+			{
+				"name": "Marker shading",
+				"text": "Broad grey bands that get darker where they overlap"
+			},
+			{
+				"name": "Several ideas",
+				"text": "Small versions stand next to the main one, and the best is circled"
+			}
+		],
+		"uses": [
+			"Studios for products, cars and architecture",
+			"Early ideas that are still open to change",
+			"Stories about how something was designed"
+		],
+		"avoid": [
+			"Final specifications, where every line must be exact",
+			"Shops, where people want to see the real product"
+		],
+		"confused": [
+			{
+				"slug": "sketch",
+				"text": "Hand-drawn is a doodle with charm. A concept sketch is trained, in perspective, and works on a product."
+			},
+			{
+				"slug": "tech",
+				"text": "A technical drawing is exact and measured. A concept sketch comes long before that."
+			}
+		]
+	},
 	"graf": {
 		"signs": [
 			{
@@ -2297,6 +2375,45 @@
 			}
 		]
 	},
+	"cybercore": {
+		"signs": [
+			{
+				"name": "See-through machines",
+				"text": "Clear colored plastic shows the chips inside"
+			},
+			{
+				"name": "Circuits and cables",
+				"text": "Copper paths, plugs and flat cables become ornament"
+			},
+			{
+				"name": "Small windows",
+				"text": "Old system windows with tiny labels float over the picture"
+			},
+			{
+				"name": "Cold color",
+				"text": "Ice blue and silver with one bright green light"
+			}
+		],
+		"uses": [
+			"Electronic music, streetwear and events",
+			"Gadgets, keyboards and hardware",
+			"Portfolios with love for the early internet"
+		],
+		"avoid": [
+			"Real system messages, which people may mix up with the decoration",
+			"Calm, warm or natural brands"
+		],
+		"confused": [
+			{
+				"slug": "cyber",
+				"text": "Cyberpunk is a dark city full of neon. Cybercore is bright, clean and in love with the hardware."
+			},
+			{
+				"slug": "y2k",
+				"text": "Y2K chrome is the glossy pop side of the same years, with bubbles and sparkles in place of circuits."
+			}
+		]
+	},
 	"vapor": {
 		"signs": [
 			{
@@ -2648,6 +2765,45 @@
 			}
 		]
 	},
+	"neocl": {
+		"signs": [
+			{
+				"name": "Temple fronts",
+				"text": "A triangle on top of columns, the same on the left and the right"
+			},
+			{
+				"name": "White relief",
+				"text": "Figures and leaves stand out only by their shadow"
+			},
+			{
+				"name": "Roman capitals",
+				"text": "Letters with sharp serifs, as if cut into stone"
+			},
+			{
+				"name": "Ancient patterns",
+				"text": "Laurel, garlands and the Greek key, always in a neat row"
+			}
+		],
+		"uses": [
+			"Museums, universities and foundations",
+			"Law, private banks and government",
+			"Porcelain, stationery and formal invitations"
+		],
+		"avoid": [
+			"Young, playful or fast-moving brands",
+			"Phone pages with many small ornaments"
+		],
+		"confused": [
+			{
+				"slug": "vict",
+				"text": "Victorian print is crowded and uses many typefaces. Neoclassical is calm and strictly ordered."
+			},
+			{
+				"slug": "deco",
+				"text": "Art Deco is also symmetrical, but it looks to 1920s machines, with gold and sunrays."
+			}
+		]
+	},
 	"ukiyo": {
 		"signs": [
 			{
@@ -2993,6 +3149,45 @@
 			{
 				"slug": "clay",
 				"text": "Clay 3D shares the round pastels, but shows objects instead of characters."
+			}
+		]
+	},
+	"anthro": {
+		"signs": [
+			{
+				"name": "Faces that act",
+				"text": "Eyes, eyebrows and a mouth show what the thing feels"
+			},
+			{
+				"name": "Arms and legs",
+				"text": "Often with white gloves and big shoes"
+			},
+			{
+				"name": "Human habits",
+				"text": "It waves, runs, wears clothes or holds a cup"
+			},
+			{
+				"name": "Still an object",
+				"text": "The original shape stays clear, so you know what it is"
+			}
+		],
+		"uses": [
+			"Mascots for food, apps and local shops",
+			"Children's books, games and learning",
+			"Explaining dry topics, such as energy or insurance"
+		],
+		"avoid": [
+			"Grief, illness and other serious topics",
+			"Many characters at once, which compete for attention"
+		],
+		"confused": [
+			{
+				"slug": "kawaii",
+				"text": "Kawaii adds a tiny, calm face. Anthropomorphic things have a full body and act like people."
+			},
+			{
+				"slug": "corp",
+				"text": "Corporate Memphis draws people with odd proportions. Here the objects themselves are the people."
 			}
 		]
 	},
@@ -3536,6 +3731,45 @@
 			}
 		]
 	},
+	"ether": {
+		"signs": [
+			{
+				"name": "Light from behind",
+				"text": "Edges glow and shadows are nearly gone"
+			},
+			{
+				"name": "Sheer layers",
+				"text": "Veils, mist and silk that let the next layer through"
+			},
+			{
+				"name": "Pale color",
+				"text": "Pearl, lavender, ice blue and a little blush"
+			},
+			{
+				"name": "Weightlessness",
+				"text": "Things float and drift, and nothing stands on the ground"
+			}
+		],
+		"uses": [
+			"Skin care, perfume and bridal wear",
+			"Ambient music, sleep and meditation",
+			"Fantasy stories and album covers"
+		],
+		"avoid": [
+			"Text in a pale color on a pale background",
+			"Busy pages, and brands that want to sound bold"
+		],
+		"confused": [
+			{
+				"slug": "aurora",
+				"text": "An aurora gradient is only blurred color, often strong or dark. Ethereal has light, mist and cloth."
+			},
+			{
+				"slug": "wc",
+				"text": "Watercolor shows paper and paint. Ethereal shows air and light."
+			}
+		]
+	},
 	"kin": {
 		"signs": [
 			{
@@ -3572,6 +3806,45 @@
 			{
 				"slug": "swiss",
 				"text": "Swiss design also relies on type, but holds it still."
+			}
+		]
+	},
+	"luxtype": {
+		"signs": [
+			{
+				"name": "Extreme contrast",
+				"text": "Fat stems next to lines as thin as a hair"
+			},
+			{
+				"name": "Very large, very tight",
+				"text": "The headline fills the width and the letters almost touch"
+			},
+			{
+				"name": "Roman and italic",
+				"text": "A flowing italic line answers an upright one"
+			},
+			{
+				"name": "One ink",
+				"text": "A single dark color on fine paper, with nothing else on it"
+			}
+		],
+		"uses": [
+			"Fashion, perfume and cosmetics",
+			"Covers, invitations and packaging",
+			"Launches with only a few words to say"
+		],
+		"avoid": [
+			"Small text, where the thin lines disappear",
+			"Pages with long or changing headlines"
+		],
+		"confused": [
+			{
+				"slug": "editorial",
+				"text": "Editorial shares the serif, but builds a magazine page with photos, columns and captions."
+			},
+			{
+				"slug": "luxe",
+				"text": "Dark luxury is a mood of black and metal with quiet type. Here the type is loud and does all the work."
 			}
 		]
 	},
@@ -3728,6 +4001,45 @@
 			{
 				"slug": "paper",
 				"text": "Paper cutout is an illustration style. Material is a system for interfaces."
+			}
+		]
+	},
+	"darkui": {
+		"signs": [
+			{
+				"name": "Charcoal, not black",
+				"text": "The background is a very dark grey, so depth stays visible"
+			},
+			{
+				"name": "Lighter means higher",
+				"text": "Cards and menus get a paler grey, because shadows hardly show"
+			},
+			{
+				"name": "Three strengths of text",
+				"text": "Off-white for headings, then two greys, still easy to read"
+			},
+			{
+				"name": "Softer color",
+				"text": "The accent is paler than in a light design, so it does not glare"
+			}
+		],
+		"uses": [
+			"Tools that people use for hours",
+			"Video, music, photo and code apps",
+			"A second theme next to a light one"
+		],
+		"avoid": [
+			"Long reading in bright daylight",
+			"Simply inverting a light design, which breaks shadows and pictures"
+		],
+		"confused": [
+			{
+				"slug": "luxe",
+				"text": "Dark luxury is a mood with thin type and gold. Dark mode is a working interface that has to stay readable."
+			},
+			{
+				"slug": "term",
+				"text": "A terminal is text in one typeface on black. Dark mode has layers, cards and controls."
 			}
 		]
 	},
