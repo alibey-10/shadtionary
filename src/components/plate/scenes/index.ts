@@ -4,6 +4,9 @@ import "./scenes.css";
 import "./bento.css";
 import "./account.css";
 import "./actions.css";
+import "./ai-parts.css";
+import "./ai.css";
+import "./ai-work.css";
 import "./app-layout.css";
 import "./blog.css";
 import "./browse.css";
@@ -384,6 +387,37 @@ export const SCENES: Scene[] = [
 	),
 	scene(
 		{
+			id: "ai",
+			name: "AI chat",
+			left: [
+				"chat",
+				"reasoning-steps",
+				"tool-call",
+				"prompt-input",
+				"prompt-suggestions",
+			],
+			right: [
+				"model-picker",
+				"thinking-indicator",
+				"citation",
+				"approval-card",
+				"voice-input",
+				"response-actions",
+			],
+		},
+		() => import("./ai").then((m) => m.Ai),
+	),
+	scene(
+		{
+			id: "ai-work",
+			name: "AI workspace",
+			left: ["artifact-panel", "agent-plan", "question-card", "ghost-text"],
+			right: ["diff-view", "context-meter", "selection-toolbar"],
+		},
+		() => import("./ai-work").then((m) => m.AiWork),
+	),
+	scene(
+		{
 			id: "trends",
 			name: "Trend charts",
 			left: [
@@ -566,6 +600,13 @@ export const SECTIONS: { name: string; pages: Record<string, string> }[] = [
 		},
 	},
 	{
+		name: "AI",
+		pages: {
+			ai: "Chat",
+			"ai-work": "Workspace",
+		},
+	},
+	{
 		name: "Charts",
 		pages: {
 			trends: "Trends",
@@ -600,6 +641,9 @@ export const sceneOf = new Map<string, string>([
 	["accordion", "app-layout"],
 	["card", "app-layout"],
 	["avatar-group", "account"],
+	// Fields and Content show them too, but only AI apps have them.
+	["prompt-input", "ai"],
+	["reasoning-steps", "ai"],
 ]);
 for (const { id, left, right } of SCENES)
 	for (const slug of [...left, ...right])

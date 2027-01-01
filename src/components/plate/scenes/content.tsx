@@ -1,6 +1,6 @@
 import * as React from "react";
+import { Chat, ReasoningPart } from "./ai-parts";
 import { Icon, Tile, useDrawn } from "./bento";
-import { useOnVisit } from "./on-visit";
 import { Photo, type PhotoName } from "./photo";
 import { usePanel } from "./use-panel";
 import "./content.css";
@@ -557,171 +557,6 @@ function LightboxPart() {
 	);
 }
 
-const FIRST_MESSAGES = [
-	{ id: 0, who: "Ines", text: "The wind looks good for Saturday." },
-	{ id: 1, who: "Jonas", text: "I can bring the big reel." },
-	{ id: 2, who: "", text: "Great, I have spare gloves." },
-];
-
-function Chat() {
-	const [messages, setMessages] = React.useState(FIRST_MESSAGES);
-	const [draft, setDraft] = React.useState("");
-	const log = React.useRef<HTMLDivElement>(null);
-	const ref = useOnVisit(() => {
-		setMessages(FIRST_MESSAGES);
-		setDraft("");
-	});
-	// biome-ignore lint/correctness/useExhaustiveDependencies: with every new message
-	React.useLayoutEffect(() => {
-		if (log.current) log.current.scrollTop = log.current.scrollHeight;
-	}, [messages]);
-	return (
-		<div ref={ref} data-p="chat" data-ax=".985" data-ay=".075" className="ch">
-			<div data-s="Header" data-side="right" className="hd">
-				<b>Club day chat</b>
-				<span className="dim">Ines, Jonas, Ruth and you</span>
-			</div>
-			<div
-				ref={log}
-				data-s="MessageScroller"
-				data-side="right"
-				data-ax=".97"
-				data-ay=".3"
-				className="log"
-				role="log"
-				aria-label="Messages"
-				// biome-ignore lint/a11y/noNoninteractiveTabindex: to scroll it with the keyboard
-				tabIndex={0}
-			>
-				{messages.map(({ id, who, text }) => (
-					<div
-						key={id}
-						data-s={id === 1 ? "Message" : undefined}
-						data-side="left"
-						data-ax=".04"
-						data-ay=".18"
-						className={who ? "msg" : "msg mine"}
-					>
-						{who ? (
-							<span
-								data-s={id ? undefined : "MessageAvatar"}
-								data-side="left"
-								className="av"
-								aria-hidden="true"
-							>
-								{who[0]}
-							</span>
-						) : null}
-						<div>
-							{who ? (
-								<b data-s={id ? undefined : "MessageHeader"} data-side="left">
-									{who}
-								</b>
-							) : (
-								<span className="hid">You</span>
-							)}
-							<p data-s={id === 2 ? "Bubble" : undefined} data-side="right">
-								{text}
-							</p>
-						</div>
-					</div>
-				))}
-			</div>
-			<form
-				data-s="Composer"
-				data-side="left"
-				data-ax=".03"
-				data-ay=".5"
-				className="wr"
-				onSubmit={(e) => {
-					e.preventDefault();
-					const text = draft.trim();
-					if (!text) return;
-					setMessages([...messages, { id: messages.length, who: "", text }]);
-					setDraft("");
-				}}
-			>
-				<input
-					aria-label="Message"
-					placeholder="Write a message"
-					autoComplete="off"
-					value={draft}
-					onChange={(e) => setDraft(e.target.value)}
-				/>
-				<button
-					data-s="Send button"
-					data-side="right"
-					type="submit"
-					aria-label="Send"
-				>
-					<Icon of="up" />
-				</button>
-			</form>
-		</div>
-	);
-}
-
-function ReasoningPart() {
-	const [open, set, ref] = useDrawn(true);
-	const id = React.useId();
-	return (
-		<div
-			ref={ref}
-			data-p="reasoning-steps"
-			className="rsn"
-			data-ax="-.015"
-			data-ay=".06"
-		>
-			<button
-				data-s="Trigger"
-				data-side="left"
-				type="button"
-				className="lk"
-				aria-expanded={open}
-				aria-controls={`${id}steps`}
-				onClick={() => set(!open)}
-			>
-				<Icon of="clock" size={16} />
-				<span data-s="Duration" data-side="right">
-					Thought for 8 seconds
-				</span>
-				<Icon of={open ? "down" : "right"} size={13} />
-			</button>
-			<ol id={`${id}steps`} hidden={!open}>
-				<li data-s="Step" data-side="left" data-ax=".02">
-					<i data-s="Step icon" data-side="left">
-						<Icon of="wind" size={15} />
-					</i>
-					<b>Looked up the wind for Sunday</b>
-					<br />
-					<span className="dim">North beach 24 mph, Castle hill 14 mph</span>
-				</li>
-				<li>
-					<i>
-						<Icon of="search" size={15} />
-					</i>
-					<b>Read two pages</b>
-					<span data-s="Sources" data-side="right" className="fx">
-						<span>windreport.example</span>
-						<span>kitelog.example</span>
-					</span>
-				</li>
-				<li>
-					<i>
-						<Icon of="tick" size={14} />
-					</i>
-					<b>Compared it with your kite</b>
-					<br />
-					<span className="dim">A Gull is safe up to 19 mph</span>
-				</li>
-			</ol>
-			<p data-s="Answer" data-side="right" data-ax=".9">
-				Go to <b>Castle hill</b>. The beach is too windy for a Gull.
-			</p>
-		</div>
-	);
-}
-
 type Remark = { id: number; who: string; when: string; text: string };
 const REMARKS: Remark[] = [
 	{
@@ -1048,6 +883,16 @@ function NodeEditorPart() {
 	);
 }
 
+const CLUB_CHAT = {
+	title: "Club day chat",
+	about: "Ines, Jonas, Ruth and you",
+	messages: [
+		{ who: "Ines", text: "The wind looks good for Saturday." },
+		{ who: "Jonas", text: "I can bring the big reel." },
+		{ who: "", text: "Great, I have spare gloves." },
+	],
+};
+
 export function Content() {
 	return (
 		<div className="sc bn bn-cont">
@@ -1061,7 +906,7 @@ export function Content() {
 				<LightboxPart />
 			</Tile>
 			<Tile at="2/8/3/13">
-				<Chat />
+				<Chat {...CLUB_CHAT} />
 			</Tile>
 			<Tile at="3/1/4/6">
 				<AudioPart />

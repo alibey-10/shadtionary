@@ -68,6 +68,7 @@ const EXPLORE: Record<string, string> = {
 const SEARCH: Record<string, string> = {
 	"date-input": "date field",
 	"full-bleed": "hero image",
+	"response-actions": "message actions",
 	"split-layout": "split hero",
 	"zigzag-layout": "feature alternating",
 };

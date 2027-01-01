@@ -109,10 +109,10 @@ export const lowerName = (title: string) =>
 
 /** Names that are plural already, so they take no "a". */
 const PLURAL =
-	/^(Tabs|Testimonials|Resizable Panels|Share Buttons|Social Links|Job Openings|Filter Chips|Search Suggestions|Image Hotspots|Product Recommendations|Product Reviews|Trust Badges|Radio Cards|Reasoning Steps)$/;
+	/^(Tabs|Testimonials|Resizable Panels|Share Buttons|Social Links|Job Openings|Filter Chips|Search Suggestions|Image Hotspots|Product Recommendations|Product Reviews|Trust Badges|Radio Cards|Reasoning Steps|Prompt Suggestions|Response Actions)$/;
 
 /** Uncountable names that take no "a" in a sentence, while still singular. */
-const UNCOUNTABLE = /^(Circle Packing|Express Checkout|Pagination)$/;
+const UNCOUNTABLE = /^(Circle Packing|Express Checkout|Ghost Text|Pagination)$/;
 
 /** "Input OTP" as it reads inside a sentence: "an input OTP". */
 export function inSentence(title: string) {
@@ -159,11 +159,14 @@ const KEYBOARD = new Set([
 	"access-denied",
 	"accordion",
 	"action-sheet",
+	"agent-plan",
 	"alert",
 	"alert-dialog",
 	"announcement-bar",
 	"app-download",
 	"app-shell",
+	"approval-card",
+	"artifact-panel",
 	"audio-player",
 	"back-to-top",
 	"before-after-slider",
@@ -182,6 +185,7 @@ const KEYBOARD = new Set([
 	"chat",
 	"checkbox-group",
 	"checkout-form",
+	"citation",
 	"code-block",
 	"color-picker",
 	"combobox",
@@ -190,11 +194,13 @@ const KEYBOARD = new Set([
 	"comparison-table",
 	"contact-form",
 	"context-menu",
+	"context-meter",
 	"cookie-banner",
 	"crash-screen",
 	"data-table",
 	"date-picker",
 	"dialog",
+	"diff-view",
 	"drawer",
 	"dropdown-menu",
 	"error-page",
@@ -208,6 +214,7 @@ const KEYBOARD = new Set([
 	"filter-chips",
 	"filter-panel",
 	"floating-action-button",
+	"ghost-text",
 	"hamburger-menu",
 	"hover-card",
 	"image-gallery",
@@ -228,6 +235,7 @@ const KEYBOARD = new Set([
 	"member-list",
 	"menubar",
 	"mini-cart",
+	"model-picker",
 	"navigation-bar",
 	"navigation-menu",
 	"node-editor",
@@ -257,16 +265,20 @@ const KEYBOARD = new Set([
 	"project-grid",
 	"promo-code-field",
 	"prompt-input",
+	"prompt-suggestions",
+	"question-card",
 	"quick-view",
 	"radio-cards",
 	"radio-group",
 	"reasoning-steps",
 	"resizable-panels",
+	"response-actions",
 	"rich-text-editor",
 	"scrollbar",
 	"search-bar",
 	"search-suggestions",
 	"select",
+	"selection-toolbar",
 	"session-expired",
 	"settings-page",
 	"share-buttons",
@@ -291,12 +303,14 @@ const KEYBOARD = new Set([
 	"toast",
 	"toggle-button",
 	"toggle-group",
+	"tool-call",
 	"toolbar",
 	"tooltip",
 	"transfer-list",
 	"tree-view",
 	"two-factor-setup",
 	"video-player",
+	"voice-input",
 	"wishlist-button",
 	"wizard",
 ]);

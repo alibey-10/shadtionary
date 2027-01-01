@@ -31,7 +31,7 @@ Use a prompt input when people **ask an AI for something in their own words**:
 
 Avoid a prompt input when people look for a page or product (use a search bar), when the text is a form answer (use a textarea), or for a fixed set of commands (use a command palette).
 
-**Enter sends**, Shift and Enter makes a new line. **Suggestions** below an empty box show people what they can ask. **Keep the text** if sending fails.
+**Enter sends**, Shift and Enter makes a new line. **[Prompt suggestions](/content/prompt-suggestions)** below an empty box show people what they can ask. **Keep the text** if sending fails.
 
 ## In a prompt
 

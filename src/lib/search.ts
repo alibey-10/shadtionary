@@ -429,6 +429,10 @@ const nameWords = [
 		...prepared.flatMap((p) => rawOf(p.described)),
 	]),
 ].filter((word) => word.length > 3);
+/** Words of real names, without those that only describe something. */
+const titleWords = new Set(
+	prepared.flatMap((p) => [...rawOf(p.title), ...rawOf(p.aliases)]),
+);
 const allWords = [
 	...new Set([...nameWords, ...everything.flat().map((w) => w.raw)]),
 ];
@@ -449,9 +453,13 @@ function splitWord({ raw }: Word): Word[] | undefined {
 	}
 }
 
+/** Typos one letter away from two names, and the one people mean. */
+const MEANT: Record<string, string> = { modl: "modal" };
+
 /** The word that was probably meant, or nothing. */
 function correct({ raw }: Word) {
 	if (raw.length < 4 || PLAIN.has(raw)) return;
+	if (MEANT[raw]) return MEANT[raw];
 	const short = raw.length === 4;
 	const limit = raw.length < 7 ? 1 : 2;
 	let best: string | undefined;
@@ -521,9 +529,12 @@ export function search(text: string): SearchResult {
 	const guesses = new Set<Word>();
 	const words = toWords(text).flatMap((word) => {
 		if (isKnown(word)) return word;
-		const parts = splitWord(word);
-		if (parts) return parts;
 		const meant = correct(word);
+		// "tooltop" is a tooltip with one wrong letter, not a tool and a top.
+		const slip =
+			meant && titleWords.has(meant) && distance(word.raw, meant) === 1;
+		const parts = slip ? undefined : splitWord(word);
+		if (parts) return parts;
 		if (!meant) return word;
 		const guess = { raw: meant, stem: stem(meant) };
 		guesses.add(guess);
