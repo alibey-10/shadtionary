@@ -10,6 +10,17 @@ export const KITE_COLORS = [
 	{ name: "Coal", a: "var(--pl-ink)", b: "var(--pl-at)", c: "var(--pl-ink)" },
 ];
 
+/**
+ * The sails as swatches: the left and right half of each. The first ones are
+ * KITE_COLORS, in the same order; the last one is sold out.
+ */
+export const SAILS = [
+	{ name: "Ember", a: "var(--pl-a)", b: "var(--pic-light)" },
+	{ name: "Chalk", a: "var(--pic-light)", b: "var(--pic-sky)" },
+	{ name: "Coal", a: "var(--pic-dark)", b: "var(--pic-warm)" },
+	{ name: "Fog", a: "var(--pic-mid)", b: "var(--pl-n3)", out: true },
+];
+
 /** About 144 wide and 192 tall around 0 0, plus the tail hanging below. */
 export function Kite({
 	color = 0,

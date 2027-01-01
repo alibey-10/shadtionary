@@ -1,6 +1,7 @@
 import * as React from "react";
 import { type ICONS, Icon, Stars, Tile, useDrawn } from "./bento";
 import { Good, type GoodName } from "./goods";
+import { SAILS } from "./kite";
 import { Photo, type PhotoName } from "./photo";
 import "./details.css";
 
@@ -169,7 +170,7 @@ function BuyPart() {
 }
 
 const PROMISES: [keyof typeof ICONS, string, string][] = [
-	["truck", "Free delivery", "From $50"],
+	["truck", "Free delivery", "From $150"],
 	["undo", "30 days to return it", "Flown or not"],
 	["lock", "Safe payment", "By card or wallet"],
 	["pen", "Repairs for life", "You pay the postage"],
@@ -213,48 +214,43 @@ function TrustPart() {
 	);
 }
 
-/** Left and right half of the sail. The last one is sold out. */
-const SAILS: [string, GoodName | null, string, string][] = [
-	["Ember", "ember", "var(--pl-a)", "var(--pic-light)"],
-	["Chalk", "chalk", "var(--pic-light)", "var(--pic-sky)"],
-	["Coal", "coal", "var(--pic-dark)", "var(--pic-warm)"],
-	["Fog", null, "var(--pic-mid)", "var(--pl-n3)"],
-];
+/** What the sails look like on a kite. A sold-out one cannot be chosen. */
+const SEWN: GoodName[] = ["ember", "chalk", "coal"];
 
 function SwatchPart() {
 	const name = React.useId();
 	const [at, set, ref] = useDrawn(0);
 	return (
 		<div ref={ref} className="swp">
-			<Good of={SAILS[at][1] ?? "ember"} className="box" />
+			<Good of={SEWN[at]} className="box" />
 			<fieldset data-p="swatch-picker" data-ax="-.02" data-ay=".88">
 				<legend>
 					Sail:{" "}
 					<span data-s="Color name" data-side="top">
-						{SAILS[at][0]}
+						{SAILS[at].name}
 					</span>
 				</legend>
 				<div className="fx">
-					{SAILS.map(([color, good, a, b], i) => (
+					{SAILS.map(({ name: color, a, b, out }, i) => (
 						<label
 							key={color}
 							data-s={
 								i === at
 									? "Selected swatch"
-									: good
-										? i === (at === 1 ? 2 : 1)
+									: out
+										? "Sold-out swatch"
+										: i === (at === 1 ? 2 : 1)
 											? "Swatch"
 											: undefined
-										: "Sold-out swatch"
 							}
-							data-side={i === at ? "left" : good ? "bottom" : "right"}
-							data-out={good ? undefined : ""}
+							data-side={i === at ? "left" : out ? "right" : "bottom"}
+							data-out={out ? "" : undefined}
 						>
 							<input
 								type="radio"
 								name={name}
-								aria-label={good ? color : `${color}, sold out`}
-								disabled={!good}
+								aria-label={out ? `${color}, sold out` : color}
+								disabled={out}
 								checked={i === at}
 								onChange={() => set(i)}
 							/>

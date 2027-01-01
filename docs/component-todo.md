@@ -4,7 +4,7 @@ The dictionary has 252 components, and each is drawn on a page. Nothing on this 
 
 | Section | Pages | Names on them | Missing |
 | --- | --- | --- | --- |
-| E-commerce | 6 | 40 | 0 |
+| E-commerce | 6 | 37 | 0 |
 | Marketing | 6 | 50 | 0 |
 | App UI | 12 | 115 | 0 |
 | AI | 2 | 18 | 0 |
@@ -16,7 +16,7 @@ A component on pages of two sections counts in both.
 
 **E-commerce**
 
-- Shop: Alert, Navigation Menu, Breadcrumb, Carousel, Tabs, Card, Site Header, Search Bar, Star Rating, Radio Group, Toggle Group (Segmented Control), Button, Accordion
+- Shop: Alert, Navigation Menu, Breadcrumb, Carousel, Tabs, Product Card, Site Header, Search Bar, Buy Box, Star Rating, Swatch Picker, Toggle Group (Segmented Control), Accordion
 - Browse: Filter Panel, Category Grid, Filter Chips, Search Suggestions, Image Hotspots
 - Products: Product Card, Price, Quick View, Wishlist Button, Product Recommendations
 - Details: Product Gallery, Swatch Picker, Product Reviews, Buy Box, Trust Badges, Size Guide
