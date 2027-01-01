@@ -30,9 +30,9 @@ The zoomed-in component view on the home Plate (`/?item={slug}`) and the full en
 
 The bar over the whole Plate: `src/components/plate/page-index.tsx`, its places in `page-index.css`, its motion in `page-index-fold.ts`. The sections come from `SECTIONS` in `scenes/index.ts`; only pages that exist are listed.
 
-- **Folded:** one 42px line (46px below 1000px) with the section's name, a mark, and its pages. The bar hugs the name and is as wide as its line, up to 822px. A longer line (App UI) scrolls sideways, starts with the current page in the middle, and fades at an end that has more behind it.
+- **Folded:** one 42px line (46px below 1000px) with the section's icon and name, and its pages. The bar hugs the name and is as wide as its line, up to 822px. A longer line (App UI) scrolls sideways, starts with the current page in the middle, and fades at an end that has more behind it.
 - **Open:** always 822px wide, so from the longest section only the height changes. All sections share six columns for their pages; the seventh page starts a second line. The number is `COLUMNS` in `page-index.tsx` and `6n + 1` in the stylesheet. The Plate behind it goes to 28% opacity and does not react; a click on it closes the bar. The bar lies over the page and pushes nothing down.
-- **Only the current page has volume: its tab, and its drawing below.** The clay belongs to these two, and to the picture on a Transition page; everything else uses the segmented control below. The tab is soft white clay in a shallow tray, lit from above; the names, the other pages and the bar stay flat, and orange stays with the mark. The bar ends 3px beyond the tab, so the volume is shading inside it, with one short shadow. Its colors are the `--ix-*` variables in `page-index.css`, for light and dark. It gives a little when pressed, but never bounces.
+- **Only the current page has volume: its tab, and its drawing below.** The clay belongs to these two, and to the picture on a Transition page; everything else uses the segmented control below. The tab is soft white clay in a shallow tray, lit from above; the names, the other pages and the bar stay flat, and nothing in the bar is orange. The bar ends 3px beyond the tab, so the volume is shading inside it, with one short shadow. Its colors are the `--ix-*` variables in `page-index.css`, for light and dark. It gives a little when pressed, but never bounces.
 - **The drawing has a rim of the same clay:** 9px of it in a 5px tray, around the whole page in place of the ink outline (`src/components/plate/clay-rim.css`, with the `--clay-*` colors). So the depth shows on all sides, whatever the page has at its edges. It is shading inside the rim, not a shadow around it. Below 860px it is 1.8 times as wide, as the drawing is much smaller there. Close up it is gone. The picture on a Transition page has the same rim, `.clay-rim`, a little thinner because it is smaller.
 - **Corners run parallel:** 14px for the tab and the fields under the mouse, 17px for the line, 18px for the folded bar and 22px for the open one. The last two are also in `page-index-fold.ts`.
 - **Below 1000px:** the bar is as wide as the screen, up to 640px, and its line scrolls sideways; open, each section has three columns under its name. This width is in both `page-index.css` and `page-index-fold.ts`.
@@ -40,9 +40,18 @@ The bar over the whole Plate: `src/components/plate/page-index.tsx`, its places 
 - **At rest the stylesheet alone places it.** Then the server's HTML is right before any script runs, and fonts and resizing need no script. The script only moves things between the two resting places, with one critically damped spring (no overshoot), and removes everything it set.
 - **A new page first, then the fold.** The bar folds in the commit that brings the new Scene, so that drawing it cannot drop frames of the motion.
 - **Mouse and touch move, the keyboard does not wait.** Keyboard, Back and reduced motion get the end result at once.
-- **Names answer like pages.** All four names can be clicked, so they look alike: grey at rest, ink on a grey field under the mouse. Only the current one is ink at rest, on its grey line and with the mark.
+- **Names answer like pages.** All names can be clicked, so they look alike: grey at rest, ink on a grey field under the mouse. Only the current one is ink at rest, on its grey line.
+- **An icon leads each section's name,** on the left and always in the color of the name, with nothing on the right. It comes with the section in `SECTIONS`, so a new one cannot go without.
 - **Resting mouse:** after opening, nothing lights up until the mouse moves, and a second click on the same spot only closes.
 - The current section's name is a button with `aria-expanded`; everything else is a link. No menu roles.
+
+## Names on the Plate
+
+- **A solid line that ends in a drop means it zooms.** The names beside the whole page lead into a part, and the mouse pointer over them is a lens, as it is over the drawing.
+- **A dashed line with a dot means it only explains.** The names of an open part's parts cannot be clicked: a bold name with its role below. Do not give them an underline or a field under the mouse.
+- **The line is grey, its end is ink,** and a drop goes from one to the other. Nothing lies behind them: no pale outline, no ring around the dot. Where ink would be lost, as in the middle of a black strip, the end is the color of paper instead; `PlateCamera` looks at what is under it.
+- **Pointing at a name or a part pulls focus:** the rest of the drawing blurs (5px, half that on a phone) under a thin sheet in the color the part lies on, and the part stays exactly as it is, with its own corners (`.pl-blur`). No ring, no box, no black label. Its name and line turn to ink and the other names step back. From part to part the focus goes over in about 0.3s. The rim stays sharp, as the frame of the picture. Only the guessing game still has rings, and so do forced colors.
+- **On a phone there are no lines:** names that zoom are cards, and the others are a plain numbered list.
 
 ## From page to page
 

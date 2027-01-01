@@ -124,6 +124,24 @@ export function holePath(
 	return `M0 0H${W}V${H}H0ZM${x + r} ${y}h${w - 2 * r}${arc(r, r)}v${h - 2 * r}${arc(-r, r)}h${2 * r - w}${arc(-r, -r)}v${2 * r - h}${arc(r, -r)}Z`;
 }
 
+/** A rounded box, with room around it. */
+export const boxPath = (a: Rect, gap = 0, corner = 14) => {
+	const hole = holePath(0, 0, a, gap, corner);
+	return hole.slice(hole.indexOf("Z") + 1);
+};
+
+/** What two rectangles have in common; it has no size if that is nothing. */
+export function common(a: Rect, b: Rect): Rect {
+	const x = Math.max(a.x, b.x);
+	const y = Math.max(a.y, b.y);
+	return {
+		x,
+		y,
+		w: Math.max(0, Math.min(a.x + a.w, b.x + b.w) - x),
+		h: Math.max(0, Math.min(a.y + a.h, b.y + b.h) - y),
+	};
+}
+
 /**
  * The strip between a part and its outline. It stays clear of the part, so that
  * round corners and focus rings are not cut off.
@@ -329,6 +347,51 @@ export function landing(
 	});
 	return best?.p ?? { x: r.x, y: r.y };
 }
+
+/**
+ * The end of a line that runs from `from` to `to`, swelling into a drop around
+ * `to`. It starts as thin as nothing: its outline makes it as wide as the line.
+ */
+export function dropPath(from: Point, to: Point, r = 3.5, long = 18) {
+	const far = Math.hypot(to.x - from.x, to.y - from.y) || 1;
+	const tail = Math.min(long, far);
+	const ux = (to.x - from.x) / far;
+	const uy = (to.y - from.y) / far;
+	/** `along` the line from its end, and `off` to one side of it. */
+	const at = (along: number, off: number) =>
+		`${(to.x + ux * along - uy * off).toFixed(2)} ${(to.y + uy * along + ux * off).toFixed(2)}`;
+	// Where the neck meets the round end, and the way it runs there.
+	const [cos, sin] = [0.5, 0.866];
+	const [x, y] = [-r * cos, r * sin];
+	const neck = (side: 1 | -1) => [
+		at(-tail * 0.45, 0),
+		at(x - r * sin, side * (y - r * cos)),
+		at(x, side * y),
+	];
+	const [a, b, c] = neck(1);
+	const [d, e, f] = neck(-1);
+	return `M${at(-tail, 0)}C${a} ${b} ${c}A${r} ${r} 0 1 0 ${f}C${e} ${d} ${at(-tail, 0)}Z`;
+}
+
+/** How bright a computed color is, 0..1; null if it is see-through or unknown. */
+export function brightness(color: string) {
+	const [r, g, b, a = 1] = (color.match(/-?[\d.]+(?:e-?\d+)?/g) ?? []).map(
+		Number,
+	);
+	const top = { rgb: 255, srgb: 1 }[
+		/^(?:color\()?(s?rgb)/.exec(color)?.[1] ?? ""
+	];
+	if (!top || b === undefined || a < 0.5) return null;
+	const [lr, lg, lb] = [r, g, b].map((v) => {
+		const c = v / top;
+		return c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4;
+	});
+	return 0.2126 * lr + 0.7152 * lg + 0.0722 * lb;
+}
+
+/** Whether a mark of brightness `a` would be lost on `b`. */
+export const blends = (a: number, b: number) =>
+	(Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05) < 2;
 
 /** Whether one part lies all the way around another. */
 export const around = (outer: Rect, inner: Rect) =>

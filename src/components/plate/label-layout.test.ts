@@ -2,6 +2,11 @@ import { describe, expect, it } from "vitest";
 import {
 	assignSides,
 	between,
+	blends,
+	boxPath,
+	brightness,
+	common,
+	dropPath,
 	fitView,
 	holePath,
 	landing,
@@ -268,6 +273,54 @@ describe("untangle", () => {
 		expect(rows).toHaveLength(2);
 		const again = untangle(rows, 0, 300, 90, true);
 		expect(again.map((r) => r.key)).toEqual(rows.map((r) => r.key));
+	});
+});
+
+describe("common", () => {
+	it("is where both are, or has no size", () => {
+		const page = rect(10, 10, 100, 100);
+		expect(common(page, rect(0, 50, 60, 20))).toEqual(rect(10, 50, 50, 20));
+		const none = common(page, rect(200, 200, 10, 10));
+		expect([none.w, none.h]).toEqual([0, 0]);
+	});
+});
+
+describe("boxPath", () => {
+	it("is only the box, with room around it", () => {
+		const d = boxPath(rect(10, 20, 30, 40), 5, 0);
+		expect(d.startsWith("M5 15h40")).toBe(true);
+		expect(d.match(/M/g)).toHaveLength(1);
+	});
+});
+
+describe("dropPath", () => {
+	const numbers = (d: string) => (d.match(/-?[\d.]+/g) ?? []).map(Number);
+
+	it("starts on the line and goes around its end", () => {
+		const d = dropPath({ x: 0, y: 50 }, { x: 100, y: 50 }, 4, 20);
+		expect(numbers(d).slice(0, 2)).toEqual([80, 50]);
+		expect(d).toContain("A4 4 0 1 0");
+	});
+
+	it("is no longer than its line, and can have none", () => {
+		const short = dropPath({ x: 95, y: 50 }, { x: 100, y: 50 }, 4, 20);
+		expect(numbers(short)[0]).toBe(95);
+		expect(dropPath({ x: 1, y: 1 }, { x: 1, y: 1 })).not.toContain("NaN");
+	});
+});
+
+describe("brightness", () => {
+	it("reads the colors a browser computes", () => {
+		expect(brightness("rgb(255, 255, 255)")).toBeCloseTo(1);
+		expect(brightness("color(srgb 0 0 0)")).toBe(0);
+		expect(brightness("rgba(0, 0, 0, 0)")).toBeNull();
+		expect(brightness("none")).toBeNull();
+	});
+
+	it("tells when a dot would be lost", () => {
+		const ink = brightness("rgb(24, 23, 18)") ?? 1;
+		expect(blends(ink, brightness("rgb(24, 23, 18)") ?? 1)).toBe(true);
+		expect(blends(ink, brightness("rgb(202, 53, 0)") ?? 0)).toBe(false);
 	});
 });
 

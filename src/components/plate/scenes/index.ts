@@ -1,3 +1,11 @@
+import {
+	AiBrain02Icon,
+	AppWindowIcon,
+	ChartColumnIcon,
+	Megaphone01Icon,
+	ShoppingBag01Icon,
+} from "@hugeicons/core-free-icons";
+import type { IconSvgElement } from "@hugeicons/react";
 import { type ComponentType, lazy } from "react";
 // The styles are not lazy: the server renders a page before its script arrives.
 import "./scenes.css";
@@ -559,9 +567,14 @@ export const SCENES: Scene[] = [
  * which is shorter where the section says the rest. Kept apart from SCENES, as
  * the order of those decides where links to an entry lead.
  */
-export const SECTIONS: { name: string; pages: Record<string, string> }[] = [
+export const SECTIONS: {
+	name: string;
+	icon: IconSvgElement;
+	pages: Record<string, string>;
+}[] = [
 	{
 		name: "E-commerce",
+		icon: ShoppingBag01Icon,
 		pages: {
 			shop: "Shop",
 			browse: "Browse",
@@ -573,6 +586,7 @@ export const SECTIONS: { name: string; pages: Record<string, string> }[] = [
 	},
 	{
 		name: "Marketing",
+		icon: Megaphone01Icon,
 		pages: {
 			landing: "Landing",
 			product: "Product",
@@ -584,6 +598,7 @@ export const SECTIONS: { name: string; pages: Record<string, string> }[] = [
 	},
 	{
 		name: "App UI",
+		icon: AppWindowIcon,
 		pages: {
 			actions: "Actions",
 			fields: "Fields",
@@ -601,6 +616,7 @@ export const SECTIONS: { name: string; pages: Record<string, string> }[] = [
 	},
 	{
 		name: "AI",
+		icon: AiBrain02Icon,
 		pages: {
 			ai: "Chat",
 			"ai-work": "Workspace",
@@ -608,6 +624,7 @@ export const SECTIONS: { name: string; pages: Record<string, string> }[] = [
 	},
 	{
 		name: "Charts",
+		icon: ChartColumnIcon,
 		pages: {
 			trends: "Trends",
 			compare: "Compare",

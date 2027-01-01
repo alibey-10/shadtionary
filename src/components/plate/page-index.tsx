@@ -1,3 +1,4 @@
+import { HugeiconsIcon } from "@hugeicons/react";
 import { Link } from "@tanstack/react-router";
 import * as React from "react";
 import { flushSync } from "react-dom";
@@ -31,19 +32,6 @@ let visited: Visited = {};
 type Spot = { x: number; y: number };
 const near = (a: Spot, e: React.MouseEvent) =>
 	Math.hypot(e.clientX - a.x, e.clientY - a.y) <= SAME_SPOT;
-
-/** Up to five strokes for the lines of the index, the current one in color. */
-function Mark({ at }: { at: number }) {
-	const strokes = Math.min(SECTIONS.length, 5);
-	const on = Math.round((at / (SECTIONS.length - 1)) * (strokes - 1));
-	return (
-		<span className="ix-mark" aria-hidden="true">
-			{["a", "b", "c", "d", "e"].slice(0, strokes).map((key, i) => (
-				<i key={key} data-on={i === on ? "" : undefined} />
-			))}
-		</span>
-	);
-}
 
 /**
  * The pages of the Plate, one section at a time. The section's name unfolds the
@@ -211,8 +199,14 @@ export function PageIndex({ scene }: { scene: Scene }) {
 							const back = sceneAt(last[section.name] ?? pages[0][0]);
 							const name = (
 								<>
+									<HugeiconsIcon
+										className="ix-icon"
+										icon={section.icon}
+										size={18}
+										strokeWidth={1.8}
+										aria-hidden="true"
+									/>
 									{section.name}
-									<Mark at={i} />
 								</>
 							);
 							return (
