@@ -1,4 +1,4 @@
-A **bento grid** has boxes in sizes that a designer picked, fitted into one block with straight outer edges, while a **masonry layout** has columns of one width in which every item keeps its own height. In a bento grid, a bigger box means "look here first". In a masonry layout, a taller item is only a taller picture.
+A **bento grid** has boxes in sizes that a designer picked, fitted into one block with straight outer edges, while a **masonry layout** has columns of one width in which every item keeps its own height. In a bento grid, a bigger box means “look here first”. In a masonry layout, a taller item is only a taller picture.
 
 ## Key differences
 

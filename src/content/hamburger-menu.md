@@ -1,4 +1,4 @@
-A hamburger menu is a button with three lines that opens the site's links, mostly on phones. The three lines look a little like a bun with something in it.
+A hamburger menu is a button with three lines that opens the site’s links, mostly on phones. The three lines look a little like a bun with something in it.
 
 Use it when a small screen has no room for all links. The hamburger is only the button. What it opens is often a [Sheet](/content/sheet) from the side or a [Drawer](/content/drawer) from the bottom.
 

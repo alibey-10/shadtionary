@@ -11,6 +11,7 @@ import { canonicalOrigin, canonicalPathFor } from "@/lib/seo-middleware";
 import { getOriginServerFn } from "@/lib/site";
 import { followSystemScript, getThemeServerFn } from "@/lib/theme";
 import archivo from "../fonts/archivo-latin.woff2?url";
+import sourceSerif from "../fonts/source-serif-latin.woff2?url";
 import appCss from "../styles.css?url";
 
 const siteDescription =
@@ -82,6 +83,13 @@ export const Route = createRootRoute({
 				{
 					rel: "preload",
 					href: archivo,
+					as: "font",
+					type: "font/woff2",
+					crossOrigin: "anonymous",
+				},
+				{
+					rel: "preload",
+					href: sourceSerif,
 					as: "font",
 					type: "font/woff2",
 					crossOrigin: "anonymous",

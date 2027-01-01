@@ -1,4 +1,4 @@
-A divider is a thin line between two things that shows where one ends and the next begins. It can carry a word in the middle, such as "or".
+A divider is a thin line between two things that shows where one ends and the next begins. It can carry a word in the middle, such as “or”.
 
 Use it when space alone is not clear enough. Try more space first, as too many lines make a page look like a form.
 

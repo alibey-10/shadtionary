@@ -39,10 +39,11 @@
 	border-top: 0;
 }
 .ent-title {
-	font-size: clamp(20px, 1.6vw, 24px);
+	font-family: var(--pl-font-word);
+	font-size: clamp(24px, 1.9vw, 28px);
 	line-height: 1.15;
-	font-weight: var(--pl-weight-title);
-	letter-spacing: -0.02em;
+	font-weight: var(--pl-weight-sub);
+	letter-spacing: var(--pl-track-sub);
 	text-wrap: balance;
 	max-width: 11em;
 	color: var(--pl-ink);
@@ -156,9 +157,11 @@
 }
 .ent-about > b {
 	margin-bottom: 4px;
-	font-size: 18px;
+	font-family: var(--pl-font-word);
+	font-size: 20px;
 	line-height: 1.2;
-	letter-spacing: -0.01em;
+	font-weight: var(--pl-weight-sub);
+	letter-spacing: var(--pl-track-sub);
 	color: var(--pl-ink);
 }
 .ent-near {
@@ -186,6 +189,14 @@
 }
 .ent-word {
 	font-weight: var(--pl-weight-strong);
+}
+.ent-near .ent-word,
+.mdet-more li .ent-word {
+	font-family: var(--pl-font-word);
+	font-size: 18px;
+	line-height: 1.3;
+	font-weight: var(--pl-weight-sub);
+	letter-spacing: var(--pl-track-sub);
 }
 .ent a:hover > .ent-about > b,
 .ent a:hover > .ent-word {
@@ -220,10 +231,11 @@
 	color: var(--pl-n4);
 }
 .ent-turn .ent-word {
-	font-size: clamp(22px, 2.4vw, 34px);
+	font-family: var(--pl-font-word);
+	font-size: clamp(24px, 2.6vw, 38px);
 	line-height: 1.08;
-	font-weight: var(--pl-weight-title);
-	letter-spacing: -0.025em;
+	font-weight: var(--pl-weight-word);
+	letter-spacing: var(--pl-track-word);
 	color: var(--pl-ink);
 }
 .ent-edit {

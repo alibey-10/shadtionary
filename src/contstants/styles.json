@@ -48,7 +48,7 @@
 			"base": 6,
 			"name": "Flat 2D",
 			"aka": "Vector art, flat vector, flat design",
-			"desc": "Solid colors and simple shapes with no shadows, gradients or texture. Clean and easy to read, so it's the go-to for explainer videos.",
+			"desc": "Solid colors and simple shapes with no shadows, gradients or texture. Clean and easy to read, so it’s the go-to for explainer videos.",
 			"prompt": "flat 2D vector animation, solid colors, no gradients or shadows",
 			"pagePrompt": "Restyle this page as flat design: solid areas of bright color, simple geometric shapes and icons, a plain sans-serif typeface, and no shadows, gradients, outlines or textures."
 		},
@@ -428,7 +428,7 @@
 			"base": 6,
 			"name": "Liquid Glass",
 			"aka": "Refracting glass, clear glass, iOS 26 look",
-			"desc": "Clear glass that bends what is behind it at the edges, with bright rims. Apple's look since 2025. Glassmorphism blurs its background, this one keeps it sharp.",
+			"desc": "Clear glass that bends what is behind it at the edges, with bright rims. Apple’s look since 2025. Glassmorphism blurs its background, this one keeps it sharp.",
 			"prompt": "liquid glass interface, clear thick glass shapes that bend the colorful background at their edges, bright rims, glass drops moving slowly",
 			"pagePrompt": "Restyle this page in Liquid Glass: a colorful wallpaper, a menu and buttons made of clear thick glass that bends the background at its edges, bright thin rims, and pill shapes."
 		},
@@ -488,7 +488,7 @@
 			"base": 6,
 			"name": "Blueprint",
 			"aka": "Architectural drafting, cyanotype",
-			"desc": "White linework on a blue grid, like an architect's plan. Good for showing how something is built.",
+			"desc": "White linework on a blue grid, like an architect’s plan. Good for showing how something is built.",
 			"prompt": "blueprint style, white line drawing on blue grid paper, outlines that draw themselves, drafting labels",
 			"pagePrompt": "Restyle this page as a blueprint: a blue background with a fine white grid, thin white outlines instead of filled boxes, measurement marks and small capital-letter labels."
 		},
@@ -1068,7 +1068,7 @@
 			"base": 4,
 			"name": "Material Design",
 			"aka": "Google Material, Android look, paper and ink",
-			"desc": "Google's design system: sheets of paper stacked in layers, soft shadows that show their height, bold color and ripples on touch.",
+			"desc": "Google’s design system: sheets of paper stacked in layers, soft shadows that show their height, bold color and ripples on touch.",
 			"prompt": "material design interface, layered paper sheets with soft shadows, bold purple and teal, round floating button, ripple on tap",
 			"pagePrompt": "Restyle this page in Material Design: a bold color bar on top, white cards lifted by soft shadows, a round floating button, ripples on press, and Roboto for all text."
 		},

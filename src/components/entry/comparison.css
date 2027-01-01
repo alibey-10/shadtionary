@@ -5,7 +5,7 @@
  */
 .cmp-vs {
 	font-style: normal;
-	font-weight: var(--pl-weight-text);
+	font-weight: var(--pl-weight-def);
 	color: var(--pl-n4);
 }
 
@@ -96,23 +96,25 @@
 	text-align: center;
 }
 .cmp-id > h1 {
+	font-family: var(--pl-font-word);
 	font-size: clamp(36px, 4.4vw, 64px);
-	line-height: 1.02;
-	font-weight: var(--pl-weight-title);
-	letter-spacing: -0.03em;
+	line-height: 1.08;
+	font-weight: var(--pl-weight-word);
+	letter-spacing: var(--pl-track-word);
 	text-wrap: balance;
 }
 .cmp-id > p {
-	max-width: 62ch;
+	font-family: var(--pl-font-word);
+	max-width: 36.4em;
 	margin-top: 16px;
-	font-size: var(--pl-text-xl);
-	line-height: 1.5;
-	font-weight: var(--pl-weight-text);
+	font-size: var(--pl-text-def);
+	line-height: 1.45;
+	font-weight: var(--pl-weight-def);
 	color: var(--pl-ink-soft);
 	text-wrap: balance;
 }
 .cmp-id > p strong {
-	font-weight: var(--pl-weight-strong);
+	font-weight: var(--pl-weight-sub);
 	color: var(--pl-ink);
 }
 .cmp-subjects {
@@ -259,10 +261,11 @@
 	row-gap: 0;
 }
 .cmp-use > h3 {
-	font-size: 18px;
+	font-family: var(--pl-font-word);
+	font-size: 20px;
 	line-height: 1.2;
-	font-weight: var(--pl-weight-title);
-	letter-spacing: -0.015em;
+	font-weight: var(--pl-weight-sub);
+	letter-spacing: var(--pl-track-sub);
 }
 .cmp-use > p {
 	margin-top: 8px;
@@ -309,6 +312,9 @@
 	}
 }
 @media (max-width: 859px) {
+	.cmp-subjects .lcard-name {
+		font-size: 22px;
+	}
 	.cmp-top {
 		padding-block: 8px 12px;
 	}

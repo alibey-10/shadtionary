@@ -14,7 +14,7 @@ A **switch** works the moment you flip it, while a **checkbox** is an answer tha
 
 **Ticking what applies**, then saving or sending:
 
-- **Agreeing** — "I accept the terms" before you sign up
+- **Agreeing** — “I accept the terms” before you sign up
 - **Filters** — several brands or sizes, then Apply
 - **Picking rows** — select emails or orders to act on
 - **Extras** — toppings, add-ons or topics you like

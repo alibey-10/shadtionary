@@ -496,12 +496,14 @@ html:has([data-stuck]) .siteglass:not([data-stuck] > *) {
 .finder-preview .syn-chip {
 	background: var(--pl-btn-hover);
 }
-.finder-preview b {
+/* Only its own name: the picture above has bold words too. */
+.finder-about > b {
+	font-family: var(--pl-font-word);
 	display: block;
-	font-size: 18px;
-	font-weight: var(--pl-weight-title);
+	font-size: 20px;
+	font-weight: var(--pl-weight-sub);
 	color: var(--pl-ink);
-	letter-spacing: -0.01em;
+	letter-spacing: var(--pl-track-sub);
 }
 .finder-about {
 	margin-top: 14px;
@@ -532,6 +534,7 @@ html:has([data-stuck]) .siteglass:not([data-stuck] > *) {
 	border-bottom: 1px solid var(--pl-line);
 }
 .finder-hint b {
+	font-family: var(--font-sans);
 	font-size: 18px;
 	font-weight: var(--pl-weight-title);
 	letter-spacing: -0.01em;
@@ -845,12 +848,12 @@ html:has([data-stuck]) .siteglass:not([data-stuck] > *) {
 	overflow-wrap: anywhere;
 }
 .lost h1 {
+	font-family: var(--pl-font-word);
 	margin-bottom: 10px;
 	font-size: clamp(32px, 3.6vw, 52px);
 	line-height: 1.05;
-	font-weight: var(--pl-weight-title);
-	font-stretch: 92%;
-	letter-spacing: -0.025em;
+	font-weight: var(--pl-weight-word);
+	letter-spacing: var(--pl-track-word);
 	text-wrap: balance;
 }
 .lost code {
@@ -867,8 +870,10 @@ html:has([data-stuck]) .siteglass:not([data-stuck] > *) {
 .lost-near a {
 	display: inline-block;
 	padding: 6px 0;
+	font-family: var(--pl-font-word);
 	font-size: 20px;
-	font-weight: var(--pl-weight-title);
+	font-weight: var(--pl-weight-sub);
+	letter-spacing: var(--pl-track-sub);
 	text-decoration: underline;
 	text-decoration-color: var(--pl-a);
 	text-decoration-thickness: 3px;

@@ -16,13 +16,13 @@
 .index > * {
 	min-width: 0;
 }
-.index h2 {
-	font-size: clamp(26px, 2.5vw, 36px);
+.ihead h2 {
+	font-family: var(--pl-font-word);
+	font-size: clamp(28px, 2.8vw, 40px);
 	line-height: 1.08;
-	font-weight: var(--pl-weight-title);
+	font-weight: var(--pl-weight-word);
 	color: var(--pl-ink);
-	font-stretch: 92%;
-	letter-spacing: -0.025em;
+	letter-spacing: var(--pl-track-word);
 }
 .iall {
 	padding: 8px 0;
@@ -58,15 +58,18 @@
 	display: grid;
 	grid-template-columns: 240px minmax(0, 1fr);
 	gap: 14px 44px;
+}
+.ikind + .ikind {
 	padding-top: 22px;
 	border-top: 1px solid var(--pl-line);
 }
 .ikind h3 {
 	padding-top: 5px;
-	font-size: 20px;
+	font-family: var(--pl-font-word);
+	font-size: 22px;
 	line-height: 1.2;
-	font-weight: var(--pl-weight-title);
-	font-stretch: 92%;
+	font-weight: var(--pl-weight-sub);
+	letter-spacing: var(--pl-track-sub);
 	color: var(--pl-a-text);
 	text-wrap: balance;
 }
@@ -141,7 +144,7 @@
 	.ikinds {
 		gap: 26px;
 	}
-	.ikind {
+	.ikind + .ikind {
 		padding-top: 16px;
 	}
 	.ikind ul {

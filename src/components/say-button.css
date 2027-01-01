@@ -16,6 +16,12 @@
 .mdetail .say {
 	margin-left: 8px;
 }
+/* Its em is the heading's here. "middle" is that of the small letters: lift it to
+   that of the capitals. */
+.say-line > .say {
+	font-size: inherit;
+	translate: 0 -0.1em;
+}
 .say[data-state="playing"],
 .pbtn.ghost.say[data-state="playing"] {
 	color: var(--pl-a-text);

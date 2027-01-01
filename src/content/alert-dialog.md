@@ -1,4 +1,4 @@
-An alert dialog is a small box that stops you with one question, such as "Delete this file?", and stays until you answer it.
+An alert dialog is a small box that stops you with one question, such as “Delete this file?”, and stays until you answer it.
 
 Use it before something that cannot be undone. A [Dialog](/content/dialog) for other tasks can be closed with a click outside, and this one cannot.
 

@@ -16,30 +16,32 @@
 	border-bottom: 1px solid var(--pl-line);
 }
 .ghead h1 {
+	font-family: var(--pl-font-word);
 	font-size: clamp(36px, 4.6vw, 66px);
-	line-height: 1;
-	font-weight: var(--pl-weight-title);
-	font-stretch: 92%;
-	letter-spacing: -0.03em;
+	line-height: 1.08;
+	font-weight: var(--pl-weight-word);
+	letter-spacing: var(--pl-track-word);
 	color: var(--pl-ink);
 	text-wrap: balance;
 }
 .ghead p {
-	max-width: 58ch;
+	font-family: var(--pl-font-word);
+	max-width: 34.3em;
 	margin-top: 16px;
-	font-size: var(--pl-text-xl);
-	line-height: 1.48;
-	font-weight: var(--pl-weight-text);
+	font-size: var(--pl-text-def);
+	line-height: 1.45;
+	font-weight: var(--pl-weight-def);
 	color: var(--pl-ink-soft);
 	text-wrap: balance;
 }
 /* The topic, above a title that does not name it. */
 .ghead .gover {
+	font-family: var(--font-sans);
 	margin: 0 0 14px;
-	font-size: 24px;
+	font-size: 18px;
 	line-height: 1.2;
-	font-weight: var(--pl-weight-strong);
-	letter-spacing: -0.015em;
+	font-weight: var(--pl-weight-label);
+	letter-spacing: -0.005em;
 }
 .gflip {
 	gap: 11px;
@@ -99,11 +101,11 @@
 	align-self: start;
 }
 .gname h2 {
-	font-size: 24px;
+	font-family: var(--pl-font-word);
+	font-size: clamp(24px, 1.9vw, 28px);
 	line-height: 1.08;
-	font-weight: var(--pl-weight-title);
-	font-stretch: 92%;
-	letter-spacing: -0.02em;
+	font-weight: var(--pl-weight-sub);
+	letter-spacing: var(--pl-track-sub);
 	color: var(--pl-ink);
 	text-wrap: balance;
 }
@@ -243,7 +245,7 @@
 	}
 	.ghead .gover {
 		margin: 0 0 12px;
-		font-size: 20px;
+		font-size: 17px;
 	}
 	.gflip {
 		margin-top: 20px;

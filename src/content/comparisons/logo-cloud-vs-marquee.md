@@ -14,7 +14,7 @@ A **logo cloud** stands still so you can look for a name, while a **marquee** ke
 
 A **short, chosen set** that people can take in at once:
 
-- **Below the headline** — a "Trusted by" row with well-known customers
+- **Below the headline** — a “Trusted by” row with well-known customers
 - **Integrations** — the tools a product works with
 - **Partners and sponsors** — the companies behind an event
 - **Press** — the newspapers and sites that wrote about you

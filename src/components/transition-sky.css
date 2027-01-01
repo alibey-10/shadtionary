@@ -14,7 +14,7 @@
 	--sheet: clamp(84px, 11.6vw, 190px);
 	/* From the middle of the page to the middle of a sheet at rest. */
 	--away: calc(var(--title) * 7.6 + var(--sheet) * 0.56);
-	--rest-top: calc(var(--above) + 43px + var(--title) * 0.3);
+	--rest-top: calc(var(--above) + 36px + var(--title) * 0.3);
 	/* Up to the middle of the button, which is 48px high. */
 	--hold: calc(var(--below) + 24px);
 	position: relative;

@@ -15,15 +15,15 @@ An **alert** is a message inside the page that you can read and ignore, while a 
 **Telling people something** while they work:
 
 - **Errors in a form** — what went wrong and where
-- **Warnings** — "Your trial ends in 3 days"
+- **Warnings** — “Your trial ends in 3 days”
 - **Service news** — planned maintenance or an outage
-- **Good news that should stay** — "Payment received"
+- **Good news that should stay** — “Payment received”
 
 ## Common use cases for Dialog
 
 **Stopping for an answer** or a short task:
 
-- **Confirming** — "Delete this project?"
+- **Confirming** — “Delete this project?”
 - **Unsaved changes** — save, discard or go back
 - **Short forms** — invite a person, rename a file
 - **Permission or terms** — something people must accept first

@@ -40,9 +40,7 @@ export function WordIndex() {
 	return (
 		<section className="index" aria-label="Every component">
 			<div className="igroup">
-				<div className="ihead">
-					<h2>{components.length} components</h2>
-				</div>
+				<h2 className="sr-only">Components</h2>
 				<div className="ikinds" onPointerLeave={close}>
 					{byGroup.map(({ id, name, items }) => (
 						<div key={id} className="ikind">

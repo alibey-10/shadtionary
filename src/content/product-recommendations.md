@@ -1,4 +1,4 @@
-Product recommendations are a row of other products that fit the one you are looking at, often under a line such as "You may also like".
+Product recommendations are a row of other products that fit the one you are looking at, often under a line such as “You may also like”.
 
 Use them below a product or in the cart, when people already know what they want and may need something with it.
 
