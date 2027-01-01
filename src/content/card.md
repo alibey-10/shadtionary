@@ -1,4 +1,4 @@
-A card is a box that keeps everything about one thing together: a picture, a title, a short text and a button. You usually see several alike in a row or grid.
+A card is a box that keeps everything about one thing together: an image, a title, a short text and a button. You usually see several alike in a row or grid.
 
 Use one card per item, such as a product, an article or a person, so people can scan and compare them. A border, a background or a shadow sets the card apart from the page.
 

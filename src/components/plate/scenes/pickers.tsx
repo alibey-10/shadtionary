@@ -444,7 +444,7 @@ function ColorPart() {
 				}}
 			>
 				<i
-					data-s="Handle"
+					data-s="Thumb"
 					data-side="right"
 					style={{
 						left: `${color.s * 100}%`,
@@ -465,7 +465,7 @@ function ColorPart() {
 			/>
 			<div className="fx">
 				<i data-s="Preview" className="patch" style={{ background: hex }} />
-				<span data-s="Code field" className="fld fr">
+				<span data-s="Hex field" className="fld fr">
 					<input
 						aria-label="Color code"
 						spellCheck={false}
@@ -507,7 +507,7 @@ function RadioCardsPart() {
 	return (
 		<div ref={ref} className="bare">
 			<fieldset data-p="radio-cards" className="rcs" data-ax="1" data-ay=".62">
-				<legend data-s="Question" data-side="left">
+				<legend data-s="Group label" data-side="left">
 					How often will you fly with us?
 				</legend>
 				{CLUBS.map(([icon, title, text, price], i) => (
@@ -539,7 +539,7 @@ function RadioCardsPart() {
 								size={22}
 							/>
 							<i
-								data-s={i === 2 ? "Round mark" : undefined}
+								data-s={i === 2 ? "Radio button" : undefined}
 								data-side="right"
 								className="gap"
 							>

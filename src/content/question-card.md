@@ -16,7 +16,7 @@ The AI uses it when it needs to know more before it goes on. Picking an answer i
 | **Progress** | Which question it is, if there are several |
 | **Option** | One answer, ready to pick |
 | **Description** | What it would mean, in a few words |
-| **Own answer** | Field for something that is not on the list |
+| **Custom answer field** | Field for something that is not on the list |
 | **Skip button** | Lets the AI decide |
 | **Send button** | Gives the answer, or goes to the next question |
 

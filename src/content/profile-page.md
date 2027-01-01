@@ -1,4 +1,4 @@
-A profile page is a page about one person, with a picture, a name, a few numbers and what they have made or posted.
+A profile page is a page about one person, with an image, a name, a few numbers and what they have made or posted.
 
 Use it wherever people meet each other in an app. The small version that appears when you point at a name is a [Hover Card](/content/hover-card).
 
@@ -14,11 +14,11 @@ Use it wherever people meet each other in an app. The small version that appears
 
 | Part | Role |
 |------|------|
-| **Cover** | Wide picture at the top |
+| **Cover image** | Wide picture at the top |
 | **Avatar** | Picture of the person, over its edge |
 | **Name** | Name and short name with @ |
 | **Bio** | One or two sentences about the person |
-| **Numbers** | Posts, followers and the like |
+| **Stats** | Posts, followers and the like |
 | **Follow button** | What visitors do here most |
 
 ## Common use cases

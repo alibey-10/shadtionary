@@ -16,8 +16,8 @@ Use it in long forms, together with a [Field Error](/content/field-error) under 
 |------|------|
 | **Box** | Stands out, right above the form |
 | **Title** | How many things need another look |
-| **Link to field** | Names one mistake and jumps to it |
-| **Marked field** | The field itself, with a colored edge |
+| **Error link** | Names one mistake and jumps to it |
+| **Invalid field** | The field itself, with a colored edge |
 
 ## Common use cases
 

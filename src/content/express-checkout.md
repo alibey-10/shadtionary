@@ -16,7 +16,7 @@ Use it above the [Checkout Form](/content/checkout-form), for people who have su
 |------|------|
 | **Heading** | Says that this is the short way |
 | **Wallet button** | Opens one wallet, in its own look |
-| **Or line** | Divides it from the long way, the form |
+| **Or divider** | Divides it from the long way, the form |
 
 ## Common use cases
 

@@ -15,10 +15,10 @@ Use it when people look at what is planned. To choose a single day, a [Calendar]
 | Part | Role |
 |------|------|
 | **Day header** | Name and date of each day |
-| **Time column** | The hours, down the side |
+| **Time axis** | The hours, down the side |
 | **Event** | One appointment, as a block |
-| **Now line** | Line that shows the time right now |
-| **View switch** | Changes between day, week and month |
+| **Current time indicator** | Line that shows the time right now |
+| **View switcher** | Changes between day, week and month |
 | **Today button** | Brings you back to today |
 
 ## Common use cases

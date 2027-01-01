@@ -17,9 +17,9 @@ Use it as the last part of the [Checkout Form](/content/checkout-form), or alone
 | **Payment method** | One way to pay; the chosen one is open |
 | **Card number field** | The long number, in groups of four |
 | **Card logo** | Shows which kind of card it is |
-| **Expiry field** | Month and year until the card is valid |
+| **Expiration date field** | Month and year until the card is valid |
 | **Security code field** | The three or four digits on the card |
-| **Safety note** | Says who sees these numbers |
+| **Security note** | Says who sees these numbers |
 
 ## Common use cases
 

@@ -15,14 +15,14 @@ It helps people find the plan that fits them. Most have three plans and point ou
 
 | Part | Role |
 |------|------|
-| **PricingTable** (Root) | The whole block of plans |
+| **Pricing table** (Root) | The whole block of plans |
 | **Heading** | Short title above the plans |
-| **BillingToggle** | Switches all prices between paying monthly and yearly |
+| **Billing toggle** | Switches all prices between paying monthly and yearly |
 | **Plan** | One offer, with everything that belongs to it |
-| **PlanName** | What the plan is called |
+| **Plan name** | What the plan is called |
 | **Price** | The amount, and how often you pay it |
-| **FeatureList** | What you get in this plan |
-| **HighlightedPlan** | The plan that is pointed out, by color or size |
+| **Feature list** | What you get in this plan |
+| **Highlighted plan** | The plan that is pointed out, by color or size |
 | **Badge** | Small label on that plan, such as Most popular |
 | **Action** | Button that chooses the plan |
 

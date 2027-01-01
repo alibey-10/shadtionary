@@ -19,7 +19,7 @@ Use it when the video is the content. A silent film behind a headline is a backg
 | **Time** | How far it is, and how long |
 | **Volume button** | Turns the sound off and on |
 | **Captions button** | Shows what is said as text |
-| **Full screen button** | Makes it as big as the screen |
+| **Fullscreen button** | Makes it as big as the screen |
 
 ## Common use cases
 

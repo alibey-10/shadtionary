@@ -290,7 +290,7 @@ function TimePart() {
 							</button>
 						))}
 					</div>
-					<div data-s="Day half" data-side="right" data-ay=".2">
+					<div data-s="AM/PM toggle" data-side="right" data-ay=".2">
 						{["AM", "PM"].map((half) => (
 							<button
 								key={half}
@@ -362,7 +362,7 @@ function SlotPart() {
 							: i === SLOTS.findIndex((_, n) => n !== at && !isTaken(day, n))
 								? "Time slot"
 								: i === SLOTS.findIndex((_, n) => n > 2 && isTaken(day, n))
-									? "Taken slot"
+									? "Unavailable slot"
 									: undefined;
 					return (
 						<button

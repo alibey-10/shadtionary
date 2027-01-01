@@ -1,4 +1,4 @@
-Product reviews are the opinions of people who bought a product: the average score, a bar for each number of stars, and what they wrote.
+Product reviews are the opinions of people who bought a product: the average rating, a bar for each number of stars, and what they wrote.
 
 Use them on the page of a product, with good and bad ones. A few picked quotes on a home page are [Testimonials](/content/testimonials).
 
@@ -15,13 +15,13 @@ Use them on the page of a product, with good and bad ones. A few picked quotes o
 
 | Part | Role |
 |------|------|
-| **Average score** | All stars in one number |
+| **Average rating** | All stars in one number |
 | **Review count** | How many people rated it |
-| **Star bars** | How many gave five stars, four and so on |
-| **Write button** | Opens the form for your own review |
+| **Rating distribution** | How many gave five stars, four and so on |
+| **Write a review button** | Opens the form for your own review |
 | **Review** | Stars, title and text from one person |
 | **Customer photos** | Pictures the buyer took |
-| **Buyer mark** | Shows that this person really bought it |
+| **Verified buyer badge** | Shows that this person really bought it |
 | **Helpful button** | Votes a review up |
 
 ## Common use cases

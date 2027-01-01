@@ -14,9 +14,9 @@ Use it when people like the idea but cannot picture what happens after they clic
 
 | Part | Role |
 |------|------|
-| **Number** | Shows the order |
+| **Step number** | Shows the order |
 | **Step title** | What you do, in two or three words |
-| **Step text** | One sentence about it |
+| **Step description** | One sentence about it |
 | **Connector** | Line that leads to the next step |
 
 ## Common use cases

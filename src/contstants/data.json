@@ -1,5 +1,85 @@
 [
 	{
+		"slug": "size-selector",
+		"title": "Size Selector",
+		"group": "shop",
+		"description": "A size selector is a toggle group for sizes: a row of buttons such as S, M and L, where the one you picked stays pressed.",
+		"alsoCalled": ["size picker", "size buttons", "size options"],
+		"tags": []
+	},
+	{
+		"slug": "product-faq",
+		"title": "Product FAQ",
+		"group": "shop",
+		"description": "A product FAQ is an accordion with the questions people ask about one product and their answers.",
+		"alsoCalled": [
+			"product questions",
+			"product Q&A",
+			"collapsible product info"
+		],
+		"tags": []
+	},
+	{
+		"slug": "product-details-tabs",
+		"title": "Product Details Tabs",
+		"group": "shop",
+		"description": "Product details tabs are a set of tabs on the page of a product, such as Details, Care and Delivery.",
+		"alsoCalled": [
+			"product tabs",
+			"product information tabs",
+			"description tabs"
+		],
+		"tags": []
+	},
+	{
+		"slug": "mega-menu",
+		"title": "Mega Menu",
+		"group": "shop",
+		"description": "A mega menu is a navigation menu with a wide panel of links, often in columns, that shows every department of a shop.",
+		"alsoCalled": ["mega dropdown", "category menu", "department menu"],
+		"tags": []
+	},
+	{
+		"slug": "product-search",
+		"title": "Product Search",
+		"group": "shop",
+		"description": "A product search is a search bar that looks through everything a shop sells.",
+		"alsoCalled": ["shop search", "store search", "catalog search"],
+		"tags": []
+	},
+	{
+		"slug": "store-header",
+		"title": "Store Header",
+		"group": "shop",
+		"description": "A store header is the site header of a shop: the strip across the top with the logo, the departments, the product search and the bag.",
+		"alsoCalled": ["shop header", "ecommerce header", "header with a cart"],
+		"tags": []
+	},
+	{
+		"slug": "add-to-cart-button",
+		"title": "Add to Cart Button",
+		"group": "shop",
+		"description": "An add to cart button is a button that puts a product in the bag, often with the price on it.",
+		"alsoCalled": ["add to bag button", "add to basket button", "buy button"],
+		"tags": []
+	},
+	{
+		"slug": "quantity-selector",
+		"title": "Quantity Selector",
+		"group": "shop",
+		"description": "A quantity selector is a number field for how many of a product you want, with a minus and a plus button.",
+		"alsoCalled": ["quantity stepper", "quantity picker", "quantity input"],
+		"tags": []
+	},
+	{
+		"slug": "delivery-options",
+		"title": "Delivery Options",
+		"group": "shop",
+		"description": "Delivery options are a set of radio cards at the checkout, each with a way to get the order, how long it takes and what it costs.",
+		"alsoCalled": ["shipping options", "shipping methods", "delivery methods"],
+		"tags": []
+	},
+	{
 		"slug": "artifact-panel",
 		"title": "Artifact Panel",
 		"group": "ai",
@@ -174,16 +254,17 @@
 		"slug": "product-card",
 		"title": "Product Card",
 		"group": "shop",
-		"description": "A product card is a box about one product in a shop: a picture, the name, the price and often a button to add it to the bag.",
+		"description": "A product card is a box about one product in a shop: an image, the name, the price and often a button to add it to the bag.",
 		"alsoCalled": ["product tile", "item card"],
 		"tags": []
 	},
 	{
-		"slug": "price",
-		"title": "Price",
+		"slug": "product-price",
+		"title": "Product Price",
 		"group": "shop",
-		"description": "A price shows what something costs now and, in a sale, the old price crossed out and how much you save.",
+		"description": "A product price is the price of one thing in a shop: what it costs now and, in a sale, the old price crossed out and how much you save.",
 		"alsoCalled": [
+			"price",
 			"sale price",
 			"compare-at price",
 			"strikethrough price",
@@ -200,11 +281,11 @@
 		"tags": []
 	},
 	{
-		"slug": "quick-view",
-		"title": "Quick View",
+		"slug": "product-quick-view",
+		"title": "Product Quick View",
 		"group": "shop",
-		"description": "A quick view is a small window that shows a product without leaving the list.",
-		"alsoCalled": ["product quick view", "quick look", "quick shop"],
+		"description": "A product quick view is a quick view of one product: a small window that shows it without leaving the list.",
+		"alsoCalled": ["quick view", "quick look", "quick shop"],
 		"tags": []
 	},
 	{
@@ -221,28 +302,34 @@
 		"tags": []
 	},
 	{
-		"slug": "filter-panel",
-		"title": "Filter Panel",
+		"slug": "product-filters",
+		"title": "Product Filters",
 		"group": "shop",
-		"description": "A filter panel is a column of checkboxes, sliders and other choices that narrows a long list down to what fits.",
-		"alsoCalled": ["filter sidebar", "facets", "faceted search", "refine by"],
-		"tags": []
-	},
-	{
-		"slug": "filter-chips",
-		"title": "Filter Chips",
-		"group": "shop",
-		"description": "Filter chips are a row of small pills above a list that show which filters are on, each with an x to take it off.",
-		"alsoCalled": ["applied filters", "active filters", "removable chips"],
-		"tags": []
-	},
-	{
-		"slug": "search-suggestions",
-		"title": "Search Suggestions",
-		"group": "shop",
-		"description": "Search suggestions are a list of words and products that shows up under a search field while you type.",
+		"description": "Product filters are a filter panel: a column of checkboxes, sliders and other choices that narrows a long list down to what fits.",
 		"alsoCalled": [
-			"predictive search",
+			"filter panel",
+			"filter sidebar",
+			"facets",
+			"faceted search",
+			"refine by"
+		],
+		"tags": []
+	},
+	{
+		"slug": "applied-filters",
+		"title": "Applied Filters",
+		"group": "shop",
+		"description": "Applied filters are a row of filter chips above a list that show which filters are on, each with an x to take it off.",
+		"alsoCalled": ["filter chips", "active filters", "removable chips"],
+		"tags": []
+	},
+	{
+		"slug": "predictive-search",
+		"title": "Predictive Search",
+		"group": "shop",
+		"description": "Predictive search is a list of search suggestions, both words and products, that shows up under a search field while you type.",
+		"alsoCalled": [
+			"search suggestions",
 			"instant search",
 			"search autocomplete"
 		],
@@ -252,23 +339,23 @@
 		"slug": "category-grid",
 		"title": "Category Grid",
 		"group": "shop",
-		"description": "A category grid is a set of pictures with names that lead to the main groups of products in a shop.",
+		"description": "A category grid is a set of images with names that lead to the main groups of products in a shop.",
 		"alsoCalled": ["collection list", "shop by category", "category tiles"],
 		"tags": []
 	},
 	{
-		"slug": "image-hotspots",
-		"title": "Image Hotspots",
+		"slug": "product-hotspots",
+		"title": "Product Hotspots",
 		"group": "shop",
-		"description": "Image hotspots are a few small dots on a photo that open a product or a note when you click them.",
-		"alsoCalled": ["shoppable image", "shop the look", "product hotspots"],
+		"description": "Product hotspots are a set of image hotspots: small dots on a photo that open a product or a note when you click them.",
+		"alsoCalled": ["image hotspots", "shoppable image", "shop the look"],
 		"tags": []
 	},
 	{
 		"slug": "product-gallery",
 		"title": "Product Gallery",
 		"group": "shop",
-		"description": "A product gallery is one big product picture with small ones next to it that switch it.",
+		"description": "A product gallery is a carousel for the images of one product: one large slide, with thumbnails or dots next to it.",
 		"alsoCalled": ["product images", "thumbnail gallery", "media gallery"],
 		"tags": []
 	},
@@ -286,11 +373,11 @@
 		"tags": []
 	},
 	{
-		"slug": "swatch-picker",
-		"title": "Swatch Picker",
+		"slug": "color-swatches",
+		"title": "Color Swatches",
 		"group": "shop",
-		"description": "A swatch picker is a row of small color dots or fabric samples for choosing a version of a product.",
-		"alsoCalled": ["color swatches", "variant picker", "variation selector"],
+		"description": "Color swatches are a swatch picker: a row of small color dots or fabric samples for choosing a version of a product.",
+		"alsoCalled": ["swatch picker", "variant picker", "variation selector"],
 		"tags": []
 	},
 	{
@@ -305,7 +392,7 @@
 		"slug": "product-reviews",
 		"title": "Product Reviews",
 		"group": "shop",
-		"description": "Product reviews are the opinions of people who bought a product: the average score, a bar for each number of stars, and what they wrote.",
+		"description": "Product reviews are the opinions of people who bought a product: the average rating, a bar for each number of stars, and what they wrote.",
 		"alsoCalled": [
 			"ratings and reviews",
 			"customer reviews",
@@ -434,13 +521,7 @@
 		"title": "Number Field",
 		"group": "forms",
 		"description": "A number field is a field for a number with a minus and a plus button next to it.",
-		"alsoCalled": [
-			"quantity selector",
-			"number input",
-			"quantity stepper",
-			"counter",
-			"spin button"
-		],
+		"alsoCalled": ["number input", "counter", "spin button"],
 		"tags": []
 	},
 	{
@@ -572,7 +653,7 @@
 		"slug": "announcement-bar",
 		"title": "Announcement Bar",
 		"group": "sections",
-		"description": "An announcement bar is a thin strip above the header of a website with one piece of news, such as a sale, an event or a new version.",
+		"description": "An announcement bar is an alert for the whole site: a thin strip above the header with one piece of news, such as a sale, an event or a new version.",
 		"alsoCalled": ["promo bar", "top banner", "hello bar"],
 		"tags": []
 	},
@@ -692,7 +773,7 @@
 		"slug": "blog-section",
 		"title": "Blog Section",
 		"group": "sections",
-		"description": "A blog section is a group of the newest articles, each with a picture, a title and a date, that leads to the whole blog.",
+		"description": "A blog section is a group of the newest articles, each with an image, a title and a date, that leads to the whole blog.",
 		"alsoCalled": ["latest posts", "article grid", "post grid"],
 		"tags": []
 	},
@@ -732,7 +813,7 @@
 		"slug": "project-grid",
 		"title": "Project Grid",
 		"group": "sections",
-		"description": "A project grid is a set of large pictures of finished work, each with a name and a year, that lead to the full story.",
+		"description": "A project grid is a set of large images of finished work, each with a name and a year, that lead to the full story.",
 		"alsoCalled": ["portfolio grid", "selected work", "work showcase"],
 		"tags": []
 	},
@@ -889,7 +970,7 @@
 		"slug": "profile-page",
 		"title": "Profile Page",
 		"group": "sections",
-		"description": "A profile page is a page about one person, with a picture, a name, a few numbers and what they have made or posted.",
+		"description": "A profile page is a page about one person, with an image, a name, a few numbers and what they have made or posted.",
 		"alsoCalled": ["user profile", "profile header", "profile card"],
 		"tags": []
 	},
@@ -897,7 +978,7 @@
 		"slug": "image-gallery",
 		"title": "Image Gallery",
 		"group": "content",
-		"description": "An image gallery is a set of pictures in even rows, all cut to the same shape.",
+		"description": "An image gallery is a set of images in even rows, all cut to the same shape.",
 		"alsoCalled": ["photo grid", "photo gallery", "image grid"],
 		"tags": []
 	},
@@ -929,7 +1010,7 @@
 		"slug": "before-after-slider",
 		"title": "Before/After Slider",
 		"group": "content",
-		"description": "A before/after slider is a pair of pictures on top of each other, with a handle you drag to see more of one or the other.",
+		"description": "A before/after slider is a pair of images on top of each other, with a handle you drag to see more of one or the other.",
 		"alsoCalled": [
 			"image comparison slider",
 			"comparison slider",
@@ -1155,7 +1236,7 @@
 		"slug": "avatar",
 		"title": "Avatar",
 		"group": "content",
-		"description": "An avatar is a small picture, usually round, that stands for one person.",
+		"description": "An avatar is a small image, usually round, that stands for one person.",
 		"alsoCalled": ["profile picture", "profile photo", "user icon"],
 		"tags": ["<Avatar />"]
 	},
@@ -1271,7 +1352,7 @@
 		"slug": "hero",
 		"title": "Hero",
 		"group": "sections",
-		"description": "A hero is the large block at the very top of a page that says what the page is about, usually with a headline, a button and a picture.",
+		"description": "A hero is the large block at the very top of a page that says what the page is about, usually with a headline, a button and an image.",
 		"alsoCalled": ["hero section", "hero banner", "hero image", "jumbotron"],
 		"tags": []
 	},
@@ -1383,7 +1464,7 @@
 		"slug": "full-bleed",
 		"title": "Full-bleed Section",
 		"group": "sections",
-		"description": "A full-bleed section is a picture, video or color that runs to both edges of the screen, with no margins at the sides.",
+		"description": "A full-bleed section is an image, video or color that runs to both edges of the screen, with no margins at the sides.",
 		"alsoCalled": [
 			"full-width section",
 			"edge-to-edge image",
@@ -1395,7 +1476,7 @@
 		"slug": "split-layout",
 		"title": "Split Layout",
 		"group": "sections",
-		"description": "A split layout is a section cut into two halves side by side, usually words on one side and a picture on the other.",
+		"description": "A split layout is a section cut into two halves side by side, usually words on one side and an image on the other.",
 		"alsoCalled": [
 			"split screen",
 			"split hero",
@@ -1408,7 +1489,7 @@
 		"slug": "zigzag-layout",
 		"title": "Zigzag Layout",
 		"group": "sections",
-		"description": "A zigzag layout is a stack of rows with a picture and a text, where the picture changes sides from row to row.",
+		"description": "A zigzag layout is a stack of rows with an image and a text, where the image changes sides from row to row.",
 		"alsoCalled": [
 			"alternating rows",
 			"alternating layout",
@@ -1988,7 +2069,7 @@
 		"slug": "masonry-layout",
 		"title": "Masonry Layout",
 		"group": "sections",
-		"description": "A masonry layout is a set of columns filled with pictures or cards of different heights, with no holes between them.",
+		"description": "A masonry layout is a set of columns filled with images or cards of different heights, with no holes between them.",
 		"alsoCalled": [
 			"masonry grid",
 			"Pinterest layout",
@@ -2043,7 +2124,7 @@
 		"slug": "hover-card",
 		"title": "Hover Card",
 		"group": "overlays",
-		"description": "A hover card is a small preview that appears when you rest the mouse on a link, a name or a picture.",
+		"description": "A hover card is a small preview that appears when you rest the mouse on a link, a name or an image.",
 		"alsoCalled": [
 			"preview card",
 			"link preview",
@@ -2205,7 +2286,7 @@
 		"title": "Navigation Menu",
 		"group": "menus",
 		"description": "A navigation menu is a site menu in which some links open a panel with more links, often called a mega menu when the panel is wide.",
-		"alsoCalled": ["mega menu", "flyout menu", "nav menu", "site menu"],
+		"alsoCalled": ["flyout menu", "nav menu", "site menu"],
 		"tags": ["<nav />"]
 	},
 	{
@@ -2418,7 +2499,7 @@
 		"slug": "carousel",
 		"title": "Carousel",
 		"group": "content",
-		"description": "A carousel is a row of pictures or cards that shows one or a few at a time.",
+		"description": "A carousel is a row of images or cards that shows one or a few at a time.",
 		"alsoCalled": [
 			"image slider",
 			"slideshow",
@@ -2470,7 +2551,7 @@
 		"slug": "card",
 		"title": "Card",
 		"group": "content",
-		"description": "A card is a box that keeps everything about one thing together: a picture, a title, a short text and a button.",
+		"description": "A card is a box that keeps everything about one thing together: an image, a title, a short text and a button.",
 		"alsoCalled": ["tile", "panel", "content card"],
 		"tags": []
 	},

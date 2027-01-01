@@ -15,7 +15,7 @@ Use them in the [Footer](/content/footer) or on a contact page. Buttons that pos
 |------|------|
 | **Icon** | Logo of the other site |
 | **Icon link** | Opens your profile there |
-| **Hidden name** | Says the name to screen readers |
+| **Accessible name** | Says the name to screen readers |
 
 ## Common use cases
 

@@ -19,7 +19,7 @@ It clears up the last doubts before people buy or sign up. The questions often o
 | **Question** | What people ask, in their own words |
 | **Answer** | A short reply, right below its question |
 | **Indicator** | Plus or minus sign that shows whether the answer is open |
-| **ContactLink** | Where to ask if your question is not in the list |
+| **Contact link** | Where to ask if your question is not in the list |
 
 ## Common use cases
 

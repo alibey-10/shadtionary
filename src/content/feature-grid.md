@@ -14,12 +14,12 @@ All items have the same size, so none is more important than another. When some 
 
 | Part | Role |
 |------|------|
-| **FeatureGrid** (Root) | The whole block of features |
+| **Feature grid** (Root) | The whole block of features |
 | **Heading** | Sums up what all the features have in common |
 | **Feature** | One item: icon, title and text |
 | **Icon** | Small drawing that helps you find an item again |
-| **FeatureTitle** | Names the feature in two to four words |
-| **FeatureText** | One or two sentences on why it helps |
+| **Feature title** | Names the feature in two to four words |
+| **Feature text** | One or two sentences on why it helps |
 
 ## Common use cases
 

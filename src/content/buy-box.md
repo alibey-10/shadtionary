@@ -20,8 +20,8 @@ Use it next to the [Product Gallery](/content/product-gallery), where it can be 
 | **Rating** | The stars, with a link to the reviews |
 | **Options** | Size, color or anything else to choose |
 | **Quantity** | How many to add |
-| **Add button** | The biggest button on the page |
-| **Stock note** | Whether it is there and when it leaves |
+| **Add to cart button** | The biggest button on the page |
+| **Stock status** | Whether it is there and when it leaves |
 
 ## Common use cases
 

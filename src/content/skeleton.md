@@ -1,4 +1,4 @@
-A skeleton is a set of gray shapes that stand where the content will be while it loads. You see the shape of the page before the words and pictures arrive.
+A skeleton is a set of gray shapes that stand where the content will be while it loads. You see the shape of the page before the words and images arrive.
 
 Use it when you know what the content will look like, such as a list of posts. If you do not, or the wait is about one small thing, use a [Spinner](/content/spinner). To show how much is done, use a [Progress Bar](/content/progress-bar).
 

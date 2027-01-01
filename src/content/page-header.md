@@ -14,12 +14,12 @@ Use it at the top of the content, below the app's own bar. The part with logo an
 
 | Part | Role |
 |------|------|
-| **Path** | Small links to the levels above |
+| **Breadcrumb** | Small links to the levels above |
 | **Title** | Name of this screen |
 | **Status** | Small mark next to the title |
-| **Meta line** | A few facts, such as who and when |
+| **Metadata** | A few facts, such as who and when |
 | **Actions** | Buttons for the whole screen |
-| **Tab row** | The parts of this screen |
+| **Tabs** | The parts of this screen |
 
 ## Common use cases
 

@@ -88,7 +88,7 @@ function KanbanPart() {
 							</div>
 						))}
 					<button
-						data-s={at ? undefined : "Add button"}
+						data-s={at ? undefined : "Add card button"}
 						data-side="left"
 						type="button"
 						className="add"
@@ -192,7 +192,7 @@ function OnboardingPart() {
 				{START.map((step, i) => (
 					<button
 						key={step}
-						data-s={i === 0 ? "Finished step" : i === 1 ? "Step" : undefined}
+						data-s={i === 0 ? "Completed step" : i === 1 ? "Step" : undefined}
 						data-side="left"
 						type="button"
 						className="fx st"
@@ -271,7 +271,7 @@ function EventsPart() {
 				>
 					<Icon of="right" size={15} />
 				</button>
-				<div data-s="View switch" data-side="right" className="seg gap">
+				<div data-s="View switcher" data-side="right" className="seg gap">
 					{["Day", "Week"].map((v) => (
 						<button
 							key={v}
@@ -299,7 +299,7 @@ function EventsPart() {
 						{DAYS[d]}
 					</b>
 				))}
-				<div data-s="Time column" data-side="left" data-ay=".7" className="hrs">
+				<div data-s="Time axis" data-side="left" data-ay=".7" className="hrs">
 					{[9, 10, 11, 12, 13].map((h) => (
 						<small key={h}>{h}:00</small>
 					))}
@@ -323,7 +323,11 @@ function EventsPart() {
 							),
 						)}
 						{d === 2 ? (
-							<i data-s="Now line" data-side="bottom" className="now" />
+							<i
+								data-s="Current time indicator"
+								data-side="bottom"
+								className="now"
+							/>
 						) : null}
 					</div>
 				))}
@@ -476,7 +480,7 @@ function TasksPart() {
 			{tasks.map((task, i) => (
 				<div
 					key={task.name}
-					data-s={i === 1 ? "Task" : task.done ? "Done task" : undefined}
+					data-s={i === 1 ? "Task" : task.done ? "Completed task" : undefined}
 					data-side="left"
 					className="fx rw"
 				>
@@ -517,7 +521,7 @@ function TasksPart() {
 					) : null}
 				</div>
 			))}
-			<div data-s="Add field" data-side="right" className="fx rw nw fr">
+			<div data-s="Add task field" data-side="right" className="fx rw nw fr">
 				<Icon of="plus" size={16} />
 				<input
 					aria-label="Add a task"
@@ -579,7 +583,7 @@ function ListPart() {
 						</small>
 					</span>
 					<span
-						data-s={i === 1 ? "End slot" : undefined}
+						data-s={i === 1 ? "Trailing element" : undefined}
 						data-side="right"
 						className="fx gap dim"
 					>
@@ -875,7 +879,7 @@ function LeaderboardPart() {
 					</b>
 					{/* biome-ignore lint/a11y/useSemanticElements: a fieldset draws its own box */}
 					<div
-						data-s="Period switch"
+						data-s="Period selector"
 						data-side="top"
 						className="ldb-sw"
 						role="group"

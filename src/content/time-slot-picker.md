@@ -18,7 +18,7 @@ Use it when only some times are free. If any time will do, use a [Time Picker](/
 | **Selected day** | The day whose times are shown |
 | **Time slot** | A free time |
 | **Selected slot** | The time you chose |
-| **Taken slot** | A time that somebody else has |
+| **Unavailable slot** | A time that somebody else has |
 | **Time zone** | Whose clock these times follow |
 | **Book button** | Takes the chosen time |
 

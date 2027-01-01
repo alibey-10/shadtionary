@@ -598,3 +598,70 @@
 		transition: none;
 	}
 }
+/* The top of a website, with its menu open over the picture. */
+.bn-nav .smn {
+	position: relative;
+	height: 316px;
+	overflow: hidden;
+}
+.bn-nav .smn .top {
+	gap: 40px;
+	height: 60px;
+	padding: 0 22px;
+	border-bottom: 2px solid var(--sc-line);
+}
+.bn-nav .smn .logo {
+	font-size: 20px;
+	font-weight: 800;
+	letter-spacing: -0.03em;
+}
+.bn-nav .smn nav {
+	display: flex;
+	gap: 6px;
+}
+.bn-nav .smn nav > span {
+	position: relative;
+}
+.bn-nav .smn nav button {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	height: 36px;
+	padding: 0 13px;
+	border-radius: 8px;
+	font-weight: 600;
+}
+.bn-nav .smn nav button:is(:hover, [aria-expanded="true"]) {
+	background: var(--pl-n1);
+}
+.bn-nav .smn nav svg {
+	transition: rotate 0.2s;
+}
+.bn-nav .smn [aria-expanded="true"] svg {
+	rotate: 180deg;
+}
+.bn-nav .smn nav i {
+	position: absolute;
+	top: 53px;
+	left: 24px;
+	z-index: 2;
+	width: 13px;
+	height: 13px;
+	border: solid var(--sc-line);
+	border-width: 2px 0 0 2px;
+	background: var(--pl-paper);
+	rotate: 45deg;
+}
+.bn-nav .smn .bg {
+	height: 254px;
+}
+.bn-nav .smn .menu {
+	position: absolute;
+	top: 72px;
+	left: 120px;
+	width: 308px;
+}
+.bn-nav .smn .menu button {
+	padding: 9px 12px;
+	line-height: 1.35;
+}

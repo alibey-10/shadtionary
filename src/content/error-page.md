@@ -18,7 +18,7 @@ Use it for every address that does not exist. A list without entries is not an e
 | **Heading** | What happened, in plain words |
 | **Text** | What people can do now |
 | **Home button** | Leads back to the start |
-| **Picture** | Makes it less of a dead end |
+| **Illustration** | Makes it less of a dead end |
 
 ## Common use cases
 

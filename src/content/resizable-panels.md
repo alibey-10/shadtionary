@@ -17,7 +17,7 @@ Use them where people work with two things at once and need more of one, then mo
 | **Panel** | One of the areas |
 | **Handle** | Line between two areas, which you drag |
 | **Grip** | Small dots that show it can be dragged |
-| **Smallest size** | Width where a panel stops or closes |
+| **Minimum size** | Width where a panel stops or closes |
 
 ## Common use cases
 

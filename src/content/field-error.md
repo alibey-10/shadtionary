@@ -16,9 +16,9 @@ Use it for one [Text Field](/content/text-field), select or checkbox. In a long 
 | Part | Role |
 |------|------|
 | **Label** | Name of the field, still there |
-| **Marked field** | The field, with a colored edge |
+| **Invalid field** | The field, with a colored edge |
 | **Icon** | Says the same as the color, for people who cannot see it |
-| **Message** | What is wrong and how to fix it |
+| **Error message** | What is wrong and how to fix it |
 
 ## Common use cases
 

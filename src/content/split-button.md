@@ -13,8 +13,8 @@ Use it when most people want the same action, but not everyone. If no choice is 
 
 | Part | Role |
 |------|------|
-| **Main button** | Does the usual thing at once |
-| **Arrow button** | Opens the other choices |
+| **Primary action** | Does the usual thing at once |
+| **Menu button** | Opens the other choices |
 | **Divider** | Thin line between the two halves |
 | **Menu** | List of the other ways to do it |
 | **Menu item** | One other way, with a short explanation |

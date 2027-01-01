@@ -3,6 +3,7 @@ import styles from "@/contstants/styles.json";
 import transitions from "@/contstants/transitions.json";
 import { CONTENT_SIGNAL } from "./ai-crawlers";
 import { RENAMED } from "./motion-urls";
+import { RENAMED_ENTRIES } from "./renamed-entries";
 
 export const CANONICAL_HOST = "shadtionary.com";
 export const CANONICAL_ORIGIN = `https://${CANONICAL_HOST}`;
@@ -105,6 +106,13 @@ function canonicalMotionPathname(pathname: string): string | null {
 	return found.slug !== segment ? `/transitions/${found.slug}` : null;
 }
 
+/** The new address of an entry that had another name. */
+function renamedEntryPathname(pathname: string): string | undefined {
+	const slug = /^\/content\/([^/]+)$/.exec(pathname)?.[1];
+	const now = slug && RENAMED_ENTRIES[slug];
+	return now && `/content/${now}`;
+}
+
 export function getSeoRedirect(request: Request): Response | null {
 	if (request.method !== "GET" && request.method !== "HEAD") return null;
 
@@ -124,11 +132,12 @@ export function getSeoRedirect(request: Request): Response | null {
 	const view = url.searchParams.get("view");
 	const wasQuickView =
 		normalizedPath === "/" && (view === "styles" || view === "transitions");
-	const canonicalMotionPath = wasQuickView
+	const newPath = wasQuickView
 		? `/${view}/quick-view`
-		: canonicalMotionPathname(normalizedPath);
+		: (canonicalMotionPathname(normalizedPath) ??
+			renamedEntryPathname(normalizedPath));
 
-	if (!needsHttps && !needsApex && !needsSlashStrip && !canonicalMotionPath) {
+	if (!needsHttps && !needsApex && !needsSlashStrip && !newPath) {
 		return null;
 	}
 
@@ -138,7 +147,7 @@ export function getSeoRedirect(request: Request): Response | null {
 		target.hostname = CANONICAL_HOST;
 		target.port = "";
 	}
-	target.pathname = canonicalMotionPath ?? normalizedPath;
+	target.pathname = newPath ?? normalizedPath;
 	if (wasQuickView) target.searchParams.delete("view");
 	return Response.redirect(target.toString(), 301);
 }

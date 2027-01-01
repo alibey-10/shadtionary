@@ -543,7 +543,7 @@
 .sc-shop .nl button:focus-visible {
 	outline-offset: -3px;
 }
-.sc-shop .cd [data-s="Save button"] {
+.sc-shop .cd [data-s="Wishlist button"] {
 	border-radius: 7px;
 }
 /* On a phone the page is drawn small: what you tap reaches past its edges. */

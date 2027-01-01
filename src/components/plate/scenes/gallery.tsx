@@ -208,8 +208,8 @@ export function Gallery() {
 		<div className="sc sc-gal">
 			<div data-p="navigation-bar" className="nb">
 				<b>Updraft</b>
-				<div data-s="NavList" className="links">
-					<span data-s="NavItem">Shop</span>
+				<div data-s="Nav list" className="links">
+					<span data-s="Nav item">Shop</span>
 					<span>Lessons</span>
 					<span className="on">Gallery</span>
 					<span>Club</span>
@@ -481,10 +481,10 @@ export function Gallery() {
 				</div>
 				<div data-p="logo-cloud" className="logos" data-ax="1.009" data-ay=".5">
 					<span data-s="Heading">Prints and prizes from</span>
-					<div data-s="LogoGrid">
+					<div data-s="Logo grid">
 						<b>
 							<svg
-								data-s="LogoMark"
+								data-s="Logo mark"
 								viewBox="0 0 24 24"
 								width="22"
 								aria-hidden="true"
@@ -512,7 +512,7 @@ export function Gallery() {
 							</svg>
 							Ridge
 						</b>
-						<b data-s="LogoItem">
+						<b data-s="Logo item">
 							<svg viewBox="0 0 24 24" width="22" aria-hidden="true">
 								<path
 									d="M2 6h20M2 12h20M2 18h20"

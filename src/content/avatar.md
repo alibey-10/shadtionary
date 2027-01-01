@@ -1,4 +1,4 @@
-An avatar is a small picture, usually round, that stands for one person. If there is no photo, it shows their initials or a simple icon.
+An avatar is a small image, usually round, that stands for one person. If there is no photo, it shows their initials or a simple icon.
 
 Use it beside a name, a message or a comment, so people see who it is before they read. One avatar is one person. Several that overlap in a row are an [Avatar Group](/content/avatar-group).
 

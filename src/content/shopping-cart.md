@@ -15,11 +15,11 @@ Use it as the last stop before the [Checkout Form](/content/checkout-form), for 
 | Part | Role |
 |------|------|
 | **Heading** | Your bag, and how many things are in it |
-| **Product line** | One product with all that belongs to it |
-| **Picture** | Shows that it is the right one |
-| **Chosen options** | Size, color and so on |
+| **Line item** | One product with all that belongs to it |
+| **Thumbnail** | Shows that it is the right one |
+| **Selected options** | Size, color and so on |
 | **Quantity** | Minus, a number and plus |
-| **Line price** | The price times how many |
+| **Line total** | The price times how many |
 | **Remove button** | Takes this product out |
 | **Subtotal** | All lines together, without delivery |
 | **Checkout button** | Goes on to address and payment |

@@ -16,7 +16,7 @@ Use it after signing up, when people can choose their own order. Steps that must
 |------|------|
 | **Title** | Says what you get at the end |
 | **Progress** | How many steps are done |
-| **Finished step** | Step with a tick, crossed out or pale |
+| **Completed step** | Step with a tick, crossed out or pale |
 | **Step** | One thing to do, which opens the right place |
 | **Dismiss button** | Hides the list for good |
 

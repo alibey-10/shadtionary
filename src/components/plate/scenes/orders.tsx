@@ -8,7 +8,7 @@ function ConfirmPart() {
 	const [sent, set, ref] = useDrawn(false);
 	return (
 		<div ref={ref} data-p="order-confirmation" className="box ok" data-ay=".5">
-			<span data-s="Success mark" data-side="left" className="tk">
+			<span data-s="Success icon" data-side="left" className="tk">
 				<Icon of="tick" size={30} />
 			</span>
 			<b data-s="Heading" data-side="right">
@@ -17,7 +17,7 @@ function ConfirmPart() {
 			<p data-s="Order number" data-side="left">
 				Your order is number <b>2048</b>
 			</p>
-			<div data-s="Ordered products" data-side="right" className="fx">
+			<div data-s="Order items" data-side="right" className="fx">
 				<Good of="ember" className="box" />
 				<Good of="reel" className="box" />
 				<Good of="reel" className="box" />
@@ -64,7 +64,7 @@ function TrackerPart() {
 	return (
 		<div ref={ref} data-p="order-tracker" className="box trk" data-ay=".09">
 			<small className="dim">Order 2048</small>
-			<b data-s="Arrival date" data-side="left">
+			<b data-s="Estimated delivery" data-side="left">
 				Arrives on Thursday
 			</b>
 			<ol>
@@ -82,14 +82,14 @@ function TrackerPart() {
 						) : null}
 						<span
 							data-s={
-								i === 2 ? "Current step" : i ? undefined : "Finished step"
+								i === 2 ? "Current step" : i ? undefined : "Completed step"
 							}
 							data-side={i ? "top" : "left"}
 							className="ic"
 						>
 							<Icon of={icon} size={21} />
 						</span>
-						<b data-s={i === 3 ? "Step name" : undefined} data-side="right">
+						<b data-s={i === 3 ? "Step label" : undefined} data-side="right">
 							{name}
 						</b>
 						<small
@@ -106,7 +106,7 @@ function TrackerPart() {
 				{NEWS.slice(0, all ? 3 : 2).map(([when, what], i) => (
 					<p
 						key={when}
-						data-s={i ? undefined : "Latest news"}
+						data-s={i ? undefined : "Latest update"}
 						data-side="left"
 						className="fx"
 					>
@@ -195,7 +195,7 @@ function HistoryPart() {
 					</div>
 					<div className="fx bd">
 						<span
-							data-s={i === 1 ? "Pictures" : undefined}
+							data-s={i === 1 ? "Thumbnails" : undefined}
 							data-side="left"
 							className="fx"
 						>
@@ -256,7 +256,7 @@ function InvoicePart() {
 							<small className="dim">3 Pier Street, Porto</small>
 						</span>
 					</div>
-					<span data-s="Paid mark" data-side="right" className="paid gap">
+					<span data-s="Payment status" data-side="right" className="paid gap">
 						Paid
 					</span>
 				</div>
@@ -280,7 +280,7 @@ function InvoicePart() {
 						{LINES.map(([of, n], i) => (
 							<tr
 								key={of}
-								data-s={i ? undefined : "Item line"}
+								data-s={i ? undefined : "Line item"}
 								data-side="left"
 								data-ax="-.017"
 							>

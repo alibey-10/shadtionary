@@ -16,10 +16,10 @@ People scroll there on purpose when they look for something small, such as an ad
 |------|------|
 | **Footer** (Root) | The whole block at the bottom |
 | **Brand** | Logo or name of the site |
-| **LinkGroup** | One column of related links |
-| **GroupTitle** | Names the links below it |
-| **SocialLinks** | Icons that lead to the site on other platforms |
-| **LegalLine** | Last line, with the copyright, privacy and terms |
+| **Link group** | One column of related links |
+| **Group title** | Names the links below it |
+| **Social links** | Icons that lead to the site on other platforms |
+| **Copyright bar** | Last line, with the copyright, privacy and terms |
 
 ## Common use cases
 

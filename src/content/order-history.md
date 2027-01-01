@@ -19,7 +19,7 @@ Use it in the account of a shop, where people look for a bill, send something ba
 | **Order number** | The name of the order |
 | **Date** | When it was bought |
 | **Status** | On its way, delivered or sent back |
-| **Pictures** | What was in it, at a glance |
+| **Thumbnails** | What was in it, at a glance |
 | **Total** | What it cost |
 | **Buy again button** | Puts the same things in the bag |
 

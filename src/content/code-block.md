@@ -18,7 +18,7 @@ Use it for more than a few words of code. One word inside a sentence only needs 
 | **Language** | Which language it is written in |
 | **Copy button** | Copies all of it, then says so |
 | **Line numbers** | Count the lines, but are not copied |
-| **Marked line** | The line that matters, tinted |
+| **Highlighted line** | The line that matters, tinted |
 | **Code** | The text itself, colored by meaning |
 
 ## Common use cases

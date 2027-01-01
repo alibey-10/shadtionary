@@ -16,7 +16,7 @@ Whoever has read this far is interested, so it brings back the main button from 
 |------|------|
 | **CTASection** (Root) | The whole band |
 | **Headline** | The offer or the reason to act, in one line |
-| **SupportingText** | One more reason, or what happens next |
+| **Supporting text** | One more reason, or what happens next |
 | **Action** | The one button that everything points to |
 | **Note** | Small line that takes away a worry, such as Free to cancel |
 

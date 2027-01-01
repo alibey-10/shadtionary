@@ -13,12 +13,12 @@ Use it to show a handful of different things in one section, with size telling p
 
 | Part | Role |
 |------|------|
-| **BentoGrid** (Root) | The whole block of boxes, with even gaps between them |
-| **BentoCell** | One box; bigger boxes hold more important things |
-| **CellMedia** | Picture, drawing or chart that fills part of a box |
-| **CellHeader** | Title at the top of a box |
-| **CellContent** | Main text or number inside a box |
-| **CellFooter** | Bottom line of a box, such as a link or small note |
+| **Bento grid** (Root) | The whole block of boxes, with even gaps between them |
+| **Bento cell** | One box; bigger boxes hold more important things |
+| **Cell media** | Picture, drawing or chart that fills part of a box |
+| **Cell header** | Title at the top of a box |
+| **Cell content** | Main text or number inside a box |
+| **Cell footer** | Bottom line of a box, such as a link or small note |
 
 ## Common use cases
 

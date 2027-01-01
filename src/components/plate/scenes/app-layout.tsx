@@ -22,7 +22,7 @@ function ShellPart() {
 		>
 			<div data-s="Header" data-side="right" className="fx top">
 				<button
-					data-s="Workspace switch"
+					data-s="Workspace switcher"
 					data-side="left"
 					type="button"
 					className="fx ws"
@@ -140,10 +140,7 @@ function ListDetailPart() {
 						<small className="dim">{m.at}</small>
 						<span>{m.about}</span>
 						{seen.includes(i) ? null : (
-							<i
-								data-s={i === 1 ? "Unread mark" : undefined}
-								data-side="left"
-							/>
+							<i data-s={i === 1 ? "Unread dot" : undefined} data-side="left" />
 						)}
 					</button>
 				))}
@@ -175,7 +172,7 @@ function PageHeaderPart() {
 	return (
 		<div ref={ref} data-p="page-header" className="box hd">
 			<div
-				data-s="Path"
+				data-s="Breadcrumb"
 				data-in="breadcrumb"
 				data-side="top"
 				className="fx dim pt"
@@ -202,10 +199,10 @@ function PageHeaderPart() {
 					</button>
 				</div>
 			</div>
-			<p data-s="Meta line" data-side="left" className="dim">
+			<p data-s="Metadata" data-side="left" className="dim">
 				Built by Li Wei, last flown on Sunday
 			</p>
-			<div data-s="Tab row" data-side="bottom" className="tabs">
+			<div data-s="Tabs" data-side="bottom" className="tabs">
 				{PARTS.map((name) => (
 					<button
 						key={name}

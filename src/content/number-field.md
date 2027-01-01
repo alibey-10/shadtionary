@@ -4,9 +4,8 @@ Use it when the number is small and people change it by a step or two, such as h
 
 ## Also known as
 
-- **Quantity selector**
 - **Number input**
-- **Quantity stepper**
+- **Quantity selector** — the one in a shop; see [Quantity Selector](/content/quantity-selector)
 - **Counter**
 - **Spin button**
 - **Nudger**
@@ -17,9 +16,9 @@ Use it when the number is small and people change it by a step or two, such as h
 | Part | Role |
 |------|------|
 | **Label** | Says what is counted |
-| **Minus button** | One less |
-| **Number** | The number now; you can also type it |
-| **Plus button** | One more |
+| **Decrease button** | One less |
+| **Number input** | The number now; you can also type it |
+| **Increase button** | One more |
 | **Limit note** | The lowest or highest number allowed |
 
 ## Common use cases

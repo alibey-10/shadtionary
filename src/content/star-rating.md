@@ -15,9 +15,9 @@ Use it when people want to compare things quickly, such as products, places or a
 |------|------|
 | **Stars** | The row of stars, filled up to the score |
 | **Star** | One point; click it to give that many stars |
-| **Part-filled star** | Shows a score between two whole stars |
-| **Score** | The average as a number, such as 4.6 |
-| **Count** | How many people rated it |
+| **Partial star** | Shows a score between two whole stars |
+| **Rating value** | The average as a number, such as 4.6 |
+| **Review count** | How many people rated it |
 
 ## Common use cases
 
@@ -34,4 +34,4 @@ Avoid a star rating when you need to know why (use a feedback form), when the an
 
 ## In a prompt
 
-Show the average with part-filled stars, and let people click a star to give their own rating.
+Show the average with partial stars, and let people click a star to give their own rating.

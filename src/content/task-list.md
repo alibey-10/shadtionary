@@ -17,8 +17,8 @@ Use it for work that one person or a small team ticks off. When tasks go through
 | **Task** | One thing to do |
 | **Due date** | When it has to be done |
 | **Priority flag** | Marks what is urgent |
-| **Done task** | Crossed out, at the end of the list |
-| **Add field** | Where you type the next one |
+| **Completed task** | Crossed out, at the end of the list |
+| **Add task field** | Where you type the next one |
 
 ## Common use cases
 
@@ -31,7 +31,7 @@ Use a task list when people **work through things one by one**:
 
 Avoid a task list when people choose options in a form (use a checkbox group), when tasks go through stages (use a kanban board), or for the first steps in an app (use an onboarding checklist).
 
-**Enter adds a task** and stays in the field for the next one. **Done tasks** move down after a moment, so that a wrong tick can be taken back. **Late ones** show it in words, not only in red.
+**Enter adds a task** and stays in the field for the next one. **Completed tasks** move down after a moment, so that a wrong tick can be taken back. **Late ones** show it in words, not only in red.
 
 ## In a prompt
 

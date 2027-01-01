@@ -16,7 +16,7 @@ Use it when the look has to match, or when people choose in steps, such as every
 | **Field** | Shows the time that is chosen |
 | **Hours** | Column with the hours |
 | **Minutes** | Column with the minutes, in steps |
-| **Day half** | Switch between AM and PM |
+| **AM/PM toggle** | Switch between AM and PM |
 | **Selected time** | The rows that are chosen now |
 | **Done button** | Takes the time and closes the panel |
 

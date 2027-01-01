@@ -16,7 +16,7 @@ The chat stays short, and the work does not scroll away. Each change makes a new
 |------|------|
 | **Artifact card** | Small card in the chat that opens the panel |
 | **Title** | What the AI made |
-| **View switch** | Changes between the result and its code |
+| **View switcher** | Changes between the result and its code |
 | **Version switcher** | Goes back to how it was before a change |
 | **Close button** | Gives the whole page back to the chat |
 | **Preview** | The thing itself, ready to look at or use |

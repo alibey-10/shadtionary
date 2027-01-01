@@ -1,3 +1,4 @@
+import { RENAMED_ENTRIES } from "@/lib/renamed-entries";
 import type { SearchItem } from "@/lib/search";
 
 declare module "@tanstack/history" {
@@ -29,6 +30,12 @@ export type HomeSearch = {
 const text = (value: unknown) =>
 	typeof value === "string" && value ? value : undefined;
 
+/** The slug of an entry, also from a link to the name it had before. */
+const entry = (value: unknown) => {
+	const slug = text(value);
+	return slug && (RENAMED_ENTRIES[slug] ?? slug);
+};
+
 const flag = (value: unknown) =>
 	value === true || value === "true" || value === "" || value === "1"
 		? true
@@ -38,9 +45,9 @@ export function parseHomeSearch(search: Record<string, unknown>): HomeSearch {
 	return {
 		q: text(search.q),
 		page: text(search.page),
-		item: text(search.item),
-		in: text(search.in),
-		at: text(search.at),
+		item: entry(search.item),
+		in: entry(search.in),
+		at: entry(search.at),
 		quiz: flag(search.quiz),
 	};
 }

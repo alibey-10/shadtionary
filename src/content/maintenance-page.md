@@ -15,7 +15,7 @@ Use it when you close the whole site for a short time. If the site broke without
 
 | Part | Role |
 |------|------|
-| **Picture** | Makes the wait a little friendlier |
+| **Illustration** | Makes the wait a little friendlier |
 | **Heading** | Says that the site is closed for now |
 | **Text** | Why, in one sentence without technical words |
 | **Return time** | When people can come back |

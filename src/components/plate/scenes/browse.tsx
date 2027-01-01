@@ -34,13 +34,13 @@ function FilterPart() {
 	const cheap = STOCK.filter(([, price]) => price <= most);
 	const found = cheap.filter(([w]) => !winds.length || winds.includes(w));
 	return (
-		<div ref={ref} data-p="filter-panel" className="box fp" data-ay=".03">
+		<div ref={ref} data-p="product-filters" className="box fp" data-ay=".03">
 			<div className="fx">
 				<b data-s="Title" data-side="left" className="big">
 					Filters
 				</b>
 				<button
-					data-s="Clear button"
+					data-s="Clear all button"
 					data-side="right"
 					type="button"
 					className="lk gap"
@@ -49,7 +49,12 @@ function FilterPart() {
 					Clear all
 				</button>
 			</div>
-			<fieldset data-s="Group" data-side="left" data-ax="0" data-ay=".08">
+			<fieldset
+				data-s="Filter group"
+				data-side="left"
+				data-ax="0"
+				data-ay=".08"
+			>
 				<legend>Wind</legend>
 				{WINDS.map((name, i) => (
 					<Check
@@ -83,7 +88,7 @@ function FilterPart() {
 					<span className="gap">up to ${most}</span>
 				</div>
 				<input
-					data-s="Range"
+					data-s="Price range slider"
 					data-side="right"
 					id={id}
 					type="range"
@@ -101,7 +106,7 @@ function FilterPart() {
 			</div>
 			<div className="sz">
 				<button
-					data-s="Closed group"
+					data-s="Collapsed group"
 					data-side="left"
 					type="button"
 					aria-expanded={sizes}
@@ -112,7 +117,7 @@ function FilterPart() {
 				{sizes ? <p className="dim">Small, medium and large</p> : null}
 			</div>
 			<button
-				data-s="Results button"
+				data-s="Show results button"
 				data-side="right"
 				type="button"
 				className="btn go"
@@ -131,7 +136,7 @@ function ChipsPart() {
 	return (
 		<div
 			ref={ref}
-			data-p="filter-chips"
+			data-p="applied-filters"
 			className="chips"
 			data-ax="1.015"
 			data-ay=".5"
@@ -159,7 +164,7 @@ function ChipsPart() {
 				</span>
 			))}
 			<button
-				data-s={on.length ? "Clear button" : undefined}
+				data-s={on.length ? "Clear all button" : undefined}
 				data-side="right"
 				type="button"
 				className="lk"
@@ -212,7 +217,7 @@ function SuggestPart() {
 	return (
 		<div
 			ref={ref}
-			data-p="search-suggestions"
+			data-p="predictive-search"
 			className="sug"
 			data-ax="1"
 			data-ay=".09"
@@ -280,7 +285,7 @@ function SuggestPart() {
 									<span
 										data-s={
 											typed && i === words.length - 1
-												? "Typed letters"
+												? "Highlighted match"
 												: undefined
 										}
 										data-side="bottom"
@@ -305,7 +310,7 @@ function SuggestPart() {
 						>
 							<Good
 								of={g}
-								data-s={i === 1 ? "Picture" : undefined}
+								data-s={i === 1 ? "Thumbnail" : undefined}
 								data-side="right"
 							/>
 							<span>
@@ -317,7 +322,7 @@ function SuggestPart() {
 					{goods.length ? null : <p className="dim">Nothing in the shop</p>}
 				</div>
 				<button
-					data-s="All results link"
+					data-s="View all results link"
 					data-side="bottom"
 					type="button"
 					className="lk all"
@@ -345,7 +350,7 @@ function CategoryPart() {
 					What are you looking for?
 				</b>
 				<button
-					data-s="Link to all"
+					data-s="View all link"
 					data-side="right"
 					type="button"
 					className="lk gap"
@@ -367,7 +372,7 @@ function CategoryPart() {
 						<Good
 							of={of}
 							on={on}
-							data-s={i === 2 ? "Picture" : undefined}
+							data-s={i === 2 ? "Category image" : undefined}
 							data-side="right"
 						/>
 						<span className="fx">
@@ -403,20 +408,22 @@ function HotspotsPart() {
 		// biome-ignore lint/a11y/noStaticElementInteractions: Escape shuts the card from any button in it
 		<div
 			ref={ref}
-			data-p="image-hotspots"
+			data-p="product-hotspots"
 			className="box hot"
 			data-ax="1"
 			data-ay=".1"
 			onKeyDown={(e) => open >= 0 && escapeTo(e, dot.current)}
 		>
-			<div data-s="Photo" data-side="left" data-ay=".4" className="im">
+			<div data-s="Image" data-side="left" data-ay=".4" className="im">
 				<Photo of="launch" at="xMidYMax" />
 			</div>
 			{DOTS.map(([x, y, of], i) => (
 				<button
 					key={of}
 					ref={i === open ? dot : undefined}
-					data-s={i === open ? "Open dot" : i === 0 ? "Dot" : undefined}
+					data-s={
+						i === open ? "Active hotspot" : i === 0 ? "Hotspot" : undefined
+					}
 					data-side={i === open ? "right" : "left"}
 					type="button"
 					className="dot"
@@ -433,7 +440,7 @@ function HotspotsPart() {
 					data-side="left"
 					className="box pc"
 				>
-					<Good of={DOTS[open][2]} data-in-s="Picture" data-side="left" />
+					<Good of={DOTS[open][2]} data-in-s="Product image" data-side="left" />
 					<span>
 						<b data-in-s="Name" data-side="top">
 							{good.name}
@@ -444,7 +451,7 @@ function HotspotsPart() {
 						</span>
 					</span>
 					<button
-						data-s="Link to product"
+						data-s="View product link"
 						data-side="right"
 						type="button"
 						className="btn sm gap"

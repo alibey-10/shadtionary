@@ -18,7 +18,7 @@ It stays the same from page to page, so people always know which site they are o
 | **Brand** | Logo or name of the site; click it to go home |
 | **Navbar** | Links to the main parts of the site |
 | **Actions** | Buttons on the far side, such as Search, Cart or Sign in |
-| **MobileTrigger** | Hamburger button (☰) that opens the links on a phone |
+| **Mobile trigger** | Hamburger button (☰) that opens the links on a phone |
 
 ## Common use cases
 

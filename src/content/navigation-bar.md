@@ -16,9 +16,9 @@ It is only the links. The strip around them, with the logo and the sign-in butto
 | Part | Role |
 |------|------|
 | **Navbar** (Root) | The whole row of links |
-| **NavList** | The links, in order |
-| **NavItem** | One link to a main part of the site |
-| **MobileTrigger** | Hamburger button (☰) that opens the links on a phone |
+| **Nav list** | The links, in order |
+| **Nav item** | One link to a main part of the site |
+| **Mobile trigger** | Hamburger button (☰) that opens the links on a phone |
 
 ## Common use cases
 
