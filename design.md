@@ -85,6 +85,7 @@ The classes `.pbtn` (with `.solid`, `.ghost` and `.small`) in `site-chrome.css`,
 - **The search field is sunk in, not raised:** the same warm paper, with a dark upper edge, shade under it and light on its lower edge (`--pl-well*`). So it can be told from the buttons beside it without being white. In the dark it is not sunk in: a flat, soft fill a little lighter than the page, without an edge, shade or light. Do not add any; shade on black only looks heavy.
 - **The search field is short until it is used:** the lens and `Describe it`, nothing else. `/` and `⌘K` lead to it, but no key is drawn in it: that would be a second icon in a small box. When it gets the focus it widens to the left to 440px, or to the room there is, and the rest of the placeholder comes after the first words, which do not move. Its right edge stays, so nothing beside it shifts. With words in it, it stays wide. On a phone it widens over the logo while the search covers the page. With reduced motion it is wide at once.
 - **While you type it stays warm:** one orange edge, an orange lens and cursor, and no second outline. In the light it has a soft halo, in the dark only a fine line. The panel below is warm paper too (`--pl-pop*`), a step lighter than the page, with its quieter half a step darker.
+- **The prompt panel shares that warm paper:** `--pl-pop` with a `--pl-pop-line` rim (never white `--pl-paper`), and each prompt sits in a recessed `--pl-pop-side` well below its label and oat `Copy` button. In the dark the well stays flat, without inset shade.
 
 ## Segmented control
 

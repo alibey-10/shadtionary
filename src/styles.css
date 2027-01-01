@@ -194,7 +194,7 @@
   --foreground: var(--pl-ink);
   --card: var(--pl-paper);
   --card-foreground: var(--pl-ink);
-  --popover: var(--pl-paper);
+  --popover: var(--pl-pop);
   --popover-foreground: var(--pl-ink);
   --primary: var(--pl-a);
   --primary-foreground: var(--pl-on-a);
