@@ -43,6 +43,7 @@ export function PromptButton({
 	const id = React.useId();
 	const wrap = React.useRef<HTMLDivElement>(null);
 	const [open, setOpen] = React.useState(false);
+	const [placedSide, setPlacedSide] = React.useState<"top" | "bottom">(side);
 	const what = prompts.length > 1 ? "prompts" : "prompt";
 
 	return (
@@ -78,6 +79,8 @@ export function PromptButton({
 				id={id}
 				popover="auto"
 				className="prompt-panel"
+				data-align={align}
+				data-side={placedSide}
 				onBeforeToggle={(e) => {
 					if (e.newState !== "open" || !wrap.current) return;
 					const at = wrap.current.getBoundingClientRect();
@@ -92,6 +95,9 @@ export function PromptButton({
 					const { style } = e.currentTarget;
 					style.setProperty("--x", `${left + window.scrollX}px`);
 					const up = side === "top" && at.top > ROOM;
+					const nextSide: "top" | "bottom" = up ? "top" : "bottom";
+					e.currentTarget.dataset.side = nextSide;
+					setPlacedSide(nextSide);
 					style.top = up ? "auto" : "";
 					// Counted from the lower edge of the first screen of the page.
 					style.bottom = up
