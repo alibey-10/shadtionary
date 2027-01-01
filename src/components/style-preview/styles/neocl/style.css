@@ -1,0 +1,184 @@
+.sty.s-neocl {
+	--display: "Sty Roman", "Trajan Pro", Georgia, serif;
+	--text: "Sty Serif", Georgia, serif;
+	--bg: #5577a3;
+	--ink: #fdfcf8;
+	--accent: #fbfaf6;
+	--on: #2d4c78;
+	--r: 0;
+	--k1: url(#sty-relief);
+	--k2: url(#sty-relief-b);
+	--k3: url(#sty-relief-b);
+	--k4: url(#sty-relief);
+	--ks: #f7f6f1;
+	--kw: 1.6;
+	font-size: 12.8px;
+	font-weight: 600;
+	line-height: 1.28;
+}
+/* Unglazed blue stoneware, a little uneven, as on a Wedgwood vase. */
+.sty.s-neocl .jasper {
+	inset: 0;
+	background:
+		url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='j'><feTurbulence type='fractalNoise' baseFrequency='.7' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .1  0 0 0 0 .2  0 0 0 0 .36  .5 .3 0 0 -.3'/></filter><rect width='200' height='200' filter='url(%23j)'/></svg>"),
+		radial-gradient(circle at 24% 38%, #5c7fac, #4a6c99 72%);
+}
+/* White relief casts one short, soft shadow, always to the lower right. */
+.sty.s-neocl .cut {
+	filter: drop-shadow(1.2px 1.6px 1px rgb(20 40 74 / 0.45));
+}
+.sty.s-neocl .sh-nav {
+	font-size: 12px;
+}
+.sty.s-neocl .sh-logo {
+	font-size: 13px;
+	font-weight: 600;
+	letter-spacing: 0.04em;
+}
+.sty.s-neocl .sh-copy {
+	top: 56px;
+}
+.sty.s-neocl .sh-title {
+	font-size: 29px;
+	font-weight: 500;
+	line-height: 1.14;
+	letter-spacing: 0;
+	text-transform: uppercase;
+	text-shadow: 0.8px 1.2px 1px rgb(20 40 74 / 0.45);
+}
+.sty.s-neocl .sh-text {
+	width: 226px;
+	margin-top: 12px;
+	text-wrap: wrap;
+}
+.sty.s-neocl .sh-text::before {
+	content: "";
+	display: block;
+	width: 206px;
+	height: 7px;
+	margin-bottom: 9px;
+	background:
+		url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='-15 -3.5 30 7' fill='%23fbfaf6'><circle r='2.2'/><path d='M4 0Q7 -3.4 12 0Q7 3.4 4 0Z'/><path d='M-4 0Q-7 -3.4 -12 0Q-7 3.4 -4 0Z'/></svg>")
+		50% 50% / 30px 7px no-repeat,
+		linear-gradient(
+			90deg,
+			#fbfaf6 0 calc(50% - 16px),
+			transparent 0 calc(50% + 16px),
+			#fbfaf6 0
+		)
+		0 50% / 100% 0.8px no-repeat;
+}
+.sty.s-neocl .sh-acts {
+	margin-top: 14px;
+}
+.sty.s-neocl .sh-btn {
+	padding: 7px 13px;
+	font-size: 12.5px;
+	line-height: 1.15;
+	box-shadow: 1.2px 1.6px 2px rgb(20 40 74 / 0.4);
+	/* The inner line is an outline, which stays equally wide on all sides. */
+	outline: 0.7px solid #a9bbd0;
+	outline-offset: -3px;
+}
+.sty.s-neocl .sh-btn.alt {
+	box-shadow: inset 0 0 0 1px #fbfaf6;
+	outline-color: #fbfaf6;
+}
+.sty.s-neocl .sh-art {
+	inset: 0;
+	width: auto;
+	height: auto;
+}
+.sty.s-neocl .k {
+	transform-origin: 78% 46%;
+	animation-duration: var(--base);
+}
+.sty.s-neocl :is(.string, .ribbon-tail, .frame, .beads, .rib, .twig) {
+	fill: none;
+	stroke: #f7f6f1;
+	stroke-linecap: round;
+	stroke-linejoin: round;
+}
+.sty.s-neocl .string {
+	stroke-width: 0.9;
+}
+.sty.s-neocl .ribbon-tail {
+	stroke-width: 1.8;
+}
+.sty.s-neocl .twig {
+	stroke-width: 0.7;
+}
+.sty.s-neocl .rib {
+	stroke: #b4c3d5;
+	stroke-width: 1.1;
+}
+.sty.s-neocl .rib.deep {
+	stroke: #c3d2e4;
+}
+.sty.s-neocl .frame {
+	stroke: #fff;
+	stroke-width: 3.6;
+}
+.sty.s-neocl .beads {
+	stroke: #93a9c5;
+	stroke-width: 1.5;
+	stroke-dasharray: 0 3.35;
+}
+.sty.s-neocl .key {
+	fill: none;
+	stroke: #f7f6f1;
+	stroke-width: 1.5;
+}
+.sty.s-neocl .groove {
+	fill: none;
+	stroke: #9db0c8;
+	stroke-width: 0.7;
+}
+.sty.s-neocl .flute path {
+	fill: none;
+	stroke: #a3b5cc;
+	stroke-linecap: round;
+}
+.sty.s-neocl .flute .lit {
+	stroke: #e6ecf2;
+}
+.sty.s-neocl .volute {
+	fill: none;
+	stroke: #8399b7;
+	stroke-width: 0.8;
+}
+.sty.s-neocl .bunch path {
+	stroke: #8ea3bf;
+	stroke-width: 0.35;
+}
+.sty.s-neocl .ribbon {
+	transform-origin: 0 0;
+	animation-name: ms-lilt;
+	animation-direction: alternate;
+	--m: 0.5;
+}
+.sty.s-neocl .ribbon.back {
+	animation-direction: alternate-reverse;
+}
+/* The sun goes round, so the light crosses the front very slowly. */
+.sty.s-neocl .raking {
+	inset: -10% auto -10% 30%;
+	width: 70%;
+	background: linear-gradient(
+		100deg,
+		transparent 20%,
+		rgb(255 248 226 / 0.3) 48%,
+		transparent 76%
+	);
+	mix-blend-mode: soft-light;
+	animation-name: ms-raking;
+	animation-direction: alternate;
+}
+@keyframes ms-raking {
+	from {
+		transform: translateX(-90px);
+	}
+	to {
+		transform: translateX(110px);
+	}
+}

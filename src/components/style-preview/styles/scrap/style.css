@@ -1,0 +1,354 @@
+.sty.s-scrap {
+	--display: "Sty Marker", "Segoe Print", cursive;
+	--text: "Sty Marker", "Segoe Print", cursive;
+	--bg: #fbf5e9;
+	--ink: #2c3550;
+	--accent: #2c3550;
+	--on: #fff;
+	--logo: #e4604e;
+	--r: 0;
+	--k1: url(#sty-scrap-dots);
+	--k2: #f0b73a;
+	--k3: #fff4e3;
+	--k4: url(#sty-scrap-lines);
+	--ks: #2c3550;
+	--kw: 1.6;
+	--lift: drop-shadow(0 1.2px 1.2px rgb(70 50 20 / 0.38));
+	font-size: 14px;
+	font-weight: 400;
+	line-height: 1.16;
+	/* Album paper with a faint dot grid, darker towards the spine. */
+	background:
+		linear-gradient(90deg, rgb(120 90 40 / 0.2), transparent 20px),
+		radial-gradient(#d9cdb6 0.7px, transparent 1px) 3px 5px / 11px 11px,
+		#fbf5e9;
+}
+.sty.s-scrap .ring {
+	fill: #fffdf8;
+	stroke: #e2d6bd;
+	stroke-width: 0.7;
+}
+.sty.s-scrap .hole {
+	fill: #8d7a5b;
+}
+.sty.s-scrap .sh-nav {
+	font-size: 12.5px;
+	font-weight: 400;
+}
+.sty.s-scrap .sh-logo {
+	font-size: 17px;
+	font-weight: 400;
+}
+.sty.s-scrap .sh-copy {
+	top: 50px;
+}
+/* The first line is written, the second is stuck on letter by letter. */
+.sty.s-scrap .sh-title {
+	font-size: 50px;
+	font-weight: 400;
+	line-height: 1;
+	letter-spacing: -0.01em;
+}
+.sty.s-scrap .sh-line + .sh-line {
+	margin: -1px 0 0 2px;
+	font:
+		400 41px / 1.12 "Sty Fat",
+		sans-serif;
+	letter-spacing: 0.075em;
+}
+.sty.s-scrap .sh-line + .sh-line .sh-l {
+	display: inline-block;
+	color: #e4604e;
+	-webkit-text-stroke: 6px #fff;
+	paint-order: stroke fill;
+	rotate: -5deg;
+	filter: drop-shadow(0 1.4px 1.1px rgb(70 50 20 / 0.42));
+}
+.sty.s-scrap .sh-line + .sh-line .sh-word:nth-child(2) .sh-l,
+.sty.s-scrap .sh-line + .sh-line .sh-word:nth-child(3) .sh-l:nth-child(2) {
+	color: #e5a51f;
+	rotate: 5deg;
+}
+.sty.s-scrap .sh-line + .sh-line .sh-word:nth-child(1) .sh-l:nth-child(2),
+.sty.s-scrap .sh-line + .sh-line .sh-word:nth-child(3) .sh-l:nth-child(1) {
+	color: #3f8f8b;
+	rotate: 3deg;
+	translate: 0 1.5px;
+}
+.sty.s-scrap .sh-text {
+	width: 224px;
+	margin-top: 9px;
+}
+.sty.s-scrap .sh-acts {
+	align-items: center;
+	gap: 15px;
+	margin-top: 13px;
+	filter: var(--lift);
+}
+/* A strip from a label maker: white where the letters were pressed in. */
+.sty.s-scrap .sh-btn {
+	padding: 6px 11px 6.5px;
+	border-radius: 1.5px;
+	background: linear-gradient(#45527a, #2c3550 22% 80%, #1e2540);
+	font: 700 10.5px / 1.1 var(--mono);
+	letter-spacing: 0.02em;
+	text-transform: uppercase;
+	text-shadow: 0 0 1.5px rgb(255 255 255 / 0.6);
+	rotate: -1.6deg;
+}
+/* A paper tag with a hole and a loop of twine. */
+.sty.s-scrap .sh-btn.alt {
+	position: relative;
+	padding: 5px 12px 6px 23px;
+	background: radial-gradient(
+		circle at 12px 50%,
+		#8d7a5b 2.2px,
+		#fffdf8 2.6px 4px,
+		#e0c294 4.4px
+	);
+	clip-path: polygon(8px 0, 100% 0, 100% 100%, 8px 100%, 0 70%, 0 30%);
+	box-shadow: none;
+	font: 400 14px / 1.1 var(--display);
+	letter-spacing: 0;
+	text-transform: none;
+	text-shadow: none;
+	rotate: 1.8deg;
+}
+.sty.s-scrap .sh-art {
+	left: 250px;
+	right: auto;
+	top: 0;
+	width: 206px;
+	height: 257px;
+}
+.sty.s-scrap .mat {
+	left: 40px;
+	top: 52px;
+	width: 142px;
+	height: 168px;
+	box-shadow: 0 1.5px 3px rgb(70 50 20 / 0.35);
+}
+.sty.s-scrap .mat.plain {
+	background: #8fbdb4;
+	outline: 1px dashed rgb(255 255 255 / 0.85);
+	outline-offset: -5px;
+	transform: translate(-9px, 3px) rotate(-7deg);
+}
+.sty.s-scrap .mat.gingham {
+	background:
+		linear-gradient(rgb(228 96 78 / 0.45) 50%, transparent 50%) 0 0 / 12px 12px,
+		linear-gradient(90deg, rgb(228 96 78 / 0.45) 50%, transparent 50%) 0 0 /
+		12px 12px,
+		#fff4e3;
+	transform: translate(3px, -3px) rotate(5deg);
+}
+.sty.s-scrap .photo {
+	position: absolute;
+	left: 42px;
+	top: 52px;
+	width: 134px;
+	height: 158px;
+	background: #fffefb;
+	box-shadow: 0 2px 5px rgb(70 50 20 / 0.45);
+	transform: rotate(-2.5deg);
+}
+.sty.s-scrap .print {
+	position: absolute;
+	inset: 8px 8px 30px;
+	overflow: hidden;
+}
+/* Colors of a print that has been in an album for some years. */
+.sty.s-scrap .beach {
+	left: -152px;
+	top: -42px;
+	width: 300px;
+	height: 169px;
+	filter: sepia(0.28) saturate(0.95) contrast(0.95);
+}
+.sty.s-scrap .caption {
+	position: absolute;
+	left: 16px;
+	bottom: 7px;
+	font-size: 17px;
+	line-height: 1;
+	rotate: -2deg;
+}
+.sty.s-scrap .holder {
+	width: 20px;
+	height: 20px;
+	background: linear-gradient(
+		135deg,
+		#3a3226 46%,
+		#6d604a 50%,
+		transparent 51%
+	);
+	filter: drop-shadow(0 0.8px 0.6px rgb(70 50 20 / 0.4));
+}
+.sty.s-scrap .holder.tl {
+	left: -2.5px;
+	top: -2.5px;
+}
+.sty.s-scrap .holder.tr {
+	right: -2.5px;
+	top: -2.5px;
+	rotate: 90deg;
+}
+.sty.s-scrap .holder.br {
+	right: -2.5px;
+	bottom: -2.5px;
+	rotate: 180deg;
+}
+.sty.s-scrap .holder.bl {
+	left: -2.5px;
+	bottom: -2.5px;
+	rotate: 270deg;
+}
+/* Thin paper tape: what lies below shines through, and the ends are torn. */
+.sty.s-scrap .washi {
+	width: 62px;
+	height: 15px;
+	opacity: 0.88;
+	clip-path: polygon(
+		0 0,
+		100% 0,
+		97% 20%,
+		100% 40%,
+		97% 60%,
+		100% 80%,
+		97% 100%,
+		2% 100%,
+		0 80%,
+		3% 60%,
+		0 40%,
+		3% 20%
+	);
+}
+.sty.s-scrap .washi.dots {
+	left: 20px;
+	top: 48px;
+	background:
+		radial-gradient(#fffaf0 1.5px, transparent 1.9px) 0 0 / 7px 7.5px,
+		#f0b73a;
+	transform: rotate(-38deg);
+}
+.sty.s-scrap .washi.stripes {
+	left: 139px;
+	top: 176px;
+	background: repeating-linear-gradient(115deg, #e88f9a 0 4px, #fbdcd9 4px 8px);
+	transform: rotate(-32deg);
+}
+.sty.s-scrap .ticket {
+	position: absolute;
+	left: 76px;
+	top: 211px;
+	width: 74px;
+	padding: 6px 4px 5px;
+	background:
+		radial-gradient(circle at 0 50%, transparent 3.6px, #f3cf7a 4px) 0 0 / 51%
+		100% no-repeat,
+		radial-gradient(circle at 100% 50%, transparent 3.6px, #f3cf7a 4px) 100% 0 /
+		51% 100% no-repeat;
+	color: #8c3a22;
+	font: 700 8px / 1.15 var(--mono);
+	text-align: center;
+	filter: var(--lift);
+	transform: rotate(-4deg);
+}
+.sty.s-scrap .ticket b {
+	display: block;
+	font-size: 9px;
+}
+.sty.s-scrap .bits {
+	z-index: 1;
+}
+.sty.s-scrap .pressed {
+	filter: drop-shadow(0 1px 0.8px rgb(70 50 20 / 0.45));
+	transform-origin: 34px 224px;
+	animation-name: ms-lilt;
+	animation-direction: alternate;
+	--m: 0.5;
+}
+.sty.s-scrap .stem {
+	fill: none;
+	stroke: #6f8f52;
+	stroke-width: 1.8;
+	stroke-linecap: round;
+}
+.sty.s-scrap .leaf {
+	fill: #86a564;
+}
+.sty.s-scrap .strip {
+	fill: rgb(255 250 235 / 0.72);
+	stroke: rgb(160 140 100 / 0.35);
+	stroke-width: 0.5;
+}
+.sty.s-scrap .twine {
+	fill: none;
+	stroke: #fffaf0;
+	stroke-width: 2;
+	filter: drop-shadow(0 1px 0.8px rgb(70 50 20 / 0.5));
+}
+.sty.s-scrap .twine.twist {
+	stroke: #e4604e;
+	stroke-dasharray: 2.6 2.6;
+	filter: none;
+}
+.sty.s-scrap .button {
+	filter: var(--lift);
+}
+.sty.s-scrap .button path {
+	stroke: #fff4e3;
+	stroke-width: 1.1;
+}
+.sty.s-scrap .k {
+	z-index: 2;
+	transform-origin: 63% 34%;
+	filter: drop-shadow(0 2px 2px rgb(70 50 20 / 0.45));
+	animation-duration: calc(var(--base) * 0.5);
+}
+.sty.s-scrap .cutout {
+	fill: #fff;
+	stroke: #fff;
+	stroke-width: 9;
+	stroke-linejoin: round;
+	stroke-linecap: round;
+}
+.sty.s-scrap .cutout path:nth-child(2) {
+	fill: none;
+}
+.sty.s-scrap .stitches {
+	fill: none;
+	stroke: #2c3550;
+	stroke-width: 1.3;
+	stroke-dasharray: 4 2.6;
+}
+.sty.s-scrap .postmark {
+	fill: none;
+	stroke: #7c86a6;
+	stroke-width: 1.1;
+	opacity: 0.75;
+}
+.sty.s-scrap .postmark text {
+	fill: #7c86a6;
+	stroke: none;
+	font: 700 7px var(--mono);
+	text-anchor: middle;
+}
+.sty.s-scrap .puffy {
+	stroke: #fff;
+	stroke-width: 3.4;
+	stroke-linejoin: round;
+	paint-order: stroke;
+	filter: var(--lift);
+}
+.sty.s-scrap .puffy path {
+	transform-box: fill-box;
+	transform-origin: center;
+}
+.sty.s-scrap .pen {
+	fill: none;
+	stroke: #2c3550;
+	stroke-width: 1.5;
+	stroke-linecap: round;
+	stroke-linejoin: round;
+}

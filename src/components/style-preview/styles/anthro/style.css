@@ -1,0 +1,273 @@
+.sty.s-anthro {
+	--display: "Sty Cartoon", "Comic Sans MS", sans-serif;
+	--text: "Sty Rounded", sans-serif;
+	--bg: #9adbe0;
+	--ink: #231a2e;
+	--accent: #f4502f;
+	--on: #fff;
+	--r: 99px;
+	--k1: #f4502f;
+	--k2: #ffe9c7;
+	--k3: #ffe9c7;
+	--k4: #f4502f;
+	--ks: #231a2e;
+	--kw: 3.2;
+	background: linear-gradient(#7fcfdb, #c9ecdf 82%);
+}
+.sty.s-anthro .sh-nav {
+	font-size: 9.5px;
+	font-weight: 600;
+}
+.sty.s-anthro .sh-logo {
+	font-size: 15px;
+	font-weight: 800;
+}
+.sty.s-anthro .sh-copy {
+	top: 60px;
+}
+.sty.s-anthro .sh-title {
+	font-size: 43px;
+	font-weight: 800;
+	line-height: 0.96;
+	letter-spacing: -0.035em;
+}
+/* The o of "to" looks at the kite. */
+.sty.s-anthro .sh-line:first-child .sh-word:nth-child(2) .sh-l:last-child {
+	position: relative;
+	display: inline-block;
+	color: #fff;
+	-webkit-text-stroke: 5.5px #231a2e;
+	paint-order: stroke fill;
+}
+.sty.s-anthro
+	.sh-line:first-child
+	.sh-word:nth-child(2)
+	.sh-l:last-child::after {
+	content: "";
+	position: absolute;
+	left: 50%;
+	top: 53%;
+	width: 13px;
+	height: 14px;
+	margin: -7px 0 0 -6.5px;
+	border-radius: 50%;
+	background:
+		radial-gradient(circle at 66% 28%, #fff 1.9px, transparent 2.3px), #231a2e;
+	animation-name: ms-look;
+}
+@keyframes ms-look {
+	0%,
+	30% {
+		transform: translate(-1.5px, 1px);
+	}
+	36%,
+	88% {
+		transform: translate(1.5px, -1px);
+	}
+	94%,
+	100% {
+		transform: translate(-1.5px, 1px);
+	}
+}
+.sty.s-anthro .sh-text {
+	margin-top: 9px;
+	font-size: 11px;
+}
+.sty.s-anthro .sh-acts {
+	isolation: isolate;
+	gap: 10px;
+	margin-top: 11px;
+}
+.sty.s-anthro .sh-btn {
+	position: relative;
+	padding: 8px 14px;
+	font-weight: 600;
+	font-size: 10.5px;
+	box-shadow: inset 0 0 0 2px #231a2e;
+}
+.sty.s-anthro .sh-btn.alt {
+	background: #fff;
+	box-shadow: inset 0 0 0 2px #231a2e;
+}
+/* The main button stands on its own feet and taps one of them. */
+.sty.s-anthro .sh-btn:not(.alt)::before,
+.sty.s-anthro .sh-btn:not(.alt)::after {
+	content: "";
+	position: absolute;
+	z-index: -1;
+	left: 20px;
+	top: calc(100% - 2px);
+	width: 21px;
+	height: 20px;
+	background:
+		url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 21 20' fill='none' stroke='%23231a2e' stroke-width='2' stroke-linejoin='round'><path d='M6 0V11' stroke-width='2.6'/><path d='M3 10h6c1 3 9 1 10 7H2c-1-3 0-5 1-7Z' fill='%23ffc93c'/></svg>")
+		0 0 / contain no-repeat;
+}
+.sty.s-anthro .sh-btn:not(.alt)::after {
+	left: auto;
+	right: 16px;
+	transform-origin: 25% 90%;
+	animation-name: ms-tap;
+	--m: 0.25;
+}
+@keyframes ms-tap {
+	0%,
+	50%,
+	100% {
+		transform: none;
+	}
+	25% {
+		transform: rotate(-16deg);
+	}
+}
+.sty.s-anthro .sh-art {
+	right: 8px;
+	top: 40px;
+}
+.sty.s-anthro .k {
+	animation-duration: calc(var(--base) * 0.5);
+}
+.sty.s-anthro .hill {
+	fill: #7ec98f;
+}
+.sty.s-anthro .grass {
+	fill: #4faa74;
+}
+.sty.s-anthro :is(.limb, .cord, .brow, .lace, .gust path) {
+	fill: none;
+	stroke: #231a2e;
+	stroke-linecap: round;
+	stroke-linejoin: round;
+}
+.sty.s-anthro .limb {
+	stroke-width: 4.2;
+}
+.sty.s-anthro .cord {
+	stroke-width: 1.3;
+}
+.sty.s-anthro .brow {
+	stroke-width: 2.8;
+}
+.sty.s-anthro .blower .brow {
+	stroke-width: 1.7;
+}
+.sty.s-anthro .lace {
+	stroke-width: 1.5;
+}
+.sty.s-anthro .shoe,
+.sty.s-anthro .glove,
+.sty.s-anthro .tie {
+	stroke: #231a2e;
+	stroke-width: 2.4;
+	stroke-linejoin: round;
+}
+.sty.s-anthro .glove {
+	fill: #fff;
+}
+.sty.s-anthro .glove .cuff {
+	stroke-width: 4;
+	stroke-linecap: round;
+}
+.sty.s-anthro .tie {
+	fill: #2f6fd0;
+}
+.sty.s-anthro .shade {
+	fill: rgb(35 26 46 / 0.13);
+}
+.sty.s-anthro .white {
+	fill: #fff;
+	stroke: #231a2e;
+	stroke-width: 2.2;
+}
+.sty.s-anthro .cheek {
+	fill: #ff9d8a;
+}
+.sty.s-anthro .mouth {
+	fill: #6d1230;
+	stroke: #231a2e;
+	stroke-width: 2.4;
+	stroke-linejoin: round;
+}
+.sty.s-anthro .blower .mouth {
+	stroke-width: 1.6;
+}
+.sty.s-anthro .blower .body {
+	stroke: #231a2e;
+	stroke-width: 2.4;
+	stroke-linejoin: round;
+}
+.sty.s-anthro .blower {
+	transform-box: fill-box;
+	transform-origin: 50% 100%;
+	animation-name: ms-cheeks;
+	--m: 0.5;
+}
+@keyframes ms-cheeks {
+	0%,
+	100% {
+		transform: scale(1);
+	}
+	40% {
+		transform: scale(1.07, 0.95);
+	}
+	60% {
+		transform: scale(0.96, 1.05);
+	}
+}
+.sty.s-anthro .gust path {
+	stroke: #fff;
+	stroke-width: 2.4;
+}
+.sty.s-anthro .gust {
+	animation-name: ms-blow;
+}
+@keyframes ms-blow {
+	0%,
+	34% {
+		opacity: 0;
+		transform: translate(-5px, 7px);
+	}
+	56%,
+	74% {
+		opacity: 1;
+		transform: none;
+	}
+	100% {
+		opacity: 0;
+		transform: translate(4px, -7px);
+	}
+}
+.sty.s-anthro .eyes {
+	transform-box: fill-box;
+	transform-origin: center;
+	animation-name: ms-lids;
+}
+@keyframes ms-lids {
+	0%,
+	44%,
+	50%,
+	92%,
+	98%,
+	100% {
+		transform: none;
+	}
+	47%,
+	95% {
+		transform: scaleY(0.08);
+	}
+}
+.sty.s-anthro .wave {
+	transform-origin: 41px -12px;
+	animation-name: ms-nod;
+	animation-direction: alternate;
+	--m: 0.12;
+}
+.sty.s-anthro .leg {
+	transform-origin: 0 56px;
+	animation-name: ms-nod;
+	animation-direction: alternate;
+	--m: 0.3;
+}
+.sty.s-anthro .leg.two {
+	animation-direction: alternate-reverse;
+}

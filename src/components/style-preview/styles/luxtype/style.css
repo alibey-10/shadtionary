@@ -1,0 +1,98 @@
+.sty.s-luxtype {
+	--display: "Sty Fashion", Didot, "Bodoni 72", Georgia, serif;
+	--text: "Sty Fashion Text", Didot, Georgia, serif;
+	--bg: #ead9cf;
+	--ink: #43101a;
+	--accent: #43101a;
+	--on: #f6ebe3;
+	--r: 0;
+	font-weight: 500;
+}
+.sty.s-luxtype .giant {
+	font: italic 400 430px / 1 var(--display);
+	fill: #e3cfc4;
+	animation-name: ms-drift;
+	animation-direction: alternate;
+}
+.sty.s-luxtype .sh-nav {
+	font-size: 9.5px;
+	font-weight: 500;
+}
+.sty.s-luxtype .sh-logo {
+	font-size: 14px;
+	font-weight: 500;
+	letter-spacing: -0.01em;
+}
+.sty.s-luxtype .sh-copy {
+	left: 0;
+	right: 0;
+	top: 0;
+	width: auto;
+	height: 100%;
+}
+/* The headline is the picture: from edge to edge, set so tight that the
+   letters nearly touch, the second line italic and tucked under the first. */
+.sty.s-luxtype .sh-title {
+	position: absolute;
+	left: 17px;
+	top: 30px;
+	font-size: 88px;
+	font-weight: 400;
+	line-height: 1;
+	letter-spacing: -0.055em;
+}
+.sty.s-luxtype .sh-word + .sh-word::before {
+	letter-spacing: -0.03em;
+}
+.sty.s-luxtype .sh-line + .sh-line .sh-word + .sh-word::before {
+	letter-spacing: -0.12em;
+}
+.sty.s-luxtype .sh-line + .sh-line {
+	margin: -20px 0 0 42px;
+	font-style: italic;
+	letter-spacing: -0.04em;
+}
+.sty.s-luxtype .sh-text {
+	position: absolute;
+	left: 22px;
+	top: 187px;
+	width: 214px;
+	margin: 0;
+	font-size: 10px;
+	line-height: 1.4;
+}
+.sty.s-luxtype .sh-acts {
+	position: absolute;
+	left: 22px;
+	top: 220px;
+	gap: 18px;
+	margin: 0;
+}
+.sty.s-luxtype .sh-btn {
+	padding: 6px 13px 7px;
+	font-size: 10px;
+	font-weight: 500;
+	line-height: 1.1;
+}
+.sty.s-luxtype .sh-btn.alt {
+	padding-inline: 0;
+	background: linear-gradient(#43101a, #43101a) 0 90% / 100% 0.6px no-repeat;
+	box-shadow: none;
+}
+.sty.s-luxtype .sh-art {
+	right: 22px;
+	top: 133px;
+	transform: scale(0.58);
+	transform-origin: 100% 0;
+}
+.sty.s-luxtype .k {
+	animation-duration: var(--base);
+}
+.sty.s-luxtype .glyph {
+	fill: #43101a;
+}
+.sty.s-luxtype .hair {
+	fill: none;
+	stroke: #43101a;
+	stroke-width: 1.1;
+}

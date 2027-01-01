@@ -10,7 +10,7 @@ Every Style preview was its own small drawing: a bouncing ball, a cube, a card t
 
 ## Decision
 
-All styles (97 on 2026-12-30) show the same **Style hero**: the same navigation, headline, text, two buttons and kite. Only the style differs.
+All styles (105 on 2027-01-01) show the same **Style hero**: the same navigation, headline, text, two buttons and kite. Only the style differs.
 
 - **The page** is `StyleHero` (`src/components/style-preview/style-hero.tsx`). Its words come from the kite school on the Landing scene.
 - **The plain hero** is `base.css`: the typefaces, the layout with variables (`--ink`, `--accent`, `--k1` to `--k4` for the kite), and the rules and movements that more than one style uses. It loads before every style, because a style wins over it by coming later.
