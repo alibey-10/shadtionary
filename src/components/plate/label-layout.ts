@@ -152,6 +152,38 @@ export function matPath(a: Rect, gap: number, clear = 6) {
 	return `${holePath(0, 0, a, gap)}M${a.x - c} ${a.y - c}h${w}v${a.h + c * 2}h${-w}Z`;
 }
 
+/** The smallest rectangle that holds both. */
+export function both(a: Rect, b: Rect): Rect {
+	const x = Math.min(a.x, b.x);
+	const y = Math.min(a.y, b.y);
+	return {
+		x,
+		y,
+		w: Math.max(a.x + a.w, b.x + b.w) - x,
+		h: Math.max(a.y + a.h, b.y + b.h) - y,
+	};
+}
+
+/** `a` without what the round corners of `outer` cut off where they meet. */
+export function cornerPath(a: Rect, outer: Rect, corner: number) {
+	// The border of the outer one may lie between the two.
+	const near = (p: number, q: number) => Math.abs(p - q) < corner * 0.3;
+	const left = near(a.x, outer.x);
+	const top = near(a.y, outer.y);
+	const right = near(a.x + a.w, outer.x + outer.w);
+	const bottom = near(a.y + a.h, outer.y + outer.h);
+	const most = Math.min(corner, a.w / 2, a.h / 2);
+	const [tl, tr, br, bl] = [
+		top && left,
+		top && right,
+		bottom && right,
+		bottom && left,
+	].map((meets) => (meets ? most : 0));
+	const arc = (r: number, dx: number, dy: number) =>
+		r ? `a${r} ${r} 0 0 1 ${dx * r} ${dy * r}` : "";
+	return `M${a.x + tl} ${a.y}h${a.w - tl - tr}${arc(tr, 1, 1)}v${a.h - tr - br}${arc(br, -1, 1)}h${bl + br - a.w}${arc(bl, -1, -1)}v${tl + bl - a.h}${arc(tl, 1, -1)}Z`;
+}
+
 /**
  * The corner radius of a part that has a border on all sides, which then is its
  * outline; null if it needs one. Self-contained, like `fitView`.
@@ -267,7 +299,8 @@ export function assignSides(
 	return out;
 }
 
-const grow = (r: Rect, by: number): Rect => ({
+/** With room around it on all sides. */
+export const grow = (r: Rect, by: number): Rect => ({
 	x: r.x - by,
 	y: r.y - by,
 	w: r.w + by * 2,

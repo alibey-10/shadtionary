@@ -8,17 +8,17 @@ export const Route = createFileRoute("/")({
 	component: Home,
 	validateSearch: parseHomeSearch,
 	loader: async ({ location }) => {
-		const { page, item, at } = parseHomeSearch(location.search);
-		const { sceneFor, SCENES } = await import("@/components/plate/scenes");
+		const { page, item, in: outer, at } = parseHomeSearch(location.search);
+		const { placeOf, SCENES } = await import("@/components/plate/scenes");
 		const slug = item ?? at;
 		const scene =
-			(slug && sceneFor(slug, page)) ||
+			(slug && placeOf(slug, item && outer, page).scene) ||
 			(SCENES.find((s) => s.id === page) ?? SCENES[0]);
 		// With its code here, the server can put the labelled page in the HTML.
 		// Later on the drawing itself tells which parts it names.
 		const first = typeof window === "undefined";
 		const [words] = await Promise.all([
-			loadWords({ data: first ? { open: item, page } : {} }),
+			loadWords({ data: first ? { open: item, outer, page } : {} }),
 			scene.load().catch(() => {}),
 		]);
 		return words;

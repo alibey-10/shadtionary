@@ -68,8 +68,19 @@ export function PromptPart() {
 				>
 					<Icon of="plus" />
 				</button>
-				<button data-s="Model picker" type="button" className="mdl">
-					Breeze 2 <Icon of="down" size={13} />
+				<button
+					data-s="Model picker"
+					data-in="model-picker"
+					type="button"
+					className="mdl"
+				>
+					<span data-in-s="Model" data-side="left">
+						Breeze 2
+					</span>
+					<span data-in-s="Reasoning effort" data-side="top" className="dim">
+						Medium
+					</span>
+					<Icon of="down" size={13} data-in-s="Trigger" data-side="right" />
 				</button>
 				<button
 					data-s="Send button"
@@ -258,6 +269,7 @@ export function Chat({ title, about, messages: drawn, answers, side }: Talk) {
 			</div>
 			<form
 				data-s="Composer"
+				data-in={answers ? "prompt-input" : undefined}
 				data-side="left"
 				data-ax=".03"
 				data-ay=".5"
@@ -271,6 +283,8 @@ export function Chat({ title, about, messages: drawn, answers, side }: Talk) {
 				}}
 			>
 				<input
+					data-in-s="Text area"
+					data-side="left"
 					aria-label="Message"
 					placeholder="Write a message"
 					autoComplete="off"
@@ -279,6 +293,7 @@ export function Chat({ title, about, messages: drawn, answers, side }: Talk) {
 				/>
 				<button
 					data-s="Send button"
+					data-in-s="Send button"
 					data-side="right"
 					type="submit"
 					aria-label="Send"

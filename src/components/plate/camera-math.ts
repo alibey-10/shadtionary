@@ -63,7 +63,7 @@ export function cubicBezier(
 
 export const camEase = cubicBezier(0.32, 0.08, 0.18, 1);
 
-export type TransitionMode = "open" | "close" | "hop" | "settle";
+export type TransitionMode = "open" | "close" | "hop" | "nest" | "settle";
 
 export type Channels = {
 	k: number;
@@ -72,8 +72,17 @@ export type Channels = {
 	part: number;
 };
 
+/** Between two levels of close-up the page stays out of sight. */
+export const nestChannels = (t: number) => ({
+	phase: "enter" as const,
+	k: 1,
+	iso: 1,
+	sub: smoothstep(ramp(t, 0.7, 1)),
+	part: 0,
+});
+
 export function transitionChannels(
-	mode: TransitionMode,
+	mode: Exclude<TransitionMode, "nest">,
 	t: number,
 	initial: Channels,
 	targetOpen = false,

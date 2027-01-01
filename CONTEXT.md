@@ -11,7 +11,7 @@ _Avoid_: npm, pnpm, yarn. For one-off CLIs (e.g. shadcn), use `bunx --bun <pkg>@
 ## Language
 
 **Plate**:
-The labelled drawing the site is built around, after the labelled house in a printed visual dictionary: a real page with every part named in its margins. Opening a part zooms in and names that part's own parts. On a phone there are no margins, so numbers in the drawing match a numbered list of names below it. Rendered by `PlateStage` (`src/components/plate/plate-stage.tsx`) on the home page, and `locked` to one component on an entry page (ADR-0009).
+The labelled drawing the site is built around, after the labelled house in a printed visual dictionary: a real page with every part named in its margins. Opening a part zooms in and names that part's own parts; if one of those is a component with its own Entry, it opens the same way, and that is the third and last level. On a phone there are no margins, so numbers in the drawing match a numbered list of names below it. Rendered by `PlateStage` (`src/components/plate/plate-stage.tsx`) on the home page, and `locked` to one component on an entry page (ADR-0009).
 _Avoid_: Hero, screenshot, live demo
 
 **Scene**:
@@ -27,7 +27,7 @@ The bar over the Plate (`src/components/plate/page-index.tsx`). It shows one Sec
 _Avoid_: Tabs, menu, navigation menu
 
 **Scene marks**:
-The attributes that tie a Scene to the dictionary. `data-p="<slug>"` is a component; `data-s="<name>"` is one of its parts and matches a name (or the start of one) in that entry's Part/Role table; `data-z="2"` floats above others and hides while another part is open; `data-ax`/`data-ay` (0 to 1) say where its leader line ends.
+The attributes that tie a Scene to the dictionary. `data-p="<slug>"` is a component; `data-s="<name>"` is one of its parts and matches a name (or the start of one) in that entry's Part/Role table; `data-z="2"` floats above others and hides while another part is open; `data-ax`/`data-ay` (0 to 1) say where its leader line ends. `data-in="<slug>"` is a component inside an open one, and `data-in-s` names its parts, so that one element can be a part of both. `inside` of the Scene in `index.ts` says which part leads to it.
 _Avoid_: Test ids, class names as hooks
 
 **Cut**:
@@ -151,7 +151,7 @@ What the Site search does with a description the word list is not sure of: a mod
 _Avoid_: Chat, assistant, showing text the model wrote
 
 **Home page address**:
-Everything on the home page can be linked to: `?page={scene}` for a Scene, `?item={slug}` for an open component, and `?page={scene}&at={slug}` for a whole Scene with one part lit up (`src/components/plate/links.ts`).
+Everything on the home page can be linked to: `?page={scene}` for a Scene, `?item={slug}` for an open component, `?item={slug}&in={slug}` for a component inside another, and `?page={scene}&at={slug}` for a whole Scene with one part lit up (`src/components/plate/links.ts`).
 _Avoid_: State that a link cannot restore
 
 ## Relationships
@@ -169,8 +169,9 @@ _Avoid_: State that a link cannot restore
 2. Write `src/content/{slug}.md` in the **Entry article structure**.
 3. Draw it into the **Scene** where people would meet it, with `data-p` on the component and `data-s` on each visible part.
 4. Name it in the `left` or `right` margin of that Scene in `src/components/plate/scenes/index.ts`, where it comes from top to bottom.
-5. If people open, press or move through it, add its slug to `KEYBOARD` in `src/lib/words.ts`.
-6. Run `bun run test`, then look at `/content/{slug}` and `/?item={slug}` in light and dark, wide and at phone width.
+5. If it is also a part of another component, mark it there with `data-in` and `data-in-s`, and add the pair to `inside` of that Scene.
+6. If people open, press or move through it, add its slug to `KEYBOARD` in `src/lib/words.ts`.
+7. Run `bun run test`, then look at `/content/{slug}` and `/?item={slug}` in light and dark, wide and at phone width.
 
 ## Example dialogue
 

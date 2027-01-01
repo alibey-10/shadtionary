@@ -3,25 +3,32 @@ import {
 	clamp01,
 	hopCamera,
 	hopDuration,
+	nestChannels,
+	ramp,
 	type TransitionMode,
 	transitionChannels,
 } from "./camera-math";
+import { depthKey, outerOf, partMark, selectorOf } from "./depth";
 import {
 	around,
 	assignSides,
 	between,
 	blends,
+	both,
 	boxPath,
 	brightness,
 	common,
+	cornerPath,
 	dropPath,
 	fitView,
 	frameOf,
+	grow,
 	holePath,
 	type Label,
 	landing,
 	matPath,
 	mix,
+	mixRect,
 	NARROW,
 	overlaps,
 	PAD,
@@ -57,6 +64,21 @@ type Found = {
 	fx?: number;
 	fy?: number;
 };
+type Part = Target & Omit<Found, "rect"> & { edge: number | null };
+/** Moving between an open component and one inside it. */
+type Nest = {
+	outer: string;
+	inner: string;
+	/** Where the view rests on each of the two, for the grid. */
+	rest: [Rest, Rest];
+	/** The corner radius of each, if its own border is its outline. */
+	frame: [number | null, number | null];
+	/** How far anything of the inner one sticks out of it. */
+	out: number;
+	/** The corner radius of the outer one. */
+	corner: number;
+};
+type Rest = View & { h: number };
 
 const SIDES = ["left", "right", "top", "bottom"] as const;
 /** From the edge of the drawing to the name, sideways and up or down. */
@@ -68,7 +90,13 @@ export const reducedMotion = () =>
 	window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 /** Changes the camera or the stage make themselves, not the drawing. */
-const OURS = new Set(["inert", "data-away", "data-around", "data-hide-z"]);
+const OURS = new Set([
+	"inert",
+	"data-away",
+	"data-around",
+	"data-hide-z",
+	"data-fade",
+]);
 /** Transitions that leave everything where it is. */
 const STILL = /color|fill|stroke|shadow|outline|decoration|opacity/;
 
@@ -133,7 +161,10 @@ function edgeOf(el: Element): number | null {
  * on it. It writes to the DOM directly, because it runs on every frame.
  */
 export class PlateCamera {
-	/** The part that is zoomed in, or was until the zoom out ends. */
+	/**
+	 * The part that is zoomed in, or was until the zoom out ends. Like all parts
+	 * here it is a word from `depthKey`, so it can be inside another one.
+	 */
 	focus: string | null = null;
 	/** The part that is pointed out on the whole page. */
 	hot: string | null = null;
@@ -151,7 +182,7 @@ export class PlateCamera {
 	private spotlight: string | null = null;
 	private view: View = { x: 0, y: 0, s: 1 };
 	/** Where the view comes to rest on the active spotlight, and how tall it is. */
-	private rest = { ...this.view, h: 0 };
+	private rest: Rest = { ...this.view, h: 0 };
 	private tall = 0;
 	private wide = 0;
 	private zoom = 0;
@@ -159,10 +190,12 @@ export class PlateCamera {
 	private sub = 0;
 	private part = 1;
 	private raf = 0;
-	private targets = new Map<
-		string,
-		Target & Omit<Found, "rect"> & { edge: number | null }
-	>();
+	private targets = new Map<string, Part>();
+	/** What can be opened from an open component. Not to be pointed at before. */
+	private inner = new Map<string, Part>();
+	private nest: Nest | null = null;
+	/** From 0, on the outer component, to 1, on the one inside it. */
+	private deep = 0;
 	/** The drawing inside its rim, and its corners. */
 	private sheet = { x: 0, y: 0, w: 0, h: 0, corner: 0 };
 	/**
@@ -183,9 +216,12 @@ export class PlateCamera {
 	private spotFrame: number | null = null;
 	/** How far anything of the active spotlight sticks out of it. */
 	private spotOut = 0;
+	/** The corner radius of the component it is inside of. */
+	private spotCorner = 0;
 	private awayEls: Element[] = [];
 	private aroundEls: Element[] = [];
 	private hideZEls: Element[] = [];
+	private fadeEls: Element[] = [];
 	/** Deferred until after hydration so SSR attributes on scene children stay intact. */
 	private allowDomMarks = false;
 	/** Where the stage was when the drawing was last placed on it. */
@@ -217,10 +253,12 @@ export class PlateCamera {
 			!this.root.hasAttribute("data-locked")
 		);
 	}
-	private find(slug: string) {
-		return this.page.querySelector<HTMLElement>(
-			`[data-p="${CSS.escape(slug)}"]`,
-		);
+	private find(key: string) {
+		return this.page.querySelector<HTMLElement>(selectorOf(key));
+	}
+	private partOf(key: string | null) {
+		if (!key) return undefined;
+		return this.targets.get(key) ?? this.inner.get(key);
 	}
 	/** Whether the page's own code has arrived and drawn something visible. */
 	get drawn() {
@@ -285,7 +323,56 @@ export class PlateCamera {
 			this.awayEls = [];
 			this.aroundEls = [];
 			this.hideZEls = [];
+			this.fade(null);
 		}
+	}
+
+	/** Marks what lies between a component and one inside it, to fade it. */
+	private fade(nest: Nest | null) {
+		for (const el of this.fadeEls) el.removeAttribute("data-fade");
+		this.fadeEls = [];
+		if (!nest || !this.allowDomMarks) return;
+		const outer = this.find(nest.outer);
+		for (
+			let cur: Element | null = this.find(nest.inner);
+			cur?.parentElement && cur !== outer;
+			cur = cur.parentElement
+		)
+			for (const other of cur.parentElement.children)
+				if (other !== cur) this.fadeEls.push(other);
+		for (const el of this.fadeEls) el.setAttribute("data-fade", "");
+	}
+
+	/** Start to move between the two, or go on if it already does. */
+	private startNest(outer: string, inner: string) {
+		if (this.nest?.inner !== inner) {
+			const from = this.spotlight === inner ? 1 : 0;
+			// First, as the outer one has no border while it is only around another.
+			this.applySpotlight(outer);
+			const look = (key: string) => {
+				const el = this.find(key);
+				return el ? this.surround(el, this.getToPage()) : null;
+			};
+			const [o, i] = [look(outer), look(inner)];
+			const rest = { ...this.rest };
+			this.deep = from;
+			this.nest = {
+				outer,
+				inner,
+				rest: [rest, rest],
+				frame: [o?.frame ?? null, i?.frame ?? null],
+				out: i?.out ?? 0,
+				corner: this.cornerOf(outer),
+			};
+			// What fades out turns into what the inner one lies on.
+			if (i) this.root.style.setProperty("--near", i.near);
+		}
+		this.fade(this.nest);
+	}
+
+	private endNest() {
+		this.nest = null;
+		this.fade(null);
 	}
 
 	private applySpotlight(slug: string | null) {
@@ -321,6 +408,7 @@ export class PlateCamera {
 				}
 			}
 			this.spotlight = slug;
+			this.spotCorner = this.cornerOf(outerOf(slug));
 			this.applySurround(this.surround(el, this.getToPage()));
 		} else {
 			this.spotlight = null;
@@ -330,6 +418,13 @@ export class PlateCamera {
 		}
 	}
 
+	private cornerOf(key: string | null) {
+		const el = key ? this.find(key) : null;
+		return el
+			? Number.parseFloat(getComputedStyle(el).borderTopLeftRadius) || 0
+			: 0;
+	}
+
 	private measure() {
 		const revealForRead = Boolean(this.focus && this.spotlight !== this.focus);
 		const hadClose = revealForRead && this.root.hasAttribute("data-close");
@@ -337,22 +432,42 @@ export class PlateCamera {
 			revealForRead && this.root.hasAttribute("data-isolating");
 		if (hadClose) this.root.removeAttribute("data-close");
 		if (hadIsolating) this.root.removeAttribute("data-isolating");
+		// What is fading is still there.
+		const hadNesting = this.root.hasAttribute("data-nesting");
+		if (hadNesting) this.root.removeAttribute("data-nesting");
 		try {
 			const { page } = this;
 			const toPage = this.getToPage();
 			this.targets = new Map();
-			for (const el of page.querySelectorAll<HTMLElement>("[data-p]")) {
-				const key = el.dataset.p as string;
+			this.inner = new Map();
+			const firsts = new Set<Element>();
+			for (const el of page.querySelectorAll<HTMLElement>(
+				"[data-p],[data-in]",
+			)) {
 				const rect = toPage(el.getBoundingClientRect());
-				if (this.targets.has(key) || !rect.w) continue;
-				this.targets.set(key, {
-					key,
-					rect,
-					z: Number(el.dataset.z ?? 0),
-					fx: num(el.dataset.ax),
-					fy: num(el.dataset.ay),
-					edge: edgeOf(el),
-				});
+				if (!rect.w) continue;
+				const add = (to: Map<string, Part>, key: string) => {
+					if (to.has(key)) return;
+					to.set(key, {
+						key,
+						rect,
+						z: Number(el.dataset.z ?? 0),
+						fx: num(el.dataset.ax),
+						fy: num(el.dataset.ay),
+						edge: edgeOf(el),
+					});
+				};
+				const { p } = el.dataset;
+				if (p && !this.targets.has(p)) {
+					add(this.targets, p);
+					firsts.add(el);
+				}
+				const outer = el.parentElement?.closest<HTMLElement>("[data-p]");
+				if (outer && firsts.has(outer))
+					add(
+						this.inner,
+						depthKey(p ?? (el.dataset.in as string), outer.dataset.p),
+					);
 			}
 			const sheet = page.querySelector(":scope > .sc") ?? page;
 			this.sheet = {
@@ -373,10 +488,14 @@ export class PlateCamera {
 				this.spotOut = 0;
 				this.root.removeAttribute("data-framed");
 			}
-			for (const el of owner?.querySelectorAll<HTMLElement>("[data-s]") ?? []) {
-				const key = el.dataset.s as string;
+			const mark = owner && partMark(owner);
+			const marked = mark
+				? owner.querySelectorAll<HTMLElement>(`[${mark.part}]`)
+				: [];
+			for (const el of marked) {
+				const key = el.getAttribute(mark?.part ?? "") as string;
 				if (this.subs.has(key)) continue;
-				if (el.parentElement?.closest("[data-p]") !== owner) continue;
+				if (el.parentElement?.closest(mark?.owner ?? "") !== owner) continue;
 				if (!el.checkVisibility(SEEN)) continue;
 				const rect = seenOf(el, owner as Element, toPage);
 				if (rect.w <= 0 || rect.h <= 0) continue;
@@ -413,6 +532,7 @@ export class PlateCamera {
 		} finally {
 			if (hadClose) this.root.setAttribute("data-close", "");
 			if (hadIsolating) this.root.setAttribute("data-isolating", "");
+			if (hadNesting) this.root.setAttribute("data-nesting", "");
 		}
 	}
 
@@ -512,7 +632,7 @@ export class PlateCamera {
 
 	/** The open part's own parts, in reading order, with the side for each. */
 	private labels(): Label[] {
-		const own = this.focus && this.targets.get(this.focus)?.rect;
+		const own = this.partOf(this.focus)?.rect;
 		if (!own) return [];
 		const rects = new Map([...this.subs].map(([key, s]) => [key, s.rect]));
 		const forced = new Map(
@@ -541,7 +661,7 @@ export class PlateCamera {
 		const H = this.box.clientHeight;
 		const size = { w: this.page.offsetWidth, h: this.page.offsetHeight };
 		if (this.open && this.focus) {
-			const r = this.targets.get(this.focus)?.rect;
+			const r = this.partOf(this.focus)?.rect;
 			if (r) {
 				const sides = new Set(this.labels().map((l) => l.side));
 				return fitView(
@@ -556,7 +676,7 @@ export class PlateCamera {
 			}
 		}
 		const whole = fitView(W, this.isScrollable ? 0 : H, size, null);
-		const r = this.hot && this.targets.get(this.hot)?.rect;
+		const r = this.partOf(this.hot)?.rect;
 		if (!this.near || !this.narrow || !r) return whole;
 		const s = Math.max(
 			whole.s,
@@ -628,7 +748,7 @@ export class PlateCamera {
 			const own =
 				kind === "part"
 					? { x: 0, y: 0, w: this.page.offsetWidth, h: this.page.offsetHeight }
-					: this.targets.get(this.focus ?? "")?.rect;
+					: this.partOf(this.focus)?.rect;
 			if (!own) continue;
 			const pad = kind === "part" ? 0 : this.pad;
 			const ownBox = screen(own);
@@ -806,9 +926,14 @@ export class PlateCamera {
 
 	/** All of the drawing but one part, which stays in focus. */
 	private blurred(slug: string, v: View) {
-		const part = this.targets.get(slug);
+		const part = this.partOf(slug);
 		if (!part) return "";
-		const sheet = toScreen(this.sheet, v);
+		// Close up, the drawing is the open component and the room around it.
+		const outer = this.partOf(outerOf(slug));
+		const room = outer ? { ...outer.rect, corner: 14 / v.s } : this.sheet;
+		const sheet = outer
+			? grow(toScreen(room, v), this.spotPad)
+			: toScreen(room, v);
 		const gap = part.edge === null ? AROUND.gap : 0;
 		const r = toScreen(part.rect, v);
 		const hole = common(sheet, {
@@ -821,9 +946,9 @@ export class PlateCamera {
 		const corner = part.edge === null ? AROUND.corner : part.edge * v.s;
 		return (
 			// Half a pixel more, or a sharp hairline is left along the edge.
-			boxPath(sheet, 0.5, this.sheet.corner * v.s) +
+			boxPath(sheet, 0.5, (this.spotFrame ?? room.corner) * v.s) +
 			boxPath(hole, 0, corner) +
-			this.floats(part, v, gap)
+			(outer ? "" : this.floats(part, v, gap))
 		);
 	}
 
@@ -876,6 +1001,100 @@ export class PlateCamera {
 		node.style.transform = `translate(${x}px,${y}px) translateY(${above ? "-100%" : "0"})`;
 	}
 
+	/**
+	 * Whether the room around a component goes past the edge of the one it is
+	 * inside of. Then that has to be covered, or the edge would show in it. Not
+	 * if it hangs out of that one itself, like a menu: then it lies on the page.
+	 */
+	private crosses(key: string | null, out: number, room: number) {
+		const inner = this.partOf(key)?.rect;
+		const outer = key && this.partOf(outerOf(key))?.rect;
+		if (!inner || !outer || out >= 1 || !room) return false;
+		const fits = (r: Rect) => {
+			const seen = common(r, outer);
+			return seen.w > r.w - 0.5 && seen.h > r.h - 0.5;
+		};
+		return fits(inner) && !fits(grow(inner, room));
+	}
+
+	/** What is seen of a component that fills a corner of the one around it. */
+	private cutOut(a: Rect, v: View) {
+		const key = this.spotlight && outerOf(this.spotlight);
+		const outer = this.partOf(key)?.rect;
+		return outer
+			? cornerPath(a, toScreen(outer, v), this.spotCorner * v.s)
+			: boxPath(a, 0, 0);
+	}
+
+	/** The grid moves with the page, and comes to rest on whole pixels. */
+	private grid(v: View, rest: Rest) {
+		const s = v.s / rest.s;
+		this.el(".pl-ink pattern")?.setAttribute(
+			"patternTransform",
+			`translate(${v.x - rest.x * s} ${v.y - rest.y * s}) scale(${s})`,
+		);
+		// Its ends stay where they are as the stage grows on leaving.
+		if (rest.h)
+			this.el(".pl-ink mask rect")?.setAttribute("height", String(rest.h));
+	}
+
+	/**
+	 * Between an open component and one inside it, the window in the squared paper
+	 * closes in on the inner one, while what is next to that fades out. The page
+	 * around them stays out of sight all the way.
+	 */
+	private drawNest(nest: Nest, v: View, W: number, H: number) {
+		const [outer, inner] = [nest.outer, nest.inner].map((key) => {
+			const rect = this.partOf(key)?.rect;
+			return rect && toScreen(rect, v);
+		});
+		if (!outer || !inner) return;
+		const p = this.deep;
+		const wide = this.narrow ? PAD.narrow : PAD.wide;
+		const [gap, innerGap] = [
+			mix(
+				nest.frame[0] === null ? wide : 0,
+				nest.frame[1] === null ? wide : 0,
+				p,
+			),
+			nest.frame[1] === null ? wide : 0,
+		];
+		const [a, b] = nest.frame.map((r) => (r === null ? 14 : r * v.s));
+		const over = this.crosses(nest.inner, nest.out, innerGap / v.s);
+		// It goes past the edge of the outer one only when that is covered.
+		const most = nest.frame[0] === null ? gap : innerGap * ramp(p, 0.85, 1);
+		const window = common(
+			grow(mixRect(outer, inner, p), gap),
+			grow(both(outer, inner), most),
+		);
+		const hole = holePath(W, H + 2, window, 0, mix(a, b, p));
+		this.el(".pl-ink > .pl-mask")?.setAttribute("d", hole);
+		this.el(".pl-ink > .pl-grid")?.setAttribute("d", hole);
+		const clear = over ? 0 : Math.min(innerGap, 6 + nest.out * v.s);
+		const kept = common(window, grow(inner, clear));
+		this.el(".pl-ink > .pl-mat")?.setAttribute(
+			"d",
+			boxPath(window, 0, mix(a, b, p)) +
+				(over
+					? cornerPath(kept, outer, nest.corner * v.s)
+					: boxPath(kept, 0, 0)),
+		);
+		this.outline(this.el(".pl-ink > .pl-ring:not(.also)"), window, 0);
+		this.grid(v, nest.rest[p < 0.5 ? 0 : 1]);
+		const { style } = this.root;
+		style.setProperty("--deep", clamp01((p - 0.2) / 0.65).toFixed(3));
+		// The lines cannot be at rest on both, so they change out of sight.
+		style.setProperty("--grid", Math.abs(1 - 2 * p).toFixed(3));
+		style.setProperty(
+			"--ring",
+			mix(
+				nest.frame[0] === null ? 1 : 0,
+				nest.frame[1] === null ? 1 : 0,
+				p,
+			).toFixed(3),
+		);
+	}
+
 	private draw() {
 		const { root, box, page } = this;
 		const v = this.view;
@@ -893,16 +1112,23 @@ export class PlateCamera {
 		root.style.setProperty("--sub", this.sub.toFixed(3));
 		root.style.setProperty("--part", this.part.toFixed(3));
 		root.toggleAttribute("data-moving", moving);
+		root.toggleAttribute("data-nesting", this.nest !== null);
+		const over = this.crosses(this.spotlight, this.spotOut, this.spotPad / v.s);
+		root.toggleAttribute("data-crosses", over);
 		root.toggleAttribute(
 			"data-close",
-			!moving && this.open && this.zoom > 0.99 && this.allowDomMarks,
+			(!moving || this.nest !== null) &&
+				this.open &&
+				this.zoom > 0.99 &&
+				this.allowDomMarks,
 		);
 		root.toggleAttribute("data-isolating", moving && this.iso > 0.001);
 		root.toggleAttribute("data-iso-deep", moving && this.iso > 0.85);
 
-		const hot = this.hot ? this.targets.get(this.hot)?.rect : undefined;
-		const rect = this.spotlight ? this.targets.get(this.spotlight)?.rect : hot;
-		if (rect) {
+		const hot = this.partOf(this.hot)?.rect;
+		const rect = this.spotlight ? this.partOf(this.spotlight)?.rect : hot;
+		if (this.nest) this.drawNest(this.nest, v, W, H);
+		else if (rect) {
 			const a = toScreen(rect, v);
 			const gap = this.spotlight
 				? mix(rect.x < 2 ? -1 : 4, this.spotPad, k)
@@ -923,18 +1149,11 @@ export class PlateCamera {
 				// Covers what is next to the part inside its outline.
 				this.el(".pl-ink > .pl-mat")?.setAttribute(
 					"d",
-					matPath(a, gap, 6 + this.spotOut * v.s),
+					over
+						? boxPath(a, gap) + this.cutOut(a, v)
+						: matPath(a, gap, 6 + this.spotOut * v.s),
 				);
-				// The grid moves with the page, and comes to rest on whole pixels.
-				const { rest } = this;
-				const s = v.s / rest.s;
-				this.el(".pl-ink pattern")?.setAttribute(
-					"patternTransform",
-					`translate(${v.x - rest.x * s} ${v.y - rest.y * s}) scale(${s})`,
-				);
-				// Its ends stay where they are as the stage grows on leaving.
-				if (rest.h)
-					this.el(".pl-ink mask rect")?.setAttribute("height", String(rest.h));
+				this.grid(v, this.rest);
 			}
 			this.outline(this.el(".pl-ink > .pl-ring:not(.also)"), a, gap);
 			if (narrow) this.tag(this.el(".pl-tag:not(.also)"), a);
@@ -956,8 +1175,9 @@ export class PlateCamera {
 			node.style.transform = `translate(${at.x * v.s + v.x + at.dx}px,${at.y * v.s + v.y + at.dy}px) translate(-50%,-50%)`;
 		if (narrow) return;
 		if (this.open) {
-			const own = this.focus && this.targets.get(this.focus)?.rect;
-			if (own && this.spotlight === this.focus && this.sub > 0.001)
+			const own = this.partOf(this.focus)?.rect;
+			const there = this.nest !== null || this.spotlight === this.focus;
+			if (own && there && this.sub > 0.001)
 				this.place("sub", toScreen(own, v), this.pad, v);
 		} else if (this.part > 0.001) {
 			// The names wait where the whole page will be, and fade in.
@@ -973,6 +1193,7 @@ export class PlateCamera {
 		cancelAnimationFrame(this.raf);
 		this.raf = 0;
 		if (!this.isScrollable) this.root.style.height = "";
+		this.endNest();
 		this.measure();
 		this.applySpotlight(this.open ? this.focus : null);
 		this.zoom = this.open ? 1 : 0;
@@ -1043,8 +1264,22 @@ export class PlateCamera {
 			return labels;
 		}
 
-		const mode: TransitionMode =
-			wasOpen && slug && prevFocus && prevFocus !== slug
+		// Between a component and one inside it, which has to be in full view.
+		const nested =
+			wasOpen && slug && prevFocus && prevFocus !== slug && this.zoom > 0.99
+				? outerOf(slug) === prevFocus
+					? ([prevFocus, slug] as const)
+					: outerOf(prevFocus) === slug
+						? ([slug, prevFocus] as const)
+						: null
+				: null;
+		if (this.nest && !nested) {
+			this.endNest();
+			this.applySpotlight(prevFocus);
+		}
+		const mode: TransitionMode = nested
+			? "nest"
+			: wasOpen && slug && prevFocus && prevFocus !== slug
 				? "hop"
 				: !wasOpen && slug
 					? "open"
@@ -1107,7 +1342,10 @@ export class PlateCamera {
 			}
 			this.measure();
 		}
-		if (mode === "hop") {
+		if (nested) {
+			this.startNest(...nested);
+			this.sub = 0;
+		} else if (mode === "hop") {
 			// Keep the outgoing spotlight locked on A during exit; hide labels immediately
 			// so the synchronous relabel() right after go() never flashes B on A's view.
 			if (prevSpot ?? prevFocus) {
@@ -1122,10 +1360,11 @@ export class PlateCamera {
 		}
 
 		const fromRect =
-			mode === "hop" ? this.targets.get(this.spotlight ?? "")?.rect : undefined;
-		const toRect =
-			mode === "hop" && slug ? this.targets.get(slug)?.rect : undefined;
-		const end = this.focus ? this.targets.get(this.focus)?.rect : undefined;
+			mode === "hop" ? this.partOf(this.spotlight)?.rect : undefined;
+		const toRect = mode === "hop" ? this.partOf(slug)?.rect : undefined;
+		const fromDeep = this.deep;
+		const toDeep = nested?.[1] === slug ? 1 : 0;
+		const end = this.partOf(nested?.[1] ?? this.focus)?.rect;
 		const px = end ? end.x + end.w / 2 : this.page.offsetWidth / 2;
 		const py = end ? end.y + end.h / 2 : this.page.offsetHeight / 2;
 		const ms =
@@ -1133,26 +1372,37 @@ export class PlateCamera {
 				? fromRect && toRect
 					? hopDuration(fromRect, toRect)
 					: 640
-				: mode === "open"
-					? 680
-					: mode === "close"
-						? this.near
-							? 420
-							: 540
-						: 420;
+				: mode === "nest"
+					? toDeep
+						? 620
+						: 520
+					: mode === "open"
+						? 680
+						: mode === "close"
+							? this.near
+								? 420
+								: 540
+							: 420;
 		const start = performance.now();
 		cancelAnimationFrame(this.raf);
 		const frame = (now: number) => {
 			const t = clamp01((now - start) / ms);
 			const e = camEase(t);
 			const to = this.goal();
-			const ch = transitionChannels(mode, t, initial, this.open);
+			const ch =
+				mode === "nest"
+					? nestChannels(t)
+					: transitionChannels(mode, t, initial, this.open);
 			if (mode === "hop" && ch.phase === "enter" && this.spotlight !== slug)
 				this.applySpotlight(slug);
 			if (mode === "close" && ch.k <= 0.001 && this.spotlight !== null)
 				this.applySpotlight(null);
 			// When hopping, the grid is out of sight as it changes to the next part.
 			if (this.open && this.spotlight === slug) this.rest = to;
+			if (this.nest) {
+				this.deep = mix(fromDeep, toDeep, e);
+				this.nest.rest[toDeep] = to;
+			}
 			this.zoom = ch.k;
 			this.iso = ch.iso;
 			this.sub = ch.sub;

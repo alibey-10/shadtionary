@@ -34,10 +34,18 @@ function ShellPart() {
 				</span>
 				<Avatar of="MO" />
 			</div>
-			<div data-s="Sidebar" data-side="left" data-ay=".45" className="sd">
+			<div
+				data-s="Sidebar"
+				data-in="sidebar"
+				data-side="left"
+				data-ay=".45"
+				className="sd"
+			>
 				{GO.map(([icon, name]) => (
 					<button
 						key={name}
+						data-in-s={name === "Spots" ? "SidebarMenuButton" : undefined}
+						data-side="right"
 						type="button"
 						aria-label={name}
 						data-on={name === at ? "" : undefined}
@@ -49,6 +57,7 @@ function ShellPart() {
 				))}
 				<button
 					data-s="Collapse button"
+					data-in-s="SidebarTrigger"
 					data-side="left"
 					type="button"
 					className="col"
@@ -165,8 +174,17 @@ function PageHeaderPart() {
 	const [tab, setTab, ref] = useDrawn("Overview");
 	return (
 		<div ref={ref} data-p="page-header" className="box hd">
-			<div data-s="Path" data-side="top" className="fx dim pt">
-				Kites <Icon of="right" size={11} /> Deltas
+			<div
+				data-s="Path"
+				data-in="breadcrumb"
+				data-side="top"
+				className="fx dim pt"
+			>
+				<span data-in-s="Link" data-side="left">
+					Kites
+				</span>
+				<Icon of="right" size={11} data-in-s="Separator" data-side="top" />
+				<span>Deltas</span>
 			</div>
 			<div className="fx">
 				<b data-s="Title" data-side="left">

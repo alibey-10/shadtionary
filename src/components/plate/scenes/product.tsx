@@ -378,14 +378,27 @@ function DownloadPart() {
 				<div className="fx">
 					<svg
 						data-s="QR code"
+						data-in="qr-code"
 						data-side="left"
 						viewBox="-1 -1 15 15"
 						width="104"
 						aria-hidden="true"
 					>
-						<path d={CODE} fill="currentColor" />
-						{EYES.map(([x, y]) => (
-							<g key={`${x}-${y}`} transform={`translate(${x} ${y})`}>
+						<path
+							data-in-s="Dots"
+							data-side="right"
+							data-ax=".9"
+							data-ay=".6"
+							d={CODE}
+							fill="currentColor"
+						/>
+						{EYES.map(([x, y], i) => (
+							<g
+								key={`${x}-${y}`}
+								data-in-s={i ? undefined : "Corner"}
+								data-side="left"
+								transform={`translate(${x} ${y})`}
+							>
 								<path
 									d="M.5 .5h3v3h-3Z"
 									fill="none"

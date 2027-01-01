@@ -2,7 +2,7 @@ import type { SearchItem } from "@/lib/search";
 
 declare module "@tanstack/history" {
 	interface HistoryState {
-		/** A part was opened from its page, so Back leads there. */
+		/** A part was opened from the level above it, so Back leads there. */
 		fromPage?: boolean;
 	}
 }
@@ -18,6 +18,8 @@ export type HomeSearch = {
 	page?: string;
 	/** The open component. */
 	item?: string;
+	/** The component that `item` was opened from, if it is a part of one. */
+	in?: string;
 	/** A component to point out on its page, with the whole page in view. */
 	at?: string;
 	/** The guessing game is on, for the page named by `page`. */
@@ -37,6 +39,7 @@ export function parseHomeSearch(search: Record<string, unknown>): HomeSearch {
 		q: text(search.q),
 		page: text(search.page),
 		item: text(search.item),
+		in: text(search.in),
 		at: text(search.at),
 		quiz: flag(search.quiz),
 	};

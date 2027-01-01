@@ -3,9 +3,11 @@ import {
 	assignSides,
 	between,
 	blends,
+	both,
 	boxPath,
 	brightness,
 	common,
+	cornerPath,
 	dropPath,
 	fitView,
 	holePath,
@@ -340,5 +342,30 @@ describe("partAt", () => {
 	it("is forgiving with fingers", () => {
 		expect(partAt(targets, { x: 325, y: 112 })).toBe("card");
 		expect(partAt(targets, { x: 325, y: 112 }, 44)).toBe("switch");
+	});
+});
+
+describe("cornerPath", () => {
+	const outer = { x: 0, y: 0, w: 200, h: 100 };
+	const arcs = (d: string) => d.match(/a/g)?.length ?? 0;
+
+	it("is round only where the two corners meet", () => {
+		expect(arcs(cornerPath({ x: 0, y: 20, w: 60, h: 80 }, outer, 10))).toBe(1);
+		expect(arcs(cornerPath({ x: 0, y: 80, w: 200, h: 20 }, outer, 10))).toBe(2);
+		expect(arcs(cornerPath({ x: 20, y: 20, w: 60, h: 20 }, outer, 10))).toBe(0);
+	});
+
+	it("comes back to where it starts", () => {
+		expect(cornerPath({ x: 0, y: 20, w: 60, h: 80 }, outer, 10)).toBe(
+			"M0 20h60v80h-50a10 10 0 0 1 -10 -10v-70Z",
+		);
+	});
+});
+
+describe("both", () => {
+	it("holds the two", () => {
+		expect(
+			both({ x: 10, y: 0, w: 20, h: 20 }, { x: 0, y: 5, w: 15, h: 40 }),
+		).toEqual({ x: 0, y: 0, w: 30, h: 45 });
 	});
 });

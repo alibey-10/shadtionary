@@ -4,13 +4,17 @@ import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
 import entries from "@/contstants/data.json";
+import { drawnParts } from "@/lib/content.drawn.server";
 import { partFor } from "@/lib/words";
 import { wordBodies } from "@/lib/words.server";
+import { partMark, selectorOf } from "./depth";
 import { hrefTo, parseHomeSearch } from "./links";
 import { canQuiz, makeRound } from "./quiz";
 import {
+	allInside,
 	namesOn,
 	pageName,
+	placeOf,
 	SCENES,
 	SECTIONS,
 	sceneFor,
@@ -60,6 +64,52 @@ describe("labelled pages", () => {
 			expect(unknown, slug).toEqual([]);
 		}
 	});
+
+	it.each(
+		SCENES.map((s) => [s.id, s] as const),
+	)("%s draws what it says is inside a component, and nothing else", async (_, scene) => {
+		await scene.load();
+		if (!scene.loaded) throw new Error("not loaded");
+		const html = renderToStaticMarkup(createElement(scene.loaded));
+		const dom = new JSDOM(html).window.document;
+		const parts = new Map(wordBodies.map((w) => [w.slug, w.parts]));
+		const listed: string[] = [];
+		for (const [outer, inside] of Object.entries(scene.inside ?? {})) {
+			expect(namesOn(scene)).toContain(outer);
+			const own = dom.querySelector(`[data-p="${outer}"]`);
+			for (const [part, slug] of Object.entries(inside)) {
+				const key = `${outer}/${slug}`;
+				listed.push(key);
+				const el = dom.querySelector(selectorOf(key));
+				expect(el, key).toBeTruthy();
+				// It is that part of the outer one, or fills it.
+				const named = el.closest(`[data-s="${part}"]`);
+				expect(named?.parentElement?.closest("[data-p]"), key).toBe(own);
+				const mark = partMark(el);
+				const names = new Set<string>(
+					[...el.querySelectorAll(`[${mark.part}]`)]
+						.filter((it) => it.parentElement?.closest(mark.owner) === el)
+						.map((it) => it.getAttribute(mark.part)),
+				);
+				// With fewer, there would be nothing more to see than before.
+				expect(names.size, key).toBeGreaterThan(1);
+				expect(
+					[...names].filter((name) => !partFor(parts.get(slug) ?? [], name)),
+					key,
+				).toEqual([]);
+				// The server finds the same ones in the HTML.
+				expect(await drawnParts(slug, scene.id, outer), key).toEqual([
+					...names,
+				]);
+			}
+		}
+		const marked = [...dom.querySelectorAll("[data-in]")].map(
+			(el) =>
+				`${el.closest("[data-p]")?.getAttribute("data-p")}/${el.getAttribute("data-in")}`,
+		);
+		expect(marked.filter((key) => !listed.includes(key))).toEqual([]);
+	});
+
 	it("each stand in one section of the page index", () => {
 		const listed = SECTIONS.flatMap((s) => Object.keys(s.pages));
 		expect(listed.sort()).toEqual(SCENES.map((s) => s.id).sort());
@@ -100,6 +150,25 @@ describe("sceneFor", () => {
 	});
 });
 
+describe("placeOf", () => {
+	it("knows the component around an open one", () => {
+		const place = placeOf("model-picker", "prompt-input", "ai");
+		expect([place.scene?.id, place.outer]).toEqual(["ai", "prompt-input"]);
+		expect(placeOf("calendar", "date-picker").scene?.id).toBe("dates");
+		const ai = SCENES.find((s) => s.id === "ai") ?? SCENES[0];
+		expect(allInside(ai, "chat")).toEqual(["prompt-input"]);
+		expect(allInside(ai, "citation")).toEqual([]);
+	});
+
+	it("leaves out what is not so", () => {
+		for (const outer of ["dialog", "nope", "model-picker", undefined])
+			expect(placeOf("model-picker", outer)).toEqual({
+				scene: sceneFor("model-picker"),
+				outer: null,
+			});
+	});
+});
+
 describe("links", () => {
 	it("ignore what they do not know", () => {
 		expect(
@@ -110,6 +179,10 @@ describe("links", () => {
 			page: "shop",
 		});
 		expect(parseHomeSearch({ quiz: "nope" })).toEqual({});
+		expect(parseHomeSearch({ item: "calendar", in: "date-picker" })).toEqual({
+			item: "calendar",
+			in: "date-picker",
+		});
 	});
 
 	it("lead to a part, on its page if that is not the first", () => {

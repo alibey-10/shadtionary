@@ -75,8 +75,8 @@ export function QrCode({
 }: {
 	of: keyof typeof CODES;
 	logo?: boolean;
-	/** Gives its parts their names. */
-	marks?: boolean;
+	/** Gives its parts their names, as part of another component if "in". */
+	marks?: boolean | "in";
 }) {
 	const rows = CODES[of].trim().split(/\s+/);
 	const n = rows.length;
@@ -95,7 +95,8 @@ export function QrCode({
 			bit === "1" && !corner(x, y) && !inLogo(x, y) ? `M${x} ${y}h1v1h-1Z` : "",
 		),
 	);
-	const s = (name: string) => (marks ? name : undefined);
+	const s = (name: string) =>
+		marks && { [marks === "in" ? "data-in-s" : "data-s"]: name };
 	return (
 		<svg
 			viewBox={`-3 -3 ${n + 6} ${n + 6}`}
@@ -103,20 +104,20 @@ export function QrCode({
 			aria-hidden="true"
 			shapeRendering="crispEdges"
 		>
-			<g data-s={s("Dots")} data-side="right" data-ax=".9" data-ay=".6">
+			<g {...s("Dots")} data-side="right" data-ax=".9" data-ay=".6">
 				<path d={dots.join("")} />
 			</g>
 			{corners.map(([x, y], i) => (
 				<path
 					key={`${x}${y}`}
-					data-s={i ? undefined : s("Corner")}
+					{...(i ? undefined : s("Corner"))}
 					data-side="left"
 					fillRule="evenodd"
 					d={`M${x} ${y}h7v7h-7ZM${x + 1} ${y + 1}v5h5v-5ZM${x + 2} ${y + 2}h3v3h-3Z`}
 				/>
 			))}
 			{logo ? (
-				<g data-s={s("Logo")} data-side="left" shapeRendering="auto">
+				<g {...s("Logo")} data-side="left" shapeRendering="auto">
 					<path d={`M${mid - 3} ${mid - 3}h6v6h-6Z`} fill="var(--pl-a)" />
 					<path
 						d={`M${mid} ${mid - 2.2}l1.7 1.9-1.7 2.7-1.7-2.7Z`}

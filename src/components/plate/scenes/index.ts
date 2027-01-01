@@ -49,6 +49,12 @@ export type Scene = {
 	 */
 	left: string[];
 	right: string[];
+	/**
+	 * Components inside a component, which open from its close-up: by the slug of
+	 * the outer one, the name of its part and the entry that this part is. The
+	 * scene marks them with `data-in`, or with `data-p` if the margin names them.
+	 */
+	inside?: Record<string, Record<string, string>>;
 	/** Suspends until its code is here. */
 	Lazy: ComponentType;
 	/** The same page once loaded, so it can render without suspending. */
@@ -57,7 +63,7 @@ export type Scene = {
 };
 
 function scene(
-	it: Pick<Scene, "id" | "name" | "left" | "right">,
+	it: Pick<Scene, "id" | "name" | "left" | "right" | "inside">,
 	get: () => Promise<ComponentType>,
 ): Scene {
 	let loading: Promise<ComponentType> | undefined;
@@ -106,6 +112,9 @@ export const SCENES: Scene[] = [
 				"button",
 				"accordion",
 			],
+			inside: {
+				"site-header": { Navbar: "navigation-menu" },
+			},
 		},
 		() => import("./shop").then((m) => m.Shop),
 	),
@@ -138,6 +147,10 @@ export const SCENES: Scene[] = [
 			name: "Browse",
 			left: ["filter-panel", "category-grid"],
 			right: ["filter-chips", "search-suggestions", "image-hotspots"],
+			inside: {
+				"search-suggestions": { "Search field": "search-bar" },
+				"image-hotspots": { "Product card": "product-card" },
+			},
 		},
 		() => import("./browse").then((m) => m.Browse),
 	),
@@ -147,6 +160,9 @@ export const SCENES: Scene[] = [
 			name: "Products",
 			left: ["product-card", "price"],
 			right: ["quick-view", "wishlist-button", "product-recommendations"],
+			inside: {
+				"product-card": { Rating: "star-rating" },
+			},
 		},
 		() => import("./products").then((m) => m.Products),
 	),
@@ -156,6 +172,9 @@ export const SCENES: Scene[] = [
 			name: "Product details",
 			left: ["product-gallery", "swatch-picker", "product-reviews"],
 			right: ["buy-box", "trust-badges", "size-guide"],
+			inside: {
+				"buy-box": { Rating: "star-rating", Quantity: "number-field" },
+			},
 		},
 		() => import("./details").then((m) => m.Details),
 	),
@@ -170,6 +189,9 @@ export const SCENES: Scene[] = [
 				"payment-form",
 				"order-summary",
 			],
+			inside: {
+				"checkout-form": { "Delivery options": "radio-cards" },
+			},
 		},
 		() => import("./checkout").then((m) => m.Checkout),
 	),
@@ -235,6 +257,9 @@ export const SCENES: Scene[] = [
 				"number-field",
 				"inline-edit",
 			],
+			inside: {
+				"prompt-input": { "Model picker": "model-picker" },
+			},
 		},
 		() => import("./fields").then((m) => m.Fields),
 	),
@@ -253,6 +278,9 @@ export const SCENES: Scene[] = [
 			name: "Dates",
 			left: ["time-slot-picker", "time-picker"],
 			right: ["date-picker", "calendar", "date-input", "time-input"],
+			inside: {
+				"date-picker": { PopoverContent: "calendar" },
+			},
 		},
 		() => import("./dates").then((m) => m.Dates),
 	),
@@ -276,6 +304,9 @@ export const SCENES: Scene[] = [
 				"tree-view",
 				"hamburger-menu",
 			],
+			inside: {
+				wizard: { Stepper: "stepper" },
+			},
 		},
 		() => import("./navigation").then((m) => m.Navigation),
 	),
@@ -344,6 +375,11 @@ export const SCENES: Scene[] = [
 				"description-list",
 				"list",
 			],
+			inside: {
+				"data-table": { Pagination: "pagination" },
+				"kanban-board": { Card: "card" },
+				"onboarding-checklist": { Progress: "progress-bar" },
+			},
 		},
 		() => import("./data").then((m) => m.Data),
 	),
@@ -359,6 +395,10 @@ export const SCENES: Scene[] = [
 				"scrollbar",
 			],
 			right: ["list-detail", "card", "divider"],
+			inside: {
+				"app-shell": { Sidebar: "sidebar" },
+				"page-header": { Path: "breadcrumb" },
+			},
 		},
 		() => import("./app-layout").then((m) => m.AppLayout),
 	),
@@ -390,6 +430,10 @@ export const SCENES: Scene[] = [
 				"password-reset",
 				"qr-code",
 			],
+			inside: {
+				"login-form": { "Password field": "password-field" },
+				"two-factor-setup": { "QR code": "qr-code" },
+			},
 		},
 		() => import("./account").then((m) => m.Account),
 	),
@@ -412,6 +456,10 @@ export const SCENES: Scene[] = [
 				"voice-input",
 				"response-actions",
 			],
+			inside: {
+				chat: { Composer: "prompt-input" },
+				"prompt-input": { "Model picker": "model-picker" },
+			},
 		},
 		() => import("./ai").then((m) => m.Ai),
 	),
@@ -529,6 +577,9 @@ export const SCENES: Scene[] = [
 				"integrations-section",
 				"app-download",
 			],
+			inside: {
+				"app-download": { "QR code": "qr-code" },
+			},
 		},
 		() => import("./product").then((m) => m.Product),
 	),
@@ -678,4 +729,23 @@ export function sceneFor(slug: string, page?: string) {
 	const here = SCENES.find((s) => s.id === page);
 	if (here && namesOn(here).includes(slug)) return here;
 	return SCENES.find((s) => s.id === sceneOf.get(slug));
+}
+
+/** The entry that a part of an open component is, if it can be opened too. */
+export const insideOf = (scene: Scene, outer: string, part: string) =>
+	scene.inside?.[outer]?.[part];
+
+/** Everything that opens from a component's close-up on this page. */
+export const allInside = (scene: Scene, outer: string) =>
+	Object.values(scene.inside?.[outer] ?? {});
+
+/**
+ * Where an open component is: its page and, if it is opened from there, the
+ * component around it. What an address says that is not so is left out.
+ */
+export function placeOf(slug: string, outer?: string, page?: string) {
+	const scene = outer ? sceneFor(outer, page) : undefined;
+	if (scene && outer && allInside(scene, outer).includes(slug))
+		return { scene, outer };
+	return { scene: sceneFor(slug, page), outer: null };
 }

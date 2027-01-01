@@ -3,6 +3,7 @@ import {
 	camEase,
 	hopCamera,
 	hopDuration,
+	nestChannels,
 	ramp,
 	transitionChannels,
 } from "./camera-math";
@@ -41,6 +42,17 @@ describe("camEase", () => {
 	it("starts briskly and settles gently", () => {
 		expect(camEase(0.2)).toBeGreaterThan(0.1);
 		expect(camEase(0.78)).toBeGreaterThan(0.9);
+	});
+});
+
+describe("nestChannels", () => {
+	it("never shows the page, and names the parts only at the end", () => {
+		for (let i = 0; i <= 100; i++) {
+			const { k, iso, part, sub } = nestChannels(i / 100);
+			expect({ k, iso, part }).toEqual({ k: 1, iso: 1, part: 0 });
+			if (i <= 70) expect(sub).toBe(0);
+		}
+		expect(nestChannels(1).sub).toBe(1);
 	});
 });
 

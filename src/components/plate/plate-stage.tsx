@@ -1,8 +1,10 @@
 import * as React from "react";
+import { Arrow } from "@/components/arrow";
 import { akaOf, type Part, partFor, plainName, titleOf } from "@/lib/words";
+import { depthKey, outerOf, selectorOf, slugOf } from "./depth";
 import { fitView, frameOf, holePath, type Label, PAD } from "./label-layout";
 import { PlateCamera, reducedMotion } from "./plate-camera";
-import type { Scene } from "./scenes";
+import { insideOf, type Scene } from "./scenes";
 import "./plate.css";
 import "./clay-rim.css";
 
@@ -38,7 +40,7 @@ export const useServerHtml = () =>
  */
 const placeEarly = (open: string | null) => `(()=>{
 const r=document.currentScript.parentNode,v=r.querySelector(".pl-view"),p=r.querySelector(".pl-page"),
-e=${open ? `p.querySelector('[data-p="${open}"]')` : "null"},W=r.clientWidth,a=p.getBoundingClientRect(),b=e&&e.getBoundingClientRect(),
+e=${open ? `p.querySelector('${selectorOf(open)}')` : "null"},W=r.clientWidth,a=p.getBoundingClientRect(),b=e&&e.getBoundingClientRect(),
 c=e&&(${frameOf})(e),d=c!==null?0:W<860?${PAD.narrow}:${PAD.wide},
 f=(${fitView})(W,e||r.hasAttribute("data-quiz")?v.clientHeight:0,{w:p.offsetWidth,h:p.offsetHeight},b&&{x:b.x-a.x,y:b.y-a.y,w:b.width,h:b.height},d);
 if(W<860){v.style.height=f.h+"px";v.firstElementChild.style.width=f.w+"px"}else if(!e&&!r.hasAttribute("data-quiz")){r.style.height=f.h+"px"}
@@ -79,8 +81,9 @@ function Drawn({ onDraw }: { onDraw: () => void }) {
  * From 860px wide it fills the height of its parent. Narrower than that it
  * takes the height it needs, with the names in a numbered list below.
  *
- * The line of a name that zooms in is solid and ends in a drop; the lines of an open part's parts,
- * whose names lead nowhere, are dashed.
+ * The line of a name that zooms in is solid and ends in a drop. Close up, that
+ * is a part which is a component of its own (`inside` of the Scene, `data-in`
+ * in its drawing); the lines of all others, which lead nowhere, are dashed.
  */
 export function PlateStage({
 	scene: wantedScene,
@@ -96,9 +99,10 @@ export function PlateStage({
 	children,
 }: {
 	scene: Scene;
-	/** The part that is zoomed in, if any. */
+	/** The part that is zoomed in, if any, as a word from `depthKey`. */
 	open: string | null;
-	onOpen: (slug: string | null) => void;
+	/** Called with what to zoom in to, or null to go back up one level. */
+	onOpen: (key: string | null) => void;
 	/** Roles for the open part's own parts. */
 	parts?: Part[];
 	/**
@@ -155,10 +159,18 @@ export function PlateStage({
 	// `subs` outlast `open` until the whole page is back: do not point at
 	// anything before that, though the mouse may already be on something.
 	const settled = !open && !subs;
+	/** What a part of the open component opens, if it is one itself. */
+	const into = (part: string) =>
+		locked || !subs || outerOf(subs.of)
+			? undefined
+			: insideOf(scene, subs.of, part);
+	/** The name pointed at close up, if it zooms in further. */
+	const [hoverIn, setHoverIn] = React.useState<string | null>(null);
+	const hotIn = hoverIn && subs?.of === open ? into(hoverIn) : undefined;
 	const hot = quiz
 		? quiz.ask
 		: looking
-			? wanted
+			? wanted && (outerOf(wanted) ?? wanted)
 			: settled
 				? (hover ?? lit)
 				: null;
@@ -274,6 +286,7 @@ export function PlateStage({
 			return begin();
 		}
 		setHover(null);
+		setHoverIn(null);
 		label(cam.go(open));
 	}, [scene, open, locked, begin, label]);
 
@@ -286,9 +299,9 @@ export function PlateStage({
 		const moved = turned || (cam.narrow && asking && cam.hot !== hot);
 		cam.near = asking;
 		cam.also = wrong;
-		cam.point(hot);
+		cam.point(hot ?? (open && hotIn ? depthKey(hotIn, open) : null));
 		if (moved && !openRef.current) cam.go(null);
-	}, [hot, wrong, asking]);
+	}, [hot, wrong, asking, open, hotIn]);
 
 	// biome-ignore lint/correctness/useExhaustiveDependencies: names must exist before they can be placed
 	React.useLayoutEffect(
@@ -302,25 +315,34 @@ export function PlateStage({
 	}, [alive, scene]);
 
 	// Only the open part can be used; the rest of the page is a backdrop.
+	const unused = React.useRef(new Set<Element>());
 	React.useEffect(() => {
 		const part = open && alive === scene ? camera.current?.element : null;
-		if (!part) return;
-		const off: Element[] = [];
+		const before = unused.current;
+		const off = new Set<Element>();
+		unused.current = off;
 		for (
-			let el: Element = part;
-			el.parentElement && !el.classList.contains("pl-page");
+			let el: Element | null | undefined = part;
+			el?.parentElement && !el.classList.contains("pl-page");
 			el = el.parentElement
 		) {
 			for (const other of el.parentElement.children) {
 				if (other === el) continue;
-				if (!other.hasAttribute("inert")) off.push(other);
+				if (before.has(other) || !other.hasAttribute("inert")) off.add(other);
 			}
 		}
-		for (const el of off) el.setAttribute("inert", "");
-		return () => {
-			for (const el of off) el.removeAttribute("inert");
-		};
+		// Only what changes: to the drawings, this is how a visit starts, and one
+		// level deeper is still the same visit.
+		for (const el of before) if (!off.has(el)) el.removeAttribute("inert");
+		for (const el of off) if (!before.has(el)) el.setAttribute("inert", "");
 	}, [open, scene, alive]);
+	React.useEffect(
+		() => () => {
+			for (const el of unused.current) el.removeAttribute("inert");
+			unused.current = new Set();
+		},
+		[],
+	);
 
 	const onEscape = React.useEffectEvent((e: KeyboardEvent) => {
 		if (e.key !== "Escape" || e.defaultPrevented) return;
@@ -353,6 +375,8 @@ export function PlateStage({
 		...names.map((l) => ({ ...l, kind: "part" })),
 		...(subs?.list ?? []).map((l) => ({ ...l, kind: "sub" })),
 	];
+	/** The open component, and it again as what has to stay in sight. */
+	const it = open && selectorOf(open);
 	const blank = (slug: string) => quiz && slug !== wrong && !quiz.named(slug);
 
 	return (
@@ -361,6 +385,7 @@ export function PlateStage({
 			className="stage plate"
 			data-ready={ready ? "" : undefined}
 			data-hot={hot ? "" : undefined}
+			data-hot-in={hotIn ? "" : undefined}
 			data-open={open ? "" : undefined}
 			data-lit={hot && !quiz && !hover ? "" : undefined}
 			data-quiz={quiz ? "" : undefined}
@@ -376,8 +401,8 @@ export function PlateStage({
 		>
 			<div className="pl-view" suppressHydrationWarning>
 				<div className="pl-world" suppressHydrationWarning>
-					{open ? (
-						<style>{`.plate .pl-page [data-p="${open}"]{pointer-events:auto}.plate:not([data-close]):not([data-moving]) .pl-page [data-z]:not([data-p="${open}"]){visibility:hidden}`}</style>
+					{it ? (
+						<style>{`.plate .pl-page ${it}{pointer-events:auto}.plate:not([data-close]):not([data-moving]) .pl-page [data-z]:not(${it}):not(:has(${it})){visibility:hidden}`}</style>
 					) : null}
 					{/* biome-ignore lint/a11y/noStaticElementInteractions: a shortcut for the mouse, every part is also a link */}
 					<div
@@ -460,43 +485,56 @@ export function PlateStage({
 						<g className="pl-lds">
 							{narrow
 								? null
-								: lines.map((l) => (
-										<g
-											key={`${scene.id}${l.kind}${l.key}`}
-											className={`pl-ld ${l.kind}`}
-											data-line={`${l.kind}:${l.key}`}
-											data-on={
-												l.kind === "part" && (l.key === hot || l.key === wrong)
-													? ""
-													: undefined
-											}
-										>
-											<path className="pl-line" />
-											{l.kind === "part" ? (
-												<>
-													{/* From the color of the line to that of its end. */}
-													<linearGradient
-														id={`${id}${l.key}`}
-														x1={l.side === "left" ? 0 : 1}
-														x2={l.side === "left" ? 1 : 0}
-													>
-														<stop stopColor="var(--lead)" />
-														<stop offset=".6" stopColor="var(--end)" />
-													</linearGradient>
-													<path
-														className="pl-drop"
-														style={
-															{
-																"--drop": `url("#${id}${l.key}")`,
-															} as React.CSSProperties
-														}
-													/>
-												</>
-											) : (
-												<circle r="3.5" />
-											)}
-										</g>
-									))}
+								: lines.map((l) => {
+										const zooms = l.kind === "part" || Boolean(into(l.key));
+										const flat = l.side === "top" || l.side === "bottom";
+										const far = l.side === "right" || l.side === "bottom";
+										const fill = `${id}${l.kind}${l.key.replace(/\W/g, "")}`;
+										return (
+											<g
+												key={`${scene.id}${l.kind}${l.key}`}
+												className={`pl-ld ${l.kind}`}
+												data-line={`${l.kind}:${l.key}`}
+												data-zooms={zooms ? "" : undefined}
+												data-on={
+													(
+														l.kind === "part"
+															? l.key === hot || l.key === wrong
+															: hotIn && l.key === hoverIn
+													)
+														? ""
+														: undefined
+												}
+											>
+												<path className="pl-line" />
+												{zooms ? (
+													<>
+														{/* From the color of the line to that of its end. */}
+														<linearGradient
+															id={fill}
+															x1={!flat && far ? 1 : 0}
+															x2={!flat && !far ? 1 : 0}
+															y1={flat && far ? 1 : 0}
+															y2={flat && !far ? 1 : 0}
+														>
+															<stop stopColor="var(--lead)" />
+															<stop offset=".6" stopColor="var(--end)" />
+														</linearGradient>
+														<path
+															className="pl-drop"
+															style={
+																{
+																	"--drop": `url("#${fill}")`,
+																} as React.CSSProperties
+															}
+														/>
+													</>
+												) : (
+													<circle r="3.5" />
+												)}
+											</g>
+										);
+									})}
 						</g>
 					</svg>
 					{narrow && !quiz && !open
@@ -601,22 +639,56 @@ export function PlateStage({
 			) : null}
 			{subs?.list.length ? (
 				<div className="pl-lbs pl-subs" aria-hidden={open ? undefined : true}>
-					<ul key={subs.of} aria-label={`Parts of ${titleOf(subs.of)}`}>
-						{subs.list.map((l, i) => (
-							<li
-								key={l.key}
-								className="pl-lb sub"
-								data-kind="sub"
-								data-side={l.side}
-								data-key={l.key}
-							>
-								<i aria-hidden="true">{i + 1}</i>
-								<div>
-									<b>{plainName(l.key, titleOf(subs.of))}</b>
-									<span>{partFor(subs.roles, l.key)?.role}</span>
-								</div>
-							</li>
-						))}
+					<ul key={subs.of} aria-label={`Parts of ${titleOf(slugOf(subs.of))}`}>
+						{subs.list.map((l, i) => {
+							const slug = into(l.key);
+							const name = <b>{plainName(l.key, titleOf(slugOf(subs.of)))}</b>;
+							return (
+								<li
+									key={l.key}
+									className="pl-lb sub"
+									data-kind="sub"
+									data-side={l.side}
+									data-key={l.key}
+									data-zooms={slug ? "" : undefined}
+									data-on={slug && l.key === hoverIn ? "" : undefined}
+									// Not when it comes to a mouse at rest, after zooming.
+									onPointerMove={
+										slug
+											? (e) => e.pointerType !== "touch" && setHoverIn(l.key)
+											: undefined
+									}
+									onPointerLeave={slug ? () => setHoverIn(null) : undefined}
+								>
+									<i aria-hidden="true">{i + 1}</i>
+									<div>
+										{slug ? (
+											<a
+												href={`/content/${slug}`}
+												data-opens={slug}
+												onFocus={(e) =>
+													e.currentTarget.matches(":focus-visible") &&
+													setHoverIn(l.key)
+												}
+												onBlur={() => setHoverIn(null)}
+												onClick={(e) => {
+													if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey)
+														return;
+													e.preventDefault();
+													onOpen(depthKey(slug, subs.of));
+												}}
+											>
+												{name}
+											</a>
+										) : (
+											name
+										)}
+										<span>{partFor(subs.roles, l.key)?.role}</span>
+									</div>
+									{slug ? <Arrow /> : null}
+								</li>
+							);
+						})}
 					</ul>
 				</div>
 			) : null}
