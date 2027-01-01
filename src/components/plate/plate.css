@@ -441,11 +441,42 @@
 .pl-lbs {
 	pointer-events: none;
 }
+/* What is pointed at stays as it is, and the rest of the drawing goes out of
+   focus. A click then only has to move closer. In the guessing game the parts
+   have a ring instead: there can be two of them, and all are clues. */
+.pl-blur {
+	position: absolute;
+	inset: 0;
+	pointer-events: none;
+	background: color-mix(
+		in srgb,
+		var(--under, var(--pl-paper)) 30%,
+		transparent
+	);
+	-webkit-backdrop-filter: blur(5px);
+	backdrop-filter: blur(5px);
+	opacity: 0;
+	visibility: hidden;
+	/* The one that leaves waits a little, so that there is no gap between them. */
+	transition:
+		opacity 0.24s ease-out 0.05s,
+		visibility 0s 0.29s;
+}
+.pl-blur[data-on] {
+	opacity: 1;
+	visibility: visible;
+	transition:
+		opacity 0.28s ease-out,
+		visibility 0s;
+}
+.stage[data-quiz] .pl-blur {
+	display: none;
+}
 .pl-mask {
 	fill: var(--pl-field);
 	fill-opacity: var(--k, 0);
 }
-.stage[data-hot]:not([data-open]) .pl-mask {
+.stage[data-quiz][data-hot]:not([data-open]) .pl-mask {
 	fill-opacity: max(0.62, var(--k, 0));
 }
 /* Squared paper around an open part shows that this is a close look. It lies on
@@ -481,28 +512,46 @@
 .stage[data-framed]:not([data-hot]) .pl-mat {
 	opacity: 0;
 }
-.stage[data-hot] .pl-ring {
+.stage[data-quiz][data-hot] .pl-ring {
 	stroke: var(--pl-a);
 	stroke-width: 3.5;
 	opacity: 1;
 }
-.stage[data-hot] .pl-ring.also {
+.stage[data-quiz][data-hot] .pl-ring.also {
 	stroke: var(--pl-ink);
 	stroke-width: 2.5;
 }
+/* The lines to the names. In the dark the drawings have mid-grey parts, which
+   only a light line stands out from. */
+.pl-lds {
+	--lead: var(--pl-n3);
+	--end: var(--pl-ink);
+}
+/* Where ink would be lost; see PlateCamera. */
+.pl-ld[data-lost] {
+	--end: var(--pl-paper);
+}
+.dark .pl-lds {
+	--lead: #d6d1c3;
+}
 .pl-ld path {
 	fill: none;
-	stroke: var(--pl-n3);
+	stroke: var(--lead);
 	stroke-width: 1.25;
 }
-.pl-ld path.pl-halo {
-	stroke: var(--pl-paper);
-	stroke-width: 5;
+/* Solid leads to a name that zooms in, dashed to one that only explains. */
+.pl-ld.sub path {
+	stroke-dasharray: 4 3;
+}
+/* The end is ink, and a drop grows out of its line. Neither has an outline of
+   another color to set it off. */
+.pl-ld .pl-drop {
+	fill: var(--drop);
+	stroke: var(--drop);
+	stroke-linejoin: round;
 }
 .pl-ld circle {
-	fill: var(--pl-ink);
-	stroke: var(--pl-paper);
-	stroke-width: 1.5;
+	fill: var(--end);
 }
 .pl-ld.part,
 .pl-lb.part {
@@ -526,9 +575,13 @@
 .stage[data-hot] .pl-ld.part[data-on] {
 	opacity: 1;
 }
-.stage[data-hot] .pl-ld[data-on] path:not(.pl-halo) {
+.stage[data-hot] .pl-ld[data-on] path {
 	stroke: var(--pl-ink);
-	stroke-width: 2.25;
+	stroke-width: 1.75;
+}
+.stage[data-hot] .pl-ld[data-on] .pl-drop {
+	fill: var(--pl-ink);
+	stroke: var(--pl-ink);
 }
 .pl-lb {
 	position: absolute;
@@ -552,11 +605,14 @@
 	padding: 1px 5px;
 	border-radius: 5px;
 }
+.pl-lb.part a {
+	cursor: zoom-in;
+}
 .stage[data-open] .pl-lb.part {
 	pointer-events: none;
 }
 .stage[data-hot] .pl-lb.part {
-	opacity: 0.45;
+	opacity: 0.36;
 }
 .stage[data-hot] .pl-lb.part[data-on] {
 	opacity: 1;
@@ -570,7 +626,7 @@
 		opacity: 0.35;
 	}
 }
-.pl-lb.part[data-on] > * {
+.stage[data-quiz] .pl-lb.part[data-on] > * {
 	background: var(--pl-active-bg);
 	color: var(--pl-active-fg);
 }
@@ -742,6 +798,13 @@
 	}
 	.pl-lb.part[data-on] > * {
 		border-color: var(--pl-active-border);
+		background: var(--pl-active-bg);
+		color: var(--pl-active-fg);
+	}
+	/* The drawing is less than half as large here. */
+	.pl-blur {
+		-webkit-backdrop-filter: blur(2.5px);
+		backdrop-filter: blur(2.5px);
 	}
 	.pl-lb.part a {
 		position: relative;
@@ -979,6 +1042,7 @@
 	}
 	.pl-names a {
 		text-decoration: underline;
+		cursor: pointer;
 	}
 }
 @media (scripting: none) and (min-width: 860px) {
@@ -1007,7 +1071,9 @@
 		transition: none;
 	}
 	.pl-lbs,
-	.pl-lds {
+	.pl-lds,
+	.pl-blur,
+	.pl-blur[data-on] {
 		transition: none;
 	}
 }
@@ -1033,15 +1099,20 @@
 	.pl-ld path {
 		stroke: CanvasText;
 	}
+	/* Nothing may be see-through here, so a ring has to do. */
+	.pl-blur {
+		display: none;
+	}
 	.stage[data-hot] .pl-ring:not(.also) {
 		stroke: Highlight;
+		stroke-width: 3.5;
+		opacity: 1;
 	}
-	.pl-ld path.pl-halo {
-		stroke: Canvas;
-	}
-	.pl-ld circle {
+	.pl-ld :is(.pl-drop, circle) {
 		fill: CanvasText;
-		stroke: Canvas;
+	}
+	.pl-ld .pl-drop {
+		stroke: CanvasText;
 	}
 	.pl-pin,
 	.pl-part-no,

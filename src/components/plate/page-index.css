@@ -103,10 +103,9 @@
 	flex: none;
 	display: flex;
 	align-items: center;
-	justify-content: space-between;
-	gap: 14px;
+	gap: 8px;
 	height: 34px;
-	padding: 0 10px 0 12px;
+	padding: 0 10px;
 	border-radius: 14px;
 	font-size: var(--pl-text-md);
 	font-weight: var(--pl-weight-strong);
@@ -129,23 +128,9 @@
 	border-radius: 14px;
 	transition: background-color 0.15s ease;
 }
-.ix-mark {
+/* What the section is about, in the color of its name. */
+.ix-icon {
 	flex: none;
-	display: flex;
-	flex-direction: column;
-	justify-content: center;
-	gap: 2px;
-	width: 14px;
-}
-.ix-mark i {
-	width: 9px;
-	height: 2px;
-	border-radius: 1px;
-	background: var(--pl-n3);
-}
-.ix-mark i[data-on] {
-	width: 14px;
-	background: var(--pl-a);
 }
 .ix-rule {
 	flex: none;
@@ -154,9 +139,6 @@
 	margin: 0 6px 0 4px;
 	background: var(--pl-line-strong);
 	transition: opacity 0.18s ease;
-}
-.ix-row:not([data-on]) .ix-mark {
-	visibility: hidden;
 }
 .ix-row:not([data-on]) .ix-rule {
 	opacity: 0;
@@ -311,7 +293,7 @@
 }
 .ix[data-moving],
 .ix[data-moving] :is(.ix-sheet, .ix-tab),
-.ix[data-moving] .ix-row[data-on] :is(.ix-mark, .ix-rule, li) {
+.ix[data-moving] .ix-row[data-on] :is(.ix-rule, li) {
 	will-change: transform;
 }
 
@@ -502,12 +484,5 @@
 		forced-color-adjust: none;
 		border-color: SelectedItem;
 		color: SelectedItemText;
-	}
-	.ix-mark i {
-		forced-color-adjust: none;
-		background: GrayText;
-	}
-	.ix-mark i[data-on] {
-		background: CanvasText;
 	}
 }

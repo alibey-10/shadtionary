@@ -10,6 +10,11 @@ import {
 	around,
 	assignSides,
 	between,
+	blends,
+	boxPath,
+	brightness,
+	common,
+	dropPath,
 	fitView,
 	frameOf,
 	holePath,
@@ -39,7 +44,9 @@ type Kind = "part" | "sub";
 type Row = {
 	key: string;
 	node: HTMLElement;
-	lines: SVGPathElement[];
+	line: SVGPathElement | null;
+	/** How the line ends: in a drop if the name zooms in, else in a dot. */
+	drop: SVGPathElement | null;
 	dot: SVGCircleElement | null;
 	size: { w: number; h: number };
 	anchor: Anchor;
@@ -54,6 +61,8 @@ type Found = {
 const SIDES = ["left", "right", "top", "bottom"] as const;
 /** From the edge of the drawing to the name, sideways and up or down. */
 const REACH = { x: 34, y: 42 };
+/** Kept in focus around a part that has no edge of its own. */
+const AROUND = { gap: 8, corner: 10 };
 
 export const reducedMotion = () =>
 	window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -92,6 +101,34 @@ function seenOf(el: Element, owner: Element, toPage: (r: DOMRect) => Rect) {
 }
 
 /**
+ * The corner radius of a part that has an edge of its own, by a background or a
+ * border; null if there are only words or shapes on the page.
+ */
+function edgeOf(el: Element): number | null {
+	const css = getComputedStyle(el);
+	if (
+		brightness(css.backgroundColor) !== null ||
+		css.backgroundImage !== "none" ||
+		frameOf(el) !== null
+	)
+		return Math.min(
+			...[
+				css.borderTopLeftRadius,
+				css.borderTopRightRadius,
+				css.borderBottomRightRadius,
+				css.borderBottomLeftRadius,
+			].map((r) => Number.parseFloat(r) || 0),
+		);
+	// Its look may be that of a box which fills all of it.
+	const inner = el.firstElementChild;
+	if (!inner) return null;
+	const a = el.getBoundingClientRect();
+	const b = inner.getBoundingClientRect();
+	const same = Math.abs(a.width - b.width) + Math.abs(a.height - b.height) < 3;
+	return same ? edgeOf(inner) : null;
+}
+
+/**
  * Moves the drawing on a PlateStage and keeps the names, lines, ring and mask
  * on it. It writes to the DOM directly, because it runs on every frame.
  */
@@ -122,12 +159,21 @@ export class PlateCamera {
 	private sub = 0;
 	private part = 1;
 	private raf = 0;
-	private targets = new Map<string, Target & Omit<Found, "rect">>();
+	private targets = new Map<
+		string,
+		Target & Omit<Found, "rect"> & { edge: number | null }
+	>();
+	/** The drawing inside its rim, and its corners. */
+	private sheet = { x: 0, y: 0, w: 0, h: 0, corner: 0 };
+	/**
+	 * Two sheets of blur, each with a hole for one part. While one fades in the
+	 * other fades out, so the focus goes over from part to part.
+	 */
+	private sharp: [string | null, string | null] = [null, null];
+	private front = 0;
 	private subs = new Map<string, Found>();
 	private texts: Rect[] = [];
 	private rows = new Map<string, Row[]>();
-	/** Around the drawing, in pixels of the page. */
-	private rim = 0;
 	/** Unnamed twins of a part, marked `data-clear`: pins keep off them. */
 	private clear: Rect[] = [];
 	private pins: { node: HTMLElement; key: string; at: Anchor }[] = [];
@@ -305,8 +351,15 @@ export class PlateCamera {
 					z: Number(el.dataset.z ?? 0),
 					fx: num(el.dataset.ax),
 					fy: num(el.dataset.ay),
+					edge: edgeOf(el),
 				});
 			}
+			const sheet = page.querySelector(":scope > .sc") ?? page;
+			this.sheet = {
+				...toPage(sheet.getBoundingClientRect()),
+				corner:
+					Number.parseFloat(getComputedStyle(sheet).borderTopLeftRadius) || 0,
+			};
 
 			this.subs = new Map();
 			const owner = this.element;
@@ -361,6 +414,46 @@ export class PlateCamera {
 			if (hadClose) this.root.setAttribute("data-close", "");
 			if (hadIsolating) this.root.setAttribute("data-isolating", "");
 		}
+	}
+
+	/**
+	 * Tells for a point of the page whether ink would be lost there: on a dark
+	 * strip, or a light one in the dark. Looks each color up only once.
+	 */
+	private lost() {
+		const { page, element, root } = this;
+		const o = page.getBoundingClientRect();
+		const scale = o.width / page.offsetWidth || 1;
+		const ink = brightness(getComputedStyle(root).color) ?? 0;
+		const all = [...((this.open && element) || page).querySelectorAll("*")];
+		if (this.open && element) all.unshift(element);
+		// What is on top comes first.
+		const zOf = (el: Element) =>
+			Number(el.closest<HTMLElement>("[data-z]")?.dataset.z ?? 0);
+		const things = all
+			.map((el) => ({ el, z: zOf(el), r: el.getBoundingClientRect() }))
+			.reverse()
+			.sort((a, b) => b.z - a.z);
+		return (p: Point) => {
+			const x = o.x + p.x * scale;
+			const y = o.y + p.y * scale;
+			for (const { el, r } of things) {
+				if (x <= r.left || x >= r.right || y <= r.top || y >= r.bottom)
+					continue;
+				const shape = el instanceof SVGGeometryElement;
+				if (el instanceof SVGElement && !shape) continue;
+				const css = getComputedStyle(el);
+				const at = brightness(shape ? css.fill : css.backgroundColor);
+				if (at === null || !el.checkVisibility(SEEN)) continue;
+				if (shape) {
+					const to = el.getScreenCTM()?.inverse();
+					if (!to || !el.isPointInFill(new DOMPoint(x, y).matrixTransform(to)))
+						continue;
+				}
+				return blends(ink, at);
+			}
+			return false;
+		};
 	}
 
 	/** Find out how the open part ends, and on what it lies. */
@@ -528,7 +621,7 @@ export class PlateCamera {
 			return;
 		}
 
-		this.rim = Number.parseFloat(getComputedStyle(this.page).paddingLeft) || 0;
+		const lost = this.lost();
 		const kinds: Kind[] = this.open ? ["sub"] : ["part"];
 		for (const kind of kinds) {
 			const from = kind === "part" ? this.targets : this.subs;
@@ -586,10 +679,19 @@ export class PlateCamera {
 					// Written in the scene: use exactly that spot.
 					if (fx !== undefined) p.x = r.x + r.w * fx;
 					if (fy !== undefined) p.y = r.y + r.h * fy;
+					// At the edge of a dark part its line is still on a light one: then ink
+					// shows. So it is lost only if a little before the end it is, too.
+					const on = { x: (p.x - goal.x) / goal.s, y: (p.y - goal.y) / goal.s };
+					const step = (side === "left" || side === "top" ? -8 : 8) / goal.s;
+					const before = beside
+						? { x: on.x + step, y: on.y }
+						: { x: on.x, y: on.y + step };
+					g?.toggleAttribute("data-lost", lost(on) && lost(before));
 					rows.push({
 						key,
 						node,
-						lines: [...(g?.querySelectorAll("path") ?? [])],
+						line: g?.querySelector<SVGPathElement>(".pl-line") ?? null,
+						drop: g?.querySelector<SVGPathElement>(".pl-drop") ?? null,
 						dot: g?.querySelector("circle") ?? null,
 						size: { w: node.offsetWidth, h: node.offsetHeight },
 						anchor: back(p, r),
@@ -665,15 +767,11 @@ export class PlateCamera {
 					row.node.style.transform = `translate(${c - w / 2}px,${top}px)`;
 					line = `M${c} ${edge + dir * (REACH.y - 6)}V${bend}L${x} ${y}`;
 				}
-				// The pale outline only where the line runs over the drawing, not over
-				// the rim of the page.
-				const start = beside ? { x: bend, y: c } : { x: c, y: bend };
-				const span = beside ? x - start.x : y - start.y;
-				const skip = 12 + (kind === "part" ? this.rim * v.s : 0);
-				const t = span ? Math.min(1, (dir * -skip) / span) : 1;
-				const over = `M${mix(start.x, x, t)} ${mix(start.y, y, t)}L${x} ${y}`;
-				row.lines[0]?.setAttribute("d", over);
-				row.lines[1]?.setAttribute("d", line);
+				row.line?.setAttribute("d", line);
+				row.drop?.setAttribute(
+					"d",
+					dropPath(beside ? { x: bend, y: c } : { x: c, y: bend }, { x, y }),
+				);
 				row.dot?.setAttribute("cx", String(x));
 				row.dot?.setAttribute("cy", String(y));
 			});
@@ -684,18 +782,61 @@ export class PlateCamera {
 	private second(first: Rect, v: View) {
 		const r = this.also && this.targets.get(this.also)?.rect;
 		if (!r || overlaps(first, r)) return "";
-		const hole = holePath(0, 0, toScreen(r, v), 4);
-		return hole.slice(hole.indexOf("Z") + 1);
+		return boxPath(toScreen(r, v), 4);
+	}
+
+	/**
+	 * What a part lies on, if that is about as light as paper. The sheet of blur
+	 * has this color, so that no box shows around a part without an edge.
+	 */
+	private under(slug: string) {
+		const light = !document.documentElement.classList.contains("dark");
+		for (
+			let up = this.find(slug)?.parentElement;
+			up && up !== this.page;
+			up = up.parentElement
+		) {
+			const color = getComputedStyle(up).backgroundColor;
+			const at = brightness(color);
+			if (at === null) continue;
+			return (light ? at > 0.6 : at < 0.06) ? color : "";
+		}
+		return "";
+	}
+
+	/** All of the drawing but one part, which stays in focus. */
+	private blurred(slug: string, v: View) {
+		const part = this.targets.get(slug);
+		if (!part) return "";
+		const sheet = toScreen(this.sheet, v);
+		const gap = part.edge === null ? AROUND.gap : 0;
+		const r = toScreen(part.rect, v);
+		const hole = common(sheet, {
+			x: r.x - gap,
+			y: r.y - gap,
+			w: r.w + gap * 2,
+			h: r.h + gap * 2,
+		});
+		if (!hole.w || !hole.h) return "";
+		const corner = part.edge === null ? AROUND.corner : part.edge * v.s;
+		return (
+			// Half a pixel more, or a sharp hairline is left along the edge.
+			boxPath(sheet, 0.5, this.sheet.corner * v.s) +
+			boxPath(hole, 0, corner) +
+			this.floats(part, v, gap)
+		);
 	}
 
 	/** What floats over a corner of the lit part is not lit with it. */
-	private floats(lit: Target | undefined, v: View) {
+	private floats(lit: Target | undefined, v: View, gap = 4) {
 		if (!lit) return "";
 		const { x, y, w, h } = lit.rect;
 		let path = "";
 		for (const { key, rect: r, z } of this.targets.values()) {
 			if (z <= lit.z || key === this.also || !overlaps(r, lit.rect)) continue;
 			if (around(r, lit.rect) || around(lit.rect, r)) continue;
+			// A menu that hangs out of a header is still a part of that header.
+			if (this.find(lit.key)?.contains(this.find(key))) continue;
 			const left = Math.max(x, r.x);
 			const top = Math.max(y, r.y);
 			const a = toScreen(
@@ -708,7 +849,7 @@ export class PlateCamera {
 				v,
 			);
 			// Filled twice is not filled, so this puts back what the hole took.
-			path += `M${a.x} ${a.y - (top > y ? 0 : 4)}h${a.w}V${a.y + a.h}h${-a.w}Z`;
+			path += `M${a.x} ${a.y - (top > y ? 0 : gap)}h${a.w}V${a.y + a.h}h${-a.w}Z`;
 		}
 		return path;
 	}
@@ -804,6 +945,12 @@ export class PlateCamera {
 			this.outline(this.el(".pl-ink > .pl-ring.also"), a, 4);
 			if (narrow) this.tag(this.el(".pl-tag.also"), a);
 		}
+
+		root.querySelectorAll<HTMLElement>(".pl-blur").forEach((el, i) => {
+			const slug = this.sharp[i];
+			const path = slug && this.blurred(slug, v);
+			if (path) el.style.clipPath = `path(evenodd, "${path}")`;
+		});
 
 		for (const { node, at } of this.pins)
 			node.style.transform = `translate(${at.x * v.s + v.x + at.dx}px,${at.y * v.s + v.y + at.dy}px) translate(-50%,-50%)`;
@@ -1133,8 +1280,17 @@ export class PlateCamera {
 	private shown = "";
 
 	point(slug: string | null) {
+		if (slug && slug !== this.hot) {
+			this.front = 1 - this.front;
+			this.sharp[this.front] = slug;
+		}
 		this.hot = slug;
 		this.draw();
+		this.root.querySelectorAll<HTMLElement>(".pl-blur").forEach((el, i) => {
+			el.toggleAttribute("data-on", Boolean(slug) && i === this.front);
+			if (slug && i === this.front)
+				el.style.setProperty("--under", this.under(slug) || "var(--pl-paper)");
+		});
 	}
 
 	at(clientX: number, clientY: number, touch: boolean) {

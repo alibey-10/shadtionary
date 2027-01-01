@@ -127,7 +127,7 @@ export class PageFold {
 			h: bar.height,
 			x: bar.left - slot.getBoundingClientRect().left,
 			words: new Map(
-				[...row.querySelectorAll(".ix-mark,.ix-rule,li")].map((el) => {
+				[...row.querySelectorAll(".ix-rule,li")].map((el) => {
 					const r = el.getBoundingClientRect();
 					return [el, { x: r.left - left, y: r.top - top, w: r.width }];
 				}),
@@ -289,7 +289,7 @@ export class PageFold {
 			el.style.transform = `translate(${x * back}px,${y * back}px)`;
 			if (seen < 1) el.style.opacity = `${1 - (1 - seen) * back}`;
 		}
-		// The name's own background goes along with the mark at its end.
+		// The name's own background goes along with the line at its end.
 		if (this.glide.length)
 			this.el(".ix-row[data-on] .ix-sec").style.setProperty(
 				"--in",

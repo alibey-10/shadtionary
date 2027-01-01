@@ -78,6 +78,9 @@ function Drawn({ onDraw }: { onDraw: () => void }) {
  *
  * From 860px wide it fills the height of its parent. Narrower than that it
  * takes the height it needs, with the names in a numbered list below.
+ *
+ * The line of a name that zooms in is solid and ends in a drop; the lines of an open part's parts,
+ * whose names lead nowhere, are dashed.
  */
 export function PlateStage({
 	scene: wantedScene,
@@ -405,6 +408,9 @@ export function PlateStage({
 							<SceneView scene={scene} onDraw={onDraw} />
 						</React.Suspense>
 					</div>
+					{/* Two, to take turns; see PlateCamera. */}
+					<div className="pl-blur" aria-hidden="true" />
+					<div className="pl-blur" aria-hidden="true" />
 					<svg className="pl-ink" aria-hidden="true">
 						<path
 							className="pl-mask"
@@ -448,6 +454,9 @@ export function PlateStage({
 							suppressHydrationWarning
 						/>
 						<path className="pl-mat" fillRule="evenodd" />
+						{/* Under the lines, which end inside it. */}
+						<rect className="pl-ring" suppressHydrationWarning />
+						{wrong ? <rect className="pl-ring also" /> : null}
 						<g className="pl-lds">
 							{narrow
 								? null
@@ -462,14 +471,33 @@ export function PlateStage({
 													: undefined
 											}
 										>
-											<path className="pl-halo" />
-											<path />
-											<circle r="3.5" />
+											<path className="pl-line" />
+											{l.kind === "part" ? (
+												<>
+													{/* From the color of the line to that of its end. */}
+													<linearGradient
+														id={`${id}${l.key}`}
+														x1={l.side === "left" ? 0 : 1}
+														x2={l.side === "left" ? 1 : 0}
+													>
+														<stop stopColor="var(--lead)" />
+														<stop offset=".6" stopColor="var(--end)" />
+													</linearGradient>
+													<path
+														className="pl-drop"
+														style={
+															{
+																"--drop": `url("#${id}${l.key}")`,
+															} as React.CSSProperties
+														}
+													/>
+												</>
+											) : (
+												<circle r="3.5" />
+											)}
 										</g>
 									))}
 						</g>
-						<rect className="pl-ring" suppressHydrationWarning />
-						{wrong ? <rect className="pl-ring also" /> : null}
 					</svg>
 					{narrow && !quiz && !open
 						? names.map((l, i) => (
