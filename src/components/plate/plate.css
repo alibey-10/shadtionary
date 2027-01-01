@@ -472,6 +472,15 @@
 .stage[data-quiz] .pl-blur {
 	display: none;
 }
+/* An open menu that hangs over what is pointed at makes way for it. */
+@media (prefers-reduced-motion: no-preference) {
+	.stage:not([data-open], [data-moving]) .pl-page :is([data-z], [data-z] > *) {
+		transition: opacity 0.24s ease-out;
+	}
+}
+.pl-page [data-covers] {
+	opacity: 0 !important;
+}
 .pl-mask {
 	fill: var(--pl-field);
 	fill-opacity: var(--k, 0);

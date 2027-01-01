@@ -96,6 +96,7 @@ const OURS = new Set([
 	"data-around",
 	"data-hide-z",
 	"data-fade",
+	"data-covers",
 ]);
 /** Transitions that leave everything where it is. */
 const STILL = /color|fill|stroke|shadow|outline|decoration|opacity/;
@@ -222,6 +223,9 @@ export class PlateCamera {
 	private aroundEls: Element[] = [];
 	private hideZEls: Element[] = [];
 	private fadeEls: Element[] = [];
+	/** What would float over the lit part, and that part. */
+	private coverEls: Element[] = [];
+	private coversOf: string | null = null;
 	/** Deferred until after hydration so SSR attributes on scene children stay intact. */
 	private allowDomMarks = false;
 	/** Where the stage was when the drawing was last placed on it. */
@@ -315,6 +319,7 @@ export class PlateCamera {
 		this.allowDomMarks = on;
 		if (on && this.drawn) {
 			this.applySpotlight(this.spotlight);
+			this.cover();
 			this.draw();
 		} else if (!on) {
 			for (const el of this.awayEls) el.removeAttribute("data-away");
@@ -324,6 +329,7 @@ export class PlateCamera {
 			this.aroundEls = [];
 			this.hideZEls = [];
 			this.fade(null);
+			this.uncover();
 		}
 	}
 
@@ -947,21 +953,64 @@ export class PlateCamera {
 		return (
 			// Half a pixel more, or a sharp hairline is left along the edge.
 			boxPath(sheet, 0.5, (this.spotFrame ?? room.corner) * v.s) +
-			boxPath(hole, 0, corner) +
-			(outer ? "" : this.floats(part, v, gap))
+			boxPath(hole, 0, corner)
 		);
 	}
 
-	/** What floats over a corner of the lit part is not lit with it. */
-	private floats(lit: Target | undefined, v: View, gap = 4) {
+	/** The parts that float over a corner of the lit one. */
+	private over(lit: Target) {
+		return [...this.targets.values()].filter(({ key, rect: r, z }) => {
+			if (z <= lit.z || key === this.also || !overlaps(r, lit.rect))
+				return false;
+			if (around(r, lit.rect) || around(lit.rect, r)) return false;
+			// A menu that hangs out of a header is still a part of that header.
+			return !this.find(lit.key)?.contains(this.find(key));
+		});
+	}
+
+	/**
+	 * Takes what floats over the lit part out of the way, as it will be close up.
+	 * Out of focus, it would be a smudge with hard edges on top of a sharp part.
+	 * The guessing game keeps it, because there everything is a clue.
+	 */
+	private cover() {
+		// On the way to the part, it must not come back.
+		if (!this.hot && this.raf && this.focus === this.coversOf) return;
+		const lit =
+			this.allowDomMarks && !this.root.hasAttribute("data-quiz")
+				? this.targets.get(this.hot ?? "")
+				: undefined;
+		const toPage = this.getToPage();
+		const els = (lit ? this.over(lit) : []).flatMap(({ key }) => {
+			const el = this.find(key);
+			if (!el || !lit) return [];
+			// The button of a menu can stay, unless the two share a background.
+			if (brightness(getComputedStyle(el).backgroundColor) !== null)
+				return [el];
+			return [...el.children].filter((child) =>
+				overlaps(toPage(child.getBoundingClientRect()), lit.rect),
+			);
+		});
+		for (const el of this.coverEls)
+			if (!els.includes(el)) el.removeAttribute("data-covers");
+		for (const el of els) el.setAttribute("data-covers", "");
+		this.coverEls = els;
+		this.coversOf = els.length ? this.hot : null;
+	}
+
+	private uncover() {
+		for (const el of this.coverEls) el.removeAttribute("data-covers");
+		this.coverEls = [];
+		this.coversOf = null;
+	}
+
+	/** In the guessing game, what floats over the lit part is not lit with it. */
+	private floats(lit: Target | undefined, v: View) {
 		if (!lit) return "";
+		const gap = 4;
 		const { x, y, w, h } = lit.rect;
 		let path = "";
-		for (const { key, rect: r, z } of this.targets.values()) {
-			if (z <= lit.z || key === this.also || !overlaps(r, lit.rect)) continue;
-			if (around(r, lit.rect) || around(lit.rect, r)) continue;
-			// A menu that hangs out of a header is still a part of that header.
-			if (this.find(lit.key)?.contains(this.find(key))) continue;
+		for (const { rect: r } of this.over(lit)) {
 			const left = Math.max(x, r.x);
 			const top = Math.max(y, r.y);
 			const a = toScreen(
@@ -1210,6 +1259,7 @@ export class PlateCamera {
 		this.wide = w;
 		if (this.narrow) this.box.style.height = `${h}px`;
 		this.plan();
+		this.cover();
 		this.draw();
 		if (!this.open) this.focus = null;
 	}
@@ -1535,6 +1585,7 @@ export class PlateCamera {
 			this.sharp[this.front] = slug;
 		}
 		this.hot = slug;
+		this.cover();
 		this.draw();
 		this.root.querySelectorAll<HTMLElement>(".pl-blur").forEach((el, i) => {
 			el.toggleAttribute("data-on", Boolean(slug) && i === this.front);
