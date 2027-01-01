@@ -152,12 +152,12 @@ Every transition is shown with the same few parts: `src/components/transition-pr
 
 ## Boards
 
-All pages of App UI and E-commerce, and most of Marketing, are boards: components of one kind in a bento grid, for things that would never meet on one real page. Shop is the exception: the opening page is one real shop page, and the everyday components on it link to their board in App UI (`sceneOf` in `scenes/index.ts`). The shared pieces are in `scenes/bento.tsx` and `bento.css`.
+All pages of App UI, AI and E-commerce, and most of Marketing, are boards: components of one kind in a bento grid, for things that would never meet on one real page. Shop is the exception: the opening page is one real shop page, and the everyday components on it link to their board in App UI (`sceneOf` in `scenes/index.ts`). The shared pieces are in `scenes/bento.tsx` and `bento.css`.
 
 - **Tiles** are warm grey on a 12-column grid with 14px gaps, and what stands in them is white with the ink edge. Tiles differ in size, two or three in a row.
 - **Leader lines** must not cross another tile's content. In a row of three, the middle one lands above or below its neighbor.
 - **Its class names stay inside its own prefix** (`.bn-data`). On Overlays, look for a taken name first: `.tip` and `.bub` belong to the tooltip.
-- **One kind, one page.** A chart goes under Charts even if apps use it; Data in App UI keeps to tables, lists and boards. Under Charts, the question decides the page: how it changed (Trends), which is more (Compare, with the maps, goals and word counts), what is normal (Distribution), what it is made of (Shares), how things connect (Diagrams). The word list below the Plate splits the charts the same way. Account is only about one person: logging in, profile, settings, avatar.
+- **One kind, one page.** A chart goes under Charts even if apps use it; Data in App UI keeps to tables, lists and boards. Under Charts, the question decides the page: how it changed (Trends), which is more (Compare, with the maps, goals and word counts), what is normal (Distribution), what it is made of (Shares), how things connect (Diagrams). The word list below the Plate splits the charts the same way. Account is only about one person: logging in, profile, settings, avatar. AI is a section of its own, for what only AI apps have, and Chat: Chat is for asking and answering, Workspace for the things an AI makes, changes or plans. Prompt Input, Reasoning Steps and Chat are on a second board too, from one drawing in `scenes/ai-parts.tsx`.
 - **Products** come from `scenes/goods.tsx`: the picture (`Good`), the name and the price of everything the club sells. The same order (a Kestrel, two reels, $104) runs through Checkout and Orders.
 - **State** goes through `useDrawn`, so a page looks as it was drawn with every visit. A window that covers its page uses `usePanel`, which also moves the focus and shuts on Escape.
 

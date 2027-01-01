@@ -1,12 +1,13 @@
 # Component to-do list
 
-The dictionary has 237 components, and each is drawn on a page. Nothing on this list is missing any more. What was left out, and why, is [at the end](#left-out-on-purpose).
+The dictionary has 252 components, and each is drawn on a page. Nothing on this list is missing any more. What was left out, and why, is [at the end](#left-out-on-purpose).
 
 | Section | Pages | Names on them | Missing |
 | --- | --- | --- | --- |
 | E-commerce | 6 | 40 | 0 |
 | Marketing | 6 | 50 | 0 |
 | App UI | 12 | 115 | 0 |
+| AI | 2 | 18 | 0 |
 | Charts | 5 | 50 | 0 |
 
 A component on pages of two sections counts in both.
@@ -46,6 +47,11 @@ A component on pages of two sections counts in both.
 - Content: Video Player, Lightbox, Audio Player, Before/After Slider, Image Gallery, Chat, Code Block, Map, Reasoning Steps, Comment Thread, Node Editor
 - Account: Login Form, Settings Page, Profile Page, Avatar, Avatar Group, Two-Factor Setup, Password Reset, QR Code
 
+**AI**
+
+- Chat: Chat, Reasoning Steps, Tool Call, Prompt Input, Prompt Suggestions, Model Picker, Thinking Indicator, Citation, Approval Card, Voice Input, Response Actions
+- Workspace: Artifact Panel, Agent Plan, Question Card, Ghost Text, Diff View, Context Meter, Selection Toolbar
+
 **Charts**
 
 - Trends: Area Chart, Combo Chart, Sparkline, Activity Heatmap, Line Chart, Gantt Chart, Cohort Grid, Stream Graph, Bump Chart, Chart Card, Candlestick Chart, Slope Chart, Uptime Bar
@@ -59,6 +65,8 @@ A component on pages of two sections counts in both.
 New ones go on boards, not single pages: components of the same kind share a bento grid (see "Boards" in [design.md](../design.md)).
 
 I opened 52 component lists and compared the names in them: 8 about shops, 12 about websites, 25 about apps and 15 about charts (eight of them count in two groups). The order came first from how likely people are to see a component and look for its name, which is a judgement, then from the number of lists that name it and the size of its category on shadcnblocks.com, which has 4,163 blocks in about 140 categories.
+
+**AI** came later, on 31 December 2026, as none of these lists was about AI. I compared the libraries under [Sources](#sources), then counted how many of the 649 shadcn registries that could be read have each component, by its name. Tool Call (79), Approval Card (78), Citation (75), Thinking Indicator (72), Model Picker (58), Voice Input (53), Prompt Suggestions (50) and Response Actions (39) are drawn. The Workspace page followed, more for coding tools and agents: Diff View (66), Context Meter (52), Agent Plan (36), Question Card (31) and Artifact Panel (31). Ghost Text and Selection Toolbar were not counted; they are there as every writing tool with AI has them. Voice Orb (30) is only a search word that leads to Voice Input.
 
 ## Names to add to existing entries
 
@@ -161,6 +169,16 @@ Words for things we already have, which are neither in `alsoCalled` nor in `src/
 - [shadcn charts](https://ui.shadcn.com/charts/area)
 - [Chart.js, docs in its repository](https://github.com/chartjs/Chart.js/tree/master/docs/charts)
 - [Tremor](https://www.tremor.so/docs/getting-started/installation)
+
+**AI (7)**
+
+- [AI Elements](https://github.com/vercel/ai-elements)
+- [prompt-kit](https://github.com/ibelick/prompt-kit)
+- [Tool UI](https://github.com/assistant-ui/tool-ui)
+- [shadcn/ui, chat components](https://ui.shadcn.com/docs/changelog/2026-06-chat-components)
+- [affectUI](https://www.affectui.com/)
+- [Arc](https://uiarc.dev/)
+- [shadcn registry directory](https://ui.shadcn.com/r/registries.json), for the counts
 
 **Read, but not counted**
 

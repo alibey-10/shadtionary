@@ -241,6 +241,110 @@ export const describedAs: Record<
 	Record<string, string[]>
 > = {
 	component: {
+		"artifact-panel": [
+			"what the ai made next to the chat",
+			"page next to the chat with what the ai built",
+			"preview of the website the ai is making",
+			"panel with the document the ai wrote",
+		],
+		"diff-view": [
+			"what changed in the code",
+			"old and new lines next to each other",
+			"red and green lines of code",
+			"compare two versions of a text",
+			"changes the ai made to a file",
+		],
+		"agent-plan": [
+			"steps the ai will take",
+			"list of what the ai is going to do",
+			"to do list of an ai agent",
+			"ai shows its plan first",
+		],
+		"question-card": [
+			"ai asks me to choose an answer",
+			"ai asks a question with options",
+			"pick an answer in the chat",
+			"ai needs more details from me",
+		],
+		"context-meter": [
+			"how much the ai can still remember",
+			"ring that shows how full the chat is",
+			"how many tokens are left",
+			"chat is getting too long",
+		],
+		"ghost-text": [
+			"grey text that finishes my sentence",
+			"ai completes what i type",
+			"press tab to accept the suggestion",
+			"text that appears ahead of the cursor",
+		],
+		"selection-toolbar": [
+			"bar that appears when i select text",
+			"menu over selected text",
+			"highlight text and ask ai",
+			"buttons that float above marked text",
+		],
+		"tool-call": [
+			"which tool the ai used",
+			"ai used a tool",
+			"what the ai looked up",
+			"ai ran a command",
+			"row that says searched the web",
+		],
+		"approval-card": [
+			"ai asks before it does something",
+			"allow or deny",
+			"ai needs my permission",
+			"yes or no before the ai sends an email",
+			"let the ai go on",
+		],
+		citation: [
+			"little numbers in an ai answer",
+			"where the ai got it from",
+			"number that opens the source",
+			"sources of an answer",
+			"links to the pages an answer comes from",
+		],
+		"thinking-indicator": [
+			"three dots while the ai writes",
+			"ai is thinking",
+			"someone is typing",
+			"dots that move while waiting for an answer",
+			"shiny text that says thinking",
+		],
+		"model-picker": [
+			"choose which ai answers",
+			"menu to switch between ai models",
+			"change the ai model",
+			"let the ai think longer",
+			"reasoning effort",
+			"thinking level",
+			"low medium high thinking",
+			"list of ai models",
+		],
+		"voice-input": [
+			"speak instead of type",
+			"mic in the text box",
+			"microphone in the chat box",
+			"talk to the ai",
+			"sound wave while i speak",
+			"turn speech into text",
+		],
+		"prompt-suggestions": [
+			"questions i can click in an ai chat",
+			"example questions in an empty chat",
+			"ideas for what to ask the ai",
+			"ready made questions",
+		],
+		"response-actions": [
+			"thumbs up and thumbs down under an answer",
+			"buttons under an ai answer",
+			"copy and try again buttons",
+			"ask the ai for another answer",
+			"rate the ai answer",
+			"regenerate the answer",
+			"retry answer",
+		],
 		"product-card": [
 			"box with a picture price and buy button",
 			"one product in a shop list",
@@ -970,6 +1074,7 @@ export const describedAs: Record<
 			"moving logos",
 			"logos that move",
 			"text that scrolls by itself",
+			"text that keeps moving sideways",
 			"never ending row",
 		],
 		"split-layout": [
@@ -1173,6 +1278,7 @@ export const describedAs: Record<
 			"long text field",
 			"big box to type a message",
 			"write a review",
+			"area to write feedback",
 			"several lines of text",
 		],
 		"time-input": [
@@ -2467,6 +2573,21 @@ export type MissingWord = {
 
 /** Real words that have no entry yet. Search names them and says so. */
 export const missingWords: MissingWord[] = [
+	{
+		names: ["voice orb", "voice mode", "glowing ball that listens"],
+		note: "A round shape that moves while an AI listens or talks is a voice orb. Apps show it in voice mode, when you talk instead of writing.",
+		near: ["voice-input"],
+	},
+	{
+		names: [
+			"streaming text",
+			"typewriter effect",
+			"answer appears word by word",
+		],
+		note: "When an answer shows up word by word while the AI is still writing, the text is streaming.",
+		near: ["thinking-indicator", "chat"],
+		add: "Add an answer that appears word by word to this page.",
+	},
 	{
 		names: ["parallax", "parallax scrolling", "background moves slower"],
 		note: "When the background scrolls slower than the front, that is parallax.",

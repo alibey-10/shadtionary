@@ -30,9 +30,9 @@ Use reasoning steps when an AI **takes more than a few seconds** or does things 
 - **Support** — where it looked up your order
 - **Planning** — what it compared
 
-Avoid reasoning steps when the answer comes right away (use a spinner or nothing at all), when people follow a process of their own (use a stepper), or when you show a history of events (use a timeline).
+Avoid reasoning steps when the answer comes in a few seconds (use a thinking indicator), when people follow a process of their own (use a stepper), or when you show a history of events (use a timeline).
 
-**Open while it works**, closed when it is done. **Ask before a risky step**, such as sending an email, in place of only listing it.
+**Open while it works**, closed when it is done. **Ask before a risky step**, such as sending an email, with an [approval card](/content/approval-card).
 
 ## In a prompt
 

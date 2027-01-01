@@ -49,66 +49,6 @@
 	width: fit-content;
 	margin: 0 18px 12px auto;
 }
-.bn-fields .ask {
-	padding: 12px;
-	border-radius: 18px;
-}
-.bn-fields .att {
-	display: flex;
-	align-items: center;
-	gap: 8px;
-	width: fit-content;
-	padding: 4px 9px 4px 4px;
-	border-radius: 9px;
-	background: var(--pl-n1);
-	font-size: 14px;
-	font-weight: 600;
-}
-.bn-fields .att > span {
-	width: 34px;
-	height: 26px;
-	border-radius: 6px;
-	overflow: hidden;
-}
-.bn-fields .ask textarea {
-	display: block;
-	width: 100%;
-	margin: 10px 0;
-	padding: 2px 6px;
-	resize: none;
-	font-size: 17px;
-}
-.bn-fields .plus {
-	border: 2px solid var(--pl-n2);
-	border-radius: 50%;
-}
-.bn-fields .mdl {
-	display: flex;
-	align-items: center;
-	gap: 7px;
-	height: 34px;
-	padding: 0 10px;
-	border-radius: 17px;
-	font-weight: 600;
-}
-.bn-fields .mdl:hover {
-	background: var(--pl-n1);
-}
-.bn-fields .send {
-	display: grid;
-	place-items: center;
-	width: 38px;
-	height: 38px;
-	border-radius: 50%;
-	background: var(--pl-a);
-	color: var(--pl-on-a);
-}
-.bn-fields .send i {
-	width: 13px;
-	height: 13px;
-	border-radius: 3px;
-	background: currentColor;
-}
 .bn-fields :is(.tags, .pass, .two, .one) label {
 	display: block;
 	width: fit-content;

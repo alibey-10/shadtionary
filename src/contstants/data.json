@@ -1,5 +1,176 @@
 [
 	{
+		"slug": "artifact-panel",
+		"title": "Artifact Panel",
+		"group": "ai",
+		"description": "An artifact panel is a space next to an AI chat that shows what the AI made, such as a page, a document or a chart, so you can look at it while you write.",
+		"alsoCalled": ["canvas", "AI canvas", "live preview", "preview panel"],
+		"tags": []
+	},
+	{
+		"slug": "diff-view",
+		"title": "Diff View",
+		"group": "content",
+		"description": "A diff view is a box that shows what changed between two versions, line by line, with a minus on what is gone and a plus on what is new.",
+		"alsoCalled": ["code diff", "diff viewer", "side-by-side diff", "redline"],
+		"tags": []
+	},
+	{
+		"slug": "agent-plan",
+		"title": "Agent Plan",
+		"group": "ai",
+		"description": "An agent plan is a list of the steps an AI will take for a bigger job, with a mark on each one that is done.",
+		"alsoCalled": ["task plan", "plan mode", "AI to-do list", "agent tasks"],
+		"tags": []
+	},
+	{
+		"slug": "question-card",
+		"title": "Question Card",
+		"group": "ai",
+		"description": "A question card is a box in an AI chat that asks you something, with answers to pick from and room for your own.",
+		"alsoCalled": ["clarifying question", "question prompt", "follow-up form"],
+		"tags": []
+	},
+	{
+		"slug": "context-meter",
+		"title": "Context Meter",
+		"group": "ai",
+		"description": "A context meter is a small ring or bar that shows how much of an AI chat still fits into its memory.",
+		"alsoCalled": [
+			"context window",
+			"token usage",
+			"token counter",
+			"context usage"
+		],
+		"tags": []
+	},
+	{
+		"slug": "ghost-text",
+		"title": "Ghost Text",
+		"group": "ai",
+		"description": "Ghost text is the rest of your sentence in pale grey, which an AI offers while you write.",
+		"alsoCalled": [
+			"inline autocomplete",
+			"inline completion",
+			"smart compose",
+			"tab to complete"
+		],
+		"tags": []
+	},
+	{
+		"slug": "selection-toolbar",
+		"title": "Selection Toolbar",
+		"group": "ai",
+		"description": "A selection toolbar is a small bar that shows up over text you have selected, with buttons to change it or to ask an AI about it.",
+		"alsoCalled": [
+			"bubble menu",
+			"floating toolbar",
+			"inline AI menu",
+			"text selection menu"
+		],
+		"tags": []
+	},
+	{
+		"slug": "tool-call",
+		"title": "Tool Call",
+		"group": "ai",
+		"description": "A tool call is a row in an AI chat that shows which tool the AI used, such as a search or a calendar, and what came back.",
+		"alsoCalled": [
+			"tool use",
+			"function call",
+			"tool invocation",
+			"action log"
+		],
+		"tags": []
+	},
+	{
+		"slug": "approval-card",
+		"title": "Approval Card",
+		"group": "ai",
+		"description": "An approval card is a box in which an AI asks before it does something, with a button to allow it and one to say no.",
+		"alsoCalled": [
+			"permission request",
+			"tool approval",
+			"confirmation card",
+			"human in the loop"
+		],
+		"tags": []
+	},
+	{
+		"slug": "citation",
+		"title": "Citation",
+		"group": "ai",
+		"description": "A citation is a small number in an AI answer that shows which source a sentence comes from.",
+		"alsoCalled": ["inline citation", "source link", "reference", "footnote"],
+		"tags": []
+	},
+	{
+		"slug": "thinking-indicator",
+		"title": "Thinking Indicator",
+		"group": "ai",
+		"description": "A thinking indicator is a small line that moves while an AI gets its answer ready, often with three dots or a shimmer over the words.",
+		"alsoCalled": [
+			"typing indicator",
+			"AI loader",
+			"thinking state",
+			"shimmer text",
+			"typing dots"
+		],
+		"tags": []
+	},
+	{
+		"slug": "model-picker",
+		"title": "Model Picker",
+		"group": "ai",
+		"description": "A model picker is a menu that lets you choose which AI answers, with a few words on what each one is good at.",
+		"alsoCalled": [
+			"model selector",
+			"model switcher",
+			"LLM selector",
+			"model dropdown"
+		],
+		"tags": []
+	},
+	{
+		"slug": "voice-input",
+		"title": "Voice Input",
+		"group": "ai",
+		"description": "A voice input is a button with a microphone that turns what you say into text, with a wave that moves while it listens.",
+		"alsoCalled": [
+			"dictation",
+			"speech to text",
+			"mic button",
+			"voice recorder"
+		],
+		"tags": []
+	},
+	{
+		"slug": "prompt-suggestions",
+		"title": "Prompt Suggestions",
+		"group": "ai",
+		"description": "Prompt suggestions are a few ready-made questions that you can press instead of writing your own.",
+		"alsoCalled": [
+			"suggested prompts",
+			"conversation starters",
+			"suggestion chips",
+			"follow-up questions"
+		],
+		"tags": []
+	},
+	{
+		"slug": "response-actions",
+		"title": "Response Actions",
+		"group": "ai",
+		"description": "Response actions are a row of small buttons under an AI answer: copy it, rate it, or have it written again.",
+		"alsoCalled": [
+			"message actions",
+			"feedback buttons",
+			"answer toolbar",
+			"thumbs up and down"
+		],
+		"tags": []
+	},
+	{
 		"slug": "product-card",
 		"title": "Product Card",
 		"group": "shop",
@@ -815,7 +986,7 @@
 	{
 		"slug": "prompt-input",
 		"title": "Prompt Input",
-		"group": "forms",
+		"group": "ai",
 		"description": "A prompt input is a large box for asking an AI something, with buttons for files, the model and sending built into it.",
 		"alsoCalled": ["AI chat input", "prompt box", "composer"],
 		"tags": []
@@ -2314,7 +2485,7 @@
 	{
 		"slug": "reasoning-steps",
 		"title": "Reasoning Steps",
-		"group": "content",
+		"group": "ai",
 		"description": "Reasoning steps are a list you can fold out that shows what an AI is thinking or doing before it answers.",
 		"alsoCalled": [
 			"chain of thought",

@@ -8,6 +8,7 @@ export const groups = [
 	{ id: "overlays", name: "Overlays" },
 	{ id: "messages", name: "Messages and loading" },
 	{ id: "content", name: "Showing content" },
+	{ id: "ai", name: "AI apps" },
 	{ id: "sections", name: "Page sections and layouts" },
 	{ id: "shop", name: "Shopping" },
 	{ id: "trends", name: "Trend charts" },

@@ -1,7 +1,7 @@
 import * as React from "react";
+import { PromptPart } from "./ai-parts";
 import { Icon, Tile, useDrawn } from "./bento";
 import { useOnVisit } from "./on-visit";
-import { Photo } from "./photo";
 import "./fields.css";
 
 const MARKS = [
@@ -85,63 +85,6 @@ function RichTextPart() {
 			<small data-s="Word count" data-side="right" className="dim count">
 				32 words
 			</small>
-		</div>
-	);
-}
-
-function PromptPart() {
-	const drawn = { text: "Which kite should I take out today?", file: true };
-	const [{ text, file }, set, ref] = useDrawn(drawn);
-	const [busy, setBusy] = React.useState(false);
-	return (
-		<div ref={ref} data-p="prompt-input" className="box ask">
-			{file ? (
-				<span data-s="Attachment" data-side="left" className="att">
-					<span>
-						<Photo of="lowTide" />
-					</span>
-					beach.jpg
-					<button
-						type="button"
-						aria-label="Remove beach.jpg"
-						onClick={() => set({ text, file: false })}
-					>
-						<Icon of="cross" size={11} />
-					</button>
-				</span>
-			) : null}
-			<textarea
-				data-s="Text area"
-				data-side="left"
-				rows={1}
-				aria-label="Ask anything"
-				placeholder="Ask anything"
-				value={text}
-				onChange={(e) => set({ text: e.target.value, file })}
-			/>
-			<div className="fx">
-				<button
-					data-s="Attach button"
-					type="button"
-					className="ib plus"
-					aria-label="Add a file"
-					onClick={() => set({ text, file: true })}
-				>
-					<Icon of="plus" />
-				</button>
-				<button data-s="Model picker" type="button" className="mdl">
-					Breeze 2 <Icon of="down" size={13} />
-				</button>
-				<button
-					data-s="Send button"
-					type="button"
-					className="send gap"
-					aria-label={busy ? "Stop" : "Send"}
-					onClick={() => setBusy(!busy)}
-				>
-					{busy ? <i /> : <Icon of="up" />}
-				</button>
-			</div>
 		</div>
 	);
 }

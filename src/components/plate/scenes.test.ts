@@ -67,6 +67,7 @@ describe("labelled pages", () => {
 			"E-commerce",
 			"Marketing",
 			"App UI",
+			"AI",
 			"Charts",
 		]);
 	});
