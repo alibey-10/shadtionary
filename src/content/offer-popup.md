@@ -15,14 +15,14 @@ Use it with care, as it gets in the way of everybody. It is a [Dialog](/content/
 
 | Part | Role |
 |------|------|
-| **Page behind** | The shop, darker and out of use |
-| **Picture** | Shows what the offer is about |
-| **Offer** | What you get, in a few big words |
-| **Text** | What you give for it, and how often you write |
+| **Overlay** | Darkens the shop behind it |
+| **Image** | Shows what the offer is about |
+| **Headline** | What you get, in a few big words |
+| **Description** | What you give for it, and how often you write |
 | **Close button** | The x in the corner |
 | **Email field** | Where the code is sent |
-| **Claim button** | Sends the address and gets the code |
-| **No thanks link** | Closes it in words |
+| **Submit button** | Sends the address and gets the code |
+| **Decline link** | Closes it in words |
 
 ## Common use cases
 

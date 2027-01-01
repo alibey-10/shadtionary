@@ -136,7 +136,7 @@ function StepsPart() {
 		<div data-p="how-it-works" className="bare hw" data-ay=".17">
 			{STEPS.map(([title, text], i) => (
 				<div key={title}>
-					<i data-s={i ? undefined : "Number"} data-side="left">
+					<i data-s={i ? undefined : "Step number"} data-side="left">
 						{i + 1}
 					</i>
 					{i < 2 ? (
@@ -146,7 +146,7 @@ function StepsPart() {
 						{title}
 					</b>
 					<p
-						data-s={i === 2 ? "Step text" : undefined}
+						data-s={i === 2 ? "Step description" : undefined}
 						data-side="right"
 						className="dim"
 					>
@@ -244,7 +244,7 @@ function ComparePart() {
 											<span
 												data-s={
 													name === "Free repair" && i === 2
-														? "Included mark"
+														? "Checkmark"
 														: undefined
 												}
 												data-side="right"
@@ -267,7 +267,7 @@ function ComparePart() {
 							<tr key={name} className="gp">
 								<th scope="rowgroup">
 									<span
-										data-s={name === "Days out" ? "Group row" : undefined}
+										data-s={name === "Days out" ? "Category row" : undefined}
 										data-side="left"
 									>
 										{name}
@@ -308,7 +308,7 @@ function AppsPart() {
 							{name}
 						</b>
 						<small
-							data-s={i === 3 ? "Connection text" : undefined}
+							data-s={i === 3 ? "Description" : undefined}
 							data-side="right"
 							className="dim"
 						>
@@ -318,7 +318,7 @@ function AppsPart() {
 				))}
 			</div>
 			<button
-				data-s="Link to all"
+				data-s="View all link"
 				data-side="bottom"
 				type="button"
 				className="lk"
@@ -427,7 +427,7 @@ function DownloadPart() {
 					</div>
 				</div>
 			</div>
-			<div data-s="Phone picture" data-side="right" className="ph-two">
+			<div data-s="App screenshot" data-side="right" className="ph-two">
 				<b>Castle hill</b>
 				<strong>
 					24<small> km/h</small>
@@ -454,7 +454,7 @@ function OfferPart() {
 			data-ay=".5"
 		>
 			<div
-				data-s="Page behind"
+				data-s="Overlay"
 				data-side="left"
 				data-ax=".02"
 				data-ay=".9"
@@ -479,7 +479,7 @@ function OfferPart() {
 				<>
 					<i className="veil" />
 					<div className="box of" role="dialog" aria-labelledby={`${id}t`}>
-						<div data-s="Picture" data-side="left" className="im">
+						<div data-s="Image" data-side="left" className="im">
 							<svg viewBox="0 0 200 270" className="pic" aria-hidden="true">
 								<g>
 									<path d="M-200 -200H400V500H-200Z" fill="var(--pl-at)" />
@@ -506,10 +506,10 @@ function OfferPart() {
 							>
 								<Icon of="cross" size={15} />
 							</button>
-							<b data-s="Offer" data-side="top" id={`${id}t`}>
+							<b data-s="Headline" data-side="top" id={`${id}t`}>
 								{sent ? "Check your inbox" : "10% off your first kite"}
 							</b>
-							<p data-s="Text" data-side="right">
+							<p data-s="Description" data-side="right">
 								{sent
 									? "Your code is on its way. It works for a month."
 									: "Get our letter about wind, once a month, and we send you a code."}
@@ -534,7 +534,7 @@ function OfferPart() {
 										/>
 									</span>
 									<button
-										data-s="Claim button"
+										data-s="Submit button"
 										data-side="right"
 										type="submit"
 										className="btn go"
@@ -544,7 +544,7 @@ function OfferPart() {
 								</>
 							)}
 							<button
-								data-s="No thanks link"
+								data-s="Decline link"
 								data-side="bottom"
 								type="button"
 								className="lk"

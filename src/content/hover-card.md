@@ -1,4 +1,4 @@
-A hover card is a small preview that appears when you rest the mouse on a link, a name or a picture. It shows a photo and a few facts, so you can decide whether to click.
+A hover card is a small preview that appears when you rest the mouse on a link, a name or an image. It shows a photo and a few facts, so you can decide whether to click.
 
 It holds more than a [Tooltip](/content/tooltip), which is only a few words. It opens on hover and is for reading, while a [Popover](/content/popover) opens on click and is for doing something. Touch screens have no hover, so never put anything essential in it.
 

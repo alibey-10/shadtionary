@@ -1,4 +1,4 @@
-A masonry layout is a set of columns filled with pictures or cards of different heights, with no holes between them. Pinterest made it famous.
+A masonry layout is a set of columns filled with images or cards of different heights, with no holes between them. Pinterest made it famous.
 
 Each new item goes into the shortest column, so the tops and bottoms do not line up in rows. Use it for photos and mixed cards. If you want to decide which item is big, use a [Bento Grid](/content/bento-grid).
 
@@ -16,8 +16,8 @@ Each new item goes into the shortest column, so the tops and bottoms do not line
 | **Masonry** (Root) | All the columns together |
 | **Column** | One stack of items, from top to bottom |
 | **Item** | One picture or card, as tall as it needs to be |
-| **ItemMedia** | The picture, which usually sets the height |
-| **ItemContent** | Title or short text that goes with the picture |
+| **Item media** | The picture, which usually sets the height |
+| **Item content** | Title or short text that goes with the picture |
 | **Gap** | Even space between items |
 
 ## Common use cases

@@ -16,12 +16,12 @@ Use them below a product or in the cart, when people already know what they want
 | Part | Role |
 |------|------|
 | **Heading** | Says why these products are here |
-| **Arrows** | Move the row to the next ones |
+| **Previous / next buttons** | Move the row to the next ones |
 | **Product** | One product in the row |
-| **Picture** | What it looks like |
+| **Product image** | What it looks like |
 | **Name** | What it is called |
 | **Price** | What it costs |
-| **Add button** | Puts it in the bag right away |
+| **Add to cart button** | Puts it in the bag right away |
 
 ## Common use cases
 

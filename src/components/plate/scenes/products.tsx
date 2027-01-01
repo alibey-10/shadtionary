@@ -9,12 +9,12 @@ function CardPart() {
 	return (
 		<div ref={ref} data-p="product-card" className="box pc" data-ay=".16">
 			<div className="im">
-				<Good of="ember" data-s="Picture" data-side="left" />
+				<Good of="ember" data-s="Product image" data-side="left" />
 				<span data-s="Badge" data-side="left" className="new">
 					New
 				</span>
 				<button
-					data-s="Save button"
+					data-s="Wishlist button"
 					data-side="right"
 					type="button"
 					className="hrt"
@@ -41,15 +41,15 @@ function CardPart() {
 					className="fx"
 				>
 					<Stars of={4.6} size={15} data-in-s="Stars" data-side="left" />
-					<span data-in-s="Score" data-side="top">
+					<span data-in-s="Rating value" data-side="top">
 						4.6
 					</span>
-					<span data-in-s="Count" data-side="right" className="dim">
+					<span data-in-s="Review count" data-side="right" className="dim">
 						(128)
 					</span>
 				</p>
 				<button
-					data-s="Add button"
+					data-s="Add to cart button"
 					data-side="right"
 					type="button"
 					className={added ? "btn" : "btn go"}
@@ -71,9 +71,15 @@ function QuickViewPart() {
 	const [{ of, size, added }, set] = React.useState(drawn);
 	const [open, setOpen, ref] = usePanel({ reset: () => set(drawn) });
 	return (
-		<div ref={ref} data-p="quick-view" className="qv" data-ax="1" data-ay=".06">
+		<div
+			ref={ref}
+			data-p="product-quick-view"
+			className="qv"
+			data-ax="1"
+			data-ay=".06"
+		>
 			<div
-				data-s="Page behind"
+				data-s="Overlay"
 				data-side="left"
 				data-ax=".02"
 				data-ay=".04"
@@ -105,7 +111,7 @@ function QuickViewPart() {
 				<>
 					<i className="veil" />
 					<div className="box win" role="dialog" aria-label={GOODS[of].name}>
-						<Good of={of} data-s="Picture" data-side="left" />
+						<Good of={of} data-s="Product image" data-side="left" />
 						<div className="tx">
 							<button
 								data-enter=""
@@ -145,7 +151,7 @@ function QuickViewPart() {
 								))}
 							</div>
 							<button
-								data-s="Add button"
+								data-s="Add to cart button"
 								data-side="right"
 								type="button"
 								className={added ? "btn" : "btn go"}
@@ -154,7 +160,7 @@ function QuickViewPart() {
 								{added ? "In your bag" : "Add to bag"}
 							</button>
 							<button
-								data-s="Link to product"
+								data-s="View details link"
 								data-side="bottom"
 								type="button"
 								className="lk"
@@ -171,15 +177,15 @@ function QuickViewPart() {
 
 function PricePart() {
 	return (
-		<div data-p="price" className="price" data-ax="0" data-ay=".4">
+		<div data-p="product-price" className="price" data-ax="0" data-ay=".4">
 			<p>
 				<b data-s="Current price" data-side="left">
 					<sup>$</sup>48
 				</b>
-				<s data-s="Old price" data-side="top" className="was">
+				<s data-s="Compare-at price" data-side="top" className="was">
 					<span className="sr-only">Before: </span>$64
 				</s>
-				<span data-s="Saving" data-side="right" className="off">
+				<span data-s="Discount badge" data-side="right" className="off">
 					Save 25%
 				</span>
 			</p>
@@ -250,7 +256,11 @@ function RecommendPart() {
 				<b data-s="Heading" data-side="left" className="big">
 					Goes well with your Kestrel
 				</b>
-				<span data-s="Arrows" data-side="right" className="fx gap">
+				<span
+					data-s="Previous / next buttons"
+					data-side="right"
+					className="fx gap"
+				>
 					<button
 						type="button"
 						className="btn"
@@ -286,8 +296,8 @@ function RecommendPart() {
 							<Good
 								of={of}
 								on={i % 2 ? "n1" : "n2"}
-								data-s={i ? undefined : "Picture"}
-								data-in-s={i ? undefined : "Picture"}
+								data-s={i ? undefined : "Product image"}
+								data-in-s={i ? undefined : "Product image"}
 								data-side="left"
 							/>
 							<div className="fx">
@@ -309,8 +319,8 @@ function RecommendPart() {
 									</span>
 								</span>
 								<button
-									data-s={i === 3 ? "Add button" : undefined}
-									data-in-s={i ? undefined : "Add button"}
+									data-s={i === 3 ? "Add to cart button" : undefined}
+									data-in-s={i ? undefined : "Add to cart button"}
 									data-side="right"
 									type="button"
 									className="btn gap"

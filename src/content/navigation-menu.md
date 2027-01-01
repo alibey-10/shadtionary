@@ -4,7 +4,7 @@ Use it when a site has too many pages for one row of links. It takes you to othe
 
 ## Also known as
 
-- **Mega menu** — when the panel is wide and full of links
+- **Mega menu** — the wide one in a shop; see [Mega Menu](/content/mega-menu)
 - **Flyout menu**
 - **Nav menu**
 - **Site menu**

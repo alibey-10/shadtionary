@@ -14,11 +14,11 @@ The logos share one size and often one gray tone, so no single brand takes over.
 
 | Part | Role |
 |------|------|
-| **LogoCloud** (Root) | The whole section of logos |
+| **Logo cloud** (Root) | The whole section of logos |
 | **Heading** | Short line above or beside the logos, such as "Trusted by" |
-| **LogoGrid** | Lines the logos up with even gaps |
-| **LogoItem** | The space one logo sits in |
-| **LogoMark** | The logo itself |
+| **Logo grid** | Lines the logos up with even gaps |
+| **Logo item** | The space one logo sits in |
+| **Logo mark** | The logo itself |
 
 ## Common use cases
 

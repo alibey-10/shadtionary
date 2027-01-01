@@ -32,18 +32,18 @@ function CartPart() {
 			{rows.map(({ of, text, n }, i) => (
 				<div
 					key={of}
-					data-s={i === 1 ? "Product line" : undefined}
+					data-s={i === 1 ? "Line item" : undefined}
 					data-side="left"
 					data-ax="0"
 					data-ay=".12"
 					className="fx ln"
 				>
-					<Good of={of} data-s={i ? undefined : "Picture"} data-side="left" />
+					<Good of={of} data-s={i ? undefined : "Thumbnail"} data-side="left" />
 					<span className="nm">
 						<b>{GOODS[of].name}</b>
 						<br />
 						<span
-							data-s={i ? undefined : "Chosen options"}
+							data-s={i ? undefined : "Selected options"}
 							data-side="top"
 							data-ax=".85"
 							className="dim"
@@ -53,12 +53,12 @@ function CartPart() {
 					</span>
 					<span
 						data-s={i ? undefined : "Quantity"}
-						data-in={i ? undefined : "number-field"}
+						data-in={i ? undefined : "quantity-selector"}
 						data-side="top"
 						className="qty"
 					>
 						<button
-							data-in-s={i ? undefined : "Minus button"}
+							data-in-s={i ? undefined : "Decrease button"}
 							data-side="left"
 							type="button"
 							aria-label={`One ${GOODS[of].name.toLowerCase()} less`}
@@ -67,11 +67,11 @@ function CartPart() {
 						>
 							<Icon of="minus" size={13} />
 						</button>
-						<span data-in-s={i ? undefined : "Number"} data-side="top">
+						<span data-in-s={i ? undefined : "Number input"} data-side="top">
 							{n}
 						</span>
 						<button
-							data-in-s={i ? undefined : "Plus button"}
+							data-in-s={i ? undefined : "Increase button"}
 							data-side="right"
 							type="button"
 							aria-label={`One ${GOODS[of].name.toLowerCase()} more`}
@@ -82,7 +82,7 @@ function CartPart() {
 						</button>
 					</span>
 					<b
-						data-s={i ? undefined : "Line price"}
+						data-s={i ? undefined : "Line total"}
 						data-side="top"
 						className="pr"
 					>
@@ -136,7 +136,7 @@ function SummaryPart() {
 			{BAG.map(({ of, n }, i) => (
 				<div
 					key={of}
-					data-s={i ? undefined : "Product line"}
+					data-s={i ? undefined : "Line item"}
 					data-side="left"
 					data-ax="0"
 					className="fx ln"
@@ -216,7 +216,7 @@ function MiniPart() {
 			>
 				<button
 					ref={bag}
-					data-s="Bag button"
+					data-s="Cart icon"
 					data-side="right"
 					type="button"
 					className="btn bg"
@@ -230,13 +230,13 @@ function MiniPart() {
 					</span>
 				</button>
 				<div id={id} className="box pan" data-shut={open ? undefined : ""}>
-					<p data-s="Added note" data-side="left" className="fx">
+					<p data-s="Added to cart message" data-side="left" className="fx">
 						<Icon of="tick" size={15} /> The reels are in your bag
 					</p>
 					{[BAG[1], BAG[0]].map(({ of, n }, i) => (
 						<div
 							key={of}
-							data-s={i ? undefined : "Product line"}
+							data-s={i ? undefined : "Line item"}
 							data-side="left"
 							data-ax="0"
 							className="fx ln"
@@ -255,7 +255,7 @@ function MiniPart() {
 					</p>
 					<div className="fx bt">
 						<button
-							data-s="Cart button"
+							data-s="View cart button"
 							data-side="left"
 							type="button"
 							className="btn"
@@ -394,7 +394,7 @@ function ExpressPart() {
 					</button>
 				))}
 			</div>
-			<p data-s="Or line" data-side="right" data-ax="1">
+			<p data-s="Or divider" data-side="right" data-ax="1">
 				<span>or fill in the form</span>
 			</p>
 		</div>
@@ -441,7 +441,12 @@ function FormPart() {
 			</b>
 			{field("mail", "Email", "Email field", "right")}
 			<b className="big">Address</b>
-			<div data-s="Address fields" data-side="left" data-ax="0" className="adr">
+			<div
+				data-s="Shipping address"
+				data-side="left"
+				data-ax="0"
+				className="adr"
+			>
 				{field("name", "Full name")}
 				{field("street", "Street")}
 				{field("town", "City")}
@@ -450,14 +455,14 @@ function FormPart() {
 			<b className="big">Delivery</b>
 			<div
 				data-s="Delivery options"
-				data-in="radio-cards"
+				data-p="delivery-options"
 				data-side="right"
 				className="spd"
 			>
 				{SPEEDS.map(([name, when, price], i) => (
 					<label
 						key={name}
-						data-in-s={now.speed === i ? "Selected card" : "Card"}
+						data-s={now.speed === i ? "Selected option" : "Option"}
 						data-side="left"
 					>
 						<input
@@ -470,7 +475,7 @@ function FormPart() {
 							<b>{name}</b>
 							<br />
 							<span
-								data-in-s={i ? undefined : "Description"}
+								data-s={i ? undefined : "Delivery time"}
 								data-side="bottom"
 								className="dim"
 							>
@@ -478,7 +483,7 @@ function FormPart() {
 							</span>
 						</span>
 						<b
-							data-in-s={i ? "Price" : undefined}
+							data-s={i ? "Delivery price" : undefined}
 							data-side="right"
 							className="gap"
 						>
@@ -579,7 +584,7 @@ function PaymentPart() {
 						<div className="crd">
 							{field("number", "Card number", "Card number field", "left")}
 							<div className="two">
-								{field("until", "Valid until", "Expiry field", "left")}
+								{field("until", "Valid until", "Expiration date field", "left")}
 								{field(
 									"code",
 									"Security code",
@@ -592,7 +597,7 @@ function PaymentPart() {
 					)}
 				</div>
 			))}
-			<p data-s="Safety note" data-side="bottom" className="fx safe">
+			<p data-s="Security note" data-side="bottom" className="fx safe">
 				<Icon of="lock" size={15} /> We never see your card number
 			</p>
 		</div>

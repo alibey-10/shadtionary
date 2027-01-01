@@ -15,10 +15,10 @@ Use it when people need to find a place or see what is near. For one address, a 
 | Part | Role |
 |------|------|
 | **Pin** | Marks the place |
-| **Place card** | Name and address of the chosen pin |
+| **Info window** | Name and address of the chosen pin |
 | **Zoom buttons** | Closer and further away |
 | **Locate button** | Shows where you are now |
-| **Scale** | Says how long a distance is |
+| **Scale bar** | Says how long a distance is |
 
 ## Common use cases
 

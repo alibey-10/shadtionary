@@ -1,4 +1,4 @@
-A hero is the large block at the very top of a page that says what the page is about. It usually holds a headline, a button and a picture.
+A hero is the large block at the very top of a page that says what the page is about. It usually holds a headline, a button and an image.
 
 It answers two questions within seconds: what is this, and what can I do here? Hero is the name of the job, not of one layout. It can be a [Split Layout](/content/split-layout), a [Full-bleed Section](/content/full-bleed) or a few centered lines.
 
@@ -18,8 +18,8 @@ It answers two questions within seconds: what is this, and what can I do here? H
 | **Eyebrow** | Short line above the headline that says what kind of thing this is |
 | **Headline** | The biggest text on the page: what you get, in a few words |
 | **Subheadline** | One or two sentences that explain the headline |
-| **PrimaryButton** | The one thing you most want people to do, in a strong color |
-| **SecondaryButton** | A quieter choice beside it, such as See prices |
+| **Primary button** | The one thing you most want people to do, in a strong color |
+| **Secondary button** | A quieter choice beside it, such as See prices |
 | **Media** | Picture, video or screenshot of the product |
 
 ## Common use cases

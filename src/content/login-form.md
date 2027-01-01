@@ -17,7 +17,7 @@ Use it when someone already has an account. A sign-up form looks much the same, 
 | **Title** | Says where you are, such as "Welcome back" |
 | **Email field** | Box for your email or username |
 | **Password field** | Box that hides what you type behind dots |
-| **Show password** | Button that lets you read what you typed |
+| **Show password button** | Button that lets you read what you typed |
 | **Forgot password link** | Way to set a new password |
 | **Log in button** | Sends the form and lets you in |
 | **Error message** | Says what went wrong, close to the fields |

@@ -18,7 +18,7 @@ Use it once for the whole app. Only the middle changes when you go somewhere, so
 | **Sidebar** | Menu at the side, the same on every screen |
 | **Content area** | The part that changes |
 | **Collapse button** | Makes the sidebar narrow |
-| **Workspace switch** | Changes between teams or projects |
+| **Workspace switcher** | Changes between teams or projects |
 
 ## Common use cases
 

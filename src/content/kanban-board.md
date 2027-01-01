@@ -20,7 +20,7 @@ Use it to see at a glance where everything stands. When the dates matter more th
 | **Count** | How many cards are in the column |
 | **Card** | One task, with its name and who does it |
 | **Label** | Small mark for the kind of task |
-| **Add button** | Starts a new card in this column |
+| **Add card button** | Starts a new card in this column |
 
 ## Common use cases
 

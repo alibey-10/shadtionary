@@ -15,7 +15,7 @@ Use it for clothes, shoes and everything else that has to fit. A link next to th
 | Part | Role |
 |------|------|
 | **Title** | Which product the sizes are for |
-| **Unit switch** | Changes between centimeters and inches |
+| **Unit toggle** | Changes between centimeters and inches |
 | **Measurements** | What to measure, at the top of the columns |
 | **Size** | One line of the table |
 | **Your size** | The line that fits, marked |

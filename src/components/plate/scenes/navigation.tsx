@@ -1,7 +1,7 @@
 import * as React from "react";
 import { type ICONS, Icon, Portrait, Tile, useDrawn } from "./bento";
 import { Kite } from "./kite";
-import { useOnVisit } from "./on-visit";
+import { escapeTo, useOnVisit } from "./on-visit";
 import { Photo, type PhotoName } from "./photo";
 import { usePanel } from "./use-panel";
 import "./navigation.css";
@@ -13,11 +13,11 @@ function NavBarPart() {
 	return (
 		<div ref={ref} data-p="navigation-bar" className="box nb" data-ay=".5">
 			<b className="logo">Updraft</b>
-			<nav data-s="NavList" data-side="top" data-ax=".9" aria-label="Site">
+			<nav data-s="Nav list" data-side="top" data-ax=".9" aria-label="Site">
 				{SITE.map((name, i) => (
 					<button
 						key={name}
-						data-s={i === 1 ? "NavItem" : undefined}
+						data-s={i === 1 ? "Nav item" : undefined}
 						data-side="bottom"
 						type="button"
 						aria-current={name === at ? "page" : undefined}
@@ -557,7 +557,7 @@ function TreePart() {
 							// biome-ignore lint/suspicious/noArrayIndexKey: one for each level
 							key={i}
 							data-s={
-								name === "frame.svg" && i === 1 ? "Indent line" : undefined
+								name === "frame.svg" && i === 1 ? "Indent guide" : undefined
 							}
 							data-side="left"
 							style={{ left: 19 + i * 24 }}
@@ -565,7 +565,7 @@ function TreePart() {
 					))}
 					{folder ? (
 						<Icon
-							data-s={name === "Delta" ? "Arrow" : undefined}
+							data-s={name === "Delta" ? "Expand icon" : undefined}
 							data-side="left"
 							of={open.includes(name) ? "down" : "right"}
 							size={12}
@@ -946,6 +946,88 @@ function HamburgerPart() {
 	);
 }
 
+const SITE_MENU: Record<string, [string, string][]> = {
+	Learn: [
+		["First flight", "An hour on the beach with Ines"],
+		["Two lines", "Loops and dives for beginners"],
+		["Build your own", "A weekend with paper and glue"],
+	],
+	"The club": [
+		["Who we are", "Forty people and a shed"],
+		["Club days", "Every Saturday at ten"],
+		["Join us", "Free until the end of the month"],
+	],
+};
+
+function NavigationMenuPart() {
+	const id = React.useId();
+	const [open, setOpen, ref] = useDrawn<string | null>("Learn");
+	const trigger = React.useRef<HTMLButtonElement>(null);
+	return (
+		// biome-ignore lint/a11y/noStaticElementInteractions: Escape shuts the menu from any link in it
+		<div
+			ref={ref}
+			data-p="navigation-menu"
+			className="box smn"
+			data-ax="1"
+			data-ay=".09"
+			onKeyDown={(e) => open && escapeTo(e, trigger.current)}
+		>
+			<div className="fx top">
+				<b className="logo">Updraft</b>
+				<nav data-s="List" data-side="right" aria-label="Club site">
+					{Object.keys(SITE_MENU).map((name, i) => (
+						<span key={name}>
+							<button
+								ref={name === open ? trigger : undefined}
+								data-s={i ? undefined : "Trigger"}
+								data-side="left"
+								type="button"
+								aria-expanded={name === open}
+								aria-controls={id}
+								onClick={() => setOpen(name === open ? null : name)}
+							>
+								{name}
+								<Icon of="down" size={12} />
+							</button>
+							{name === open ? <i data-s="Indicator" data-side="left" /> : null}
+						</span>
+					))}
+					<button type="button">Photos</button>
+				</nav>
+			</div>
+			<div className="bg">
+				<Photo of="fort" />
+			</div>
+			<div
+				data-s={open ? "Content" : undefined}
+				data-side="right"
+				data-ay=".8"
+				id={id}
+				className="menu"
+				hidden={!open}
+			>
+				{SITE_MENU[open ?? "Learn"].map(([name, text], i) => (
+					<button
+						key={name}
+						data-s={i === 1 ? "Link" : undefined}
+						data-side="left"
+						data-on={i ? undefined : ""}
+						type="button"
+						onClick={() => setOpen(null)}
+					>
+						<span>
+							<b>{name}</b>
+							<br />
+							<span className="dim">{text}</span>
+						</span>
+					</button>
+				))}
+			</div>
+		</div>
+	);
+}
+
 export function Navigation() {
 	return (
 		<div className="sc bn bn-nav">
@@ -981,6 +1063,9 @@ export function Navigation() {
 			</Tile>
 			<Tile at="7/7/8/13">
 				<HamburgerPart />
+			</Tile>
+			<Tile at="8/1/9/13">
+				<NavigationMenuPart />
 			</Tile>
 		</div>
 	);

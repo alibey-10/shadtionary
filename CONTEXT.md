@@ -55,7 +55,7 @@ The section order of every **Entry body**: the definition (first paragraph, no h
 _Avoid_: Custom section names, code blocks, numbered lists, frontmatter
 
 **Entry**:
-A dictionary article for one UI component or block, identified by a unique `slug`. Most entries cover official shadcn/ui components, but entries are not limited to them — UI blocks outside the shadcn docs qualify too.
+A dictionary article for one UI component or block, identified by a unique `slug`. Most entries cover official shadcn/ui components, but entries are not limited to them — UI blocks outside the shadcn docs qualify too. When the `slug` changes, the old one goes into `src/lib/renamed-entries.ts`, so that old links keep working.
 _Avoid_: Page, post, component doc
 
 **Entry index**:
@@ -131,7 +131,7 @@ _Avoid_: Demo, Style preview
 _Avoid_: Detail view, showcase
 
 **Quick view**:
-`/styles/quick-view` and `/transitions/quick-view`: one Style or Transition at a time between the names of all of them, with its prompt (`QuickView`, `MotionPlate`). `?item={slug}` is the one that is shown. Reached from "Flip through styles" or "Flip through transitions" and from the **Site search**. Until 2026-12-30 both were on the home page, as `/?view=styles` and `/?view=transitions`, which still lead there. Not the Entry `quick-view`, a component.
+`/styles/quick-view` and `/transitions/quick-view`: one Style or Transition at a time between the names of all of them, with its prompt (`QuickView`, `MotionPlate`). `?item={slug}` is the one that is shown. Reached from "Flip through styles" or "Flip through transitions" and from the **Site search**. Until 2026-12-30 both were on the home page, as `/?view=styles` and `/?view=transitions`, which still lead there. Not the Entry `product-quick-view`, a component.
 _Avoid_: Home view, slideshow
 
 **Transition notes**:

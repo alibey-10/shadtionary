@@ -27,7 +27,7 @@ Use prompt suggestions when people **do not know what to ask**:
 - **Beside a document** — sum it up, or find the dates
 - **Help in an app** — questions about the page you are on
 
-Avoid prompt suggestions when people type a search (use search suggestions), when they must choose one answer (use a radio group), or when each one runs a fixed command (use a command palette).
+Avoid prompt suggestions when people type a search (use predictive search), when they must choose one answer (use a radio group), or when each one runs a fixed command (use a command palette).
 
 **Three or four** are enough, each short and about something real. **Fill the box or send at once**: both are fine, but always do the same. **Once people write**, take them away.
 

@@ -96,28 +96,28 @@ export const SCENES: Scene[] = [
 			id: "shop",
 			name: "Shop",
 			left: [
-				"alert",
-				"navigation-menu",
+				"announcement-bar",
+				"mega-menu",
 				"breadcrumb",
-				"carousel",
-				"tabs",
+				"product-gallery",
+				"product-details-tabs",
 				"product-card",
 			],
 			right: [
-				"site-header",
-				"search-bar",
+				"store-header",
+				"product-search",
 				"buy-box",
 				"star-rating",
-				"swatch-picker",
-				"toggle-group",
-				"accordion",
+				"color-swatches",
+				"size-selector",
+				"product-faq",
 			],
 			inside: {
-				"site-header": { Navbar: "navigation-menu" },
+				"store-header": { Navbar: "mega-menu" },
 				"buy-box": {
 					Rating: "star-rating",
-					Options: "swatch-picker",
-					"Add button": "button",
+					Options: "color-swatches",
+					"Add to cart button": "add-to-cart-button",
 				},
 			},
 		},
@@ -150,11 +150,11 @@ export const SCENES: Scene[] = [
 		{
 			id: "browse",
 			name: "Browse",
-			left: ["filter-panel", "category-grid"],
-			right: ["filter-chips", "search-suggestions", "image-hotspots"],
+			left: ["product-filters", "category-grid"],
+			right: ["applied-filters", "predictive-search", "product-hotspots"],
 			inside: {
-				"search-suggestions": { "Search field": "search-bar" },
-				"image-hotspots": { "Product card": "product-card" },
+				"predictive-search": { "Search field": "search-bar" },
+				"product-hotspots": { "Product card": "product-card" },
 			},
 		},
 		() => import("./browse").then((m) => m.Browse),
@@ -163,8 +163,12 @@ export const SCENES: Scene[] = [
 		{
 			id: "products",
 			name: "Products",
-			left: ["product-card", "price"],
-			right: ["quick-view", "wishlist-button", "product-recommendations"],
+			left: ["product-card", "product-price"],
+			right: [
+				"product-quick-view",
+				"wishlist-button",
+				"product-recommendations",
+			],
 			inside: {
 				"product-card": { Rating: "star-rating" },
 				"product-recommendations": { Product: "product-card" },
@@ -176,10 +180,20 @@ export const SCENES: Scene[] = [
 		{
 			id: "details",
 			name: "Product details",
-			left: ["product-gallery", "swatch-picker", "product-reviews"],
-			right: ["buy-box", "trust-badges", "size-guide"],
+			left: ["product-gallery", "color-swatches", "product-reviews"],
+			right: [
+				"buy-box",
+				"quantity-selector",
+				"add-to-cart-button",
+				"trust-badges",
+				"size-guide",
+			],
 			inside: {
-				"buy-box": { Rating: "star-rating", Quantity: "number-field" },
+				"buy-box": {
+					Rating: "star-rating",
+					Quantity: "quantity-selector",
+					"Add to cart button": "add-to-cart-button",
+				},
 			},
 		},
 		() => import("./details").then((m) => m.Details),
@@ -188,7 +202,7 @@ export const SCENES: Scene[] = [
 		{
 			id: "checkout",
 			name: "Checkout",
-			left: ["shopping-cart", "mini-cart", "checkout-form"],
+			left: ["shopping-cart", "mini-cart", "checkout-form", "delivery-options"],
 			right: [
 				"promo-code-field",
 				"express-checkout",
@@ -196,8 +210,8 @@ export const SCENES: Scene[] = [
 				"order-summary",
 			],
 			inside: {
-				"shopping-cart": { Quantity: "number-field" },
-				"checkout-form": { "Delivery options": "radio-cards" },
+				"shopping-cart": { Quantity: "quantity-selector" },
+				"checkout-form": { "Delivery options": "delivery-options" },
 			},
 		},
 		() => import("./checkout").then((m) => m.Checkout),
@@ -310,6 +324,7 @@ export const SCENES: Scene[] = [
 				"pagination",
 				"tree-view",
 				"hamburger-menu",
+				"navigation-menu",
 			],
 			inside: {
 				wizard: { Stepper: "stepper" },
@@ -404,7 +419,7 @@ export const SCENES: Scene[] = [
 			right: ["list-detail", "card", "divider"],
 			inside: {
 				"app-shell": { Sidebar: "sidebar" },
-				"page-header": { Path: "breadcrumb" },
+				"page-header": { Breadcrumb: "breadcrumb" },
 			},
 		},
 		() => import("./app-layout").then((m) => m.AppLayout),
@@ -421,7 +436,14 @@ export const SCENES: Scene[] = [
 				"reasoning-steps",
 				"node-editor",
 			],
-			right: ["image-gallery", "chat", "code-block", "map", "comment-thread"],
+			right: [
+				"image-gallery",
+				"chat",
+				"code-block",
+				"map",
+				"comment-thread",
+				"carousel",
+			],
 		},
 		() => import("./content").then((m) => m.Content),
 	),
@@ -719,7 +741,10 @@ export const sceneOf = new Map<string, string>([
 	// On the boards of E-commerce they are larger and show more of their parts.
 	["product-card", "products"],
 	["buy-box", "details"],
-	["swatch-picker", "details"],
+	["product-gallery", "details"],
+	["color-swatches", "details"],
+	// The one in the shop has no button that closes it.
+	["announcement-bar", "product"],
 	// Fields and Content show them too, but only AI apps have them.
 	["prompt-input", "ai"],
 	["reasoning-steps", "ai"],

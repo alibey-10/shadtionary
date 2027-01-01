@@ -15,7 +15,7 @@ Use it as the last net under your app, instead of an empty white page. If only o
 
 | Part | Role |
 |------|------|
-| **Picture** | Makes a bad moment a little lighter |
+| **Illustration** | Makes a bad moment a little lighter |
 | **Heading** | Says that the app stopped, not the person |
 | **Text** | What is safe, and what usually helps |
 | **Reload button** | Starts the app again |

@@ -15,10 +15,10 @@ Use them on a careers page. Rows that people sort and compare by many columns ar
 
 | Part | Role |
 |------|------|
-| **Team name** | Heading over a group of jobs |
+| **Department** | Heading over a group of jobs |
 | **Job title** | Leads to the full description |
-| **Place** | Where, or from home |
-| **Contract type** | Full time or part time |
+| **Location** | Where, or from home |
+| **Employment type** | Full time or part time |
 | **Apply button** | Goes straight to the form |
 
 ## Common use cases
@@ -36,4 +36,4 @@ Avoid job openings when there is one job (write a page about it), when the list 
 
 ## In a prompt
 
-The jobs are grouped by team, each row shows title, place and contract type, and the whole row leads to the description.
+The jobs are grouped by team, each row shows title, location and employment type, and the whole row leads to the description.

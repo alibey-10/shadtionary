@@ -17,9 +17,9 @@ Ask right after the moment it is about, and only about that. The score tells you
 |------|------|
 | **Question** | What you ask about, in one line |
 | **Rating scale** | Faces, stars or numbers from bad to good |
-| **Chosen face** | The picked one, clearly marked |
+| **Selected rating** | The picked one, clearly marked |
 | **Label** | Words at the ends of the scale |
-| **Comment box** | Room for a sentence, never required |
+| **Comment field** | Room for a sentence, never required |
 | **Send button** | Sends it, then says thank you |
 
 ## Common use cases

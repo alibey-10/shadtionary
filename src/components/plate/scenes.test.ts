@@ -129,15 +129,39 @@ describe("labelled pages", () => {
 
 	it("use the shop's own names in the shop", () => {
 		const names = namesOn(SCENES[0]);
-		for (const slug of ["product-card", "buy-box", "swatch-picker"])
+		for (const slug of [
+			"product-card",
+			"buy-box",
+			"color-swatches",
+			"size-selector",
+			"product-gallery",
+			"product-details-tabs",
+			"product-faq",
+			"product-search",
+			"mega-menu",
+			"store-header",
+			"announcement-bar",
+		])
 			expect(names).toContain(slug);
 		// What these are in general is on the boards of App UI.
-		for (const slug of ["card", "radio-group", "button"])
+		for (const slug of [
+			"card",
+			"radio-group",
+			"button",
+			"toggle-group",
+			"carousel",
+			"tabs",
+			"accordion",
+			"search-bar",
+			"navigation-menu",
+			"site-header",
+			"alert",
+		])
 			expect(names).not.toContain(slug);
 		// Links to them lead to their board, where they are larger.
 		expect(sceneFor("product-card")?.id).toBe("products");
 		expect(sceneFor("buy-box")?.id).toBe("details");
-		expect(sceneFor("swatch-picker")?.id).toBe("details");
+		expect(sceneFor("color-swatches")?.id).toBe("details");
 	});
 
 	it("are called a page once", () => {
@@ -192,6 +216,10 @@ describe("links", () => {
 			page: "shop",
 		});
 		expect(parseHomeSearch({ quiz: "nope" })).toEqual({});
+		// Links to the name an entry had before still open it.
+		expect(parseHomeSearch({ item: "price" })).toEqual({
+			item: "product-price",
+		});
 		expect(parseHomeSearch({ item: "calendar", in: "date-picker" })).toEqual({
 			item: "calendar",
 			in: "date-picker",

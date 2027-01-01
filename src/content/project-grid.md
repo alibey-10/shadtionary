@@ -1,4 +1,4 @@
-A project grid is a set of large pictures of finished work, each with a name and a year, that lead to the full story.
+A project grid is a set of large images of finished work, each with a name and a year, that lead to the full story.
 
 Use it when the pictures speak for the work. Photos without a story behind them are an [Image Gallery](/content/image-gallery).
 
@@ -16,7 +16,7 @@ Use it when the pictures speak for the work. Photos without a story behind them 
 |------|------|
 | **Project image** | Best picture of the work |
 | **Project name** | Name or client |
-| **Details line** | Kind of work and year |
+| **Metadata** | Kind of work and year |
 | **Filter** | Shows only one kind of work |
 
 ## Common use cases

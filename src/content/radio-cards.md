@@ -14,11 +14,11 @@ Use them when a choice needs a little explaining. With nothing to explain, a [Ra
 
 | Part | Role |
 |------|------|
-| **Question** | Says what to choose |
+| **Group label** | Says what to choose |
 | **Card** | One choice; the whole box can be clicked |
 | **Selected card** | The chosen one, with a colored edge |
 | **Icon** | Helps to tell the cards apart |
-| **Round mark** | The dot that says only one is possible |
+| **Radio button** | The dot that says only one is possible |
 | **Description** | One line about what you get |
 | **Price** | What this choice costs |
 
@@ -33,7 +33,7 @@ Use radio cards when **a few choices need a line of text each**:
 
 Avoid radio cards when the names say it all (use a radio group), when a click should open something (use a card), or when plans have long lists of features (use a pricing table).
 
-**The whole card can be clicked**, not only the dot. **Keep the round mark**: it says that only one is possible. **Mark the chosen one** with more than a color, such as a thicker edge or the dot.
+**The whole card can be clicked**, not only the dot. **Keep the radio button**: it says that only one is possible. **Mark the chosen one** with more than a color, such as a thicker edge or the dot.
 
 ## In a prompt
 

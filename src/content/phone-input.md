@@ -14,7 +14,7 @@ Use it when your visitors come from more than one country. If they all come from
 | Part | Role |
 |------|------|
 | **Label** | Says which number you ask for |
-| **Country button** | Opens the list of countries |
+| **Country selector** | Opens the list of countries |
 | **Flag** | Shows the chosen country |
 | **Country code** | The number for the country, such as +49 |
 | **Number field** | The rest of the number |

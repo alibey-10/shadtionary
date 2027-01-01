@@ -295,7 +295,7 @@ export function Landing() {
 				</p>
 				<div className="btns">
 					<button
-						data-s="PrimaryButton"
+						data-s="Primary button"
 						data-side="left"
 						type="button"
 						className="btn"
@@ -303,7 +303,7 @@ export function Landing() {
 						Book a lesson
 					</button>
 					<button
-						data-s="SecondaryButton"
+						data-s="Secondary button"
 						data-side="right"
 						type="button"
 						className="btn line"
@@ -318,10 +318,10 @@ export function Landing() {
 
 			<div data-p="logo-cloud" className="logos">
 				<span data-s="Heading">As seen in</span>
-				<div data-s="LogoGrid">
+				<div data-s="Logo grid">
 					<b>
 						<svg
-							data-s="LogoMark"
+							data-s="Logo mark"
 							viewBox="0 0 24 24"
 							width="22"
 							aria-hidden="true"
@@ -347,7 +347,7 @@ export function Landing() {
 						</svg>
 						Open Field
 					</b>
-					<b data-s="LogoItem">
+					<b data-s="Logo item">
 						<svg viewBox="0 0 24 24" width="22" aria-hidden="true">
 							<path d="M2 14a10 10 0 0 1 20 0Z" fill="currentColor" />
 							<path d="M2 19H22" stroke="currentColor" strokeWidth="3" />
@@ -396,8 +396,8 @@ export function Landing() {
 									strokeLinejoin="round"
 								/>
 							</svg>
-							<b data-s={i === 2 ? "FeatureTitle" : undefined}>{title}</b>
-							<p data-s={i === 3 ? "FeatureText" : undefined}>{text}</p>
+							<b data-s={i === 2 ? "Feature title" : undefined}>{title}</b>
+							<p data-s={i === 3 ? "Feature text" : undefined}>{text}</p>
 						</div>
 					))}
 				</div>
@@ -436,7 +436,7 @@ export function Landing() {
 									{name}
 								</b>
 								<span
-									data-s={i === 0 ? "AuthorRole" : undefined}
+									data-s={i === 0 ? "Author role" : undefined}
 									data-side="bottom"
 								>
 									{role}
@@ -452,7 +452,7 @@ export function Landing() {
 					<div className="sc-h3" data-s="Heading">
 						Pay for the wind you use
 					</div>
-					<fieldset data-s="BillingToggle" className="bill">
+					<fieldset data-s="Billing toggle" className="bill">
 						<legend className="sr-only">How to pay</legend>
 						{["Monthly", "Yearly"].map((name, i) => (
 							<button
@@ -470,13 +470,13 @@ export function Landing() {
 					{PLANS.map(({ name, text, month, gets }, i) => (
 						<div
 							key={name}
-							data-s={["", "HighlightedPlan", "Plan"][i] || undefined}
+							data-s={["", "Highlighted plan", "Plan"][i] || undefined}
 							data-side={i === 1 ? "left" : undefined}
 							data-ay={i === 1 ? ".71" : undefined}
 							className={i === 1 ? "plan top" : "plan"}
 						>
 							<div className="plan-name">
-								<b data-s={i === 0 ? "PlanName" : undefined}>{name}</b>
+								<b data-s={i === 0 ? "Plan name" : undefined}>{name}</b>
 								{i === 1 ? (
 									<em data-s="Badge" data-side="right">
 										Most picked
@@ -492,7 +492,7 @@ export function Landing() {
 									{yearly ? `$${month * 10} once a year` : "stop any time"}
 								</span>
 							</div>
-							<ul data-s={i === 2 ? "FeatureList" : undefined}>
+							<ul data-s={i === 2 ? "Feature list" : undefined}>
 								{gets.map((it) => (
 									<li key={it}>
 										<svg viewBox="0 0 16 16" width="16" aria-hidden="true">
@@ -526,7 +526,7 @@ export function Landing() {
 						<br />
 						you ask
 					</div>
-					<p data-s="ContactLink">
+					<p data-s="Contact link">
 						Something else? <u>Write to us</u>
 					</p>
 				</div>
@@ -573,7 +573,7 @@ export function Landing() {
 					<div className="sc-h3" data-s="Headline">
 						The wind is good this Saturday
 					</div>
-					<p data-s="SupportingText">Four places left in the morning group.</p>
+					<p data-s="Supporting text">Four places left in the morning group.</p>
 				</div>
 				<div className="cta-do">
 					<button type="button" data-s="Action" className="btn">
@@ -593,14 +593,14 @@ export function Landing() {
 			>
 				<div>
 					<b data-s="Heading">The wind report</b>
-					<p data-s="SupportingText">
+					<p data-s="Supporting text">
 						Where to fly this weekend, every Friday.
 					</p>
 				</div>
 				<div>
 					<div className="news-row">
 						<input
-							data-s="EmailField"
+							data-s="Email field"
 							type="email"
 							required
 							autoComplete="off"
@@ -608,11 +608,11 @@ export function Landing() {
 							placeholder="you@example.com"
 							onChange={() => setSent(false)}
 						/>
-						<button data-s="SubmitButton" type="submit" className="btn ink">
+						<button data-s="Submit button" type="submit" className="btn ink">
 							{sent ? "Signed up" : "Sign up"}
 						</button>
 					</div>
-					<p data-s="PrivacyNote" className="small" aria-live="polite">
+					<p data-s="Privacy note" className="small" aria-live="polite">
 						{sent
 							? "Thanks! Check your inbox to confirm."
 							: "One email a week. Leave whenever you like."}
@@ -626,7 +626,7 @@ export function Landing() {
 						<b data-s="Brand" className="brand">
 							Updraft
 						</b>
-						<div data-s="SocialLinks" data-side="left" className="social">
+						<div data-s="Social links" data-side="left" className="social">
 							<svg viewBox="0 0 24 24" width="24" aria-hidden="true">
 								<path
 									d="M7 3H17a4 4 0 0 1 4 4V17a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V7a4 4 0 0 1 4-4ZM12 16a4 4 0 1 0 0-8a4 4 0 1 0 0 8M17 7h.01"
@@ -657,15 +657,15 @@ export function Landing() {
 						</div>
 					</div>
 					{LINKS.map(([title, ...links], i) => (
-						<div key={title} data-s={i === 2 ? "LinkGroup" : undefined}>
-							<b data-s={i === 0 ? "GroupTitle" : undefined}>{title}</b>
+						<div key={title} data-s={i === 2 ? "Link group" : undefined}>
+							<b data-s={i === 0 ? "Group title" : undefined}>{title}</b>
 							{links.map((name) => (
 								<span key={name}>{name}</span>
 							))}
 						</div>
 					))}
 				</div>
-				<div data-s="LegalLine" className="legal">
+				<div data-s="Copyright bar" className="legal">
 					<span>© Updraft Kite School</span>
 					<span>Privacy</span>
 					<span>Terms</span>

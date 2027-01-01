@@ -17,7 +17,7 @@ It stands next to the words it is about, so you do not have to look for a button
 | **Toolbar** | The bar next to them |
 | **Ask AI button** | Opens a field to say what you want |
 | **Quick action** | A change people often want, in one press |
-| **Format button** | Changes how it looks, such as bold |
+| **Formatting button** | Changes how it looks, such as bold |
 
 ## Common use cases
 

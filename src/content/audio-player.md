@@ -13,12 +13,12 @@ Use it for anything people listen to. It often stays at the edge of the screen w
 
 | Part | Role |
 |------|------|
-| **Cover** | Picture of the album or show |
+| **Cover art** | Picture of the album or show |
 | **Title** | What is playing, and by whom |
 | **Play button** | Starts and stops the sound |
 | **Waveform** | The sound as small bars; click to jump |
 | **Time** | How far it is, and how long |
-| **Speed button** | Plays it faster or slower |
+| **Playback speed button** | Plays it faster or slower |
 | **Skip button** | Jumps back or ahead a few seconds |
 
 ## Common use cases

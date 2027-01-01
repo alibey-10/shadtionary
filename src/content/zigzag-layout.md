@@ -1,4 +1,4 @@
-A zigzag layout is a stack of rows with a picture and a text, where the picture changes sides from row to row. Your eye moves left, right and left again on the way down.
+A zigzag layout is a stack of rows with an image and a text, where the image changes sides from row to row. Your eye moves left, right and left again on the way down.
 
 Use it to explain a few things one after another, each with its own picture. With only one row, it is a [Split Layout](/content/split-layout).
 
@@ -12,11 +12,11 @@ Use it to explain a few things one after another, each with its own picture. Wit
 
 | Part | Role |
 |------|------|
-| **ZigzagLayout** (Root) | The whole stack of rows |
+| **Zigzag layout** (Root) | The whole stack of rows |
 | **Row** | One picture with the text that belongs to it |
-| **FlippedRow** | The next row, with the picture on the other side |
-| **RowMedia** | Picture, drawing or video of one thing |
-| **RowContent** | Title and a few lines about the picture beside it |
+| **Flipped row** | The next row, with the picture on the other side |
+| **Row media** | Picture, drawing or video of one thing |
+| **Row content** | Title and a few lines about the picture beside it |
 
 ## Common use cases
 

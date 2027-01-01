@@ -23,9 +23,9 @@ function GalleryPart() {
 						key={of}
 						data-s={
 							i === at
-								? "Selected picture"
+								? "Selected thumbnail"
 								: i === (at === 2 ? 3 : 2)
-									? "Small picture"
+									? "Thumbnail"
 									: undefined
 						}
 						data-side="left"
@@ -40,7 +40,7 @@ function GalleryPart() {
 			</div>
 			<div className="box main">
 				<div
-					data-s="Main picture"
+					data-s="Slide"
 					data-side="right"
 					data-ay=".2"
 					role="img"
@@ -51,7 +51,11 @@ function GalleryPart() {
 				<span data-s="Counter" data-side="bottom" className="num">
 					{at + 1} of {SHOTS.length}
 				</span>
-				<span data-s="Arrows" data-side="right" className="ars">
+				<span
+					data-s="Previous / next buttons"
+					data-side="right"
+					className="ars"
+				>
 					<button
 						type="button"
 						aria-label="Picture before"
@@ -59,7 +63,7 @@ function GalleryPart() {
 					>
 						<Icon of="left" size={16} />
 					</button>
-					<button type="button" aria-label="Next picture" onClick={() => go(1)}>
+					<button type="button" aria-label="Next slide" onClick={() => go(1)}>
 						<Icon of="right" size={16} />
 					</button>
 				</span>
@@ -97,7 +101,7 @@ function BuyPart() {
 					className="fx gap rt"
 				>
 					<Stars of={4.6} data-in-s="Stars" data-side="left" />
-					<span data-in-s="Count" data-side="right">
+					<span data-in-s="Review count" data-side="right">
 						128
 					</span>
 				</span>
@@ -123,13 +127,15 @@ function BuyPart() {
 			</div>
 			<div className="fx act">
 				<span
+					data-p="quantity-selector"
 					data-s="Quantity"
-					data-in="number-field"
 					data-side="left"
+					data-ax=".5"
+					data-ay="-.15"
 					className="qty"
 				>
 					<button
-						data-in-s="Minus button"
+						data-s="Decrease button"
 						data-side="left"
 						type="button"
 						aria-label="One less"
@@ -138,11 +144,11 @@ function BuyPart() {
 					>
 						<Icon of="minus" size={13} />
 					</button>
-					<span data-in-s="Number" data-side="top" aria-live="polite">
+					<span data-s="Number input" data-side="top" aria-live="polite">
 						{n}
 					</span>
 					<button
-						data-in-s="Plus button"
+						data-s="Increase button"
 						data-side="right"
 						type="button"
 						aria-label="One more"
@@ -153,16 +159,33 @@ function BuyPart() {
 					</button>
 				</span>
 				<button
-					data-s="Add button"
+					data-p="add-to-cart-button"
+					data-s="Add to cart button"
 					data-side="right"
 					type="button"
 					className={added ? "btn" : "btn go"}
 					onClick={() => set({ size, n, added: !added })}
 				>
-					{added ? "In your bag" : `Add to bag, $${price * n}`}
+					<Icon
+						data-s="Icon"
+						data-side="left"
+						of={added ? "tick" : "bag"}
+						size={17}
+					/>
+					<span
+						data-s={added ? "Added to cart message" : "Label"}
+						data-side="top"
+					>
+						{added ? "In your bag" : "Add to bag"}
+					</span>
+					{added ? null : (
+						<span data-s="Amount" data-side="right">
+							${price * n}
+						</span>
+					)}
 				</button>
 			</div>
-			<p data-s="Stock note" data-side="bottom" className="fx">
+			<p data-s="Stock status" data-side="bottom" className="fx">
 				<Icon of="tick" size={15} /> In stock, leaves tomorrow
 			</p>
 		</div>
@@ -223,7 +246,7 @@ function SwatchPart() {
 	return (
 		<div ref={ref} className="swp">
 			<Good of={SEWN[at]} className="box" />
-			<fieldset data-p="swatch-picker" data-ax="-.02" data-ay=".88">
+			<fieldset data-p="color-swatches" data-ax="-.02" data-ay=".88">
 				<legend>
 					Sail:{" "}
 					<span data-s="Color name" data-side="top">
@@ -286,7 +309,7 @@ function SizePart() {
 				</b>
 				{/* biome-ignore lint/a11y/useSemanticElements: a fieldset would need its own legend */}
 				<div
-					data-s="Unit switch"
+					data-s="Unit toggle"
 					data-side="right"
 					className="un gap"
 					role="group"
@@ -386,7 +409,7 @@ function ReviewsPart() {
 		<div ref={ref} data-p="product-reviews" className="box rv" data-ay=".5">
 			<div className="sum">
 				<div className="fx">
-					<b data-s="Average score" data-side="left">
+					<b data-s="Average rating" data-side="left">
 						4.6
 					</b>
 					<span>
@@ -399,7 +422,7 @@ function ReviewsPart() {
 				</div>
 				{/* biome-ignore lint/a11y/useSemanticElements: a fieldset would need its own legend */}
 				<div
-					data-s="Star bars"
+					data-s="Rating distribution"
 					data-side="left"
 					data-ax="-.03"
 					data-ay=".5"
@@ -428,7 +451,7 @@ function ReviewsPart() {
 					})}
 				</div>
 				<button
-					data-s="Write button"
+					data-s="Write a review button"
 					data-side="left"
 					type="button"
 					className="btn"
@@ -463,7 +486,9 @@ function ReviewsPart() {
 						<div className="fx">
 							<b>{who}</b>
 							<span
-								data-s={i === shown.length - 1 ? "Buyer mark" : undefined}
+								data-s={
+									i === shown.length - 1 ? "Verified buyer badge" : undefined
+								}
 								data-side="bottom"
 								className="fx buyer"
 							>

@@ -16,14 +16,14 @@ function RichTextPart() {
 	return (
 		<div ref={ref} data-p="rich-text-editor" className="box rte">
 			<div data-s="Toolbar" data-ax=".985" data-side="right" className="tools">
-				<button data-s="Block menu" type="button" className="blk">
+				<button data-s="Block type menu" type="button" className="blk">
 					Paragraph <Icon of="down" size={13} />
 				</button>
 				<i className="vr" />
 				{MARKS.map(([sign, name], i) => (
 					<button
 						key={name}
-						data-s={i ? undefined : "Mark button"}
+						data-s={i ? undefined : "Formatting button"}
 						type="button"
 						className="ib"
 						data-mark={sign}
@@ -285,7 +285,7 @@ function PasswordPart() {
 					onChange={(e) => set({ word: e.target.value, shown })}
 				/>
 				<button
-					data-s="Show button"
+					data-s="Show password button"
 					type="button"
 					aria-label={shown ? "Hide password" : "Show password"}
 					onClick={() => set({ word, shown: !shown })}
@@ -293,7 +293,7 @@ function PasswordPart() {
 					<Icon of={shown ? "eyeOff" : "eye"} size={20} />
 				</button>
 			</span>
-			<div data-s="Strength bar" className="str" data-good={good}>
+			<div data-s="Strength meter" className="str" data-good={good}>
 				<i />
 				<i />
 				<i />
@@ -522,7 +522,7 @@ function PhonePart() {
 				</small>
 			</div>
 			<div className="fld tel">
-				<span data-s="Country button" data-side="left" className="fx ct">
+				<span data-s="Country selector" data-side="left" className="fx ct">
 					<svg
 						data-s="Flag"
 						data-side="bottom"
@@ -580,7 +580,7 @@ function NumberPart() {
 				</label>
 				<div className="qty">
 					<button
-						data-s="Minus button"
+						data-s="Decrease button"
 						data-side="left"
 						type="button"
 						aria-label="One less"
@@ -590,7 +590,7 @@ function NumberPart() {
 						<Icon of="minus" size={16} />
 					</button>
 					<input
-						data-s="Number"
+						data-s="Number input"
 						data-side="top"
 						id={id}
 						role="spinbutton"
@@ -613,7 +613,7 @@ function NumberPart() {
 						}}
 					/>
 					<button
-						data-s="Plus button"
+						data-s="Increase button"
 						data-side="right"
 						type="button"
 						aria-label="One more"
@@ -674,7 +674,7 @@ function FeedbackPart() {
 						{FACES.map(([name, bend], i) => (
 							<label
 								key={name}
-								data-s={i === face ? "Chosen face" : undefined}
+								data-s={i === face ? "Selected rating" : undefined}
 								data-side="top"
 							>
 								<input
@@ -701,7 +701,7 @@ function FeedbackPart() {
 					</div>
 				</fieldset>
 				<textarea
-					data-s="Comment box"
+					data-s="Comment field"
 					data-side="left"
 					rows={2}
 					aria-label="What could be better?"

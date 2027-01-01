@@ -15,12 +15,12 @@ Use it to say "that worked" without taking people away from the shop. The full p
 
 | Part | Role |
 |------|------|
-| **Bag button** | The bag in the header, which opens it |
+| **Cart icon** | The bag in the header, which opens it |
 | **Count** | How many things are in the bag |
-| **Added note** | Says what was just added |
-| **Product line** | Picture, name and price of one product |
+| **Added to cart message** | Says what was just added |
+| **Line item** | Picture, name and price of one product |
 | **Subtotal** | What it costs so far |
-| **Cart button** | Opens the full page |
+| **View cart button** | Opens the full page |
 | **Checkout button** | Goes straight to paying |
 
 ## Common use cases

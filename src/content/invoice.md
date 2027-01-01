@@ -15,11 +15,11 @@ Use it when the buyer needs it for the taxes or for their company. For looking o
 | Part | Role |
 |------|------|
 | **Seller** | Name, address and logo of the shop |
-| **Paid mark** | Shows that nothing is left to pay |
+| **Payment status** | Paid, still open or overdue |
 | **Invoice number** | A number that is used only once |
 | **Customer** | Who it is for, with the address |
 | **Date** | When it was written, and when to pay |
-| **Item line** | What, how many and how much |
+| **Line item** | What, how many and how much |
 | **Tax** | The rate and the amount |
 | **Total** | What has to be paid |
 | **Download button** | Saves it as a file |

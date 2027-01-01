@@ -17,7 +17,7 @@ Use it on a website whose app is worth having. A strip that asks for the same on
 | **Headline** | What the app does better than the site |
 | **Store badge** | Button to the App Store or Google Play |
 | **QR code** | Opens the store on your phone |
-| **Phone picture** | Shows the app itself |
+| **App screenshot** | Shows the app itself |
 
 ## Common use cases
 

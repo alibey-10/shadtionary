@@ -56,9 +56,9 @@ describe("every component", () => {
 		expect(ask("time-picker")).toContain("- Field: ");
 		expect(ask("order-summary")).toContain("- Subtotal: ");
 		expect(ask("circle-packing")).toContain("- Group: ");
-		expect(ask("kbd")).toContain("- Plus sign: ");
+		expect(ask("kbd")).toContain("- Separator: ");
 		expect(ask("toolbar")).toContain("- Group: ");
-		expect(ask("integrations-section")).toContain("- Connection text: ");
+		expect(ask("integrations-section")).toContain("- Description: ");
 		expect(ask("footer")).toContain("- Link group: ");
 		expect(ask("text-field")).not.toContain("- Field: ");
 		expect(ask("popover")).not.toContain("- Popover: ");
@@ -80,7 +80,7 @@ describe("every component", () => {
 			);
 			const ask = rest.pop() ?? "";
 			expect(first, word.slug).toMatch(
-				/^Add (a (?!FAQ)[^aeiouAEIOU]|an ([aeiou]|FAQ)|tabs|testimonials|resizable panels|share buttons|social links|job openings|filter chips|search suggestions|image hotspots|product recommendations|product reviews|trust badges|radio cards|reasoning steps|prompt suggestions|response actions|circle packing|express checkout|ghost text|pagination).* to this page: (a|an|one|it|the) .+\.$/,
+				/^Add (a (?!FAQ)[^aeiouAEIOU]|an ([aeiou]|FAQ)|tabs|testimonials|resizable panels|share buttons|social links|job openings|applied filters|product filters|product hotspots|color swatches|product details tabs|delivery options|product recommendations|product reviews|trust badges|radio cards|reasoning steps|prompt suggestions|response actions|circle packing|express checkout|ghost text|pagination|predictive search).* to this page: (a|an|one|it|the) .+\.$/,
 			);
 			expect(second).toBe("Its parts:");
 			expect(rest.length, word.slug).toBeGreaterThanOrEqual(2);

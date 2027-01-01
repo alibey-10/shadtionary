@@ -15,7 +15,7 @@ It saves people from reading everything again. AI tools use it to show a change 
 |------|------|
 | **File name** | Which file or text was changed |
 | **Change count** | How many lines were added and removed |
-| **View switch** | One column, or old and new next to each other |
+| **View switcher** | One column, or old and new next to each other |
 | **Line numbers** | Where the line is, before and after |
 | **Unchanged line** | Shows where in the text you are |
 | **Removed line** | What was there before, with a minus |

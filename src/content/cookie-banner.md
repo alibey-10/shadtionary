@@ -18,7 +18,7 @@ Use it when your site tracks people and the law asks for consent. If you only us
 | **Accept button** | Allows all of it |
 | **Reject button** | Allows only what is needed |
 | **Settings button** | Lets people choose one by one |
-| **Privacy link** | Leads to the full text |
+| **Privacy policy link** | Leads to the full text |
 
 ## Common use cases
 

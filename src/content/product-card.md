@@ -1,4 +1,4 @@
-A product card is a box about one product in a shop, with a picture, the name, the price and often a button to add it to the bag.
+A product card is a box about one product in a shop, with an image, the name, the price and often a button to add it to the bag.
 
 Use many of them in a grid, all built the same way, so that people can compare at a glance. The general form of it is a [Card](/content/card).
 
@@ -13,13 +13,13 @@ Use many of them in a grid, all built the same way, so that people can compare a
 
 | Part | Role |
 |------|------|
-| **Picture** | The product, large and on a plain background |
+| **Product image** | The product, large and on a plain background |
 | **Badge** | Small label such as New or Sale |
-| **Save button** | The heart that puts it on the wishlist |
+| **Wishlist button** | The heart that puts it on the wishlist |
 | **Name** | What it is called |
 | **Price** | What it costs now |
 | **Rating** | The stars and how many people gave them |
-| **Add button** | Puts it in the bag without opening the page |
+| **Add to cart button** | Puts it in the bag without opening the page |
 
 ## Common use cases
 

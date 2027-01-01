@@ -1,4 +1,4 @@
-A split layout is a section cut into two halves side by side, usually words on one side and a picture on the other. Both halves are the same height, and the picture fills its half to the edge.
+A split layout is a section cut into two halves side by side, usually words on one side and an image on the other. Both halves are the same height, and the image fills its half to the edge.
 
 Use it when words and picture matter equally, such as a sign-up form next to a photo. It is one section; several in a row that swap sides make a [Zigzag Layout](/content/zigzag-layout).
 

@@ -89,8 +89,8 @@ function LoginPart() {
 							}}
 						/>
 						<button
-							data-s="Show password"
-							data-in-s="Show button"
+							data-s="Show password button"
+							data-in-s="Show password button"
 							data-side="right"
 							type="button"
 							aria-label={shown ? "Hide password" : "Show password"}
@@ -217,7 +217,7 @@ function ProfilePart() {
 	const [on, set, ref] = useDrawn(false);
 	return (
 		<div ref={ref} data-p="profile-page" className="box pf" data-ay=".5">
-			<div data-s="Cover" data-side="right" className="cov">
+			<div data-s="Cover image" data-side="right" className="cov">
 				<Photo of="lastFlight" />
 			</div>
 			<div className="in">
@@ -244,7 +244,7 @@ function ProfilePart() {
 				<p data-s="Bio" data-side="right">
 					Builds deltas, flies box kites. On the north beach most Sundays.
 				</p>
-				<div data-s="Numbers" data-side="left" className="fx nm">
+				<div data-s="Stats" data-side="left" className="fx nm">
 					<span>
 						<b>86</b> flights
 					</span>

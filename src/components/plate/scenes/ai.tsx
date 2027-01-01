@@ -558,7 +558,7 @@ function ActionsPart() {
 					</button>
 				))}
 				<button
-					data-s="Retry button"
+					data-s="Regenerate button"
 					data-side="bottom"
 					type="button"
 					className="ib"

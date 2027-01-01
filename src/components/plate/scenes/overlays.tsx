@@ -614,7 +614,7 @@ function TourPart() {
 					style={{ left: 14 + step * 104 }}
 				/>
 				<div
-					data-s="Bubble"
+					data-s="Popover"
 					data-side="left"
 					data-ay=".8"
 					className="tour-tip"
@@ -626,7 +626,7 @@ function TourPart() {
 					<b>{TOUR[step][0]}</b>
 					<p>{TOUR[step][1]}</p>
 					<div>
-						<span data-s="Step count" data-side="bottom">
+						<span data-s="Step counter" data-side="bottom">
 							{step + 1} of {TOUR.length}
 						</span>
 						<button

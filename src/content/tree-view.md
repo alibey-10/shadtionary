@@ -16,10 +16,10 @@ Use it for things that lie inside other things, as deep as they go. For one leve
 | Part | Role |
 |------|------|
 | **Folder** | A row that opens and has more inside |
-| **Arrow** | Points down when the folder is open |
+| **Expand icon** | Points down when the folder is open |
 | **File** | A row with nothing inside |
 | **Selected row** | The one that is open next to the tree |
-| **Indent line** | Thin line that joins rows of one folder |
+| **Indent guide** | Thin line that joins rows of one folder |
 
 ## Common use cases
 

@@ -15,7 +15,7 @@ Use it next to the cart and on every step of the checkout, so that the total is 
 | Part | Role |
 |------|------|
 | **Title** | Says that this is your order |
-| **Product line** | One product, small, to check again |
+| **Line item** | One product, small, to check again |
 | **Subtotal** | What the products cost, before the rest |
 | **Discount** | What a code or a sale takes off |
 | **Delivery** | What it costs to send |
@@ -32,7 +32,7 @@ Use an order summary when **several numbers make one total**:
 - **Travel** — flight, seat, luggage and fees
 - **Subscriptions** — what is due today and what comes later
 
-Avoid an order summary when people should still change the products (use a shopping cart), when it is needed for the taxes (use an invoice), or when there is just one price (use a price).
+Avoid an order summary when people should still change the products (use a shopping cart), when it is needed for the taxes (use an invoice), or when there is just one price (use a product price).
 
 **Let it stay in view** while people scroll through the form. **On a phone**, fold it into one line with the total. **Write "Free"** rather than $0, and never add a fee at the last step.
 

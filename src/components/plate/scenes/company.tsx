@@ -206,7 +206,7 @@ function WorkPart() {
 							{w.name}
 						</b>
 						<small
-							data-s={w.of === "lastFlight" ? "Details line" : undefined}
+							data-s={w.of === "lastFlight" ? "Metadata" : undefined}
 							data-side="right"
 							className="dim"
 						>
@@ -242,7 +242,7 @@ function JobsPart() {
 			<b className="big">Come and work with us</b>
 			{JOBS.map(([team, jobs], t) => (
 				<div key={team}>
-					<small data-s={t ? undefined : "Team name"} data-side="left">
+					<small data-s={t ? undefined : "Department"} data-side="left">
 						{team}
 					</small>
 					{jobs.map(([job, place, type], i) => (
@@ -253,12 +253,15 @@ function JobsPart() {
 								</b>
 								<br />
 								<small className="dim">
-									<span data-s={!t && i ? "Place" : undefined} data-side="left">
+									<span
+										data-s={!t && i ? "Location" : undefined}
+										data-side="left"
+									>
 										{place}
 									</span>
 									{", "}
 									<span
-										data-s={t && !i ? "Contract type" : undefined}
+										data-s={t && !i ? "Employment type" : undefined}
 										data-side="right"
 									>
 										{type}
@@ -304,7 +307,7 @@ function CookiePart() {
 					<p data-s="Message" data-side="left">
 						<b>May we count your visit?</b> It shows us which pages help.{" "}
 						<button
-							data-s="Privacy link"
+							data-s="Privacy policy link"
 							data-side="right"
 							type="button"
 							className="lk"
@@ -362,7 +365,9 @@ function SocialPart() {
 				{SOCIAL.map(([icon, name], i) => (
 					<button
 						key={name}
-						data-s={i === 0 ? "Icon link" : i === 4 ? "Hidden name" : undefined}
+						data-s={
+							i === 0 ? "Icon link" : i === 4 ? "Accessible name" : undefined
+						}
 						data-side={i ? "right" : "left"}
 						type="button"
 						aria-label={`Updraft: ${name}`}

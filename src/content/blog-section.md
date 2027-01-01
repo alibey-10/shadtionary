@@ -1,4 +1,4 @@
-A blog section is a group of the newest articles, each with a picture, a title and a date, that leads to the whole blog.
+A blog section is a group of the newest articles, each with an image, a title and a date, that leads to the whole blog.
 
 Use it on a home page or under an article. A single box of this kind is a [Card](/content/card).
 
@@ -19,7 +19,7 @@ Use it on a home page or under an article. A single box of this kind is a [Card]
 | **Category** | What the article is about |
 | **Post title** | Leads to the article |
 | **Date** | When it came out |
-| **Link to all** | Leads to the whole blog |
+| **View all link** | Leads to the whole blog |
 
 ## Common use cases
 

@@ -1,4 +1,4 @@
-An image gallery is a set of pictures in even rows, all cut to the same shape. A click on one opens it large.
+An image gallery is a set of images in even rows, all cut to the same shape. A click on one opens it large.
 
 Use it when people look through many pictures. When each keeps its own height, it is a [Masonry Layout](/content/masonry-layout).
 
@@ -14,10 +14,10 @@ Use it when people look through many pictures. When each keeps its own height, i
 
 | Part | Role |
 |------|------|
-| **Large picture** | The first or best one, twice as big |
+| **Featured image** | The first or best one, twice as big |
 | **Thumbnail** | A small picture that opens large |
 | **More tile** | Last one, which says how many are left |
-| **Selected mark** | Tick on a picture that was chosen |
+| **Checkmark** | Tick on a picture that was chosen |
 
 ## Common use cases
 

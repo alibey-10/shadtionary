@@ -16,7 +16,7 @@ They stay quiet, as most people only read. On older answers they often show up o
 | **Copy button** | Copies the answer, then says so |
 | **Thumbs up** | Says the answer was good |
 | **Thumbs down** | Says it was not, and may ask why |
-| **Retry button** | Writes a new answer to the same question |
+| **Regenerate button** | Writes a new answer to the same question |
 | **Version switcher** | Goes between the answers, once there are two |
 
 ## Common use cases

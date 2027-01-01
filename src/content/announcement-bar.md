@@ -1,4 +1,4 @@
-An announcement bar is a thin strip above the header of a website with one piece of news, such as a sale, an event or a new version.
+An announcement bar is an alert for the whole site: a thin strip above the header with one piece of news, such as a sale, an event or a new version.
 
 Use it for something every visitor should know this week. News about what a person just did belongs in an [Alert](/content/alert) or a [Toast](/content/toast).
 

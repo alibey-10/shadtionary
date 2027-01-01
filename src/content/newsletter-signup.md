@@ -14,13 +14,13 @@ It is for people who are interested but not ready to buy. The same form in a box
 
 | Part | Role |
 |------|------|
-| **NewsletterSignup** (Root) | The whole form |
+| **Newsletter signup** (Root) | The whole form |
 | **Heading** | Names the newsletter, or says what you get |
-| **SupportingText** | What is in it and how often it comes |
-| **EmailField** | Where you type your address |
-| **SubmitButton** | Signs you up |
-| **PrivacyNote** | What happens with your address, and how to stop |
-| **SuccessMessage** | Tells you that it worked and to check your inbox |
+| **Supporting text** | What is in it and how often it comes |
+| **Email field** | Where you type your address |
+| **Submit button** | Signs you up |
+| **Privacy note** | What happens with your address, and how to stop |
+| **Success message** | Tells you that it worked and to check your inbox |
 
 ## Common use cases
 

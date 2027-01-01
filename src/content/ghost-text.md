@@ -26,7 +26,7 @@ Use ghost text when people **write a lot, and often the same**:
 - **Notes and documents** — go on when you are stuck
 - **Support** — answers that agents give often
 
-Avoid ghost text when there are several good answers (use a combobox), when people search (use search suggestions), or when it only says what to write in an empty field (use a text field with a placeholder).
+Avoid ghost text when there are several good answers (use a combobox), when people search (use predictive search), or when it only says what to write in an empty field (use a text field with a placeholder).
 
 **It is not a placeholder**: that one is there before you write, this one while you do. **Tab also moves** through a page, so let Escape hide the text and give Tab its job back. **On a phone** there is no Tab key, so let people tap it.
 

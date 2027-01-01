@@ -15,13 +15,13 @@ Use it as its own page that the email leads to. You only look at it; a [Stepper]
 
 | Part | Role |
 |------|------|
-| **Arrival date** | When it comes, the biggest line |
-| **Finished step** | A step that is behind you |
+| **Estimated delivery** | When it comes, the biggest line |
+| **Completed step** | A step that is behind you |
 | **Current step** | Where the parcel is now |
 | **Progress line** | Joins the steps, filled up to today |
-| **Step name** | What happens in this step |
+| **Step label** | What happens in this step |
 | **Step date** | When it happened or should happen |
-| **Latest news** | The last thing the carrier wrote |
+| **Latest update** | The last thing the carrier wrote |
 | **All updates link** | Opens everything that happened so far |
 
 ## Common use cases

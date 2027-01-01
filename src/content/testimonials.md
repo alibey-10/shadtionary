@@ -18,7 +18,7 @@ They work because they come from someone like the reader. Together with a [Logo 
 | **Testimonial** | One quote together with the person who said it |
 | **Quote** | What they said, in their own words |
 | **Author** | The name of the person |
-| **AuthorRole** | Their job, company or why they came |
+| **Author role** | Their job, company or why they came |
 | **Avatar** | Photo or drawing of the person |
 | **Rating** | How many stars they gave |
 

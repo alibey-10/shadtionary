@@ -163,7 +163,7 @@ Every transition is shown with the same few parts: `src/components/transition-pr
 
 ## Boards
 
-All pages of App UI, AI and E-commerce, and most of Marketing, are boards: components of one kind in a bento grid, for things that would never meet on one real page. Shop is the exception: the opening page is one real shop page, and the everyday components on it link to their board in App UI (`sceneOf` in `scenes/index.ts`). What has a name of its own in a shop gets that name there, not the general one: Product Card, not Card; Swatch Picker, not Radio Group; and the column you buy from is a Buy Box. Those link to their board in E-commerce. The shared pieces are in `scenes/bento.tsx` and `bento.css`.
+All pages of App UI, AI and E-commerce, and most of Marketing, are boards: components of one kind in a bento grid, for things that would never meet on one real page. Shop is the exception: the opening page is one real shop page, and the everyday components on it link to their board in App UI (`sceneOf` in `scenes/index.ts`). What has a name of its own in a shop gets that name there, not the general one: Product Card, not Card; Size Selector, not Toggle Group; Mega Menu, not Navigation Menu; and the column you buy from is a Buy Box. Its definition then says the general name, so that people learn both: "A size selector is a toggle group for sizes". Those link to their board in E-commerce if they are on one. The shared pieces are in `scenes/bento.tsx` and `bento.css`.
 
 - **Tiles** are warm grey on a 12-column grid with 14px gaps, and what stands in them is white with the ink edge. Tiles differ in size, two or three in a row.
 - **Leader lines** must not cross another tile's content. In a row of three, the middle one lands above or below its neighbor.

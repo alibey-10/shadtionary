@@ -13,10 +13,10 @@ Use it after every order, and send the same by email. Later, the [Order Tracker]
 
 | Part | Role |
 |------|------|
-| **Success mark** | A tick that says it worked |
+| **Success icon** | A tick that says it worked |
 | **Heading** | Says thank you, best with the name |
 | **Order number** | What to say when you call |
-| **Ordered products** | What is on its way |
+| **Order items** | What is on its way |
 | **Next steps** | What happens now, and when |
 | **Track button** | Opens the way of the parcel |
 | **Receipt link** | Sends or shows the bill |

@@ -1,4 +1,4 @@
-A before/after slider is a pair of pictures on top of each other, with a handle you drag to see more of one or the other.
+A before/after slider is a pair of images on top of each other, with a handle you drag to see more of one or the other.
 
 Use it when both pictures show the same place from the same spot. Otherwise put them next to each other in a [Split Layout](/content/split-layout).
 

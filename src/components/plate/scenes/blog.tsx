@@ -114,7 +114,7 @@ function AuthorPart() {
 	return (
 		<div ref={ref} data-p="author-card" className="box au">
 			<div className="fx">
-				<span data-s="Photo" data-side="left" className="me">
+				<span data-s="Avatar" data-side="left" className="me">
 					<Photo of="launch" />
 				</span>
 				<span data-s="Name" data-side="top">
@@ -150,7 +150,7 @@ function PostsPart() {
 			<div className="fx">
 				<b className="big">From the blog</b>
 				<button
-					data-s="Link to all"
+					data-s="View all link"
 					data-side="right"
 					type="button"
 					className="lk gap"

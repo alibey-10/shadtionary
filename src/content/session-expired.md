@@ -14,7 +14,7 @@ Use it when work may be open on the page. For people who come in from outside, a
 
 | Part | Role |
 |------|------|
-| **Page behind** | What people were doing, kept as it was |
+| **Overlay** | Dims what people were doing, which stays as it was |
 | **Title** | Says that they have to log in again |
 | **Text** | Why it happened, and that nothing is lost |
 | **Password field** | Only the password, as you know who it is |

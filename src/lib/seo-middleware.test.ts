@@ -1,7 +1,9 @@
 import { describe, expect, it } from "vitest";
+import entries from "@/contstants/data.json";
 import styles from "@/contstants/styles.json";
 import transitions from "@/contstants/transitions.json";
 import { CONTENT_SIGNAL } from "./ai-crawlers";
+import { RENAMED_ENTRIES } from "./renamed-entries";
 import {
 	applySeoHeaders,
 	CANONICAL_HOST,
@@ -166,6 +168,24 @@ describe("seo-middleware", () => {
 					`/transitions/${now}`,
 				);
 				expect(at(`/transitions/${now}`)).toBeNull();
+			}
+		});
+
+		it("leads renamed entries to their new address", () => {
+			const slugs = entries.map(({ slug }) => slug);
+			for (const [old, now] of Object.entries(RENAMED_ENTRIES)) {
+				expect(slugs).toContain(now);
+				expect(slugs).not.toContain(old);
+				const res = getSeoRedirect(
+					new Request(`http://www.shadtionary.com/content/${old}/`),
+				);
+				expect(res?.status).toBe(301);
+				expect(res?.headers.get("location")).toBe(
+					`https://shadtionary.com/content/${now}`,
+				);
+				expect(
+					getSeoRedirect(new Request(`https://shadtionary.com/content/${now}`)),
+				).toBeNull();
 			}
 		});
 

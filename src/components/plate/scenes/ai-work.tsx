@@ -114,7 +114,7 @@ function ArtifactPart() {
 							<Icon of="right" size={13} />
 						</button>
 					</div>
-					<div data-s="View switch" data-side="top" className="seg gap">
+					<div data-s="View switcher" data-side="top" className="seg gap">
 						{VIEWS.map((name) => (
 							<button
 								key={name}
@@ -333,7 +333,7 @@ function DiffPart() {
 						</>
 					)}
 				</span>
-				<div data-s="View switch" data-side="right" className="seg gap">
+				<div data-s="View switcher" data-side="right" className="seg gap">
 					{["One column", "Side by side"].map((name, i) => (
 						<button
 							key={name}
@@ -465,7 +465,7 @@ function QuestionPart() {
 						</label>
 					))}
 					<span
-						data-s="Own answer"
+						data-s="Custom answer field"
 						data-side="left"
 						data-ax=".01"
 						className="fld"
@@ -777,7 +777,7 @@ function SelectionPart() {
 						))}
 						<i className="vr" />
 						<button
-							data-s="Format button"
+							data-s="Formatting button"
 							data-side="right"
 							type="button"
 							aria-label="Bold"

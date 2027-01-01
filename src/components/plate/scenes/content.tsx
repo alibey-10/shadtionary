@@ -90,7 +90,7 @@ function VideoPart() {
 						CC
 					</button>
 					<button
-						data-s="Full screen button"
+						data-s="Fullscreen button"
 						data-side="right"
 						type="button"
 						aria-label="Full screen"
@@ -118,7 +118,9 @@ function GalleryPart() {
 			{SHOTS.map(([of, name], i) => (
 				<button
 					key={of}
-					data-s={i === 0 ? "Large picture" : i === 2 ? "Thumbnail" : undefined}
+					data-s={
+						i === 0 ? "Featured image" : i === 2 ? "Thumbnail" : undefined
+					}
 					data-side={i === 0 ? "left" : "right"}
 					type="button"
 					aria-label={name}
@@ -133,7 +135,7 @@ function GalleryPart() {
 				>
 					<Photo of={of} />
 					{picked.includes(i) ? (
-						<i data-s={i === 1 ? "Selected mark" : undefined} data-side="right">
+						<i data-s={i === 1 ? "Checkmark" : undefined} data-side="right">
 							<Icon of="tick" size={13} />
 						</i>
 					) : null}
@@ -162,7 +164,7 @@ function AudioPart() {
 	return (
 		<div ref={ref} data-p="audio-player" className="box aud">
 			<div className="fx">
-				<span data-s="Cover" data-side="left" className="cov">
+				<span data-s="Cover art" data-side="left" className="cov">
 					<Photo of="nightKite" />
 				</span>
 				<span data-s="Title" data-side="top">
@@ -229,7 +231,7 @@ function AudioPart() {
 					<Icon of="redo" />
 				</button>
 				<button
-					data-s="Speed button"
+					data-s="Playback speed button"
 					data-side="right"
 					type="button"
 					className="btn sm gap"
@@ -307,7 +309,9 @@ function CodePart() {
 						<code
 							// biome-ignore lint/suspicious/noArrayIndexKey: static list
 							key={i}
-							data-s={i === 0 ? "Code" : i === 4 ? "Marked line" : undefined}
+							data-s={
+								i === 0 ? "Code" : i === 4 ? "Highlighted line" : undefined
+							}
 							data-side="right"
 						>
 							{line.length
@@ -413,7 +417,7 @@ function MapPart() {
 				</svg>
 			</button>
 			{open ? (
-				<div data-s="Place card" data-side="top" className="box pc">
+				<div data-s="Info window" data-side="top" className="box pc">
 					<b>Club house</b>
 					<br />
 					<small className="dim">4 Harbor Road, open until six</small>
@@ -446,7 +450,7 @@ function MapPart() {
 					</button>
 				</div>
 			</div>
-			<small data-s="Scale" data-side="left" className="scl">
+			<small data-s="Scale bar" data-side="left" className="scl">
 				{Math.round(200 / zoom)} m
 			</small>
 		</div>
@@ -771,7 +775,7 @@ function NodeEditorPart() {
 	};
 	return (
 		<div ref={ref} data-p="node-editor" className="box ned" data-ay=".3">
-			<div data-s="Step list" data-side="left" className="pal">
+			<div data-s="Node palette" data-side="left" className="pal">
 				<b>Add a step</b>
 				{(
 					[
@@ -893,6 +897,89 @@ const CLUB_CHAT = {
 	],
 };
 
+const SLIDES: [PhotoName, string][] = [
+	["tails", "How to tie a tail"],
+	["twoLines", "Your first loop"],
+	["nightKite", "Flying after dark"],
+	["clubDay", "A day with the club"],
+	["lastFlight", "When to call it a day"],
+	["firstLight", "Up before the wind"],
+];
+/** The last stop shows the end of the row, so there are fewer stops than slides. */
+const STOPS = [0, 1, 2, 3];
+
+function CarouselPart() {
+	const [at, set, ref] = useDrawn(0);
+	return (
+		<section
+			ref={ref}
+			data-p="carousel"
+			data-ax="1"
+			data-ay=".1"
+			className="bare crs"
+			aria-roledescription="carousel"
+			aria-label="Stories from the club"
+		>
+			<div data-s="Content" data-side="left" data-ay=".7" className="win">
+				<div
+					className="trk"
+					data-end={at === STOPS.length - 1 ? "" : undefined}
+					style={{ "--at": at } as React.CSSProperties}
+				>
+					{SLIDES.map(([of, name], i) => (
+						<div
+							key={of}
+							data-s={i === at + 1 ? "Slide" : undefined}
+							data-side="top"
+							className="box"
+						>
+							<div className="im">
+								<Photo of={of} />
+							</div>
+							<b>{name}</b>
+						</div>
+					))}
+				</div>
+			</div>
+			<div className="fx">
+				<div data-s="Indicators" data-side="bottom" className="fx dts">
+					{STOPS.map((i) => (
+						<button
+							key={i}
+							type="button"
+							aria-label={`Go to story ${i + 1}`}
+							aria-current={i === at || undefined}
+							onClick={() => set(i)}
+						/>
+					))}
+				</div>
+				<button
+					data-s="Previous"
+					data-side="bottom"
+					type="button"
+					className="btn gap"
+					aria-label="Stories before"
+					disabled={!at}
+					onClick={() => set(at - 1)}
+				>
+					<Icon of="left" size={15} />
+				</button>
+				<button
+					data-s="Next"
+					data-side="right"
+					type="button"
+					className="btn"
+					aria-label="Next stories"
+					disabled={at === STOPS.length - 1}
+					onClick={() => set(at + 1)}
+				>
+					<Icon of="right" size={15} />
+				</button>
+			</div>
+		</section>
+	);
+}
+
 export function Content() {
 	return (
 		<div className="sc bn bn-cont">
@@ -928,6 +1015,9 @@ export function Content() {
 			</Tile>
 			<Tile at="6/1/7/13">
 				<NodeEditorPart />
+			</Tile>
+			<Tile at="7/1/8/13">
+				<CarouselPart />
 			</Tile>
 		</div>
 	);

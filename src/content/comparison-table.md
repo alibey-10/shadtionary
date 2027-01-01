@@ -17,8 +17,8 @@ Use it when people are down to a few choices and want the details. The boxes wit
 | **Column header** | Name of the plan or product |
 | **Highlighted column** | The one you want people to look at |
 | **Feature name** | What is compared in this row |
-| **Included mark** | Check mark or value for one plan |
-| **Group row** | Small heading over a few rows |
+| **Checkmark** | Shows that the plan has it; some rows have a value |
+| **Category row** | Small heading over a few rows |
 
 ## Common use cases
 

@@ -763,6 +763,10 @@
 }
 /* Its name is in the margin, if there is one. */
 @container stage (width >= 860px) {
+	/* A name on two lines stays next to its leader line. */
+	.pl-lb.part[data-side="left"] {
+		text-align: right;
+	}
 	.pl-tag {
 		display: none;
 	}

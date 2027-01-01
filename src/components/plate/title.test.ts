@@ -57,8 +57,8 @@ describe("component titles and descriptions", () => {
 		);
 		expect(titleFor({ page: "landing" })).not.toMatch(/page page/i);
 
-		expect(titleFor({ page: "shop", at: "site-header" })).toBe(
-			"Site Header on the Shop page - Shadtionary",
+		expect(titleFor({ page: "shop", at: "store-header" })).toBe(
+			"Store Header on the Shop page - Shadtionary",
 		);
 		expect(descriptionFor({ page: "shop", at: "site-header" })).toBeUndefined();
 

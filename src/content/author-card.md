@@ -13,7 +13,7 @@ Use it where readers may ask "Who says so?". A small box that opens when you poi
 
 | Part | Role |
 |------|------|
-| **Photo** | Face of the writer |
+| **Avatar** | Face of the writer |
 | **Name** | Who wrote it |
 | **Bio** | Why they know about this |
 | **Follow button** | Get the next article, too |

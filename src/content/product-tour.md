@@ -17,8 +17,8 @@ Use it for the two or three things nobody finds alone. A single hint on one butt
 |------|------|
 | **Spotlight** | Keeps one part of the app light |
 | **Overlay** | Darkens everything else |
-| **Bubble** | Box next to it with the explanation |
-| **Step count** | Which step this is, such as 2 of 4 |
+| **Popover** | Box next to it with the explanation |
+| **Step counter** | Which step this is, such as 2 of 4 |
 | **Next button** | Goes to the next part |
 | **Skip button** | Ends the tour at once |
 

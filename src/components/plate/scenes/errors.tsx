@@ -27,7 +27,7 @@ function ErrorPart() {
 				</button>
 			</div>
 			<svg
-				data-s="Picture"
+				data-s="Illustration"
 				data-side="right"
 				viewBox="0 0 180 250"
 				aria-hidden="true"
@@ -70,7 +70,7 @@ function FieldErrorPart() {
 				Email
 			</label>
 			<span
-				data-s="Marked field"
+				data-s="Invalid field"
 				data-side="right"
 				className="fld fr"
 				data-bad={fine ? undefined : ""}
@@ -92,7 +92,7 @@ function FieldErrorPart() {
 					of={fine ? "tick" : "warn"}
 					size={16}
 				/>
-				<span data-s={fine ? undefined : "Message"} data-side="bottom">
+				<span data-s={fine ? undefined : "Error message"} data-side="bottom">
 					{fine ? "That works" : "Add the end of the address, such as .com"}
 				</span>
 			</p>
@@ -121,7 +121,7 @@ function SummaryPart() {
 						fixed.includes(i) ? null : (
 							<li key={text}>
 								<button
-									data-s={i ? undefined : "Link to field"}
+									data-s={i ? undefined : "Error link"}
 									data-side="left"
 									type="button"
 									onClick={() => set([...fixed, i])}
@@ -138,7 +138,7 @@ function SummaryPart() {
 					<div key={label}>
 						<b>{label}</b>
 						<span
-							data-s={!i && !fixed.includes(0) ? "Marked field" : undefined}
+							data-s={!i && !fixed.includes(0) ? "Invalid field" : undefined}
 							data-side="left"
 							className="fld"
 							data-bad={fixed.includes(i) ? undefined : ""}
@@ -239,7 +239,7 @@ function CrashPart() {
 			</div>
 			<div className="mid">
 				<svg
-					data-s="Picture"
+					data-s="Illustration"
 					data-side="right"
 					viewBox="0 0 120 84"
 					width="120"
@@ -387,12 +387,7 @@ function SessionPart() {
 			data-ax="1"
 			data-ay=".5"
 		>
-			<div
-				data-s="Page behind"
-				data-side="left"
-				data-ay=".94"
-				className="box beh"
-			>
+			<div data-s="Overlay" data-side="left" data-ay=".94" className="box beh">
 				<b className="big">New flight</b>
 				<p>
 					Two hours over the north beach. The new tail kept it calm, even in the
@@ -464,7 +459,7 @@ function MaintenancePart() {
 			data-ay=".5"
 		>
 			<svg
-				data-s="Picture"
+				data-s="Illustration"
 				data-side="right"
 				viewBox="0 0 130 150"
 				width="130"

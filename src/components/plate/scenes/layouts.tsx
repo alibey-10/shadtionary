@@ -198,17 +198,17 @@ export function Layouts() {
 					{STEPS.map((step, i) => (
 						<div
 							key={step.title}
-							data-s={["Row", "FlippedRow"][i]}
+							data-s={["Row", "Flipped row"][i]}
 							className="zig-row"
 						>
 							<div
-								data-s={i === 2 ? "RowMedia" : undefined}
+								data-s={i === 2 ? "Row media" : undefined}
 								className="zig-pic"
 							>
 								<Photo of={step.of} />
 							</div>
 							<div
-								data-s={i === 2 ? "RowContent" : undefined}
+								data-s={i === 2 ? "Row content" : undefined}
 								className="zig-text"
 							>
 								<b>{step.title}</b>
@@ -225,15 +225,15 @@ export function Layouts() {
 					<span>Sized boxes arranged by importance</span>
 				</div>
 				<div data-p="bento-grid" className="bento" data-ay=".18">
-					<div data-s="CellMedia" className="c1">
+					<div data-s="Cell media" className="c1">
 						<Photo of="firstLight" />
 					</div>
 					<div className="c2">
-						<b data-s="CellHeader" data-side="top" data-ax=".2" data-ay="-.15">
+						<b data-s="Cell header" data-side="top" data-ax=".2" data-ay="-.15">
 							Photo of the week
 						</b>
 						<p
-							data-s="CellContent"
+							data-s="Cell content"
 							data-side="top"
 							data-ax=".85"
 							data-ay="-.05"
@@ -242,12 +242,12 @@ export function Layouts() {
 						</p>
 						<span>214 likes</span>
 					</div>
-					<div data-s="BentoCell" className="c3">
+					<div data-s="Bento cell" className="c3">
 						<Photo of="nightKite" />
 					</div>
 					<div className="c4">
 						<b>820 ft</b>
-						<span data-s="CellFooter">Highest kite this month</span>
+						<span data-s="Cell footer">Highest kite this month</span>
 					</div>
 				</div>
 			</section>
@@ -297,7 +297,7 @@ export function Layouts() {
 											<div
 												className="mas-img"
 												style={{ height: item.h }}
-												data-s={c === 0 && i === 0 ? "ItemMedia" : undefined}
+												data-s={c === 0 && i === 0 ? "Item media" : undefined}
 												data-side={c === 0 && i === 0 ? "left" : undefined}
 												data-ax={c === 0 && i === 0 ? ".04" : undefined}
 												data-ay={c === 0 && i === 0 ? ".35" : undefined}
@@ -305,7 +305,7 @@ export function Layouts() {
 												<Photo of={item.of} at={item.at} />
 											</div>
 											<figcaption
-												data-s={c === 0 && i === 2 ? "ItemContent" : undefined}
+												data-s={c === 0 && i === 2 ? "Item content" : undefined}
 												data-side={c === 0 && i === 2 ? "left" : undefined}
 												data-ax={c === 0 && i === 2 ? ".04" : undefined}
 												data-ay={c === 0 && i === 2 ? ".5" : undefined}

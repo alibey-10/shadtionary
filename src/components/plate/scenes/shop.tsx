@@ -157,7 +157,7 @@ function Rating({
 				{[1, 2, 3, 4, 5].map((n) => (
 					<label
 						key={n}
-						data-s={n === 1 ? "Star" : n === 5 ? "Part-filled star" : undefined}
+						data-s={n === 1 ? "Star" : n === 5 ? "Partial star" : undefined}
 						data-side="bottom"
 						style={
 							{
@@ -181,10 +181,10 @@ function Rating({
 					</label>
 				))}
 			</div>
-			<b data-s="Score" data-side="top">
+			<b data-s="Rating value" data-side="top">
 				{shown}
 			</b>
-			<span data-s="Count" data-side="right">
+			<span data-s="Review count" data-side="right">
 				{mine ? "Your rating" : "128 reviews"}
 			</span>
 		</fieldset>
@@ -209,8 +209,8 @@ export function Shop() {
 	});
 	return (
 		<div className="sc sc-shop" ref={ref}>
-			<div data-p="alert" className="alert">
-				<svg data-s="Icon" viewBox="0 0 20 20" width="20" aria-hidden="true">
+			<div data-p="announcement-bar" className="alert">
+				<svg viewBox="0 0 20 20" width="20" aria-hidden="true">
 					<path
 						d="M10 2L19 18H1Z"
 						fill="var(--pl-ink)"
@@ -224,28 +224,27 @@ export function Shop() {
 						strokeWidth="2"
 					/>
 				</svg>
-				<b data-s="AlertTitle">Storm on the coast.</b>
-				<span data-s="AlertDescription">
-					Orders leave a day late this week.
+				<span data-s="Message">
+					<b>Storm on the coast.</b> Orders leave a day late this week.
 				</span>
-				<button data-s="AlertAction" type="button">
+				<button data-s="Link" type="button">
 					Track an order
 				</button>
 			</div>
-			<div data-p="site-header" data-ay=".22" className="hd">
+			<div data-p="store-header" data-ay=".22" className="hd">
 				<b data-s="Brand" className="brand">
 					Updraft
 				</b>
 				<div data-s="Navbar" className="slot">
 					{/* biome-ignore lint/a11y/noStaticElementInteractions: Escape shuts the menu from the trigger button */}
 					<div
-						data-p="navigation-menu"
+						data-p="mega-menu"
 						data-z="2"
 						data-ay=".31"
 						className="nm"
 						onKeyDown={(e) => menu && escapeTo(e, menuButton.current)}
 					>
-						<ul data-s="List" className="nl">
+						<ul data-s="Link row" className="nl">
 							<li>
 								<button
 									ref={menuButton}
@@ -271,7 +270,7 @@ export function Shop() {
 							<li>Lessons</li>
 						</ul>
 						<div
-							data-s="Content"
+							data-s="Panel"
 							id={`${id}menu`}
 							className="np"
 							data-shut={menu ? undefined : ""}
@@ -280,7 +279,7 @@ export function Shop() {
 							{NAV_LINKS.map(([title, text], i) => (
 								<span
 									key={title}
-									data-s={i === 1 ? "Link" : undefined}
+									data-s={i === 1 ? "Category link" : undefined}
 									data-side="right"
 								>
 									<b>{title}</b>
@@ -292,7 +291,7 @@ export function Shop() {
 				</div>
 				<div data-s="Actions" className="acts">
 					<label
-						data-p="search-bar"
+						data-p="product-search"
 						data-ax=".96"
 						data-ay="1.16"
 						className="fr find"
@@ -317,7 +316,7 @@ export function Shop() {
 							placeholder="Search kites"
 						/>
 					</label>
-					<button type="button" className="bag">
+					<button data-s="Cart icon" type="button" className="bag">
 						Bag, 2
 					</button>
 				</div>
@@ -348,13 +347,13 @@ export function Shop() {
 			<div className="prod">
 				<div>
 					<section
-						data-p="carousel"
+						data-p="product-gallery"
 						className="caro"
 						aria-roledescription="carousel"
 						aria-label="Pictures of the Kestrel"
 					>
 						<div
-							data-s="Content"
+							data-s="Slide"
 							data-side="right"
 							data-ay=".74"
 							className="frame"
@@ -366,30 +365,24 @@ export function Shop() {
 								<Slides color={color} size={SIZES[size].scale} />
 							</div>
 						</div>
-						<i
-							data-s="Item / Slide"
-							className="spot"
-							style={{ left: 570, top: 60 }}
-						/>
 						<button
-							data-s="Previous"
 							type="button"
 							className="ar l"
-							aria-label="Previous picture"
+							aria-label="Previous slide"
 							onClick={() => setSlide((slide + 2) % 3)}
 						>
 							<Chevron d="M12.5 4L6.5 10l6 6" />
 						</button>
 						<button
-							data-s="Next"
+							data-s="Previous / next buttons"
 							type="button"
 							className="ar r"
-							aria-label="Next picture"
+							aria-label="Next slide"
 							onClick={() => setSlide((slide + 1) % 3)}
 						>
 							<Chevron d="M7.5 4l6 6-6 6" />
 						</button>
-						<div data-s="Indicators" className="dots">
+						<div data-s="Dots" className="dots">
 							{[0, 1, 2].map((i) => (
 								<button
 									key={i}
@@ -401,9 +394,9 @@ export function Shop() {
 							))}
 						</div>
 					</section>
-					<div data-p="tabs" data-ay=".385" className="tabs">
+					<div data-p="product-details-tabs" data-ay=".385" className="tabs">
 						<div
-							data-s="List"
+							data-s="Tab list"
 							data-side="top"
 							data-ax=".6"
 							className="tl"
@@ -420,7 +413,7 @@ export function Shop() {
 									aria-controls={`${id}panel`}
 									aria-selected={tab === i}
 									tabIndex={tab === i ? 0 : -1}
-									data-s={i === 2 ? "Trigger" : undefined}
+									data-s={i === 2 ? "Tab" : undefined}
 									data-side="top"
 									onClick={() => setTab(i)}
 								>
@@ -459,7 +452,7 @@ export function Shop() {
 							</p>
 						</div>
 						<fieldset
-							data-p="swatch-picker"
+							data-p="color-swatches"
 							data-s="Options"
 							data-side="right"
 							className="opt sails"
@@ -506,7 +499,7 @@ export function Shop() {
 							</div>
 							{/* biome-ignore lint/a11y/useSemanticElements: a fieldset would need its own legend */}
 							<div
-								data-p="toggle-group"
+								data-p="size-selector"
 								className="tg"
 								role="group"
 								aria-labelledby={`${id}size`}
@@ -515,7 +508,7 @@ export function Shop() {
 									<button
 										key={s.name}
 										type="button"
-										data-s={i === 1 ? "ToggleGroupItem" : undefined}
+										data-s={i === size ? "Selected size" : undefined}
 										aria-pressed={size === i}
 										onClick={() => setSize(i)}
 									>
@@ -533,14 +526,16 @@ export function Shop() {
 												strokeLinejoin="round"
 											/>
 										</svg>
-										<span data-s={i === 2 ? "Label" : undefined}>{s.name}</span>
+										<span data-s={i === 2 ? "Size name" : undefined}>
+											{s.name}
+										</span>
 									</button>
 								))}
 							</div>
 						</div>
 						<button
-							data-s="Add button"
-							data-in="button"
+							data-s="Add to cart button"
+							data-in="add-to-cart-button"
 							data-side="right"
 							type="button"
 							className="add"
@@ -562,7 +557,7 @@ export function Shop() {
 							<span data-in-s="Label">Add to bag, ${SIZES[size].price}</span>
 						</button>
 					</div>
-					<div data-p="accordion" data-ay=".362" className="acc">
+					<div data-p="product-faq" data-ay=".362" className="acc">
 						{FAQ.map(([q, a], i) => (
 							<div
 								key={q}
@@ -574,7 +569,7 @@ export function Shop() {
 									type="button"
 									id={`${id}q${i}`}
 									aria-controls={`${id}a${i}`}
-									data-s={i === 0 ? "Trigger" : undefined}
+									data-s={i === 0 ? "Question" : undefined}
 									aria-expanded={open === i}
 									onClick={() => setOpen(open === i ? -1 : i)}
 								>
@@ -596,7 +591,7 @@ export function Shop() {
 								<p
 									id={`${id}a${i}`}
 									hidden={open !== i}
-									data-s={i === open ? "Content / Panel" : undefined}
+									data-s={i === open ? "Answer" : undefined}
 									data-side="right"
 								>
 									{a}
@@ -614,7 +609,7 @@ export function Shop() {
 						data-p={i === 0 ? "product-card" : undefined}
 					>
 						<svg
-							data-s="Picture"
+							data-s="Product image"
 							data-side="left"
 							viewBox="0 0 120 112"
 							className="pic"
@@ -685,7 +680,7 @@ export function Shop() {
 								</b>
 								<span>{c.text}</span>
 								<button
-									data-s="Save button"
+									data-s="Wishlist button"
 									data-side="right"
 									type="button"
 									aria-label={`Save the ${c.name.toLowerCase()}`}
@@ -709,7 +704,11 @@ export function Shop() {
 								<b data-s="Price" data-side="bottom">
 									{c.price}
 								</b>
-								<button data-s="Add button" data-side="right" type="button">
+								<button
+									data-s="Add to cart button"
+									data-side="right"
+									type="button"
+								>
 									Add to bag
 								</button>
 							</div>

@@ -131,22 +131,30 @@ export const otherNames: Record<string, string[]> = {
 	"error-state": ["error card", "load error", "inline error state"],
 	"error-summary": ["form errors box", "there is a problem box"],
 	"field-error": ["input error", "error text"],
-	"filter-panel": ["faceted navigation", "filters"],
-	"filter-chips": ["filter tags", "filter pills"],
-	"search-suggestions": ["typeahead search", "autosuggest search"],
+	"product-filters": ["faceted navigation", "filters"],
+	"applied-filters": ["filter tags", "filter pills"],
+	"predictive-search": ["typeahead search", "autosuggest search"],
 	"category-grid": ["department grid", "collections section"],
-	"image-hotspots": ["image pins", "interactive image"],
+	"product-hotspots": ["image pins", "interactive image"],
 	"product-card": ["product thumbnail", "product box"],
-	price: ["price display", "was-now price"],
+	"product-price": ["price display", "was-now price"],
 	"wishlist-button": ["heart button", "add to wishlist button"],
-	"quick-view": ["product preview", "quick buy window"],
+	"product-quick-view": ["product preview", "quick buy window"],
 	"product-recommendations": [
 		"frequently bought together",
 		"you may also like",
 	],
 	"product-gallery": ["product image viewer", "image switcher"],
 	"buy-box": ["product form", "purchase panel"],
-	"swatch-picker": ["color selector", "colorway picker"],
+	"color-swatches": ["color selector", "colorway picker"],
+	"size-selector": ["variant buttons"],
+	"product-faq": ["product accordion"],
+	"product-details-tabs": ["product data tabs"],
+	"mega-menu": ["wide dropdown menu"],
+	"product-search": ["product search bar"],
+	"add-to-cart-button": ["ATC button"],
+	"quantity-selector": ["quantity field"],
+	"delivery-options": ["shipping method selector"],
 	"size-guide": ["sizing table", "size finder"],
 	"product-reviews": ["reviews section", "rating breakdown"],
 	"trust-badges": ["trust signals", "USP bar"],
@@ -350,7 +358,7 @@ export const describedAs: Record<
 			"one product in a shop list",
 			"product box",
 		],
-		price: [
+		"product-price": [
 			"old price crossed out",
 			"crossed out price",
 			"how much it costs",
@@ -362,7 +370,7 @@ export const describedAs: Record<
 			"save a product for later",
 			"heart icon to save something",
 		],
-		"quick-view": [
+		"product-quick-view": [
 			"see a product without leaving the list",
 			"small window with a product",
 			"product popup",
@@ -373,30 +381,31 @@ export const describedAs: Record<
 			"other products below a product",
 			"similar products",
 		],
-		"filter-panel": [
+		"product-filters": [
 			"filters",
 			"filters on the left",
 			"checkboxes to narrow a list",
 			"filter by price and size",
 			"filters panel",
 		],
-		"filter-chips": [
+		"applied-filters": [
 			"small pills with an x",
 			"the filters i picked",
 			"filters that are on",
 			"pills above the products",
 		],
-		"search-suggestions": [
+		"predictive-search": [
 			"products that show up while typing",
 			"suggestions under the search field",
 			"search that finds things while i type",
+			"search field that suggests things",
 		],
 		"category-grid": [
 			"pictures that lead to groups of products",
 			"shop categories",
 			"shop by category boxes",
 		],
-		"image-hotspots": [
+		"product-hotspots": [
 			"dots on a photo",
 			"dots on a picture you can click",
 			"buy things in a photo",
@@ -408,16 +417,55 @@ export const describedAs: Record<
 		],
 		"buy-box": [
 			"price and add to cart button",
-			"add to cart",
-			"add to bag",
 			"choose size and buy",
 			"product page",
 		],
-		"swatch-picker": [
+		"color-swatches": [
 			"color dots",
 			"choose the color of a product",
 			"round color buttons",
 			"color options",
+		],
+		"size-selector": [
+			"buttons with sizes",
+			"size buttons s m l",
+			"choose the size of a product",
+		],
+		"product-faq": [
+			"questions about a product",
+			"questions below a product that open",
+		],
+		"product-details-tabs": [
+			"tabs below a product",
+			"description and care tabs",
+		],
+		"mega-menu": [
+			"menu with columns",
+			"big dropdown menu",
+			"menu with pictures and columns",
+			"big menu that opens",
+			"menu with all departments",
+			"wide menu in a shop header",
+		],
+		"product-search": ["search for products", "search box of a shop"],
+		"store-header": [
+			"top of a shop with a cart",
+			"header with cart and search",
+		],
+		"add-to-cart-button": [
+			"button that puts a product in the cart",
+			"add to cart",
+			"add to bag",
+		],
+		"quantity-selector": [
+			"how many to buy",
+			"quantity",
+			"choose how many of a product",
+		],
+		"delivery-options": [
+			"standard or express delivery",
+			"choose how fast it comes",
+			"shipping speed",
 		],
 		"size-guide": [
 			"which size do i need",
@@ -497,9 +545,6 @@ export const describedAs: Record<
 		"number-field": [
 			"plus and minus buttons",
 			"plus minus",
-			"quantity",
-			"quantity picker",
-			"how many to buy",
 			"number with plus and minus",
 			"number stepper",
 		],
@@ -766,7 +811,6 @@ export const describedAs: Record<
 		],
 		button: [
 			"like button",
-			"buy button",
 			"submit button",
 			"main button",
 			"secondary button",
@@ -1117,11 +1161,7 @@ export const describedAs: Record<
 		],
 		"navigation-menu": [
 			"links that open under a word in the top menu",
-			"menu with columns",
-			"big dropdown menu",
 			"menu that opens on hover",
-			"menu with pictures and columns",
-			"big menu that opens",
 		],
 		"pie-chart": ["colored slices", "round chart", "percentage circle"],
 		popover: [
@@ -1297,7 +1337,6 @@ export const describedAs: Record<
 			"company history",
 		],
 		"toggle-group": [
-			"size buttons s m l",
 			"view switcher",
 			"buttons stuck together",
 			"pill switch",

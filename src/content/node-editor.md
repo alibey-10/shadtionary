@@ -16,7 +16,7 @@ It suits things that split and join again, which a plain list of steps cannot sh
 
 | Part | Role |
 |------|------|
-| **Step list** | Boxes you can add |
+| **Node palette** | Boxes you can add |
 | **Canvas** | Endless area where the boxes lie |
 | **Node** | One box that does one thing; you can move it |
 | **Node type** | What kind it is, such as a start or a condition |

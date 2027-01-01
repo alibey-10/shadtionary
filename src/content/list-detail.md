@@ -16,7 +16,7 @@ Use it when people open one thing after another. They never lose their place, be
 |------|------|
 | **List pane** | All items, on the left |
 | **Selected item** | The one that is open, tinted |
-| **Unread mark** | Dot on items you have not opened |
+| **Unread dot** | Dot on items you have not opened |
 | **Detail pane** | The open item, in full |
 | **Detail actions** | What you can do with the open item |
 

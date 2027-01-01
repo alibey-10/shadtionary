@@ -1,4 +1,4 @@
-A full-bleed section is a picture, video or color that runs to both edges of the screen, with no margins at the sides. The word comes from printing, where ink that runs off the paper "bleeds".
+A full-bleed section is an image, video or color that runs to both edges of the screen, with no margins at the sides. The word comes from printing, where ink that runs off the paper "bleeds".
 
 Use it to give one thing the most room on the page. Only the background goes to the edges: the words stay in line with the rest of the page. To give words and picture the same room, use a [Split Layout](/content/split-layout).
 

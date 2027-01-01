@@ -15,8 +15,8 @@ Use it when the look of the text matters. For plain words, a [Textarea](/content
 | Part | Role |
 |------|------|
 | **Toolbar** | Row of buttons for the formatting |
-| **Block menu** | Chooses heading, paragraph or quote |
-| **Mark button** | Makes the chosen words bold, italic or underlined |
+| **Block type menu** | Chooses heading, paragraph or quote |
+| **Formatting button** | Makes the chosen words bold, italic or underlined |
 | **Link button** | Turns the chosen words into a link |
 | **Editing area** | The page you write on, looking as it will be read |
 | **Word count** | Says how long the text is |

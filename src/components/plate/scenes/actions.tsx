@@ -203,12 +203,12 @@ function SplitButtonPart() {
 			data-ay=".12"
 		>
 			<div className="two">
-				<button data-s="Main button" type="button">
+				<button data-s="Primary action" type="button">
 					{WAYS[way][0]}
 				</button>
 				<i data-s="Divider" data-side="top" />
 				<button
-					data-s="Arrow button"
+					data-s="Menu button"
 					data-side="right"
 					type="button"
 					aria-label="More ways to send"
@@ -364,7 +364,7 @@ function KbdPart() {
 					<kbd data-s="Key" data-side="left">
 						⌘
 					</kbd>
-					<span data-s="Plus sign" data-side="top" className="dim">
+					<span data-s="Separator" data-side="top" className="dim">
 						+
 					</span>
 					<kbd>

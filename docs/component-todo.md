@@ -1,12 +1,12 @@
 # Component to-do list
 
-The dictionary has 252 components, and each is drawn on a page. Nothing on this list is missing any more. What was left out, and why, is [at the end](#left-out-on-purpose).
+The dictionary has 261 components, and each is drawn on a page. Nothing on this list is missing any more. What was left out, and why, is [at the end](#left-out-on-purpose).
 
 | Section | Pages | Names on them | Missing |
 | --- | --- | --- | --- |
-| E-commerce | 6 | 37 | 0 |
+| E-commerce | 6 | 39 | 0 |
 | Marketing | 6 | 50 | 0 |
-| App UI | 12 | 115 | 0 |
+| App UI | 12 | 117 | 0 |
 | AI | 2 | 18 | 0 |
 | Charts | 5 | 50 | 0 |
 
@@ -16,11 +16,11 @@ A component on pages of two sections counts in both.
 
 **E-commerce**
 
-- Shop: Alert, Navigation Menu, Breadcrumb, Carousel, Tabs, Product Card, Site Header, Search Bar, Buy Box, Star Rating, Swatch Picker, Toggle Group (Segmented Control), Accordion
-- Browse: Filter Panel, Category Grid, Filter Chips, Search Suggestions, Image Hotspots
-- Products: Product Card, Price, Quick View, Wishlist Button, Product Recommendations
-- Details: Product Gallery, Swatch Picker, Product Reviews, Buy Box, Trust Badges, Size Guide
-- Checkout: Shopping Cart, Mini Cart, Checkout Form, Promo Code Field, Express Checkout, Payment Form, Order Summary
+- Shop: Announcement Bar, Mega Menu, Breadcrumb, Product Gallery, Product Details Tabs, Product Card, Store Header, Product Search, Buy Box, Star Rating, Color Swatches, Size Selector, Product FAQ
+- Browse: Product Filters, Category Grid, Applied Filters, Predictive Search, Product Hotspots
+- Products: Product Card, Product Price, Product Quick View, Wishlist Button, Product Recommendations
+- Details: Product Gallery, Color Swatches, Product Reviews, Buy Box, Quantity Selector, Add to Cart Button, Trust Badges, Size Guide
+- Checkout: Shopping Cart, Mini Cart, Checkout Form, Delivery Options, Promo Code Field, Express Checkout, Payment Form, Order Summary
 - Orders: Order Confirmation, Order History, Order Tracker, Invoice
 
 **Marketing**
@@ -38,13 +38,13 @@ A component on pages of two sections counts in both.
 - Fields: Rich Text Editor, Prompt Input, Text Field, Tag Input, Search Bar, Phone Input, File Upload, Textarea, Password Field, Input OTP, Number Field, Feedback Form, Inline Edit
 - Pickers: Select, Color Picker, Checkbox Group, Combobox (Autocomplete), Radio Cards, Slider, Switch, Radio Group, Transfer List
 - Dates: Time Slot Picker, Time Picker, Date Picker, Calendar, Date Input, Time Input
-- Navigation: Navigation Bar, Sidebar, Menubar, Wizard, Stepper, Bottom Navigation, Tabs, Command Palette, Breadcrumb, Pagination, Tree View, Hamburger Menu
+- Navigation: Navigation Bar, Sidebar, Menubar, Wizard, Stepper, Bottom Navigation, Tabs, Command Palette, Breadcrumb, Pagination, Tree View, Hamburger Menu, Navigation Menu
 - Overlays: Dialog, Alert Dialog, Hover Card, Dropdown Menu, Sheet, Context Menu, Tooltip, Drawer, Popover, Product Tour, Action Sheet
 - Feedback: Alert, Notification Center, Skeleton, Badge, Toast, Progress Bar, Spinner, Empty State
 - Errors: Error Page, Field Error, Error State, Offline Banner, Maintenance Page, Crash Screen, Error Summary, Access Denied Message, Session Expired Message
 - Data: Data Table, Kanban Board, Event Calendar, Member List, Task List, KPI Card, Onboarding Checklist, Timeline, Description List, List, Leaderboard
 - Layout: App Shell, Page Header, Resizable Panels, Accordion, List-Detail Layout, Card, Divider, Scrollbar
-- Content: Video Player, Lightbox, Audio Player, Before/After Slider, Image Gallery, Chat, Code Block, Map, Reasoning Steps, Comment Thread, Node Editor
+- Content: Video Player, Lightbox, Audio Player, Before/After Slider, Reasoning Steps, Node Editor, Image Gallery, Chat, Code Block, Map, Comment Thread, Carousel
 - Account: Login Form, Settings Page, Profile Page, Avatar, Avatar Group, Two-Factor Setup, Password Reset, QR Code
 
 **AI**
@@ -87,7 +87,7 @@ Words for things we already have, which are neither in `alsoCalled` nor in `src/
 - Sidebar (`sidebar`): navigation rail. Source: Material (Android).
 - Toast (`toast`): flag. Source: Ant Design, Atlassian.
 
-"chip" on Badge also fits Filter Chips, and "banner" on Alert also fits Announcement Bar. Both can keep the word.
+"chip" on Badge also fits Applied Filters, and "banner" on Alert also fits Announcement Bar. Both can keep the word.
 
 ## Left out on purpose
 
@@ -96,7 +96,7 @@ Words for things we already have, which are neither in `alsoCalled` nor in `src/
 - **A version of a chart we have**: grouped, horizontal and 100% stacked bars (Bar Chart, Distribution Bar), stacked area (Area Chart), step and spline lines (Line Chart), strip and dumbbell plots (Dot Plot), alluvial diagram (Sankey Diagram).
 - **Not visible, or only a helper**: portal, focus trap, visually hidden text, skip link (you only see it when you press Tab), box, stack, container, aspect ratio, transitions.
 - **Too small or too general**: link, label, icon, heading, image, thumbnail. People know these words, and they have no parts to name.
-- **Parts of a drawing we have**: legend, axis, chart tooltip, brush and error bars belong in the chart articles. Address fields and delivery options belong in Checkout Form and Radio Cards.
+- **Parts of a drawing we have**: legend, axis, chart tooltip, brush and error bars belong in the chart articles. Address fields belong in Checkout Form.
 - **A look or an effect, not a component**: border beam, animated text, confetti, patterned backgrounds, shaders, 3D cards. The styles and transitions pages are the place for these.
 - **Too rare on the web**: cascader, knob, wheel picker, watermark, pull to refresh, emoji picker, seat map (in none of the lists), Kagi, Renko and Taylor charts.
 - **Possible, but not worth a drawing yet**: meter, load more button, event list, splash screen, shipping calculator, returns policy, legal page, API key list, field mapping, usage meter, Marimekko, Pareto, ridgeline and pictogram charts, flow map.

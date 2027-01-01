@@ -1,4 +1,4 @@
-A carousel is a row of pictures or cards that shows one or a few at a time. Arrows, dots or a swipe bring in the next ones.
+A carousel is a row of images or cards that shows one or a few at a time. Arrows, dots or a swipe bring in the next ones.
 
 Use it for a small set where one item at a time deserves attention, or to keep a long shelf of cards on one line. Unlike a [Marquee](/content/marquee), it moves when you tell it to. Many people never see the later slides, so put the best first.
 
@@ -18,7 +18,7 @@ Use it for a small set where one item at a time deserves attention, or to keep a
 |------|------|
 | **Root** | The whole carousel, with slides and controls |
 | **Content** | The window you see the slides through |
-| **Item / Slide** | One picture or card |
+| **Slide** | One image or card |
 | **Previous** | Arrow to the slide before |
 | **Next** | Arrow to the slide after |
 | **Indicators** | Dots that show which slide you are on |

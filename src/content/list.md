@@ -1,4 +1,4 @@
-A list is a column of rows that all look alike, such as messages or songs. Most rows have a picture, a line or two of text and something at the end.
+A list is a column of rows that all look alike, such as messages or songs. Most rows have an image, a line or two of text and something at the end.
 
 Use it when people look through many things of one kind and open one. With columns to sort and compare it becomes a [Data Table](/content/data-table).
 
@@ -18,7 +18,7 @@ Use it when people look through many things of one kind and open one. With colum
 | **Media** | Picture or icon at the start |
 | **Title** | The first line, in bold |
 | **Text** | The second line, paler |
-| **End slot** | Time, number or arrow at the end |
+| **Trailing element** | Time, number or arrow at the end |
 
 ## Common use cases
 

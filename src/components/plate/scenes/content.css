@@ -623,3 +623,49 @@
 	left: auto;
 	right: -8px;
 }
+/* A row of cards that moves behind its window; the next one peeks in. */
+.bn-cont .crs .win {
+	overflow: hidden;
+	/* The long row must not widen its tile. */
+	contain: inline-size;
+	border-radius: 12px;
+}
+.bn-cont .crs .trk {
+	display: flex;
+	gap: 14px;
+	width: max-content;
+	translate: calc(var(--at) * -410px);
+	transition: translate 0.45s cubic-bezier(0.3, 0.8, 0.3, 1);
+}
+.bn-cont .crs .trk[data-end] {
+	translate: -1402px;
+}
+.bn-cont .crs .box {
+	width: 396px;
+	overflow: hidden;
+}
+.bn-cont .crs .im {
+	height: 210px;
+	border-bottom: 2px solid var(--sc-line);
+}
+.bn-cont .crs .box b {
+	display: block;
+	padding: 12px 16px 14px;
+	font-size: 17px;
+}
+.bn-cont .crs > .fx {
+	margin-top: 14px;
+}
+.bn-cont .crs .dts {
+	gap: 8px;
+	width: fit-content;
+}
+.bn-cont .crs .dts button {
+	width: 12px;
+	height: 12px;
+	border: 2px solid var(--sc-line);
+	border-radius: 50%;
+}
+.bn-cont .crs .dts [aria-current] {
+	background: var(--sc-solid);
+}
