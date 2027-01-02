@@ -72,13 +72,13 @@
 	);
 }
 /* A bar that sticks to the header brings one sheet for the two of them. */
-:is(.gbar, .mstick) > .siteglass {
+:is(.gbar, .mstick, .tbar) > .siteglass {
 	position: absolute;
 	inset: calc(var(--header-h) * -1) 0 calc(var(--header-fade) * -1);
 	z-index: -1;
 	height: auto;
 }
-:is(.gbar, .mstick):not([data-stuck]) > .siteglass,
+:is(.gbar, .mstick, .tbar):not([data-stuck]) > .siteglass,
 html:has([data-stuck]) .siteglass:not([data-stuck] > *) {
 	display: none;
 }
@@ -292,7 +292,7 @@ html:has([data-stuck]) .siteglass:not([data-stuck] > *) {
 	align-items: center;
 	gap: 10px;
 	height: 36px;
-	padding: 0 8px 0 13px;
+	padding: 0 12px;
 	border: 1px solid;
 	border-color: var(--pl-well-line);
 	border-radius: 10px;
@@ -346,20 +346,38 @@ html:has([data-stuck]) .siteglass:not([data-stuck] > *) {
 }
 .finder-clear {
 	position: absolute;
-	top: 1px;
-	right: 1px;
+	top: 8px;
+	right: 8px;
 	display: grid;
 	place-items: center;
-	width: 34px;
-	height: 34px;
-	border-radius: 9px;
+	width: 20px;
+	height: 20px;
+	border-radius: 5px;
+	color: var(--pl-n4);
+	cursor: pointer;
+	transition:
+		background-color 0.15s,
+		color 0.15s;
+}
+.finder-clear::before {
+	content: "";
+	position: absolute;
+	inset: -7px;
+}
+.finder-clear:hover {
+	background: var(--pl-n1);
+	color: var(--pl-ink);
+}
+.finder-clear:focus-visible {
+	outline: 3px solid var(--pl-a);
+	outline-offset: 2px;
 }
 .finder-clear svg {
-	width: 18px;
-	height: 18px;
+	width: 14px;
+	height: 14px;
 }
 .finder-bar:has(.finder-clear) input {
-	margin-right: 32px;
+	margin-right: 22px;
 }
 .finder-done {
 	display: none;
@@ -599,7 +617,24 @@ html:has([data-stuck]) .siteglass:not([data-stuck] > *) {
 	.finder-field {
 		height: 44px;
 		gap: 8px;
-		padding: 0 6px 0 11px;
+		padding: 0 12px;
+	}
+	.finder-clear {
+		top: 10px;
+		right: 10px;
+		width: 24px;
+		height: 24px;
+		border-radius: 6px;
+	}
+	.finder-clear::before {
+		inset: -10px;
+	}
+	.finder-clear svg {
+		width: 16px;
+		height: 16px;
+	}
+	.finder-bar:has(.finder-clear) input {
+		margin-right: 29px;
 	}
 	html:has(.finder[data-open]) {
 		overflow: hidden;
@@ -644,10 +679,11 @@ html:has([data-stuck]) .siteglass:not([data-stuck] > *) {
 		font-weight: var(--pl-weight-strong);
 	}
 	.finder[data-open] .finder-clear {
-		position: static;
-		margin-left: -44px;
-		width: 44px;
-		height: 44px;
+		position: relative;
+		top: auto;
+		right: auto;
+		margin-left: -34px;
+		margin-right: 10px;
 	}
 	/* It hides the page at once, and only what is in it appears. */
 	.finder-panel {
@@ -713,7 +749,10 @@ html:has([data-stuck]) .siteglass:not([data-stuck] > *) {
 	}
 	.finder-field {
 		gap: 5px;
-		padding: 0 2px 0 8px;
+		padding: 0 8px;
+	}
+	.finder-bar:has(.finder-clear) input {
+		margin-right: 33px;
 	}
 }
 
@@ -1104,6 +1143,7 @@ html:has([data-stuck]) .siteglass:not([data-stuck] > *) {
 	.finder-found,
 	.finder-field,
 	.finder-field svg,
+	.finder-clear,
 	.pseg::before,
 	.pseg > :is(label, button, a),
 	.pbtn {

@@ -1,0 +1,70 @@
+/* Display typefaces used only when someone types custom text on /text.
+   Reuses the self-hosted SIL OFL 1.1 subsets from src/fonts/styles/.
+   Because no element uses these families on initial load, browsers fetch a
+   file only after custom preview text is entered. */
+@font-face {
+	font-family: "Ts Round";
+	src: url("../../fonts/styles/bagel.woff2") format("woff2");
+	font-display: swap;
+}
+@font-face {
+	font-family: "Ts Neon";
+	src: url("../../fonts/styles/tilt-neon.woff2") format("woff2");
+	font-display: swap;
+}
+@font-face {
+	font-family: "Ts Hand";
+	src: url("../../fonts/styles/londrina.woff2") format("woff2");
+	font-weight: 900;
+	font-display: swap;
+}
+@font-face {
+	font-family: "Ts Pixel";
+	src: url("../../fonts/styles/press-start.woff2") format("woff2");
+	font-display: swap;
+}
+@font-face {
+	font-family: "Ts Black";
+	src: url("../../fonts/styles/pirata.woff2") format("woff2");
+	font-display: swap;
+}
+@font-face {
+	font-family: "Ts Stencil";
+	src: url("../../fonts/styles/shoulders.woff2") format("woff2");
+	font-weight: 800;
+	font-display: swap;
+}
+@font-face {
+	font-family: "Ts Serif";
+	src: url("../../fonts/styles/bodoni.woff2") format("woff2");
+	font-weight: 400 600;
+	font-display: swap;
+}
+@font-face {
+	font-family: "Ts Italic";
+	src: url("../../fonts/styles/bodoni-italic.woff2") format("woff2");
+	font-style: italic;
+	font-weight: 400 600;
+	font-display: swap;
+}
+@font-face {
+	font-family: "Ts Didone";
+	src: url("../../fonts/styles/playfair.woff2") format("woff2");
+	font-weight: 400 900;
+	font-display: swap;
+}
+@font-face {
+	font-family: "Ts Script";
+	src: url("../../fonts/styles/shrikhand.woff2") format("woff2");
+	font-display: swap;
+}
+@font-face {
+	font-family: "Ts Slab";
+	src: url("../../fonts/styles/yeseva.woff2") format("woff2");
+	font-display: swap;
+}
+@font-face {
+	font-family: "Ts Marker";
+	src: url("../../fonts/styles/caveat-brush.woff2") format("woff2");
+	font-display: swap;
+}

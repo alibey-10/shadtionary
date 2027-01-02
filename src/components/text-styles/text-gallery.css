@@ -1,0 +1,342 @@
+/* The Text page: a card for every text style, like the lists of styles and
+   transitions, with one word on the paper of the page. */
+.tsheet {
+	/* What the drawings are made with (scripts/text-styles/generate.mjs). */
+	--t-ink: var(--pl-ink);
+	--t-paper: var(--pl-field);
+	--t-a: var(--pl-a);
+	--t-a-dark: #8f2500;
+	--t-a-mid: #e3875f;
+	--t-a-pale: #f3cdb9;
+	--t-soft: #a19d8d;
+	/* dark panels */
+	--t-board: #23211b;
+	/* pressed in, raised, and where two inks cross */
+	--t-dent: #cfcaba;
+	--t-edge: #ffffff;
+	--t-face: var(--pl-field);
+	--t-lift: #ffffff;
+	--t-shade: #8d897a;
+	--t-tint: #eceade;
+	--t-over: #7a2000;
+	--t-rim: #23211b;
+	--t-muted: #6f6b5d;
+	--t-lead: #4a473d;
+	--t-plate: var(--t-a-pale);
+	/* the middle and the end of a gradient that starts at the ink */
+	--t-mix: #8f2500;
+	--t-end: #e3875f;
+	/* light on ink, and on ribbed glass */
+	--t-shine: #a19d8d;
+	--t-glare: 0.5;
+
+	flex: 1;
+	width: 100%;
+	padding: 0 28px 96px;
+}
+.dark .tsheet {
+	--t-soft: #8b8672;
+	--t-board: #1d1b17;
+	--t-dent: #332f26;
+	--t-edge: #7d7661;
+	--t-face: #1b1915;
+	--t-lift: #6b6553;
+	--t-shade: #000000;
+	--t-tint: #1f1d18;
+	--t-over: #6a2207;
+	--t-rim: #3d3930;
+	--t-muted: #a39d8a;
+	--t-lead: #c4bdaa;
+	--t-plate: #6b2f17;
+	--t-mix: #ecae90;
+	--t-end: #9c2c04;
+	--t-shine: #ffffff;
+	--t-glare: 0.2;
+}
+
+/* Sticky custom-text bar between the heading and the grid. */
+.tbar {
+	position: sticky;
+	top: var(--header-h);
+	z-index: 20;
+	display: flex;
+	justify-content: center;
+	margin-inline: -28px;
+	padding: 16px 28px 12px;
+}
+.tfield {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	width: 100%;
+	max-width: 560px;
+	min-height: 44px;
+	padding: 0 14px;
+	border: 1px solid;
+	border-color: var(--pl-well-line);
+	border-radius: 12px;
+	background: var(--pl-well);
+	box-shadow: var(--pl-well-shade), var(--pl-well-lip);
+	transition:
+		background-color 0.15s,
+		border-color 0.15s,
+		box-shadow 0.15s;
+}
+.tfield:hover {
+	border-color: var(--pl-well-line-hover);
+}
+.dark .tfield:hover {
+	background: var(--pl-well-on);
+}
+.tfield:focus-within {
+	border-color: var(--pl-well-edge);
+	background: var(--pl-well-on);
+	box-shadow: var(--pl-well-shade), var(--pl-well-ring);
+	caret-color: var(--pl-a-text);
+}
+.tfield-icon {
+	flex: none;
+	color: var(--pl-n4);
+	transition: color 0.15s;
+}
+.tfield:focus-within .tfield-icon {
+	color: var(--pl-a-text);
+}
+.tfield-input {
+	flex: 1;
+	min-width: 0;
+	height: 42px;
+	border: 0;
+	outline: none;
+	background: none;
+	color: var(--pl-ink);
+	font-size: var(--pl-text-lg);
+	font-weight: var(--pl-weight-text);
+}
+.tfield-input::placeholder {
+	color: var(--pl-n4);
+	opacity: 1;
+}
+.tfield-count {
+	flex: none;
+	font-size: var(--pl-text-xs);
+	font-variant-numeric: tabular-nums;
+	color: var(--pl-n4);
+	white-space: nowrap;
+}
+.tfield-count[data-near] {
+	color: var(--pl-a-text);
+}
+.tfield-count[data-full] {
+	color: var(--pl-a-text);
+	font-weight: var(--pl-weight-strong);
+}
+.tfield-clear {
+	position: relative;
+	flex: none;
+	display: grid;
+	place-items: center;
+	width: 24px;
+	height: 24px;
+	margin-right: -5px;
+	border: 0;
+	border-radius: 6px;
+	background: none;
+	color: var(--pl-n4);
+	cursor: pointer;
+	transition:
+		background-color 0.15s,
+		color 0.15s;
+}
+.tfield-clear::before {
+	content: "";
+	position: absolute;
+	inset: -8px;
+}
+.tfield-clear:hover {
+	background: var(--pl-n1);
+	color: var(--pl-ink);
+}
+.tfield-clear:focus-visible {
+	outline: 3px solid var(--pl-a);
+	outline-offset: 2px;
+}
+
+/* Never more than four in a row. 60 cards fill every row of four and of two. */
+.tgrid {
+	display: grid;
+	grid-template-columns: repeat(4, minmax(0, 1fr));
+	gap: 24px;
+	max-width: 1560px;
+	margin: 16px auto 0;
+}
+.tcard {
+	--card-hover: var(--pl-paper);
+	--shot-line: var(--pl-line);
+	--lift-hover:
+		0 0 0 0.5px rgb(23 22 17 / 0.12), 0 2px 4px rgb(23 22 17 / 0.09),
+		0 10px 24px rgb(23 22 17 / 0.09);
+	position: relative;
+	display: grid;
+	grid-template:
+		"art" auto
+		"name" auto
+		"desc" 1fr
+		"copy" auto / minmax(0, 1fr);
+	padding: 8px;
+	scroll-margin-top: calc(var(--header-h) + 84px);
+	transition:
+		background-color 0.18s ease,
+		box-shadow 0.18s ease;
+}
+.dark .tcard {
+	--card-hover: #2a2822;
+	--shot-line: rgb(255 246 222 / 0.12);
+	--lift-hover:
+		0 0 0 1px rgb(255 246 222 / 0.18), 0 2px 5px rgb(0 0 0 / 0.45),
+		0 12px 28px rgb(0 0 0 / 0.45);
+}
+/* The drawing on the paper of the page. Pressed anywhere, the card opens. */
+.topen {
+	grid-area: art;
+	padding: 18px 14px;
+	border: 1px solid var(--shot-line);
+	border-radius: 10px;
+	background: var(--pl-field);
+	overflow: hidden;
+	cursor: pointer;
+}
+.topen::after {
+	content: "";
+	position: absolute;
+	inset: 0;
+	border-radius: 18px;
+}
+.tcard .topen:focus-visible {
+	outline: none;
+}
+.topen:focus-visible::after {
+	outline: 3px solid var(--pl-a);
+	outline-offset: 3px;
+}
+.tcard h2 {
+	grid-area: name;
+	margin-top: 12px;
+	padding-inline: 8px;
+	font-size: 20px;
+	line-height: 1.15;
+	font-weight: var(--pl-weight-title);
+	letter-spacing: -0.015em;
+	color: var(--pl-ink);
+	transition: color 0.15s;
+}
+@media (hover: hover) {
+	.tcard:has(.topen:hover) {
+		background: var(--card-hover);
+		box-shadow: var(--lift-hover);
+	}
+	.tcard:has(.topen:hover) h2 {
+		color: var(--pl-a-text);
+	}
+}
+.tcard p {
+	grid-area: desc;
+	margin-top: 6px;
+	padding-inline: 8px;
+	font-size: var(--pl-text-md);
+	line-height: 1.45;
+	font-weight: var(--pl-weight-text);
+	color: var(--pl-ink-soft);
+	text-wrap: pretty;
+}
+/* Above the button that covers the card. */
+.tcopy {
+	grid-area: copy;
+	z-index: 1;
+	margin-top: 14px;
+}
+.tcopy .pbtn {
+	width: 100%;
+}
+.tcopy .pbtn:focus-visible {
+	outline: 3px solid var(--pl-a);
+	outline-offset: 2px;
+}
+.tcopy-label {
+	display: flex;
+	align-items: center;
+	gap: 6px;
+}
+.tsample {
+	display: block;
+	width: 100%;
+	max-width: 340px;
+	margin-inline: auto;
+}
+.tcard [data-ch-tile] {
+	transform-box: fill-box;
+	transform-origin: 50% 62%;
+}
+.tsample svg {
+	display: block;
+	width: 100%;
+	height: auto;
+	overflow: visible;
+}
+/* It is in the large view now. */
+.tcard[data-away] .tsample {
+	opacity: 0;
+}
+
+@media (max-width: 1019px) {
+	.tgrid {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+}
+@media (max-width: 859px) {
+	.tsheet {
+		padding: 0 16px 72px;
+	}
+	.tbar {
+		margin-inline: -16px;
+		padding: 12px 16px 10px;
+	}
+	.tgrid {
+		margin-top: 12px;
+	}
+}
+@media (max-height: 540px) {
+	.tbar {
+		position: static;
+	}
+}
+@media (max-width: 559px) {
+	.tgrid {
+		gap: 12px;
+	}
+	.tcard {
+		padding: 6px;
+	}
+	.topen {
+		padding: 12px 6px;
+	}
+	.tcard h2 {
+		margin-top: 10px;
+		padding-inline: 6px;
+		font-size: var(--pl-text-xl);
+	}
+	.tcard p {
+		margin-top: 4px;
+		padding-inline: 6px;
+		font-size: var(--pl-text-sm);
+	}
+}
+@media (prefers-reduced-motion: reduce) {
+	.tfield,
+	.tfield-icon,
+	.tfield-clear,
+	.tcard,
+	.tcard h2 {
+		transition: none;
+	}
+}

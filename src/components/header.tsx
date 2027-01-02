@@ -17,6 +17,7 @@ import { urls } from "@/contstants/urls";
 export const siteLinks = [
 	{ to: "/", label: "Components" },
 	{ to: "/styles", label: "Styles" },
+	{ to: "/text", label: "Text" },
 	{ to: "/transitions", label: "Transitions" },
 	{ to: "/comparison", label: "Comparisons" },
 ] as const;
@@ -27,6 +28,7 @@ type SiteTo = (typeof siteLinks)[number]["to"];
 export function currentSiteLink(pathname: string): SiteTo | undefined {
 	const path = pathname.replace(/\/+$/, "") || "/";
 	if (path === "/styles" || path.startsWith("/styles/")) return "/styles";
+	if (path === "/text") return "/text";
 	if (path === "/transitions" || path.startsWith("/transitions/"))
 		return "/transitions";
 	if (path === "/comparison" || path.startsWith("/comparison/"))

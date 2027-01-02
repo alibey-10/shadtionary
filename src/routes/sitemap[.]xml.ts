@@ -10,6 +10,7 @@ const paths = [
 	"/",
 	"/styles",
 	"/styles/quick-view",
+	"/text",
 	"/transitions",
 	"/transitions/quick-view",
 	"/comparison",

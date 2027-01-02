@@ -1,0 +1,12 @@
+{
+	"name": "text-styles",
+	"private": true,
+	"type": "module",
+	"scripts": {
+		"generate": "node generate.mjs"
+	},
+	"dependencies": {
+		"opentype.js": "^1.3.4",
+		"paper": "^0.12.18"
+	}
+}

@@ -1,0 +1,325 @@
+/* The large view of the Text page: the same paper, all over the window, with one
+   word on it. Top: number and close. Middle: the row. Below, everything in one
+   centered column: the name, its prompt between the two arrows, and Copy prompt
+   by itself at the end. Each is in the same place for every style, so
+   that the buttons stay under the mouse or the thumb. */
+.tl {
+	/* As large as the window leaves it, twice as wide as it is high. */
+	--fit: min(70vw, 1180px, (100dvh - 336px) * 1.9);
+	--w: var(--fit);
+	--side: 28px;
+
+	position: fixed;
+	inset: 0;
+	box-sizing: border-box;
+	width: 100%;
+	height: 100dvh;
+	max-width: none;
+	max-height: none;
+	margin: 0;
+	padding: 0;
+	border: 0;
+	background: none;
+	color: var(--pl-ink);
+	overflow: hidden;
+	overscroll-behavior: contain;
+	outline: none;
+}
+/* Whole pixels. Safari rounds the width for a transform but not for `left`, so
+   with a part of one the row would stop further off at every place. */
+@supports (width: round(down, 1px, 2px)) {
+	.tl {
+		--w: round(down, var(--fit), 2px);
+	}
+}
+.tl[open] {
+	display: grid;
+	grid-template:
+		"bar" auto
+		"stage" minmax(0, 1fr)
+		"foot" auto / minmax(0, 1fr);
+}
+.tl::backdrop {
+	background: none;
+}
+
+/* Comes and goes with the drawing, which is on top of it. */
+.tl-paper {
+	position: absolute;
+	inset: 0;
+	background: var(--pl-field);
+}
+.tl-paper,
+.tl-rest {
+	opacity: 0;
+	transition: opacity 0.3s ease-out;
+}
+.tl[data-on] :is(.tl-paper, .tl-rest) {
+	opacity: 1;
+}
+.tl[data-on] .tl-rest {
+	transition-delay: 0.14s;
+}
+/* The words make way before the drawing crosses them. */
+.tl:not([data-on]) .tl-rest {
+	transition-duration: 0.12s;
+}
+.tl[data-quick][data-on] :is(.tl-paper, .tl-rest) {
+	transition: none;
+}
+
+.tl-bar {
+	grid-area: bar;
+	position: relative;
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	padding: 14px 18px 0 var(--side);
+}
+.tl-count {
+	font-size: var(--pl-text-md);
+	font-variant-numeric: tabular-nums;
+	color: var(--pl-n4);
+}
+.tl-count strong {
+	font-weight: var(--pl-weight-strong);
+	color: var(--pl-ink);
+}
+.tl .tl-icon {
+	width: 44px;
+	min-height: 44px;
+	padding: 0;
+}
+.tl button:focus-visible {
+	outline: 3px solid var(--pl-a);
+	outline-offset: 2px;
+}
+
+/* A finger moves the row sideways. Up and down it does nothing here. */
+.tl-stage {
+	grid-area: stage;
+	position: relative;
+	overflow: clip;
+	cursor: zoom-out;
+	touch-action: pan-y pinch-zoom;
+	user-select: none;
+	-webkit-user-select: none;
+}
+/* On its way, the drawing crosses the whole window. */
+.tl[data-flying] .tl-stage {
+	z-index: 1;
+	overflow: visible;
+}
+.tl-track {
+	position: absolute;
+	top: calc(50% - var(--w) / 4);
+	left: calc(50% - var(--w) / 2);
+	width: var(--w);
+	height: calc(var(--w) / 2);
+	will-change: transform;
+}
+.tl-slide {
+	position: absolute;
+	top: 0;
+	width: 100%;
+	height: 100%;
+	will-change: opacity;
+}
+/* The pointer has its own layer above the drawing. A cursor on something around
+   the drawing makes Safari paint it again whenever that changes, and no other
+   style of a drawing may change while it moves either. */
+.tl-hit {
+	position: absolute;
+	inset: 0;
+	cursor: pointer;
+}
+.tl-slide[data-now] .tl-hit {
+	cursor: grab;
+}
+.tl-stage[data-drag] .tl-hit {
+	cursor: grabbing;
+}
+.tl-art {
+	pointer-events: none;
+	transition: opacity 0.25s ease-out;
+}
+.tl[data-flying] .tl-slide:not([data-now]) .tl-art {
+	opacity: 0;
+	transition-duration: 0.1s;
+}
+/* The ones out of sight wait, as good as invisible, behind the one in the
+   middle. Safari only paints what is in the window, and with a filter that can
+   take a few frames: too late once the row moves. */
+.tl-slide[data-far] .tl-hit {
+	display: none;
+}
+[data-still] .tl-slide[data-far] .tl-art {
+	opacity: 0.004;
+	transform: translateX(-180%);
+	transition: none;
+}
+[data-still] .tl-slide[data-far="-1"] .tl-art {
+	transform: translateX(180%);
+}
+.tl-art .tsample {
+	max-width: none;
+	margin: 0;
+	transform-origin: 0 0;
+	will-change: transform;
+}
+
+.tl-foot {
+	grid-area: foot;
+	position: relative;
+	display: grid;
+	grid-template:
+		"name name name" auto
+		"prev words next" auto
+		"copy copy copy" auto / 44px minmax(0, 76ch) 44px;
+	column-gap: clamp(16px, 8vw, 120px);
+	justify-content: center;
+	align-items: center;
+	padding: 0 var(--side) calc(28px + env(safe-area-inset-bottom));
+	text-align: center;
+}
+.tl-foot h2 {
+	grid-area: name;
+	font-size: 28px;
+	line-height: 1.1;
+	font-weight: var(--pl-weight-title);
+	font-stretch: 92%;
+	letter-spacing: -0.02em;
+}
+.tl-prev {
+	grid-area: prev;
+}
+.tl-next {
+	grid-area: next;
+}
+/* As high as the longest prompt needs, so the arrows never move. */
+.tl-words {
+	grid-area: words;
+	display: grid;
+	align-content: safe center;
+	height: 114px;
+	margin-top: 8px;
+	overflow-y: auto;
+	font-size: var(--pl-text-md);
+	line-height: 1.5;
+	font-weight: var(--pl-weight-text);
+	color: var(--pl-ink-soft);
+	text-wrap: pretty;
+}
+.tl-foot .tl-copy {
+	grid-area: copy;
+	justify-self: center;
+	min-height: 48px;
+	margin-top: 16px;
+	padding-inline: 22px;
+	border-radius: 12px;
+	font-size: var(--pl-text-lg);
+}
+
+@media (max-width: 1019px) {
+	.tl {
+		--fit: min(84vw, (100dvh - 380px) * 1.9);
+		--side: 20px;
+	}
+	.tl-bar {
+		padding: 8px 8px 0 var(--side);
+	}
+	.tl-foot {
+		padding-bottom: calc(20px + env(safe-area-inset-bottom));
+	}
+}
+/* A narrow prompt runs to more lines. */
+@media (max-width: 767px) {
+	.tl {
+		--fit: min(84vw, (100dvh - 416px) * 1.9);
+	}
+	.tl-foot {
+		column-gap: 16px;
+	}
+	.tl-words {
+		height: 152px;
+		font-size: var(--pl-text-sm);
+	}
+}
+/* Too narrow for arrows beside the prompt: they stand beside the name. */
+@media (max-width: 559px) {
+	.tl {
+		--side: 16px;
+	}
+	.tl-foot {
+		grid-template:
+			"prev name next" auto
+			"words words words" auto
+			"copy copy copy" auto / 44px minmax(0, 1fr) 44px;
+		column-gap: 8px;
+		padding-bottom: calc(12px + env(safe-area-inset-bottom));
+	}
+	.tl-foot h2 {
+		font-size: 24px;
+	}
+	.tl-words {
+		align-content: start;
+		height: 190px;
+		font-size: var(--pl-text-sm);
+	}
+	.tl-foot .tl-copy {
+		width: 100%;
+		margin-top: 12px;
+	}
+}
+@media (max-width: 359px) {
+	.tl-words {
+		height: 222px;
+	}
+}
+/* A phone on its side: the row on the left, the column on the right. */
+@media (max-height: 540px) and (min-width: 560px) {
+	.tl {
+		--fit: min(42vw, (100dvh - 90px) * 1.9);
+		--side: 20px;
+	}
+	.tl[open] {
+		grid-template:
+			"stage bar" auto
+			"stage foot" minmax(0, 1fr) / minmax(0, 1fr) minmax(0, 46%);
+	}
+	.tl-bar {
+		padding: 6px max(8px, env(safe-area-inset-right)) 0 var(--side);
+	}
+	.tl-foot {
+		grid-template:
+			"prev name next" auto
+			"words words words" minmax(0, 1fr)
+			"copy copy copy" auto / 44px minmax(0, 1fr) 44px;
+		column-gap: 8px;
+		min-height: 0;
+		padding: 0 max(var(--side), env(safe-area-inset-right))
+			calc(12px + env(safe-area-inset-bottom)) var(--side);
+	}
+	.tl-foot h2 {
+		font-size: 22px;
+	}
+	.tl-words {
+		align-content: start;
+		height: 100%;
+		margin-top: 4px;
+		font-size: var(--pl-text-sm);
+	}
+	.tl-foot .tl-copy {
+		width: 100%;
+		min-height: 44px;
+		margin-top: 8px;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.tl-paper,
+	.tl-rest,
+	.tl-art {
+		transition: none;
+	}
+}

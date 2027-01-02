@@ -45,6 +45,8 @@ describe("motionBetween", () => {
 
 	it("slides between main sections in header order", () => {
 		expect(go("/", "/styles")?.motion).toBe("forward");
+		expect(go("/styles", "/text")?.motion).toBe("forward");
+		expect(go("/text", "/transitions")?.motion).toBe("forward");
 		expect(go("/styles", "/transitions")?.motion).toBe("forward");
 		expect(go("/transitions", "/comparison")?.motion).toBe("forward");
 		expect(go("/styles/duotone", "/comparison")?.motion).toBe("forward");
