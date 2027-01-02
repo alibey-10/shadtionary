@@ -9,6 +9,7 @@ import { ScrollToTop } from "@/components/scroll-to-top";
 import { currentTheme, ThemeKeeper } from "@/hooks/use-theme";
 import { canonicalOrigin, canonicalPathFor } from "@/lib/seo-middleware";
 import { getOriginServerFn } from "@/lib/site";
+import { loadStars } from "@/lib/stars.functions";
 import { followSystemScript, getThemeServerFn } from "@/lib/theme";
 import archivo from "../fonts/archivo-latin.woff2?url";
 import sourceSerif from "../fonts/source-serif-latin.woff2?url";
@@ -121,12 +122,14 @@ export const Route = createRootRoute({
 		]);
 		return { theme, origin };
 	},
+	loader: () => loadStars(),
 	notFoundComponent: NotFound,
 	shellComponent: RootDocument,
 });
 
 function RootDocument({ children }: { children: React.ReactNode }) {
 	const { theme } = Route.useRouteContext();
+	const stars = Route.useLoaderData() ?? null;
 
 	return (
 		<html
@@ -147,7 +150,7 @@ function RootDocument({ children }: { children: React.ReactNode }) {
 			<body className="flex min-h-screen flex-col font-sans antialiased">
 				<ThemeKeeper />
 				<PageFocus />
-				<Header />
+				<Header stars={stars} />
 				<main id="main" className="flex flex-1 flex-col">
 					{children}
 				</main>
