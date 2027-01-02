@@ -18,7 +18,7 @@ declare module "@tanstack/history" {
 export type PageMotion = "forward" | "back" | "switch" | "settle" | "zoom";
 
 /** Order of the main sections in the site header. */
-const SECTIONS = ["", "styles", "transitions", "comparison"] as const;
+const SECTIONS = ["", "styles", "text", "transitions", "comparison"] as const;
 
 /** Default item shown by a quick view when the address omits `?item=`. */
 export const QUICK_VIEW_FIRST = {

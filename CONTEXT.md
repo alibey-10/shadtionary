@@ -1,6 +1,6 @@
 # Shadtionary
 
-A visual dictionary of web UI — components, styles and transitions: what they are, what they and their parts are called, and how to ask for them.
+A visual dictionary of web UI — components, styles, text styles and transitions: what they are, what they and their parts are called, and how to ask for them.
 
 ## Tooling
 
@@ -117,6 +117,18 @@ _Avoid_: Description, caption
 **Style card**:
 One Style on the `/styles` page: **Style preview**, name, "Also called" names, and description. The whole card links to the style's full page, except the button at the far right of the name, which plays the **Style clip**. The **Style prompt** lives on that full page, not on the card. Grouped by category.
 _Avoid_: Entry card, listing card
+
+**Text style**:
+A named look for the letters of a headline or label that does not move (e.g. Gradient, Serif Accent, Halftone), listed on `/text` and stored in `src/contstants/text-styles.json`, with related ones next to each other. Not a **Style**: that is the look of a whole page. It has no page of its own; `/text#{slug}` leads to its card, and its card opens the **Large view**.
+_Avoid_: Font, text effect, text animation
+
+**Text sample**:
+The drawing on the card of a **Text style**: "WORD" in that style, or "One word" where the style is about one word among others. An SVG in `src/components/text-styles/samples/`, made by `scripts/text-styles/generate.mjs` and never edited by hand. When the reader types custom preview text on `/text`, `text-sample-live.tsx` renders an adaptive live SVG in the same style and palette (up to 100 characters, wrapping and shrinking as text grows), and clearing the input restores the static specimen. Still, and only in ink, gray and the primary color of the site, through the `--t-*` variables of `text-gallery.css`, so that it follows the site theme.
+_Avoid_: Style preview, demo, another word for one style
+
+**Large view**:
+What a card of `/text` opens (`text-lightbox.tsx`): one **Text sample** as large as the window allows, with its name and prompt, in a row that goes round through all **Text styles**. It has no address of its own.
+_Avoid_: Quick view (that is of a **Style** or **Transition**), modal, slideshow
 
 **Transition**:
 A named way in which A becomes B and stays B on the web, whether that is a whole page, a view or something inside a page (e.g. Crossfade, Shared element, Sliding tab indicator), listed on the `/transitions` page and stored in `transitions.json` (ADR-0008). What returns to where it was or never ends (shake, press feedback, parallax, loops) is not one, and video-edit transitions are out of scope.

@@ -1,0 +1,362 @@
+[
+	{
+		"slug": "gradient-text",
+		"name": "Gradient",
+		"desc": "Color that flows from one shade into the next inside the letters.",
+		"prompt": "Style the main headline as gradient text: a bold sans-serif filled with a smooth, slightly diagonal gradient that starts at the text color and runs through the accent color to a tint of it, using background-clip: text with a solid fallback color. Use it on this one headline only and keep the text around it plain."
+	},
+	{
+		"slug": "grainy-gradient-text",
+		"name": "Grainy Gradient",
+		"desc": "A soft gradient with fine dark noise, like printed film.",
+		"prompt": "Style the main headline as grainy gradient text: a wide, extra-bold sans-serif filled with a diagonal gradient from a pale accent tint through the accent color to a deep shade, with fine dark noise over it that gets clipped to the letters. Draw the noise with an SVG turbulence filter and keep the edges of the letters sharp."
+	},
+	{
+		"slug": "silver-fade",
+		"name": "Silver Fade",
+		"desc": "White letters that fade to gray, on a dark panel.",
+		"prompt": "Style the main headline as a silver fade: a semibold sans-serif on a near-black background, filled with a vertical gradient from pure white at the top to a mid gray at the bottom with background-clip: text. Keep it subtle, with no color and no glow, and keep the lowest part easy to read."
+	},
+	{
+		"slug": "image-filled-text",
+		"name": "Image Fill",
+		"desc": "A picture shows through the shape of the letters.",
+		"prompt": "Fill the main headline with a photo: an extra-bold, tightly spaced sans-serif at a very large size, with the image clipped to the letters through background-clip: text and background-size: cover. Choose a photo with strong color and few pale areas so every letter stays readable, and set a solid fallback color."
+	},
+	{
+		"slug": "serif-accent",
+		"name": "Serif Accent",
+		"desc": "A sans-serif headline with one word in an italic serif.",
+		"prompt": "Style the main headline with a serif accent: set it in a bold, clean sans-serif with tight letter-spacing, and put the one word that matters most in a light italic serif such as Instrument Serif, in the accent color. Make that word slightly larger so both look the same height, and share one baseline."
+	},
+	{
+		"slug": "two-tone-headline",
+		"name": "Two-Tone",
+		"desc": "The main point in full color, the rest in gray.",
+		"prompt": "Style the main headline in two tones: one size, one weight and one typeface, with the main point in near-black and the rest of the sentence in a mid gray that is still readable. The change of color is the only emphasis, so add no bold, underline or accent color."
+	},
+	{
+		"slug": "highlighted-text",
+		"name": "Highlight",
+		"desc": "A flat block of color behind the word that matters.",
+		"prompt": "Highlight the key words of the main headline: put a flat block of a light accent tint behind them, with square corners, a little padding at the sides and dark text on top. If the words wrap, give each line its own block with box-decoration-break: clone. Highlight one phrase only and leave the rest plain."
+	},
+	{
+		"slug": "pill-word",
+		"name": "Pill",
+		"desc": "One word inside a rounded, colored shape.",
+		"prompt": "Put one key word of the main headline in a pill: a solid accent color behind it, fully rounded ends, light text, and padding in em so it scales with the headline. Line its text up with the baseline of the other words, keep the same font and size, and make sure it does not look like a button."
+	},
+	{
+		"slug": "inline-image",
+		"name": "Inline Image",
+		"desc": "A small picture between the words of a headline.",
+		"prompt": "Put a small image inside the main headline, in line with the words: as tall as the capital letters, about twice as wide, with fully rounded corners, centered on the height of the text. Size it in em so it scales with the headline, give it empty alt text if it is decorative, and make sure the sentence reads well without it."
+	},
+	{
+		"slug": "hand-drawn-underline",
+		"name": "Hand Underline",
+		"desc": "A word underlined with a loose brush stroke.",
+		"prompt": "Add a hand-drawn underline to one key word of the main headline: an inline SVG brush stroke in the accent color, slightly uneven and tapered at both ends, just below the baseline and as wide as the word. Keep the headline in a clean sans-serif, hide the stroke from screen readers and do not let it cover the letters."
+	},
+	{
+		"slug": "script-text",
+		"name": "Script",
+		"desc": "Joined-up brush letters with a stroke underneath.",
+		"prompt": "Style the main word as script lettering: a bold brush script such as Pacifico in the accent color, tilted up about 5 degrees, with one smooth stroke underneath, thin at both ends, like a signature. Never use all capitals or extra letter-spacing, since the letters have to join, and set all other text in a plain sans-serif."
+	},
+	{
+		"slug": "blackletter",
+		"name": "Blackletter",
+		"desc": "Dark, broken strokes from medieval books and old newspapers.",
+		"prompt": "Style the main headline in blackletter: a bold gothic typeface such as UnifrakturCook, large, in one solid dark color. Use a capital only for the first letter, since words in all capitals are hard to read in this style, keep it to one or two words, and set everything else in a plain sans-serif."
+	},
+	{
+		"slug": "editorial-serif",
+		"name": "Editorial Serif",
+		"desc": "A large, light serif that feels like a magazine cover.",
+		"prompt": "Style the main headline as an editorial serif: a high-contrast display serif such as Instrument Serif at regular weight, very large, with slightly tight letter-spacing and a line-height near 1, in dark ink on warm off-white. Leave generous space around it and set body text in a plain sans-serif."
+	},
+	{
+		"slug": "light-display",
+		"name": "Light Display",
+		"desc": "Very large letters in a thin, calm weight.",
+		"prompt": "Style the main headline as light display type: a clean sans-serif at weight 200 to 300, very large, with letter-spacing around -0.03em and a line-height near 1.05, in near-black on a light background. Use the light weight only at large sizes, keep body text at weight 400, and keep the contrast high."
+	},
+	{
+		"slug": "tight-grotesk",
+		"name": "Tight Grotesk",
+		"desc": "Big, bold sans-serif with the letters almost touching.",
+		"prompt": "Style the main headline as tight grotesk type: a neutral sans-serif at weight 800, very large, with letter-spacing around -0.07em so the letters almost touch, and line-height around 0.95, in near-black on a plain background. Do not add effects, and keep body text at normal spacing."
+	},
+	{
+		"slug": "condensed-caps",
+		"name": "Condensed Caps",
+		"desc": "Tall, narrow capitals that fill the space like a poster.",
+		"prompt": "Style the main headline as condensed caps: a narrow, extra-bold sans-serif such as Anton, uppercase through text-transform, very large, with a line-height around 0.9 and no extra letter-spacing, in one solid color. Let it fill the width of its column like a poster, and keep body text in a normal width."
+	},
+	{
+		"slug": "giant-wordmark",
+		"name": "Giant Wordmark",
+		"desc": "A name as wide as the page, cut off by its lower edge.",
+		"prompt": "End the page with a giant wordmark in the footer: the product name in a bold, tight sans-serif, scaled to the full width of the page, with its lower part cut off by the bottom edge. Put the footer links above it, and hide it from screen readers, since the name is already on the page."
+	},
+	{
+		"slug": "mono-label",
+		"name": "Mono Label",
+		"desc": "Small capitals in a code font, often above a headline.",
+		"prompt": "Style the small label above each section heading as a mono label: a monospace font such as Geist Mono at about 13px and weight 500, uppercase through text-transform, letter-spacing 0.06em, in a muted color with a small solid square before it. Keep it on one line."
+	},
+	{
+		"slug": "pixel-type",
+		"name": "Pixel",
+		"desc": "Letters built from small squares, like on an early screen.",
+		"prompt": "Style the main headline as pixel type: a bitmap-style font such as Geist Pixel or Press Start 2P, large enough to see every square, in one flat color with crisp edges and a hard shadow in the accent color, moved exactly one square down and to the right, with no blur. Use a clean sans-serif for all other text so it looks modern and not like an old game."
+	},
+	{
+		"slug": "led-text",
+		"name": "LED",
+		"desc": "Lit dots on a dark display board.",
+		"prompt": "Style the word as an LED display: letters made of round, glowing dots in the accent color on a dark rounded panel, with the unlit dots of the same even grid faintly visible. Use a simple letter shape of five by seven dots, keep the glow small, and give the word an accessible label."
+	},
+	{
+		"slug": "particle-text",
+		"name": "Particles",
+		"desc": "Letters of tiny dots that drift apart.",
+		"prompt": "Style the main headline as particle text: bold letters made of hundreds of tiny round dots in the accent color, packed tightly at the left and drifting off up and to the right toward the end of the word, smaller and further apart as they go, with a few dark ones among them. Keep it still, keep every letter readable, and draw it as an inline SVG with an accessible label."
+	},
+	{
+		"slug": "ascii-text",
+		"name": "ASCII",
+		"desc": "Letters built from the characters of a code font.",
+		"prompt": "Style the word as ASCII art: large bold letters built from small characters of a monospace font on an even grid, dense ones such as @, # and % in the accent color inside, and light ones such as +, = and . in a lighter tint along the edges. Hide the characters from screen readers, give the word one accessible label, and keep it on one line."
+	},
+	{
+		"slug": "marquee-text",
+		"name": "Marquee",
+		"desc": "Letters lined with light bulbs, like a theater sign.",
+		"prompt": "Style the word as a marquee sign: thick, dark block letters with a bright edge in the accent color, a darker solid side that gives them depth, and a row of small, evenly spaced, glowing cream bulbs along the middle of every stroke. Keep the bulbs still and all lit, and give the word an accessible label."
+	},
+	{
+		"slug": "glow-text",
+		"name": "Glow",
+		"desc": "Thin bright lines with colored light around them, like neon.",
+		"prompt": "Style the main headline as glow text on a near-black panel: thin, rounded letters drawn as single nearly white tubes, with two layers of blurred light in one accent color, a tight bright one and a wide faint one. Keep the tubes sharp, and let nothing else on the screen glow."
+	},
+	{
+		"slug": "chrome-text",
+		"name": "Chrome",
+		"desc": "Polished metal with a dark line where the light breaks.",
+		"prompt": "Style the main headline as chrome text: a wide, heavy sans-serif with a polished, beveled edge, and a face that is bright at the top, breaks at a sharp, wavy near-black horizon in the middle, and fades through a warm accent reflection back to white. Add a dark edge and one or two small sparkles, and use it on one or two short words only."
+	},
+	{
+		"slug": "bubble-text",
+		"name": "Bubble",
+		"desc": "Puffy, shiny letters like blown-up balloons.",
+		"prompt": "Style the main headline as bubble text: fat, rounded letters that touch, in one bright color, puffed up with a soft dark shade along the lower inside edges and thin white highlights along the upper left edges. Keep the light in the same place on every letter and the background plain."
+	},
+	{
+		"slug": "glass-text",
+		"name": "Frosted Glass",
+		"desc": "See-through letters that blur the shapes behind them.",
+		"prompt": "Style the main headline as frosted glass: large, bold letters over a few solid colored circles, filled with a blurred and lighter copy of what lies behind them, with a fine white edge and a soft shadow underneath. Keep enough contrast between the letters and the background to read them."
+	},
+	{
+		"slug": "reeded-glass-text",
+		"name": "Reeded Glass",
+		"desc": "The word behind a sheet of ribbed glass.",
+		"prompt": "Show the main headline behind reeded glass: bold letters split into narrow vertical strips, each strip a slightly stretched view of what is behind it, with a fine light edge and a soft shade on every rib. Keep the ribs even and the shift small enough to read the word, and draw it as an inline SVG with an accessible label."
+	},
+	{
+		"slug": "liquid-text",
+		"name": "Liquid",
+		"desc": "Wavy letters that melt together, with loose drops.",
+		"prompt": "Style the main headline as liquid text: heavy letters in one dark color with soft, wavy outlines, as if seen through moving water, a few spots where neighbors nearly melt together, thin highlights along their upper left edges, and some small round drops beside them. Draw it as an inline SVG with an accessible label, keep it still, and keep the word easy to read."
+	},
+	{
+		"slug": "drip-text",
+		"name": "Drip",
+		"desc": "Paint runs down from the lower edge of the letters.",
+		"prompt": "Style the main headline as dripping paint: heavy letters in one flat color with drips of different lengths running straight down from their lower edges, each with a soft curve where it starts and a round drop with a small highlight at its end. Put the drips only where a letter touches the baseline, and keep the letters themselves clean."
+	},
+	{
+		"slug": "outline-text",
+		"name": "Outline",
+		"desc": "Only the edges of the letters are drawn.",
+		"prompt": "Style one word of the main headline as outline text: a heavy sans-serif with a thin, even outline in the text color and an inside that matches the background, next to solid words in the same font. Use -webkit-text-stroke with paint-order: stroke fill, so that no lines show inside the letters."
+	},
+	{
+		"slug": "inline-text",
+		"name": "Inline",
+		"desc": "A thin light line runs inside heavy letters.",
+		"prompt": "Style the main headline as inline type: heavy, dark block letters with straight ends and one thin line in the background color running along the middle of every stroke, like an old shop sign. Keep the line the same width everywhere, use it only at large sizes, and use a typeface with a built-in inline if there is one."
+	},
+	{
+		"slug": "contour-text",
+		"name": "Contour",
+		"desc": "Thin lines repeat the shape of the word around it.",
+		"prompt": "Style the main headline with contour lines: solid dark, bold letters with three thin outlines in the accent color around them, evenly spaced, each following the shape of the whole word like the lines on a map. Use stacked strokes with round joins behind the letters, and leave clear space between the letters and the first line."
+	},
+	{
+		"slug": "varsity-text",
+		"name": "Varsity",
+		"desc": "Arched slab letters with a double outline, like a college jersey.",
+		"prompt": "Style the word as varsity lettering: heavy slab-serif capitals bent into an arch, filled with the accent color, then a band in the background color and a dark outer outline, both even around the whole word, with sharp corners. Draw it as an inline SVG with an accessible label, and use it for a short name only."
+	},
+	{
+		"slug": "vector-text",
+		"name": "Vector",
+		"desc": "Outlines with their points and handles, as in a drawing app.",
+		"prompt": "Style the main headline as a vector drawing: high-contrast serif letters with a thin dark outline and a very light fill, small square points in the accent color wherever the outline turns, and a few curve handles ending in dots, as in a design tool. Draw it as an inline SVG with an accessible label, and keep the points small."
+	},
+	{
+		"slug": "pencil-text",
+		"name": "Pencil",
+		"desc": "Letters sketched and shaded with a soft pencil.",
+		"prompt": "Style the main headline as a pencil drawing: bold letters with a thin graphite outline drawn twice, slightly off, and filled with close, slanted pencil strokes that get denser toward the bottom. Leave faint ruled guide lines running past the word, use only graphite gray with a light grain, and draw it as an inline SVG with an accessible label."
+	},
+	{
+		"slug": "scribble-text",
+		"name": "Scribble",
+		"desc": "Shaky outlines filled in with quick pen strokes.",
+		"prompt": "Style the main headline as a scribble: uneven, hand-cut letters with a slightly shaky dark outline drawn twice, filled with loose, slanted zigzag pen strokes in the accent color that leave small gaps. Draw it as an inline SVG with an accessible label, and keep the outlines clear enough to read."
+	},
+	{
+		"slug": "chalk-text",
+		"name": "Chalk",
+		"desc": "Dusty white letters on a blackboard.",
+		"prompt": "Style the main headline as chalk: hand-written off-white letters on a dark board, with slightly rough edges and small gaps where the board shows through, and one uneven chalk line underneath. Make the texture with an SVG turbulence filter, and keep it light enough to read every letter."
+	},
+	{
+		"slug": "watercolor-text",
+		"name": "Watercolor",
+		"desc": "Thin washes of paint that gather at the edges.",
+		"prompt": "Style the main headline as watercolor: soft, rounded letters in see-through washes of the accent color, uneven inside, with slightly wobbly outlines and a darker line where the paint dried at the edge. Add a few small splashes beside it, make the texture with an SVG turbulence filter, and keep the color strong enough to read."
+	},
+	{
+		"slug": "fuzzy-text",
+		"name": "Fuzzy",
+		"desc": "Furry letters covered in short, loose hairs.",
+		"prompt": "Style the word as fuzzy text: fat, rounded letters covered in short, slightly curved hairs that stick out past the edges and lean down a little, in about five shades of one color, light on top and dark below. Draw it as an inline SVG with an accessible label, and keep the background plain."
+	},
+	{
+		"slug": "inset-text",
+		"name": "Inset",
+		"desc": "Letters that look pressed into the surface.",
+		"prompt": "Style the main headline as inset text, as if pressed into the page: fill the letters with a dark shade of the background color through background-clip: text, make the text itself transparent, and add one small light text-shadow just below it, so the upper edges look shaded and the lower edges catch the light. Use heavy letters, and keep them dark enough to read."
+	},
+	{
+		"slug": "emboss-text",
+		"name": "Emboss",
+		"desc": "Letters raised out of the page by light and shadow.",
+		"prompt": "Style the main headline as embossed text: letters in exactly the color of the background, raised only by a soft light edge at the upper left and a soft shadow at the lower right. The contrast is low, so use it for one large decorative word and repeat important text in a plain color."
+	},
+	{
+		"slug": "cutout-text",
+		"name": "Cutout",
+		"desc": "Letters cut out of the page, with color underneath.",
+		"prompt": "Style the main headline as a paper cutout: letters that look cut out of the page, showing a flat layer of the accent color underneath, with a soft inner shadow along their upper and left edges. Add no outline and no outer shadow, and use heavy letters so the shadow has room."
+	},
+	{
+		"slug": "sticker-text",
+		"name": "Sticker",
+		"desc": "One solid shape with a white border, like a cut-out sticker.",
+		"prompt": "Style the main headline as a sticker: heavy white letters on one solid shape in the accent color that follows the outline of the whole word, a thin white border around that, a small soft shadow under it, and a tilt of about 4 degrees. Use stacked strokes with round line joins behind the letters so the shape has no gaps."
+	},
+	{
+		"slug": "patch-text",
+		"name": "Patch",
+		"desc": "Stitched letters on a cloth badge.",
+		"prompt": "Style the word as an embroidered patch: a long, fully rounded badge in the accent color with a fine cloth texture, a thick stitched border in a darker shade, and bold cream letters filled with fine diagonal thread lines. Keep it flat with no heavy shadow, and use it once, as a badge."
+	},
+	{
+		"slug": "label-tape",
+		"name": "Label Tape",
+		"desc": "Raised white letters on a strip of plastic tape.",
+		"prompt": "Style the word as label maker tape: a strip in the accent color with zigzag cut ends and a faint shine along its upper edge, tilted about 3 degrees, with bold white capitals, letter-spacing around 0.16em and a tiny shadow so they look raised. Keep the strip one line high, and use it for short labels."
+	},
+	{
+		"slug": "keycap-text",
+		"name": "Keycaps",
+		"desc": "Each letter sits on its own keyboard key.",
+		"prompt": "Style the word as keycaps: each letter centered on its own dark keyboard key, a rounded top on a darker base that shows mostly below it, with off-white letters. Make the last key the accent color and let one key sit a little lower, as if it is held down. Keep the keys the same size with small gaps, and give the whole word one accessible label."
+	},
+	{
+		"slug": "ransom-note",
+		"name": "Ransom Note",
+		"desc": "Each letter is torn out of a different magazine.",
+		"prompt": "Style the word as a ransom note: each letter on its own scrap of paper with torn edges, with a different typeface, a different background from a small set of white, gray, black and the accent color, a slight tilt of its own and a small shadow. Overlap the scraps slightly, and give the whole word one accessible label."
+	},
+	{
+		"slug": "long-shadow-text",
+		"name": "Long Shadow",
+		"desc": "A long diagonal shadow that runs to the edge.",
+		"prompt": "Give the main headline a long shadow: bold white letters on a rounded panel in the accent color, with a solid shadow in a darker shade that runs down to the right at 45 degrees until the edge of the panel cuts it off. Keep the edges of the shadow sharp, with no blur and no fade."
+	},
+	{
+		"slug": "isometric-text",
+		"name": "Isometric",
+		"desc": "The word lies at an angle, like a solid block.",
+		"prompt": "Style the main headline as isometric text: bold capitals laid flat on an isometric plane, falling to the right, with a top face in the accent color, a thin light edge, and a solid side straight below it in two darker shades. Draw it as an inline SVG with an accessible label, and use no perspective."
+	},
+	{
+		"slug": "bulge-text",
+		"name": "Bulge",
+		"desc": "The word swells in the middle, as if behind a lens.",
+		"prompt": "Style the word as a bulge: heavy letters in the accent color that swell in the middle as if seen through a lens, over a fine gray grid whose lines bend with them. Keep the outer letters nearly normal, use no shading, and draw it as an inline SVG with an accessible label."
+	},
+	{
+		"slug": "low-poly-text",
+		"name": "Low Poly",
+		"desc": "Letters made of flat triangles in many shades.",
+		"prompt": "Style the main headline as low poly text: bold capitals filled with a mesh of flat triangles in about six shades, from a deep brown through the accent color to a pale tint, lit from the upper left so the mesh looks folded, and clipped sharply to the letters. Use no outlines or gradients inside the triangles, and draw it as an inline SVG with an accessible label."
+	},
+	{
+		"slug": "bauhaus-text",
+		"name": "Bauhaus",
+		"desc": "Letters built from circles, triangles and bars, one per tile.",
+		"prompt": "Style the word as Bauhaus lettering: four square tiles in a row, each with one letter built from a few basic shapes, such as triangles, half circles and straight bars, in flat black, cream, gray and two tints of one accent color. Use no gradients or outlines, and draw it as an inline SVG with an accessible label."
+	},
+	{
+		"slug": "striped-text",
+		"name": "Stripes",
+		"desc": "Letters made only of horizontal bars that get thicker.",
+		"prompt": "Style the main headline as striped text: bold capitals made only of horizontal bars, about nine from top to bottom, thin at the top and thicker toward the bottom, in one dark color. Cut the bars sharply at the edges of the letters with background-clip: text, and use it only at large sizes."
+	},
+	{
+		"slug": "glitch-text",
+		"name": "Glitch",
+		"desc": "Slices of the word are pushed out of place.",
+		"prompt": "Style the main headline as glitch text: bold capitals cut into horizontal slices, two of them pushed sideways by a few pixels, with a copy in the accent color showing beside those two only. Keep it still, with no flicker, leave most of the word in place so it is easy to read, and hide the copies from screen readers."
+	},
+	{
+		"slug": "stencil-text",
+		"name": "Stencil",
+		"desc": "Letters with gaps, sprayed through a cut-out sheet.",
+		"prompt": "Style the main headline as stencil text: heavy capitals cut by narrow gaps, as if sprayed through a cardboard stencil, in one dark color, with a little fine overspray around the edges. Use a font made for it, such as Saira Stencil One, so the gaps are where a real stencil needs them, and keep the specks small so the word stays clear."
+	},
+	{
+		"slug": "stamp-text",
+		"name": "Stamp",
+		"desc": "Worn ink from a rubber stamp, with a double ring.",
+		"prompt": "Style the word as a rubber stamp: slab-serif capitals in one ink color on a clear band across a double ring, with a line above and below the word and a few small stars in the ring, turned about 7 degrees, with worn patches where the ink is missing. Use the same color and texture for all of it, and keep the word readable."
+	},
+	{
+		"slug": "halftone-text",
+		"name": "Halftone",
+		"desc": "Solid letters that break up into printed dots.",
+		"prompt": "Style the main headline as halftone text: an extra-bold sans-serif in the accent color, solid at the left and breaking up into a regular grid of round dots that shrink toward the right, done with an SVG dot pattern as a CSS mask. Use large type, and keep the dots big enough that each word is still easy to read."
+	},
+	{
+		"slug": "misprint-text",
+		"name": "Misprint",
+		"desc": "The color has slipped away from the outline.",
+		"prompt": "Style the main headline as a misprint: bold letters with a clean dark outline, and two flat color layers, the accent color and a pale tint of it, each moved a few pixels in opposite directions, as if the print went wrong. Use the same shift for every letter, do not blur anything, and add one small registration mark beside it."
+	},
+	{
+		"slug": "overprint-text",
+		"name": "Overprint",
+		"desc": "Letters overlap, and turn darker where the inks cross.",
+		"prompt": "Style the main headline as overprint text: heavy capitals set so tight that they overlap, in two flat colors by turns, the accent color and a lighter tint of it, and darker wherever two letters cross, like transparent inks. Use mix-blend-mode: multiply on a light background, and keep the overlaps narrow enough to read the word."
+	}
+]

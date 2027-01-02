@@ -10,6 +10,7 @@ describe("currentSiteLink", () => {
 	it("marks the listing pages, motion details, and a comparison", () => {
 		expect(currentSiteLink("/styles")).toBe("/styles");
 		expect(currentSiteLink("/styles/glassmorphism")).toBe("/styles");
+		expect(currentSiteLink("/text")).toBe("/text");
 		expect(currentSiteLink("/transitions")).toBe("/transitions");
 		expect(currentSiteLink("/transitions/crossfade")).toBe("/transitions");
 		expect(currentSiteLink("/styles/quick-view")).toBe("/styles");

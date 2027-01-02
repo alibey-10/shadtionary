@@ -10,18 +10,18 @@ export function CopyButton({
 	className?: string;
 	children: React.ReactNode;
 }) {
-	const [state, setState] = React.useState<"idle" | "copied" | "failed">(
-		"idle",
+	const [done, setDone] = React.useState<{ text: string; ok: boolean } | null>(
+		null,
 	);
 
 	React.useEffect(() => {
-		if (state === "idle") return;
-		const id = setTimeout(() => setState("idle"), 1800);
+		if (!done) return;
+		const id = setTimeout(() => setDone(null), 1800);
 		return () => clearTimeout(id);
-	}, [state]);
+	}, [done]);
 
-	const said =
-		state === "idle" ? "" : state === "copied" ? "Copied" : "Could not copy";
+	// It may get another text meanwhile, which is not copied yet.
+	const said = done?.text !== text ? "" : done.ok ? "Copied" : "Could not copy";
 	return (
 		<>
 			<button
@@ -30,9 +30,9 @@ export function CopyButton({
 				onClick={async () => {
 					try {
 						await navigator.clipboard.writeText(text);
-						setState("copied");
+						setDone({ text, ok: true });
 					} catch {
-						setState("failed");
+						setDone({ text, ok: false });
 					}
 				}}
 			>
