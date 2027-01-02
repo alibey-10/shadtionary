@@ -190,6 +190,10 @@ html:has([data-stuck]) .siteglass:not([data-stuck] > *) {
 	width: 18px;
 	height: 18px;
 }
+.sitehead-stars {
+	color: var(--pl-ink-soft);
+	font-variant-numeric: tabular-nums;
+}
 .sitehead-icon {
 	display: grid;
 	place-items: center;
@@ -267,7 +271,7 @@ html:has([data-stuck]) .siteglass:not([data-stuck] > *) {
 .finder {
 	--short: 134px;
 	/* What the rest of the header takes: it stops growing where the room ends. */
-	--taken: 855px;
+	--taken: 905px;
 	--widen: 0.38s cubic-bezier(0.3, 0.45, 0.15, 1);
 	position: relative;
 	flex: 0 1 var(--short);

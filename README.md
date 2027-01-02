@@ -99,6 +99,8 @@ The search works without any setup. To let AI read the descriptions that the wor
 
 On Cloudflare the key is a secret, not a file: `bunx wrangler secret put OPENROUTER_API_KEY`. It stays on the server, `.env` is ignored by git, and `wrangler.jsonc` limits how often each visitor may ask. Descriptions sent to OpenRouter are limited to providers that do not collect them.
 
+The star count in the header needs no setup either. GitHub may refuse servers that share an address; then the browser asks instead. To always have the number in the page from the start, add a GitHub token without any permissions as `GITHUB_TOKEN`, in the same two places.
+
 ---
 
 <div align="center">

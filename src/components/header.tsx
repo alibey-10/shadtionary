@@ -13,6 +13,8 @@ import { SiteGlass } from "@/components/site-glass";
 import { SiteSearch } from "@/components/site-search";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { urls } from "@/contstants/urls";
+import { useStars } from "@/hooks/use-stars";
+import { formatStars } from "@/lib/stars";
 
 export const siteLinks = [
 	{ to: "/", label: "Components" },
@@ -62,7 +64,7 @@ export function SocialLinks() {
 	);
 }
 
-function HeaderTools() {
+function HeaderTools({ stars }: { stars: number | null }) {
 	return (
 		<>
 			<a
@@ -73,6 +75,12 @@ function HeaderTools() {
 			>
 				<HugeiconsIcon icon={GithubIcon} size={18} strokeWidth={2} />
 				<span>GitHub</span>
+				{stars === null ? null : (
+					<span className="sitehead-stars">
+						{formatStars(stars)}
+						<span className="sr-only"> stars</span>
+					</span>
+				)}
 			</a>
 			<a
 				href={urls.x}
@@ -140,7 +148,8 @@ function SiteNavLink({
 	);
 }
 
-export function Header() {
+export function Header({ stars: served }: { stars: number | null }) {
+	const stars = useStars(served);
 	const [menuOpen, setMenuOpen] = React.useState(false);
 	const menu = React.useRef<HTMLDivElement>(null);
 	const menuButton = React.useRef<HTMLButtonElement>(null);
@@ -188,7 +197,7 @@ export function Header() {
 				</div>
 				<SiteSearch />
 				<div className="sitehead-tools">
-					<HeaderTools />
+					<HeaderTools stars={stars} />
 				</div>
 				<div ref={menu} className="sitehead-menu">
 					<button
@@ -208,7 +217,7 @@ export function Header() {
 					<div id="site-menu" className="sitehead-sheet" hidden={!menuOpen}>
 						<SiteNav current={current} onChoose={() => setMenuOpen(false)} />
 						<div className="sitehead-tools">
-							<HeaderTools />
+							<HeaderTools stars={stars} />
 						</div>
 					</div>
 				</div>
