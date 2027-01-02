@@ -74,7 +74,6 @@ function HeaderTools() {
 				<HugeiconsIcon icon={GithubIcon} size={18} strokeWidth={2} />
 				<span>GitHub</span>
 			</a>
-			<ThemeToggle />
 			<a
 				href={urls.x}
 				target="_blank"
@@ -84,6 +83,7 @@ function HeaderTools() {
 			>
 				<HugeiconsIcon icon={NewTwitterIcon} strokeWidth={2} />
 			</a>
+			<ThemeToggle />
 		</>
 	);
 }

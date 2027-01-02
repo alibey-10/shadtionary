@@ -705,10 +705,15 @@
 	width: clamp(140px, 15cqw, 260px);
 	text-align: center;
 }
+/* Leaf parts only explain: lighter weight and softer ink than parts that zoom. */
 .pl-lb.sub b {
 	display: block;
 	font-size: clamp(15px, 0.95cqw, 17px);
 	line-height: 1.25;
+	font-weight: var(--pl-weight-label);
+	color: var(--pl-ink-soft);
+}
+.pl-lb.sub[data-zooms] b {
 	font-weight: var(--pl-weight-title);
 	color: var(--pl-ink);
 }
