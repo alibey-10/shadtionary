@@ -32,7 +32,7 @@ Use a sidebar when people **move between the same few areas all day**:
 - **Documentation** — all pages in groups
 - **Chat and mail** — channels or folders with a count of what is new
 
-Avoid a sidebar when the site has only a few pages (use a navigation bar), when the panel is needed only for a moment (use a sheet), or when people switch between views of one thing (use tabs).
+Avoid a sidebar when the site has only a few pages (use a navbar), when the panel is needed only for a moment (use a sheet), or when people switch between views of one thing (use tabs).
 
 **On a phone** there is no room for a column, so the links usually move behind a menu button and open in a sheet. **When it is made narrow**, only the icons stay, so each one needs its name in a tooltip. **Groups** help once there are more than about seven links.
 

@@ -32,7 +32,7 @@ Use a command palette when people **do many different things and want to be fast
 - **Tools for writing and code** — hundreds of commands in one place
 - **Learning shortcuts** — each command shows its keys
 
-Avoid a command palette when the site has only a few pages (use a navigation bar), when people search through content such as products (use a search bar), or as the only way to do something, because many people never find it.
+Avoid a command palette when the site has only a few pages (use a navbar), when people search through content such as products (use a search bar), or as the only way to do something, because many people never find it.
 
 **Before you type**, show what people use most, not an empty box. **Other words** should work too, so that "night" also finds dark mode. **On a phone** there is no shortcut, so it needs a button.
 

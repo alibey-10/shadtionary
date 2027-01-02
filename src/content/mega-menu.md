@@ -29,7 +29,7 @@ Use a mega menu when **a shop has many groups of products**:
 - **Do-it-yourself stores** — tools, paint and garden
 - **Supermarkets** — fresh, frozen and drinks
 
-Avoid a mega menu when all links fit in one row (use a navigation bar), when its items run an action (use a dropdown menu), or on phones, where there is no room for columns (use a hamburger menu).
+Avoid a mega menu when all links fit in one row (use a navbar), when its items run an action (use a dropdown menu), or on phones, where there is no room for columns (use a hamburger menu).
 
 **Wait a moment** before it opens on hover, or it jumps out at everyone who passes by. **Give each column a heading.** **Name groups the way buyers do**, not the way the stock list does.
 

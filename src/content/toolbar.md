@@ -28,7 +28,7 @@ Use a toolbar when people **use the same few tools all the time**:
 - **Maps and pictures** — zoom, turn and crop
 - **Whiteboards** — a floating row at the bottom
 
-Avoid a toolbar when the buttons lead to pages (use a navigation bar), when only one of a few options is chosen (use a toggle group), or for more than about twelve tools (use a menubar).
+Avoid a toolbar when the buttons lead to pages (use a navbar), when only one of a few options is chosen (use a toggle group), or for more than about twelve tools (use a menubar).
 
 **Every icon needs a name** in a tooltip, with its shortcut. **Keep the order**, because hands remember places. **When it gets too narrow**, move the last tools into a menu with three dots.
 

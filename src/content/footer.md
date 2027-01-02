@@ -1,6 +1,6 @@
 A footer is the block at the bottom of every page, with links to the rest of the site, contact details and legal pages.
 
-People scroll there on purpose when they look for something small, such as an address or a job. It is the counterpart of the [Site Header](/content/site-header), with room for everything that does not fit there.
+People scroll there on purpose when they look for something small, such as an address or a job. It is the counterpart of the [Navbar](/content/navbar), with room for everything that does not fit there.
 
 ## Also known as
 
@@ -15,7 +15,7 @@ People scroll there on purpose when they look for something small, such as an ad
 | Part | Role |
 |------|------|
 | **Footer** (Root) | The whole block at the bottom |
-| **Brand** | Logo or name of the site |
+| **Logo** | Logo or name of the site |
 | **Link group** | One column of related links |
 | **Group title** | Names the links below it |
 | **Social links** | Icons that lead to the site on other platforms |

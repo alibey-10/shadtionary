@@ -206,10 +206,10 @@ export function Gallery() {
 
 	return (
 		<div className="sc sc-gal">
-			<div data-p="navigation-bar" className="nb">
-				<b>Updraft</b>
-				<div data-s="Nav list" className="links">
-					<span data-s="Nav item">Shop</span>
+			<div data-p="navbar" className="nb">
+				<b data-s="Logo">Updraft</b>
+				<div data-s="Nav links" className="links">
+					<span data-s="Nav link">Shop</span>
 					<span>Lessons</span>
 					<span className="on">Gallery</span>
 					<span>Club</span>
@@ -405,7 +405,7 @@ export function Gallery() {
 							>
 								<div
 									className="gcard-media"
-									data-s={i === 0 ? "Media" : undefined}
+									data-s={i === 0 ? "Image" : undefined}
 									data-side={i === 0 ? "top" : undefined}
 								>
 									<Photo of={card.of} at={card.at} />
@@ -434,7 +434,7 @@ export function Gallery() {
 										<button
 											type="button"
 											className="gcard-save"
-											data-s={i === 0 ? "Action" : undefined}
+											data-s={i === 0 ? "Action button" : undefined}
 											data-side={i === 0 ? "right" : undefined}
 											aria-pressed={isSaved}
 											aria-label={

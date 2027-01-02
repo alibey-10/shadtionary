@@ -3,7 +3,7 @@ import styles from "@/contstants/styles.json";
 import transitions from "@/contstants/transitions.json";
 import { CONTENT_SIGNAL } from "./ai-crawlers";
 import { RENAMED } from "./motion-urls";
-import { RENAMED_ENTRIES } from "./renamed-entries";
+import { MOVED_COMPARISONS, RENAMED_ENTRIES } from "./renamed-entries";
 
 export const CANONICAL_HOST = "shadtionary.com";
 export const CANONICAL_ORIGIN = `https://${CANONICAL_HOST}`;
@@ -106,10 +106,13 @@ function canonicalMotionPathname(pathname: string): string | null {
 	return found.slug !== segment ? `/transitions/${found.slug}` : null;
 }
 
-/** The new address of an entry that had another name. */
-function renamedEntryPathname(pathname: string): string | undefined {
-	const slug = /^\/content\/([^/]+)$/.exec(pathname)?.[1];
-	const now = slug && RENAMED_ENTRIES[slug];
+/** The new address of an entry or a comparison that had another name. */
+function renamedPathname(pathname: string): string | undefined {
+	const [, kind, slug] =
+		/^\/(content|comparison)\/([^/]+)$/.exec(pathname) ?? [];
+	if (!slug) return undefined;
+	if (kind === "comparison") return MOVED_COMPARISONS[slug];
+	const now = RENAMED_ENTRIES[slug];
 	return now && `/content/${now}`;
 }
 
@@ -135,7 +138,7 @@ export function getSeoRedirect(request: Request): Response | null {
 	const newPath = wasQuickView
 		? `/${view}/quick-view`
 		: (canonicalMotionPathname(normalizedPath) ??
-			renamedEntryPathname(normalizedPath));
+			renamedPathname(normalizedPath));
 
 	if (!needsHttps && !needsApex && !needsSlashStrip && !newPath) {
 		return null;

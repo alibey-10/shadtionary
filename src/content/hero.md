@@ -20,7 +20,7 @@ It answers two questions within seconds: what is this, and what can I do here? H
 | **Subheadline** | One or two sentences that explain the headline |
 | **Primary button** | The one thing you most want people to do, in a strong color |
 | **Secondary button** | A quieter choice beside it, such as See prices |
-| **Media** | Picture, video or screenshot of the product |
+| **Hero image** | Picture, video or screenshot of the product |
 
 ## Common use cases
 

@@ -232,10 +232,10 @@ export function Shop() {
 				</button>
 			</div>
 			<div data-p="store-header" data-ay=".22" className="hd">
-				<b data-s="Brand" className="brand">
+				<b data-s="Logo" className="brand">
 					Updraft
 				</b>
-				<div data-s="Navbar" className="slot">
+				<div data-s="Nav links" className="slot">
 					{/* biome-ignore lint/a11y/noStaticElementInteractions: Escape shuts the menu from the trigger button */}
 					<div
 						data-p="mega-menu"
@@ -289,8 +289,9 @@ export function Shop() {
 						</div>
 					</div>
 				</div>
-				<div data-s="Actions" className="acts">
+				<div className="acts">
 					<label
+						data-s="Search bar"
 						data-p="product-search"
 						data-ax=".96"
 						data-ay="1.16"
@@ -557,7 +558,7 @@ export function Shop() {
 							<span data-in-s="Label">Add to bag, ${SIZES[size].price}</span>
 						</button>
 					</div>
-					<div data-p="product-faq" data-ay=".362" className="acc">
+					<div data-p="faq-accordion" data-ay=".362" className="acc">
 						{FAQ.map(([q, a], i) => (
 							<div
 								key={q}
@@ -575,7 +576,7 @@ export function Shop() {
 								>
 									{q}
 									<svg
-										data-s={i === 1 ? "Indicator" : undefined}
+										data-s={i === 1 ? "Trigger icon" : undefined}
 										data-side="right"
 										viewBox="0 0 14 14"
 										width="15"

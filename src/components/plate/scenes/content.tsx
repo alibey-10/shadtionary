@@ -518,7 +518,7 @@ function LightboxPart() {
 					aria-label="Photo viewer"
 					tabIndex={-1}
 				>
-					<div data-s="Media" className="media">
+					<div data-s="Image" className="media">
 						<Photo of={ALBUM[shot][0]} />
 					</div>
 					<span data-s="Counter" className="ctr" aria-live="polite">

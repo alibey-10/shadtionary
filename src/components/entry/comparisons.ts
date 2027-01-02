@@ -66,8 +66,7 @@ export function subjectsOf(comparison: Comparison) {
 
 /** Drawn far wider than tall, so they need all the width there is. */
 const WIDE = new Set([
-	"site-header",
-	"navigation-bar",
+	"navbar",
 	"marquee",
 	"logo-cloud",
 	"alert",

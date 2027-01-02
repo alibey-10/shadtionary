@@ -293,7 +293,7 @@ function BulkPart() {
 					<Icon of="cross" size={13} />
 				</button>
 				<button
-					data-s="Action"
+					data-s="Action button"
 					data-side="bottom"
 					type="button"
 					className="gap"

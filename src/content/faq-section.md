@@ -1,6 +1,6 @@
 An FAQ section is a list of common questions with their answers, usually near the end of a page. FAQ is short for frequently asked questions.
 
-It clears up the last doubts before people buy or sign up. The questions often open and close, and that part is an [Accordion](/content/accordion). A few short answers can just as well stay open.
+It clears up the last doubts before people buy or sign up. The questions often open and close, and that part is an [FAQ Accordion](/content/faq-accordion). A few short answers can just as well stay open.
 
 ## Also known as
 
@@ -16,9 +16,7 @@ It clears up the last doubts before people buy or sign up. The questions often o
 |------|------|
 | **FAQSection** (Root) | The whole block of questions |
 | **Heading** | Short title, such as Common questions |
-| **Question** | What people ask, in their own words |
-| **Answer** | A short reply, right below its question |
-| **Indicator** | Plus or minus sign that shows whether the answer is open |
+| **FAQ accordion** | The list of questions that open and close, with their answers |
 | **Contact link** | Where to ask if your question is not in the list |
 
 ## Common use cases

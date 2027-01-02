@@ -143,7 +143,7 @@ function Lesson() {
 				Learn to fly in a day
 			</b>
 			<p>Small groups, every Saturday.</p>
-			<button data-s="Action" type="button">
+			<button data-s="CTA button" type="button">
 				Book a lesson
 			</button>
 		</>
@@ -164,7 +164,7 @@ export function Layouts() {
 					<span>The picture runs to both edges, the words do not</span>
 				</div>
 				<div data-p="full-bleed" data-ay=".3" className="bleed lay-edge">
-					<div data-s="Media" className="bleed-pic">
+					<div data-s="Image" className="bleed-pic">
 						<Photo of="clubDay" wide />
 					</div>
 					<div data-s="Container" data-side="left" className="bleed-text">
@@ -183,7 +183,7 @@ export function Layouts() {
 					<div data-s="Content" className="split-text">
 						<Lesson />
 					</div>
-					<div data-s="Media" className="split-pic">
+					<div data-s="Image" className="split-pic">
 						<Photo of="clubDay" />
 					</div>
 				</div>
@@ -198,13 +198,10 @@ export function Layouts() {
 					{STEPS.map((step, i) => (
 						<div
 							key={step.title}
-							data-s={["Row", "Flipped row"][i]}
+							data-s={["Row", "Reversed row"][i]}
 							className="zig-row"
 						>
-							<div
-								data-s={i === 2 ? "Row media" : undefined}
-								className="zig-pic"
-							>
+							<div data-s={i === 2 ? "Image" : undefined} className="zig-pic">
 								<Photo of={step.of} />
 							</div>
 							<div
@@ -225,7 +222,7 @@ export function Layouts() {
 					<span>Sized boxes arranged by importance</span>
 				</div>
 				<div data-p="bento-grid" className="bento" data-ay=".18">
-					<div data-s="Cell media" className="c1">
+					<div data-s="Image" className="c1">
 						<Photo of="firstLight" />
 					</div>
 					<div className="c2">
@@ -233,7 +230,7 @@ export function Layouts() {
 							Photo of the week
 						</b>
 						<p
-							data-s="Cell content"
+							data-s="Description"
 							data-side="top"
 							data-ax=".85"
 							data-ay="-.05"
@@ -254,10 +251,10 @@ export function Layouts() {
 
 			<section className="lay-sec lay-next">
 				<div className="lay-h">
-					<b>Masonry layout</b>
+					<b>Masonry grid</b>
 					<span>Mixed-height columns packed with even gaps</span>
 				</div>
-				<div data-p="masonry-layout" className="mas" data-ay=".08">
+				<div data-p="masonry-grid" className="mas" data-ay=".08">
 					{MASONRY.map((col, c) => (
 						<div
 							key={col[0].kind === "photo" ? col[0].title : col[0].meta}
@@ -297,7 +294,7 @@ export function Layouts() {
 											<div
 												className="mas-img"
 												style={{ height: item.h }}
-												data-s={c === 0 && i === 0 ? "Item media" : undefined}
+												data-s={c === 0 && i === 0 ? "Image" : undefined}
 												data-side={c === 0 && i === 0 ? "left" : undefined}
 												data-ax={c === 0 && i === 0 ? ".04" : undefined}
 												data-ay={c === 0 && i === 0 ? ".35" : undefined}

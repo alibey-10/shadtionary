@@ -16,10 +16,10 @@ Use one card per item, such as a product, an article or a person, so people can 
 | **Header** | Top part that holds the title and short text |
 | **Title** | The name of the thing the card is about |
 | **Description** | A line or two of detail under the title |
-| **Action** | Button or small menu for this one card |
+| **Action button** | Button or small menu for this one card |
 | **Content** | The main part: text, numbers or a form |
 | **Footer** | Bottom row for a price, a date or extra buttons |
-| **Media** | Photo or video, often across the top of the card |
+| **Image** | Photo or video, often across the top of the card |
 
 ## Common use cases
 

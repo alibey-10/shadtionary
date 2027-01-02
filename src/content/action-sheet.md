@@ -15,7 +15,7 @@ Use it for two to six actions on a phone. The desktop version of the same idea i
 | Part | Role |
 |------|------|
 | **Title** | Says what the actions are about |
-| **Action** | One big button, as wide as the sheet |
+| **Action button** | One big button, as wide as the sheet |
 | **Destructive action** | The dangerous one, in red |
 | **Cancel button** | Stands apart and changes nothing |
 | **Overlay** | Darkens the app behind it |

@@ -19,7 +19,7 @@ All items have the same size, so none is more important than another. When some 
 | **Feature** | One item: icon, title and text |
 | **Icon** | Small drawing that helps you find an item again |
 | **Feature title** | Names the feature in two to four words |
-| **Feature text** | One or two sentences on why it helps |
+| **Feature description** | One or two sentences on why it helps |
 
 ## Common use cases
 

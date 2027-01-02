@@ -16,7 +16,7 @@ Use it on a page that sells an app or a site. If people should try the thing, li
 |------|------|
 | **Frame** | The drawn device around the picture |
 | **Screen** | Screenshot of the product |
-| **Browser bar** | Dots and address on top of a website |
+| **Address bar** | Dots and address on top of a website |
 | **Shadow** | Lifts the device off the page |
 
 ## Common use cases

@@ -31,7 +31,7 @@ Use a breadcrumb when people land on **pages several levels deep** and may want 
 - **Files** — the folders above the one you are in
 - **Admin tools** — Company / Team / Member
 
-Avoid a breadcrumb when the site has only one or two levels (use a navigation bar), or when steps must be done in order (use a stepper). It shows where a page belongs, not which pages you visited before.
+Avoid a breadcrumb when the site has only one or two levels (use a navbar), or when steps must be done in order (use a stepper). It shows where a page belongs, not which pages you visited before.
 
 **Long trails** can hide the middle steps behind three dots. **The last step** should match the title of the page.
 

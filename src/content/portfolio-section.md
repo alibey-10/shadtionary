@@ -1,4 +1,4 @@
-A project grid is a set of large images of finished work, each with a name and a year, that lead to the full story.
+A portfolio section is a set of large images of finished work, each with a name and a year, that lead to the full story.
 
 Use it when the pictures speak for the work. Photos without a story behind them are an [Image Gallery](/content/image-gallery).
 
@@ -8,7 +8,7 @@ Use it when the pictures speak for the work. Photos without a story behind them 
 - **Selected work**
 - **Work showcase**
 - **Project cards**
-- **Portfolio section**
+- **Project grid**
 
 ## Component Anatomy
 
@@ -21,14 +21,14 @@ Use it when the pictures speak for the work. Photos without a story behind them 
 
 ## Common use cases
 
-Use a project grid when **people judge you by your work**:
+Use a portfolio section when **people judge you by your work**:
 
 - **Designers** — a portfolio
 - **Architects** — finished buildings
 - **Agencies** — work by industry
 - **Photographers** — one picture for each series
 
-Avoid a project grid when the result is a number (use a case study card), when the pictures have no page of their own (use an image gallery), or when there are only two projects (show them large).
+Avoid a portfolio section when the result is a number (use a case study card), when the pictures have no page of their own (use an image gallery), or when there are only two projects (show them large).
 
 **Six good ones beat twenty.** **Start with the best**, not the newest. **Show names without a mouse**, too, as a phone has no hover.
 

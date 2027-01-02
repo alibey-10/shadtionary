@@ -8,14 +8,16 @@
 		"tags": []
 	},
 	{
-		"slug": "product-faq",
-		"title": "Product FAQ",
-		"group": "shop",
-		"description": "A product FAQ is an accordion with the questions people ask about one product and their answers.",
+		"slug": "faq-accordion",
+		"title": "FAQ Accordion",
+		"group": "sections",
+		"description": "An FAQ accordion is a list of questions that open and close, each with its answer right below it.",
 		"alsoCalled": [
+			"product FAQ",
+			"collapsible FAQ",
+			"expandable FAQ",
 			"product questions",
-			"product Q&A",
-			"collapsible product info"
+			"product Q&A"
 		],
 		"tags": []
 	},
@@ -51,7 +53,7 @@
 		"slug": "store-header",
 		"title": "Store Header",
 		"group": "shop",
-		"description": "A store header is the site header of a shop: the strip across the top with the logo, the departments, the product search and the bag.",
+		"description": "A store header is the navbar of a shop: the strip across the top with the logo, the departments, the product search and the bag.",
 		"alsoCalled": ["shop header", "ecommerce header", "header with a cart"],
 		"tags": []
 	},
@@ -549,12 +551,12 @@
 		"tags": []
 	},
 	{
-		"slug": "offer-popup",
-		"title": "Offer Popup",
+		"slug": "discount-popup",
+		"title": "Discount Popup",
 		"group": "overlays",
-		"description": "An offer popup is a box that opens over a shop and gives you a discount for your email address.",
+		"description": "A discount popup is a box that opens over a shop and gives you a discount for your email address.",
 		"alsoCalled": [
-			"discount popup",
+			"offer popup",
 			"promo popup",
 			"exit-intent popup",
 			"welcome offer"
@@ -810,11 +812,16 @@
 		"tags": []
 	},
 	{
-		"slug": "project-grid",
-		"title": "Project Grid",
+		"slug": "portfolio-section",
+		"title": "Portfolio Section",
 		"group": "sections",
-		"description": "A project grid is a set of large images of finished work, each with a name and a year, that lead to the full story.",
-		"alsoCalled": ["portfolio grid", "selected work", "work showcase"],
+		"description": "A portfolio section is a set of large images of finished work, each with a name and a year, that lead to the full story.",
+		"alsoCalled": [
+			"project grid",
+			"portfolio grid",
+			"selected work",
+			"work showcase"
+		],
 		"tags": []
 	},
 	{
@@ -842,11 +849,11 @@
 		"tags": []
 	},
 	{
-		"slug": "cookie-banner",
-		"title": "Cookie Banner",
+		"slug": "cookie-consent",
+		"title": "Cookie Consent",
 		"group": "overlays",
-		"description": "A cookie banner is a box on a website that asks if it may store small files, called cookies, that remember or follow you.",
-		"alsoCalled": ["cookie consent", "consent banner", "cookie notice"],
+		"description": "Cookie consent is a box on a website that asks if it may store small files, called cookies, that remember or follow you.",
+		"alsoCalled": ["cookie banner", "consent banner", "cookie notice"],
 		"tags": []
 	},
 	{
@@ -2024,20 +2031,19 @@
 		"tags": []
 	},
 	{
-		"slug": "site-header",
-		"title": "Site Header",
+		"slug": "navbar",
+		"title": "Navbar",
 		"group": "menus",
-		"description": "A site header is the strip across the top of every page that holds the logo, the main links and buttons such as Search or Sign in.",
-		"alsoCalled": ["header", "top bar", "global header", "masthead"],
-		"tags": ["<header />"]
-	},
-	{
-		"slug": "navigation-bar",
-		"title": "Navigation Bar",
-		"group": "menus",
-		"description": "A navigation bar is the row of links to the main parts of a site, usually across the top. On phones it often folds into a hamburger menu.",
-		"alsoCalled": ["navbar", "main menu", "top nav"],
-		"tags": ["<nav />"]
+		"description": "A navbar is the strip across the top of every page that holds the logo, the main links and a button such as “Get started”.",
+		"alsoCalled": [
+			"navigation bar",
+			"site header",
+			"header",
+			"top bar",
+			"main menu",
+			"top nav"
+		],
+		"tags": ["<header />", "<nav />"]
 	},
 	{
 		"slug": "logo-cloud",
@@ -2066,12 +2072,12 @@
 		"tags": []
 	},
 	{
-		"slug": "masonry-layout",
-		"title": "Masonry Layout",
+		"slug": "masonry-grid",
+		"title": "Masonry Grid",
 		"group": "sections",
-		"description": "A masonry layout is a set of columns filled with images or cards of different heights, with no holes between them.",
+		"description": "A masonry grid is a set of columns filled with images or cards of different heights, with no holes between them.",
 		"alsoCalled": [
-			"masonry grid",
+			"masonry layout",
 			"Pinterest layout",
 			"waterfall layout",
 			"staggered grid"

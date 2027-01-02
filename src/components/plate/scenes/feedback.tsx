@@ -244,7 +244,7 @@ function Toast() {
 					<span data-s="Description">{more}</span>
 				</div>
 				<button
-					data-s="Action"
+					data-s="Action button"
 					type="button"
 					onClick={() => {
 						setGoing(!going);

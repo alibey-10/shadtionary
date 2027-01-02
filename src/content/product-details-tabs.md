@@ -27,7 +27,7 @@ Use product details tabs when **there is more to say than fits next to the price
 - **Care** — how to wash or store it
 - **Delivery** — how it comes and how to return it
 
-Avoid product details tabs when there is only one short text (leave it open), when the texts are answers to questions (use a product FAQ), or on phones, where the labels do not fit on one line (use an accordion).
+Avoid product details tabs when there is only one short text (leave it open), when the texts are answers to questions (use an FAQ accordion), or on phones, where the labels do not fit on one line (use an accordion).
 
 **Put the most wanted text first**, because many people never click the second tab. **Keep reviews out** of the tabs: they deserve a place of their own. **Short names** keep the row on one line.
 

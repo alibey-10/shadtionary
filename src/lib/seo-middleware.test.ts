@@ -1,9 +1,10 @@
 import { describe, expect, it } from "vitest";
+import comparisons from "@/contstants/comparisons.json";
 import entries from "@/contstants/data.json";
 import styles from "@/contstants/styles.json";
 import transitions from "@/contstants/transitions.json";
 import { CONTENT_SIGNAL } from "./ai-crawlers";
-import { RENAMED_ENTRIES } from "./renamed-entries";
+import { MOVED_COMPARISONS, RENAMED_ENTRIES } from "./renamed-entries";
 import {
 	applySeoHeaders,
 	CANONICAL_HOST,
@@ -185,6 +186,27 @@ describe("seo-middleware", () => {
 				);
 				expect(
 					getSeoRedirect(new Request(`https://shadtionary.com/content/${now}`)),
+				).toBeNull();
+			}
+		});
+
+		it("leads moved comparisons to their new address", () => {
+			const pages = [
+				...comparisons.map(({ slug }) => `/comparison/${slug}`),
+				...entries.map(({ slug }) => `/content/${slug}`),
+			];
+			for (const [old, now] of Object.entries(MOVED_COMPARISONS)) {
+				expect(pages).toContain(now);
+				expect(pages).not.toContain(`/comparison/${old}`);
+				const res = getSeoRedirect(
+					new Request(`https://shadtionary.com/comparison/${old}`),
+				);
+				expect(res?.status).toBe(301);
+				expect(res?.headers.get("location")).toBe(
+					`https://shadtionary.com${now}`,
+				);
+				expect(
+					getSeoRedirect(new Request(`https://shadtionary.com${now}`)),
 				).toBeNull();
 			}
 		});

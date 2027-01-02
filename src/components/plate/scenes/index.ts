@@ -110,10 +110,13 @@ export const SCENES: Scene[] = [
 				"star-rating",
 				"color-swatches",
 				"size-selector",
-				"product-faq",
+				"faq-accordion",
 			],
 			inside: {
-				"store-header": { Navbar: "mega-menu" },
+				"store-header": {
+					"Nav links": "mega-menu",
+					"Search bar": "product-search",
+				},
 				"buy-box": {
 					Rating: "star-rating",
 					Options: "color-swatches",
@@ -135,7 +138,7 @@ export const SCENES: Scene[] = [
 				"newsletter-signup",
 			],
 			right: [
-				"site-header",
+				"navbar",
 				"logo-cloud",
 				"feature-grid",
 				"marquee",
@@ -143,6 +146,9 @@ export const SCENES: Scene[] = [
 				"cta-section",
 				"footer",
 			],
+			inside: {
+				"faq-section": { "FAQ accordion": "faq-accordion" },
+			},
 		},
 		() => import("./landing").then((m) => m.Landing),
 	),
@@ -229,7 +235,7 @@ export const SCENES: Scene[] = [
 		{
 			id: "gallery",
 			name: "Gallery",
-			left: ["navigation-bar", "breadcrumb", "toggle-group", "card"],
+			left: ["navbar", "breadcrumb", "toggle-group", "card"],
 			right: ["avatar-group", "slider", "select", "pagination", "logo-cloud"],
 		},
 		() => import("./gallery").then((m) => m.Gallery),
@@ -239,7 +245,7 @@ export const SCENES: Scene[] = [
 			id: "layouts",
 			name: "Layouts",
 			left: ["full-bleed", "zigzag-layout", "bento-grid"],
-			right: ["split-layout", "masonry-layout"],
+			right: ["split-layout", "masonry-grid"],
 		},
 		() => import("./layouts").then((m) => m.Layouts),
 	),
@@ -310,7 +316,7 @@ export const SCENES: Scene[] = [
 			id: "navigation",
 			name: "Navigation",
 			left: [
-				"navigation-bar",
+				"navbar",
 				"sidebar",
 				"menubar",
 				"wizard",
@@ -596,7 +602,7 @@ export const SCENES: Scene[] = [
 				"announcement-bar",
 				"section-header",
 				"how-it-works",
-				"offer-popup",
+				"discount-popup",
 				"comparison-table",
 				"device-mockup",
 			],
@@ -630,7 +636,7 @@ export const SCENES: Scene[] = [
 		{
 			id: "company",
 			name: "Company",
-			left: ["team-section", "project-grid", "cookie-banner"],
+			left: ["team-section", "portfolio-section", "cookie-consent"],
 			right: [
 				"contact-form",
 				"job-openings",
@@ -729,7 +735,7 @@ export const sceneOf = new Map<string, string>([
 	["button", "actions"],
 	["toggle-group", "actions"],
 	["breadcrumb", "navigation"],
-	["navigation-bar", "navigation"],
+	["navbar", "navigation"],
 	["pagination", "navigation"],
 	["tabs", "navigation"],
 	["radio-group", "pickers"],

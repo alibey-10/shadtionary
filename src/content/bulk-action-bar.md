@@ -16,7 +16,7 @@ Use it with a [Data Table](/content/data-table) or list that has checkboxes. It 
 |------|------|
 | **Count** | Says how many are selected |
 | **Clear button** | Small x that selects nothing again |
-| **Action** | Something to do to all of them, such as Move |
+| **Action button** | Something to do to all of them, such as Move |
 | **Delete action** | The dangerous one, set apart from the others |
 | **Selected row** | Row that will be changed, tinted |
 

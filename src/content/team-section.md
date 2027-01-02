@@ -16,7 +16,7 @@ Use it where people want to know who they deal with. Accounts with roles inside 
 |------|------|
 | **Photo** | Face of the person, all in the same style |
 | **Name** | Who it is |
-| **Job title** | What they do |
+| **Role** | What they do |
 | **Profile link** | Leads to their page or profile |
 
 ## Common use cases

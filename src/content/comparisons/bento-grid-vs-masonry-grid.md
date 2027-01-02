@@ -1,8 +1,8 @@
-A **bento grid** has boxes in sizes that a designer picked, fitted into one block with straight outer edges, while a **masonry layout** has columns of one width in which every item keeps its own height. In a bento grid, a bigger box means “look here first”. In a masonry layout, a taller item is only a taller picture.
+A **bento grid** has boxes in sizes that a designer picked, fitted into one block with straight outer edges, while a **masonry grid** has columns of one width in which every item keeps its own height. In a bento grid, a bigger box means “look here first”. In a masonry grid, a taller item is only a taller picture.
 
 ## Key differences
 
-| | **Bento Grid** | **Masonry Layout** |
+| | **Bento Grid** | **Masonry Grid** |
 |---|-----------|----------|
 | **Who decides the size** | The designer | The content |
 | **Widths** | Different | All the same |
@@ -19,7 +19,7 @@ A **small set where some things matter more**:
 - **Portfolios** — one project up front, others in support
 - **Profile pages** — a photo, a few links and a number or two
 
-## Common use cases for Masonry Layout
+## Common use cases for Masonry Grid
 
 A **large set to browse**, with nothing cropped:
 

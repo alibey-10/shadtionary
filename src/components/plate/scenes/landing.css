@@ -517,85 +517,56 @@
 	margin-right: auto;
 }
 
-/* The strip of promises. */
+/* The strip of logos. */
 .sc-land .mq {
 	position: relative;
 	overflow: hidden;
-	height: 50px;
+	height: 68px;
 	background: var(--pl-slab);
 	color: var(--pl-on-slab);
 }
-/* On the whole page the strip glides to a stop, so nothing there keeps moving.
-   Up close it runs on, next to a button that stops it. */
-.sc-land .lane {
-	animation: sc-glide 4.5s cubic-bezier(0.2, 0.6, 0.2, 1) both;
+/* Its items come out of the dark at one end and go back into it at the other. */
+.sc-land .mq::before,
+.sc-land .mq::after {
+	content: "";
+	position: absolute;
+	z-index: 1;
+	inset: 0 auto 0 0;
+	width: 150px;
+	background: linear-gradient(to right, var(--pl-slab), transparent);
+	pointer-events: none;
+}
+.sc-land .mq::after {
+	inset: 0 0 0 auto;
+	scale: -1 1;
 }
 .sc-land .run {
 	display: flex;
 	width: max-content;
-	animation: sc-run 48s linear infinite paused;
 }
-.stage[data-open]
-	.sc-land
-	.mq[data-moving]:not([inert], [inert] *)
-	.lane:not(:hover)
-	.run {
-	animation-play-state: running;
+/* It runs on the whole page and up close. Pictures of it elsewhere are still. */
+.stage .sc-land .run {
+	animation: sc-run 70s linear infinite;
 }
-.sc-land .stop {
-	position: absolute;
-	inset: 0 auto 0 0;
-	display: grid;
-	place-items: center;
-	padding: 0 12px 0 22px;
-	background: var(--pl-slab);
-}
-.sc-land .stop button {
-	position: relative;
-	width: 38px;
-	height: 38px;
-	display: grid;
-	place-items: center;
-	border-radius: 9px;
-	background: var(--pl-on-slab);
-	color: var(--pl-slab);
-}
-.dark .sc-land .stop button {
-	background: #35322a;
-	color: var(--sc-on-solid);
-}
-.sc-land .stop button:focus-visible {
-	outline-offset: -5px;
-}
-.sc-land .stop path {
-	fill: currentColor;
-}
-.stage[data-open] .sc-land .mq[data-moving] .play,
-.stage:not([data-open]) .sc-land .pause,
-.sc-land .mq:not([data-moving]) .pause {
-	display: none;
+/* Up close it waits under the mouse, and while another part is open. The whole
+   page is `inert`, too, so that alone must not stop it. */
+.stage[data-open] .sc-land .mq:is(:hover, [inert], [inert] *) .run {
+	animation-play-state: paused;
 }
 .sc-land .run > div {
 	display: flex;
 	align-items: center;
-	height: 50px;
-	gap: 16px;
-	padding-right: 16px;
+	height: 68px;
+	gap: 60px;
+	padding-right: 60px;
 }
-.sc-land .run span {
-	padding: 4px 14px;
-	border: 2px solid var(--pl-on-slab);
-	border-radius: 9px;
-	font-weight: 650;
+.sc-land .run b {
+	display: flex;
+	align-items: center;
+	gap: 11px;
+	font-size: 23px;
+	line-height: 1;
 	white-space: nowrap;
-}
-.dark .sc-land .run span {
-	border-color: color-mix(in oklab, var(--pl-on-slab) 36%, var(--pl-slab));
-}
-@keyframes sc-glide {
-	to {
-		transform: translateX(-140px);
-	}
 }
 @keyframes sc-run {
 	to {
@@ -603,7 +574,7 @@
 	}
 }
 @media (prefers-reduced-motion: reduce) {
-	.sc-land .lane {
+	.stage .sc-land .run {
 		animation: none;
 	}
 }

@@ -80,7 +80,7 @@ describe("every component", () => {
 			);
 			const ask = rest.pop() ?? "";
 			expect(first, word.slug).toMatch(
-				/^Add (a (?!FAQ)[^aeiouAEIOU]|an ([aeiou]|FAQ)|tabs|testimonials|resizable panels|share buttons|social links|job openings|applied filters|product filters|product hotspots|color swatches|product details tabs|delivery options|product recommendations|product reviews|trust badges|radio cards|reasoning steps|prompt suggestions|response actions|circle packing|express checkout|ghost text|pagination|predictive search).* to this page: (a|an|one|it|the) .+\.$/,
+				/^Add (a (?!FAQ)[^aeiouAEIOU]|an ([aeiou]|FAQ)|tabs|testimonials|resizable panels|share buttons|social links|job openings|applied filters|product filters|product hotspots|color swatches|product details tabs|delivery options|product recommendations|product reviews|trust badges|radio cards|reasoning steps|prompt suggestions|response actions|circle packing|express checkout|ghost text|cookie consent|pagination|predictive search).* to this page: (a|an|one|it|the) .+\.$/,
 			);
 			expect(second).toBe("Its parts:");
 			expect(rest.length, word.slug).toBeGreaterThanOrEqual(2);

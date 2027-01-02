@@ -16,7 +16,7 @@ It is for people who are interested but not ready to buy. The same form in a box
 |------|------|
 | **Newsletter signup** (Root) | The whole form |
 | **Heading** | Names the newsletter, or says what you get |
-| **Supporting text** | What is in it and how often it comes |
+| **Description** | What is in it and how often it comes |
 | **Email field** | Where you type your address |
 | **Submit button** | Signs you up |
 | **Privacy note** | What happens with your address, and how to stop |

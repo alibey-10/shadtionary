@@ -101,14 +101,58 @@ const LINKS = [
 	["Updraft", "About us", "Kite shop", "Contact"],
 ];
 
-/** On the moving strip. */
-const PROMISES = [
-	"First flight before lunch",
-	"Kites for every wind",
-	"Open from April to October",
-	"Teachers who fly every day",
-	"Dogs welcome",
-	"A bus from town",
+/** Partners on the moving strip: a name, how it is lettered, and a mark on a 24 by 24 grid. */
+const PARTNERS: [string, React.CSSProperties, string][] = [
+	[
+		"Halyard",
+		{ fontWeight: 700 },
+		"M3 2H8V22H3ZM16 2H21V22H16ZM8 7L16 11V17L8 13Z",
+	],
+	[
+		"NORTHWEEK",
+		{
+			fontSize: 17,
+			fontWeight: 600,
+			fontStretch: "125%",
+			letterSpacing: ".1em",
+		},
+		"M12 1L15 9L23 12L15 15L12 23L9 15L1 12L9 9Z",
+	],
+	[
+		"Tern & Co",
+		{ fontFamily: "var(--pl-font-word)", fontSize: 25, fontWeight: 600 },
+		"M1 6Q9 4 12 12Q15 4 23 6Q15 9 12 20Q9 9 1 6Z",
+	],
+	[
+		"Pierhouse",
+		{ fontWeight: 800, fontStretch: "75%", fontSize: 25 },
+		"M12 2L22 10V14H2V10ZM3 15H6V22H3ZM10.5 15H13.5V22H10.5ZM18 15H21V22H18Z",
+	],
+	[
+		"saltbox",
+		{ fontWeight: 850, fontStretch: "115%", letterSpacing: "-.04em" },
+		"M2 2H22V22H2ZM12 7a5 5 0 1 0 0 10a5 5 0 1 0 0-10Z",
+	],
+	[
+		"RIDGELINE",
+		{ fontWeight: 700, fontStretch: "65%", letterSpacing: ".06em" },
+		"M1 20L9 4L14 14L17 9L23 20Z",
+	],
+	[
+		"Ebb",
+		{ fontFamily: "var(--pl-font-word)", fontSize: 27, fontWeight: 500 },
+		"M12 2a10 10 0 1 0 0 20a10 10 0 1 0 0-20ZM12 5a7 7 0 0 1 0 14Z",
+	],
+	[
+		"Kitewire",
+		{ fontWeight: 560, letterSpacing: "-.02em" },
+		"M12 1L20 9H4ZM4 11H20L12 23Z",
+	],
+	[
+		"Ferry Nine",
+		{ fontWeight: 900, fontStretch: "88%" },
+		"M7 3H23L21 8H5ZM5 10H18L16 15H3ZM3 17H12L10 22H1Z",
+	],
 ];
 
 /** Someone's face in an avatar, drawn; `hair` is a path on a 40 by 40 grid. */
@@ -189,70 +233,44 @@ const Beach = () => (
 	</svg>
 );
 
-const calmQuery = "(prefers-reduced-motion: reduce)";
-/** Whether the visitor asked their device for less movement. */
-const useCalm = () =>
-	React.useSyncExternalStore(
-		(changed) => {
-			const query = window.matchMedia(calmQuery);
-			query.addEventListener("change", changed);
-			return () => query.removeEventListener("change", changed);
-		},
-		() => window.matchMedia(calmQuery).matches,
-		() => false,
-	);
-
-/** The strip only runs up close, where it can be stopped. */
-function Marquee() {
-	const calm = useCalm();
-	const [choice, setChoice] = React.useState<boolean>();
-	const moving = choice ?? !calm;
-	return (
-		<div
-			data-p="marquee"
-			data-ay="0"
-			className="mq band"
-			data-moving={moving ? "" : undefined}
-		>
-			<div className="lane">
-				<div className="run">
-					{["a", "b"].map((k, n) => (
-						<div key={k} aria-hidden={n ? true : undefined}>
-							{PROMISES.map((text) => (
-								<span key={text}>{text}</span>
-							))}
-						</div>
+/** A strip that never ends. It is still for those who ask for less motion. */
+const Marquee = () => (
+	<div data-p="marquee" data-ay="0" className="mq band">
+		<div className="run">
+			{["a", "b"].map((k, n) => (
+				<div key={k} aria-hidden={n ? true : undefined}>
+					{PARTNERS.map(([name, letters, mark]) => (
+						<b key={name} style={letters}>
+							<svg viewBox="0 0 24 24" width="26" aria-hidden="true">
+								<path d={mark} fill="currentColor" fillRule="evenodd" />
+							</svg>
+							{name}
+						</b>
 					))}
 				</div>
-			</div>
-			<div className="stop">
-				<button
-					type="button"
-					aria-label={moving ? "Pause the strip" : "Play the strip"}
-					onClick={() => setChoice(!moving)}
-				>
-					<svg viewBox="0 0 20 20" width="20" aria-hidden="true">
-						<path className="pause" d="M4.5 3h4v14h-4ZM11.5 3h4v14h-4Z" />
-						<path className="play" d="M5.5 2.5L17 10L5.5 17.5Z" />
-					</svg>
-				</button>
-			</div>
-			{/* The strip keeps moving, so its names point at fixed spots. */}
-			<i
-				data-s="Item"
-				data-side="top"
-				className="spot"
-				style={{ left: 340, top: 9 }}
-			/>
-			<i
-				data-s="Track"
-				data-side="bottom"
-				className="spot"
-				style={{ left: 800, top: 46 }}
-			/>
+			))}
 		</div>
-	);
-}
+		{/* The strip keeps moving, so its names point at fixed spots. */}
+		<i
+			data-s="Item"
+			data-side="top"
+			className="spot"
+			style={{ left: 340, top: 18 }}
+		/>
+		<i
+			data-s="Track"
+			data-side="bottom"
+			className="spot"
+			style={{ left: 800, top: 62 }}
+		/>
+		<i
+			data-s="Edge fade"
+			data-side="right"
+			className="spot"
+			style={{ left: 1090, top: 34 }}
+		/>
+	</div>
+);
 
 export function Landing() {
 	const id = React.useId();
@@ -265,18 +283,18 @@ export function Landing() {
 	});
 	return (
 		<div className="sc sc-land" ref={ref}>
-			<div data-p="site-header" className="hd">
-				<b data-s="Brand" className="brand">
+			<div data-p="navbar" className="hd">
+				<b data-s="Logo" className="brand">
 					Updraft
 				</b>
-				<div data-s="Navbar" className="nav">
+				<div data-s="Nav links" className="nav">
 					{NAV.map((name) => (
 						<span key={name}>{name}</span>
 					))}
 				</div>
-				<div data-s="Actions" className="acts">
+				<div className="acts">
 					<span>Sign in</span>
-					<button type="button" className="btn ink">
+					<button data-s="CTA button" type="button" className="btn ink">
 						Book a lesson
 					</button>
 				</div>
@@ -311,7 +329,7 @@ export function Landing() {
 						See prices
 					</button>
 				</div>
-				<div data-s="Media" data-side="right" className="hero-pic">
+				<div data-s="Hero image" data-side="right" className="hero-pic">
 					<Beach />
 				</div>
 			</section>
@@ -397,7 +415,7 @@ export function Landing() {
 								/>
 							</svg>
 							<b data-s={i === 2 ? "Feature title" : undefined}>{title}</b>
-							<p data-s={i === 3 ? "Feature text" : undefined}>{text}</p>
+							<p data-s={i === 3 ? "Feature description" : undefined}>{text}</p>
 						</div>
 					))}
 				</div>
@@ -435,10 +453,7 @@ export function Landing() {
 								<b data-s={i === 1 ? "Author" : undefined} data-side="right">
 									{name}
 								</b>
-								<span
-									data-s={i === 0 ? "Author role" : undefined}
-									data-side="bottom"
-								>
+								<span data-s={i === 0 ? "Role" : undefined} data-side="bottom">
 									{role}
 								</span>
 							</figcaption>
@@ -509,7 +524,7 @@ export function Landing() {
 							</ul>
 							<button
 								type="button"
-								data-s={i === 2 ? "Action" : undefined}
+								data-s={i === 2 ? "CTA button" : undefined}
 								className={i === 1 ? "btn" : "btn line"}
 							>
 								Choose {name}
@@ -530,9 +545,22 @@ export function Landing() {
 						Something else? <u>Write to us</u>
 					</p>
 				</div>
-				<div className="qa">
+				<div
+					data-s="FAQ accordion"
+					data-in="faq-accordion"
+					data-side="top"
+					data-ax=".6"
+					data-ay="0"
+					className="qa"
+				>
 					{FAQ.map(([q, a], i) => (
-						<div key={q}>
+						<div
+							key={q}
+							data-in-s={i === 3 ? "Item" : undefined}
+							data-side="bottom"
+							data-ax=".6"
+							data-ay="1"
+						>
 							<button
 								type="button"
 								id={`${id}q${i}`}
@@ -540,9 +568,9 @@ export function Landing() {
 								aria-expanded={open === i}
 								onClick={() => setOpen(open === i ? -1 : i)}
 							>
-								<span data-s={i === 1 ? "Question" : undefined}>{q}</span>
+								<span data-in-s={i === 1 ? "Question" : undefined}>{q}</span>
 								<svg
-									data-s={i === 0 ? "Indicator" : undefined}
+									data-in-s={i === 0 ? "Trigger icon" : undefined}
 									data-side="right"
 									viewBox="0 0 14 14"
 									width="15"
@@ -558,7 +586,7 @@ export function Landing() {
 							<p
 								id={`${id}a${i}`}
 								hidden={open !== i}
-								data-s={open === i ? "Answer" : undefined}
+								data-in-s={open === i ? "Answer" : undefined}
 								data-side="right"
 							>
 								{a}
@@ -573,10 +601,10 @@ export function Landing() {
 					<div className="sc-h3" data-s="Headline">
 						The wind is good this Saturday
 					</div>
-					<p data-s="Supporting text">Four places left in the morning group.</p>
+					<p data-s="Description">Four places left in the morning group.</p>
 				</div>
 				<div className="cta-do">
-					<button type="button" data-s="Action" className="btn">
+					<button type="button" data-s="CTA button" className="btn">
 						Book a lesson
 					</button>
 					<span data-s="Note">Free to cancel until Friday</span>
@@ -593,9 +621,7 @@ export function Landing() {
 			>
 				<div>
 					<b data-s="Heading">The wind report</b>
-					<p data-s="Supporting text">
-						Where to fly this weekend, every Friday.
-					</p>
+					<p data-s="Description">Where to fly this weekend, every Friday.</p>
 				</div>
 				<div>
 					<div className="news-row">
@@ -623,7 +649,7 @@ export function Landing() {
 			<div data-p="footer" className="foot band">
 				<div className="foot-top">
 					<div>
-						<b data-s="Brand" className="brand">
+						<b data-s="Logo" className="brand">
 							Updraft
 						</b>
 						<div data-s="Social links" data-side="left" className="social">

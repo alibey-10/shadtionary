@@ -8,7 +8,7 @@ Use it when a site has too many pages for one row of links. It takes you to othe
 - **Flyout menu**
 - **Nav menu**
 - **Site menu**
-- **Navbar** — the simple row of links; see [Navigation Bar](/content/navigation-bar)
+- **Navbar** — the whole strip at the top; see [Navbar](/content/navbar)
 - **Menubar** — different: the File, Edit, View row in desktop programs, see [Menubar](/content/menubar)
 
 ## Component Anatomy
@@ -33,7 +33,7 @@ Use a navigation menu when a site has **too many pages for one row of links**:
 - **Universities and cities** — many pages for many kinds of visitors
 - **Documentation** — guides and examples in groups
 
-Avoid a navigation menu when all links fit in one row (use a navigation bar), when items run an action (use a dropdown menu), or when people switch parts of one page (use tabs). On phones there is no room for wide panels, so use a sheet or an accordion there.
+Avoid a navigation menu when all links fit in one row (use a navbar), when items run an action (use a dropdown menu), or when people switch parts of one page (use tabs). On phones there is no room for wide panels, so use a sheet or an accordion there.
 
 **Click or hover**: if panels open on hover, they must also open with a click and with the keyboard. **Groups with a heading** make a wide panel quick to scan.
 

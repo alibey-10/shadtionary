@@ -13,11 +13,11 @@ Use it to give one thing the most room on the page. Only the background goes to 
 | Part | Role |
 |------|------|
 | **FullBleed** (Root) | The whole section, from one edge of the screen to the other |
-| **Media** | Picture, video or color that touches both edges of the screen |
+| **Image** | Picture, video or color that touches both edges of the screen |
 | **Container** | Keeps the words in line with the rest of the page |
 | **Margin** | Empty room beside the words, which the picture runs across |
 | **Title** | The headline, which starts where all other text starts |
-| **Action** | Button for the next step |
+| **CTA button** | Button for the next step |
 
 ## Common use cases
 
