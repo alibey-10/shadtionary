@@ -1,5 +1,6 @@
 import { createRouter as createTanStackRouter } from "@tanstack/react-router";
 import { WentWrong } from "./components/went-wrong";
+import { keepPreloads } from "./lib/keep-preloads";
 import { setUpPageMotion, watchVisitor } from "./lib/page-motion";
 import { routeTree } from "./routeTree.gen";
 
@@ -18,6 +19,7 @@ export function getRouter() {
 		defaultPreloadStaleTime: Number.POSITIVE_INFINITY,
 		defaultErrorComponent: WentWrong,
 	});
+	keepPreloads(router);
 	setUpPageMotion(router);
 
 	return router;
