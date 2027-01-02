@@ -108,14 +108,50 @@ describe("Text lightbox", () => {
 		});
 	});
 
-	it("closes with Escape and leads back to the style shown last", () => {
-		open(2);
-		press("ArrowRight");
-		pressEscape();
+	const expectClosedOn = (index: number) => {
 		expect(screen.queryByRole("dialog")).toBeNull();
-		expect(document.activeElement).toBe(trigger(3));
+		expect(document.activeElement).toBe(trigger(index));
 		expect(document.documentElement.style.overflow).toBe("");
 		expect(document.querySelector("[data-away]")).toBeNull();
+	};
+
+	it.each([
+		["Escape", pressEscape],
+		[
+			"a click beside the drawing",
+			() =>
+				fireEvent.click(document.querySelector(".tl-stage") as Element, {
+					detail: 1,
+				}),
+		],
+	])("closes with %s, back into the style shown last", async (_, leave) => {
+		open(2);
+		press("ArrowRight");
+		leave();
+		// Still there, on its way back.
+		expect(screen.getByRole("dialog").hasAttribute("data-flying")).toBe(true);
+		await waitFor(() => expectClosedOn(3));
+	});
+
+	it("closes at once with Escape when less motion is wanted", () => {
+		window.matchMedia = vi.fn().mockReturnValue({ matches: true });
+		open(2);
+		pressEscape();
+		expectClosedOn(2);
+	});
+
+	it("closes at once with a second Escape, also when the browser does not ask", () => {
+		open(2);
+		pressEscape();
+		pressEscape();
+		expectClosedOn(2);
+
+		open(4);
+		pressEscape();
+		const dialog = screen.getByRole<HTMLDialogElement>("dialog");
+		dialog.open = false;
+		fireEvent(dialog, new Event("close"));
+		expectClosedOn(4);
 	});
 
 	it("keeps Tab among its buttons", () => {
@@ -191,7 +227,7 @@ describe("Preview text input", () => {
 });
 
 describe("Viewport card text motion", () => {
-	it("slides added letters in, slides deleted ghosts out on intersecting cards, restores on cancel, and honors reduced motion", () => {
+	it("slides added letters in, slides deleted ghosts out on intersecting cards, restores on cancel, and honors reduced motion", async () => {
 		cleanup();
 		const observers: {
 			cb: IntersectionObserverCallback;
@@ -281,10 +317,8 @@ describe("Viewport card text motion", () => {
 			for (const pop of document.querySelectorAll("[data-ch-pop]")) {
 				expect(pop.getAttribute("visibility")).toBe("hidden");
 			}
-			fireEvent(
-				screen.getByRole("dialog"),
-				new Event("cancel", { cancelable: true }),
-			);
+			pressEscape();
+			await waitFor(() => expect(screen.queryByRole("dialog")).toBeNull());
 
 			// Backspace / delete animates [data-ch-exit] / [data-ch-exit-tile] ghosts
 			// only inside intersecting cards.
@@ -316,10 +350,8 @@ describe("Viewport card text motion", () => {
 			)) {
 				expect(exitEl.getAttribute("visibility")).toBe("hidden");
 			}
-			fireEvent(
-				screen.getByRole("dialog"),
-				new Event("cancel", { cancelable: true }),
-			);
+			pressEscape();
+			await waitFor(() => expect(screen.queryByRole("dialog")).toBeNull());
 
 			// Reduced motion suppresses animations entirely on both add and delete.
 			animateMock.mockClear();

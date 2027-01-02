@@ -434,11 +434,12 @@ export function TextLightbox({
 			onKeyDown={onKeyDown}
 			onCancel={(e) => {
 				e.preventDefault();
-				close(true);
+				close();
 			}}
-			// The browser may close it without asking, on a second Escape.
+			// The browser may close it without asking, on a second Escape. That can
+			// be on the way back, and then the card must not stay empty.
 			onClose={(e) => {
-				if (!flight.current.closing && !e.currentTarget.open) closed();
+				if (release.current && !e.currentTarget.open) closed();
 			}}
 			onPointerDownCapture={() => {
 				if (flight.current.closing) closed();
