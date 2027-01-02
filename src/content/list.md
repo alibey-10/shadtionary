@@ -15,7 +15,7 @@ Use it when people look through many things of one kind and open one. With colum
 | Part | Role |
 |------|------|
 | **Item** | One row, which opens when you tap it |
-| **Media** | Picture or icon at the start |
+| **Image** | Picture or icon at the start |
 | **Title** | The first line, in bold |
 | **Text** | The second line, paler |
 | **Trailing element** | Time, number or arrow at the end |
@@ -29,7 +29,7 @@ Use a list when people **look through many things of the same kind**:
 - **Phone settings** — one line for each topic
 - **Search results** — the best ones first
 
-Avoid a list when people compare several details (use a data table), when the pictures matter most (use a masonry layout), or for a choice in a form (use a radio group).
+Avoid a list when people compare several details (use a data table), when the pictures matter most (use a masonry grid), or for a choice in a form (use a radio group).
 
 **The whole row** should react to a tap, not only the title. **Cut long lines** with three dots, so that all rows are equally high. **Fifty at a time** are enough, then load more.
 

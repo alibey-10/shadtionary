@@ -49,13 +49,6 @@
 		"entries": ["date-input", "date-picker"]
 	},
 	{
-		"slug": "site-header-vs-navigation-bar",
-		"title": "Site Header vs Navigation Bar",
-		"category": "navigation",
-		"description": "Site Header: the whole strip across the top.\n Navigation Bar: only the row of links inside it.",
-		"entries": ["site-header", "navigation-bar"]
-	},
-	{
 		"slug": "sidebar-vs-sheet",
 		"title": "Sidebar vs Sheet",
 		"category": "navigation",
@@ -91,11 +84,11 @@
 		"entries": ["full-bleed", "split-layout"]
 	},
 	{
-		"slug": "bento-grid-vs-masonry-layout",
-		"title": "Bento Grid vs Masonry Layout",
+		"slug": "bento-grid-vs-masonry-grid",
+		"title": "Bento Grid vs Masonry Grid",
 		"category": "layout",
-		"description": "Bento Grid: boxes in sizes you choose, fitted into one tidy block.\n Masonry Layout: columns of one width, each item as tall as it is.",
-		"entries": ["bento-grid", "masonry-layout"]
+		"description": "Bento Grid: boxes in sizes you choose, fitted into one tidy block.\n Masonry Grid: columns of one width, each item as tall as it is.",
+		"entries": ["bento-grid", "masonry-grid"]
 	},
 	{
 		"slug": "logo-cloud-vs-marquee",

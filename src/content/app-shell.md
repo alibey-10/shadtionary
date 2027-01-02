@@ -29,7 +29,7 @@ Use an app shell when people **stay for a while and move between many screens**:
 - **Admin pages** — tables and forms of a shop
 - **Music and video** — the player stays while you look around
 
-Avoid an app shell when people read one page and leave (use a site header), when there are only a few screens on a phone (use a bottom navigation), or for one long form (use a wizard).
+Avoid an app shell when people read one page and leave (use a navbar), when there are only a few screens on a phone (use a bottom navigation), or for one long form (use a wizard).
 
 **Only the middle scrolls**, and the frame stays where it is. **On a phone**, the sidebar hides behind a button. **Show it at once**, with a skeleton in the middle, while the content loads.
 

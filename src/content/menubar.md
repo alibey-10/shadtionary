@@ -1,6 +1,6 @@
 A menubar is a row of words such as File, Edit and View at the top of an editor, and each one opens a menu. It holds everything the program can do.
 
-Use it in tools with many commands. A website needs a [Navigation Bar](/content/navigation-bar) instead, which leads to pages and does not run commands.
+Use it in tools with many commands. A website needs a [Navbar](/content/navbar) instead, which leads to pages and does not run commands.
 
 ## Also known as
 
@@ -29,7 +29,7 @@ Use a menubar when a tool has **more commands than fit in a toolbar**:
 - **Spreadsheets** — insert, format, data
 - **Desktop apps** — where people look first for a command
 
-Avoid a menubar when a site only has pages (use a navigation bar), when there are fewer than about ten commands (use a dropdown menu), or on phones (use a hamburger menu).
+Avoid a menubar when a site only has pages (use a navbar), when there are fewer than about ten commands (use a dropdown menu), or on phones (use a hamburger menu).
 
 **Once one menu is open**, moving to the next word opens that one, without another click. **Show the shortcuts**, since this is where people learn them. **Gray out** what cannot be used now, but do not remove it.
 

@@ -333,7 +333,7 @@ function MockupPart() {
 	return (
 		<div data-p="device-mockup" className="bare dm" data-ay=".3">
 			<div data-s="Frame" data-side="left" data-ay=".6" className="lap">
-				<div data-s="Browser bar" data-side="left" className="fx">
+				<div data-s="Address bar" data-side="left" className="fx">
 					<i />
 					<i />
 					<i />
@@ -448,7 +448,7 @@ function OfferPart() {
 	return (
 		<div
 			ref={ref}
-			data-p="offer-popup"
+			data-p="discount-popup"
 			className="ofw"
 			data-ax="0"
 			data-ay=".5"

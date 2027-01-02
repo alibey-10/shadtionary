@@ -1,6 +1,6 @@
 A page header is the top part of one screen in an app, with its title, the main button and often a row of tabs.
 
-Use it at the top of the content, below the app's own bar. The part with logo and menu that is on every page is the [Site Header](/content/site-header).
+Use it at the top of the content, below the app's own bar. The part with logo and menu that is on every page is the [Navbar](/content/navbar).
 
 ## Also known as
 
@@ -18,7 +18,7 @@ Use it at the top of the content, below the app's own bar. The part with logo an
 | **Title** | Name of this screen |
 | **Status** | Small mark next to the title |
 | **Metadata** | A few facts, such as who and when |
-| **Actions** | Buttons for the whole screen |
+| **Action buttons** | Buttons for the whole screen |
 | **Tabs** | The parts of this screen |
 
 ## Common use cases

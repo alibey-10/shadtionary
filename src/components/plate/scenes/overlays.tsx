@@ -687,7 +687,7 @@ function ActionSheetPart() {
 						<small data-s="Title" className="dim">
 							1 photo
 						</small>
-						<button data-s="Action" data-side="right" type="button">
+						<button data-s="Action button" data-side="right" type="button">
 							Share
 						</button>
 						<button type="button">Copy</button>

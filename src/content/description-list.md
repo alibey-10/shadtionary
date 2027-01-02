@@ -18,7 +18,7 @@ Use it for the details of one thing. Many things with the same details belong in
 | **Title** | Says what the facts are about |
 | **Term** | Name of the fact, such as Weight |
 | **Details** | The fact itself |
-| **Action** | Small link to copy or change it |
+| **Edit button** | Small button that changes the facts |
 
 ## Common use cases
 

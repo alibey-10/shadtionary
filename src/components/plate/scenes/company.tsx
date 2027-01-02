@@ -76,7 +76,7 @@ function TeamPart() {
 							{name}
 						</b>
 						<small
-							data-s={i ? undefined : "Job title"}
+							data-s={i ? undefined : "Role"}
 							data-side="left"
 							className="dim"
 						>
@@ -174,7 +174,7 @@ const WORK: { of: PhotoName; name: string; kind: string; year: string }[] = [
 function WorkPart() {
 	const [kind, set, ref] = useDrawn("All");
 	return (
-		<div ref={ref} data-p="project-grid" className="bare pj">
+		<div ref={ref} data-p="portfolio-section" className="bare pj">
 			<div className="fx">
 				<b className="big">Our work</b>
 				<div data-s="Filter" data-side="top" className="fx gap ft">
@@ -300,7 +300,7 @@ function CookiePart() {
 				</button>
 			) : (
 				<section
-					data-p="cookie-banner"
+					data-p="cookie-consent"
 					className="box ck-b"
 					aria-label="Cookies"
 				>
@@ -335,7 +335,7 @@ function CookiePart() {
 							Accept
 						</button>
 						<button
-							data-s="Settings button"
+							data-s="Manage preferences button"
 							data-side="right"
 							type="button"
 							className="lk gap"

@@ -24,7 +24,7 @@ It helps people find the plan that fits them. Most have three plans and point ou
 | **Feature list** | What you get in this plan |
 | **Highlighted plan** | The plan that is pointed out, by color or size |
 | **Badge** | Small label on that plan, such as Most popular |
-| **Action** | Button that chooses the plan |
+| **CTA button** | Button that chooses the plan |
 
 ## Common use cases
 

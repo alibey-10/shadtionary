@@ -19,7 +19,7 @@ Use it in galleries and shops, where people want a closer look without losing th
 | **Portal** | Invisible layer that keeps the viewer above the page |
 | **Overlay** | Darkens the page so the photo stands out |
 | **Content** | The area that holds the photo and its text |
-| **Media** | The photo or video, shown large |
+| **Image** | The photo or video, shown large |
 | **Close** | Small x that takes you back to the page |
 | **Previous** | Arrow to the photo before |
 | **Next** | Arrow to the photo after |

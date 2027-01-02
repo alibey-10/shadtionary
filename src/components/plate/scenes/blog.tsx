@@ -13,7 +13,7 @@ function ArticlePart() {
 				<b data-s="Title" data-side="left">
 					Reading the wind from the grass
 				</b>
-				<p data-s="Lead" data-side="left">
+				<p data-s="Excerpt" data-side="left">
 					You do not need an app. The field in front of you says it all.
 				</p>
 				<div className="fx">

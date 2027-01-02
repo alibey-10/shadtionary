@@ -19,7 +19,7 @@ It keeps a long page short: people read the headings first and open only what th
 | **Item** | One whole section: a heading and the text it hides |
 | **Trigger** | The heading you click to open or close a section |
 | **Content / Panel** | The hidden text that appears when a section is open |
-| **Indicator** | Small arrow or plus sign that shows open or closed |
+| **Trigger icon** | Small arrow or plus sign that shows open or closed |
 | **Divider** | Thin line between two sections |
 
 ## Common use cases

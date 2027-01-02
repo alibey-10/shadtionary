@@ -190,7 +190,7 @@ function PageHeaderPart() {
 				<span data-s="Status" data-side="top" className="ok">
 					Ready to fly
 				</span>
-				<div data-s="Actions" data-side="right" className="fx gap">
+				<div data-s="Action buttons" data-side="right" className="fx gap">
 					<button type="button" className="btn">
 						Edit
 					</button>
@@ -276,7 +276,7 @@ function CardPart() {
 	const [saved, set, ref] = useDrawn(false);
 	return (
 		<div ref={ref} data-p="card" className="box crd" data-ay=".6">
-			<div data-s="Media" data-side="right" data-ay=".4" className="shot">
+			<div data-s="Image" data-side="right" data-ay=".4" className="shot">
 				<Photo of="closeUp" />
 			</div>
 			<div data-s="Header" data-side="right" data-ax=".9" className="ch">
@@ -289,7 +289,7 @@ function CardPart() {
 					</p>
 				</div>
 				<button
-					data-s="Action"
+					data-s="Action button"
 					data-side="right"
 					type="button"
 					className="ib gap"
@@ -364,7 +364,7 @@ function AccordionPart() {
 						>
 							{question}
 							<Icon
-								data-s={i ? undefined : "Indicator"}
+								data-s={i ? undefined : "Trigger icon"}
 								data-side="right"
 								of={i === at ? "minus" : "plus"}
 								size={16}

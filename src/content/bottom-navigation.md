@@ -1,6 +1,6 @@
 A bottom navigation is a row of three to five icons at the lower edge of a phone app that leads to its main screens. The current one is marked.
 
-Use it when people move between the same few screens all day. A website on a wide screen has a [Navigation Bar](/content/navigation-bar) at the top instead.
+Use it when people move between the same few screens all day. A website on a wide screen has a [Navbar](/content/navbar) at the top instead.
 
 ## Also known as
 

@@ -15,7 +15,7 @@ Use it to tell people within seconds if the text is for them. On a page that sel
 |------|------|
 | **Category** | What kind of text it is |
 | **Title** | The largest text on the page |
-| **Lead** | One or two sentences on what it says |
+| **Excerpt** | One or two sentences on what it says |
 | **Byline** | Author and date |
 | **Reading time** | How many minutes it takes |
 | **Cover image** | Picture above or under the title |

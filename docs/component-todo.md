@@ -1,11 +1,11 @@
 # Component to-do list
 
-The dictionary has 261 components, and each is drawn on a page. Nothing on this list is missing any more. What was left out, and why, is [at the end](#left-out-on-purpose).
+The dictionary has 260 components, and each is drawn on a page. Nothing on this list is missing any more. What was left out, and why, is [at the end](#left-out-on-purpose).
 
 | Section | Pages | Names on them | Missing |
 | --- | --- | --- | --- |
 | E-commerce | 6 | 39 | 0 |
-| Marketing | 6 | 50 | 0 |
+| Marketing | 6 | 49 | 0 |
 | App UI | 12 | 117 | 0 |
 | AI | 2 | 18 | 0 |
 | Charts | 5 | 50 | 0 |
@@ -16,7 +16,7 @@ A component on pages of two sections counts in both.
 
 **E-commerce**
 
-- Shop: Announcement Bar, Mega Menu, Breadcrumb, Product Gallery, Product Details Tabs, Product Card, Store Header, Product Search, Buy Box, Star Rating, Color Swatches, Size Selector, Product FAQ
+- Shop: Announcement Bar, Mega Menu, Breadcrumb, Product Gallery, Product Details Tabs, Product Card, Store Header, Product Search, Buy Box, Star Rating, Color Swatches, Size Selector, FAQ Accordion
 - Browse: Product Filters, Category Grid, Applied Filters, Predictive Search, Product Hotspots
 - Products: Product Card, Product Price, Product Quick View, Wishlist Button, Product Recommendations
 - Details: Product Gallery, Color Swatches, Product Reviews, Buy Box, Quantity Selector, Add to Cart Button, Trust Badges, Size Guide
@@ -25,12 +25,12 @@ A component on pages of two sections counts in both.
 
 **Marketing**
 
-- Landing: Hero, Stats Section, Testimonials, Pricing Table, Newsletter Signup, Site Header, Logo Cloud, Feature Grid, Marquee, FAQ Section, CTA Section, Footer
-- Product: Announcement Bar, Section Header, How It Works Section, Offer Popup, Comparison Table, Device Mockup, Countdown Timer, Case Study Card, Integrations Section, App Download Section
+- Landing: Hero, Stats Section, Testimonials, Pricing Table, Newsletter Signup, Navbar, Logo Cloud, Feature Grid, Marquee, FAQ Section, CTA Section, Footer
+- Product: Announcement Bar, Section Header, How It Works Section, Discount Popup, Comparison Table, Device Mockup, Countdown Timer, Case Study Card, Integrations Section, App Download Section
 - Blog: Article Header, Pull Quote, Blog Section, Changelog, Table of Contents, Author Card, Back to Top Button, Share Buttons
-- Company: Team Section, Project Grid, Cookie Banner, Contact Form, Job Openings, Social Links, Language Switcher
-- Gallery: Navigation Bar, Breadcrumb, Toggle Group (Segmented Control), Card, Avatar Group, Slider, Select, Pagination, Logo Cloud
-- Layouts: Full-bleed Section, Zigzag Layout, Bento Grid, Split Layout, Masonry Layout
+- Company: Team Section, Portfolio Section, Cookie Consent, Contact Form, Job Openings, Social Links, Language Switcher
+- Gallery: Navbar, Breadcrumb, Toggle Group (Segmented Control), Card, Avatar Group, Slider, Select, Pagination, Logo Cloud
+- Layouts: Full-bleed Section, Zigzag Layout, Bento Grid, Split Layout, Masonry Grid
 
 **App UI**
 
@@ -38,7 +38,7 @@ A component on pages of two sections counts in both.
 - Fields: Rich Text Editor, Prompt Input, Text Field, Tag Input, Search Bar, Phone Input, File Upload, Textarea, Password Field, Input OTP, Number Field, Feedback Form, Inline Edit
 - Pickers: Select, Color Picker, Checkbox Group, Combobox (Autocomplete), Radio Cards, Slider, Switch, Radio Group, Transfer List
 - Dates: Time Slot Picker, Time Picker, Date Picker, Calendar, Date Input, Time Input
-- Navigation: Navigation Bar, Sidebar, Menubar, Wizard, Stepper, Bottom Navigation, Tabs, Command Palette, Breadcrumb, Pagination, Tree View, Hamburger Menu, Navigation Menu
+- Navigation: Navbar, Sidebar, Menubar, Wizard, Stepper, Bottom Navigation, Tabs, Command Palette, Breadcrumb, Pagination, Tree View, Hamburger Menu, Navigation Menu
 - Overlays: Dialog, Alert Dialog, Hover Card, Dropdown Menu, Sheet, Context Menu, Tooltip, Drawer, Popover, Product Tour, Action Sheet
 - Feedback: Alert, Notification Center, Skeleton, Badge, Toast, Progress Bar, Spinner, Empty State
 - Errors: Error Page, Field Error, Error State, Offline Banner, Maintenance Page, Crash Screen, Error Summary, Access Denied Message, Session Expired Message

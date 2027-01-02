@@ -19,7 +19,7 @@ Use it to confirm something people just did, without stopping them. It leaves af
 | **Icon** | Small symbol for the kind of message, such as a tick |
 | **Title** | What happened, in a few words |
 | **Description** | One more line, if it is needed |
-| **Action** | One thing to do about it, such as Undo |
+| **Action button** | One thing to do about it, such as Undo |
 | **Close button** | Small cross for those who do not want to wait |
 
 ## Common use cases

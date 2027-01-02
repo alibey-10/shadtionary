@@ -136,7 +136,7 @@ describe("labelled pages", () => {
 			"size-selector",
 			"product-gallery",
 			"product-details-tabs",
-			"product-faq",
+			"faq-accordion",
 			"product-search",
 			"mega-menu",
 			"store-header",
@@ -154,7 +154,7 @@ describe("labelled pages", () => {
 			"accordion",
 			"search-bar",
 			"navigation-menu",
-			"site-header",
+			"navbar",
 			"alert",
 		])
 			expect(names).not.toContain(slug);

@@ -11,13 +11,15 @@ const SITE = ["Spots", "Club days", "Photos", "Shop"];
 function NavBarPart() {
 	const [at, set, ref] = useDrawn("Spots");
 	return (
-		<div ref={ref} data-p="navigation-bar" className="box nb" data-ay=".5">
-			<b className="logo">Updraft</b>
-			<nav data-s="Nav list" data-side="top" data-ax=".9" aria-label="Site">
+		<div ref={ref} data-p="navbar" className="box nb" data-ay=".5">
+			<b data-s="Logo" data-side="left" className="logo">
+				Updraft
+			</b>
+			<nav data-s="Nav links" data-side="top" data-ax=".9" aria-label="Site">
 				{SITE.map((name, i) => (
 					<button
 						key={name}
-						data-s={i === 1 ? "Nav item" : undefined}
+						data-s={i === 1 ? "Nav link" : undefined}
 						data-side="bottom"
 						type="button"
 						aria-current={name === at ? "page" : undefined}
@@ -30,7 +32,12 @@ function NavBarPart() {
 			<button type="button" className="btn gap">
 				Log in
 			</button>
-			<button type="button" className="btn go">
+			<button
+				data-s="CTA button"
+				data-side="right"
+				type="button"
+				className="btn go"
+			>
 				Join the club
 			</button>
 		</div>

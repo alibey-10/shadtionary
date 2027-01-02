@@ -18,7 +18,7 @@ They work because they come from someone like the reader. Together with a [Logo 
 | **Testimonial** | One quote together with the person who said it |
 | **Quote** | What they said, in their own words |
 | **Author** | The name of the person |
-| **Author role** | Their job, company or why they came |
+| **Role** | Their job, company or why they came |
 | **Avatar** | Photo or drawing of the person |
 | **Rating** | How many stars they gave |
 
@@ -33,7 +33,7 @@ Use testimonials when **a customer can say it better than you**:
 
 Avoid testimonials when nobody has said anything yet (use a stats section or nothing at all), when well-known customers say enough by name (use a logo cloud), or when people want to read every opinion (use product reviews). Never invent a quote, and ask before you use a name or a photo.
 
-**A quote about one clear result** is stronger than general praise. **A full name and a role** make it easier to believe. **Many quotes** fit in a masonry layout or a carousel; if they slide by themselves, people need a way to stop them.
+**A quote about one clear result** is stronger than general praise. **A full name and a role** make it easier to believe. **Many quotes** fit in a masonry grid or a carousel; if they slide by themselves, people need a way to stop them.
 
 ## In a prompt
 

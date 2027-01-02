@@ -18,7 +18,7 @@ Use it to hint at a long list in a short space, not for anything people must rea
 | **Track** | The moving strip, repeated so there is no gap |
 | **Item** | One logo, quote or word in the strip |
 | **Gap** | Space between two items |
-| **Fade** | Soft edge where items appear and disappear |
+| **Edge fade** | Soft edge where items appear and disappear |
 
 ## Common use cases
 

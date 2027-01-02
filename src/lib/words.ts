@@ -113,7 +113,7 @@ const PLURAL =
 
 /** Uncountable names that take no "a" in a sentence, while still singular. */
 const UNCOUNTABLE =
-	/^(Circle Packing|Express Checkout|Ghost Text|Pagination|Predictive Search)$/;
+	/^(Circle Packing|Cookie Consent|Express Checkout|Ghost Text|Pagination|Predictive Search)$/;
 
 /** "Input OTP" as it reads inside a sentence: "an input OTP". */
 export function inSentence(title: string) {
@@ -199,13 +199,14 @@ const KEYBOARD = new Set([
 	"contact-form",
 	"context-menu",
 	"context-meter",
-	"cookie-banner",
+	"cookie-consent",
 	"crash-screen",
 	"data-table",
 	"date-picker",
 	"delivery-options",
 	"dialog",
 	"diff-view",
+	"discount-popup",
 	"drawer",
 	"dropdown-menu",
 	"error-page",
@@ -213,6 +214,7 @@ const KEYBOARD = new Set([
 	"error-summary",
 	"event-calendar",
 	"express-checkout",
+	"faq-accordion",
 	"faq-section",
 	"feedback-form",
 	"file-upload",
@@ -239,12 +241,11 @@ const KEYBOARD = new Set([
 	"menubar",
 	"mini-cart",
 	"model-picker",
-	"navigation-bar",
+	"navbar",
 	"navigation-menu",
 	"node-editor",
 	"notification-center",
 	"number-field",
-	"offer-popup",
 	"offline-banner",
 	"onboarding-checklist",
 	"order-confirmation",
@@ -258,11 +259,11 @@ const KEYBOARD = new Set([
 	"payment-form",
 	"phone-input",
 	"popover",
+	"portfolio-section",
 	"predictive-search",
 	"pricing-table",
 	"product-card",
 	"product-details-tabs",
-	"product-faq",
 	"product-filters",
 	"product-gallery",
 	"product-hotspots",
@@ -272,7 +273,6 @@ const KEYBOARD = new Set([
 	"product-search",
 	"product-tour",
 	"profile-page",
-	"project-grid",
 	"promo-code-field",
 	"prompt-input",
 	"prompt-suggestions",
@@ -294,7 +294,6 @@ const KEYBOARD = new Set([
 	"sheet",
 	"shopping-cart",
 	"sidebar",
-	"site-header",
 	"size-guide",
 	"size-selector",
 	"slider",

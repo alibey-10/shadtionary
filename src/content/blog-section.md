@@ -30,7 +30,7 @@ Use a blog section when **you write often enough**:
 - **Shops** — guides that lead to products
 - **Under an article** — what to read next
 
-Avoid a blog section when the newest post is a year old, when the entries are changes to a product (use a changelog), or when they are finished projects (use a project grid).
+Avoid a blog section when the newest post is a year old, when the entries are changes to a product (use a changelog), or when they are finished projects (use a portfolio section).
 
 **Three posts are enough** on a home page. **Make the whole card clickable**, with the title as the real link. **Use pictures with the same shape**, or the row looks broken.
 

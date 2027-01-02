@@ -149,7 +149,7 @@
 .bn-feed .toast div span {
 	color: var(--pl-n4);
 }
-.bn-feed .toast [data-s="Action"] {
+.bn-feed .toast [data-s="Action button"] {
 	padding: 4px 10px;
 	border: 2px solid var(--sc-line);
 	border-radius: 7px;

@@ -434,7 +434,7 @@ function FactsPart() {
 					Delta 160
 				</b>
 				<button
-					data-s="Action"
+					data-s="Edit button"
 					data-side="right"
 					type="button"
 					className="btn sm gap"
@@ -563,7 +563,7 @@ function ListPart() {
 					onClick={() => set(i)}
 				>
 					<span
-						data-s={i ? undefined : "Media"}
+						data-s={i ? undefined : "Image"}
 						data-side="left"
 						className="md"
 					>

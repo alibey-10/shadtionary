@@ -7,8 +7,8 @@ const HOME = "Web UI Visual Dictionary: Components & Styles - Shadtionary";
 
 describe("component titles and descriptions", () => {
 	it("formats category-aware component titles within 60 characters and keeps synonyms", () => {
-		expect(titleFor({ item: "site-header" })).toBe(
-			"Site Header UI: Anatomy & When to Use - Shadtionary",
+		expect(titleFor({ item: "navbar" })).toBe(
+			"Navbar UI Component: Parts & Uses - Shadtionary",
 		);
 		expect(titleFor({ item: "combobox" })).toBe(
 			"Combobox (Autocomplete) UI: Parts & Uses - Shadtionary",
@@ -60,7 +60,7 @@ describe("component titles and descriptions", () => {
 		expect(titleFor({ page: "shop", at: "store-header" })).toBe(
 			"Store Header on the Shop page - Shadtionary",
 		);
-		expect(descriptionFor({ page: "shop", at: "site-header" })).toBeUndefined();
+		expect(descriptionFor({ page: "shop", at: "navbar" })).toBeUndefined();
 
 		expect(titleFor({ page: "landing", at: "hero" })).toBe(
 			"Hero on the Landing page - Shadtionary",

@@ -36,7 +36,7 @@ export const otherNames: Record<string, string[]> = {
 	lightbox: ["media viewer"],
 	"logo-cloud": ["logo grid"],
 	marquee: ["marquee tag"],
-	"navigation-bar": ["nav bar", "header nav", "tab bar"],
+	navbar: ["nav bar", "header nav", "global header", "masthead", "app bar"],
 	"newsletter-signup": ["mailing list form"],
 	popover: ["callout"],
 	"pricing-table": ["plan comparison"],
@@ -47,7 +47,6 @@ export const otherNames: Record<string, string[]> = {
 	select: ["pop-up button", "picker", "listbox"],
 	sheet: ["side drawer"],
 	sidebar: ["sidenav"],
-	"site-header": ["app bar"],
 	slider: ["scrubber"],
 	sparkline: ["trend line"],
 	"stats-section": ["numbers section", "counter section"],
@@ -117,11 +116,11 @@ export const otherNames: Record<string, string[]> = {
 	"back-to-top": ["go to top arrow", "up button"],
 	"team-section": ["staff page", "team members"],
 	"contact-form": ["inquiry form", "enquiry form", "contact page"],
-	"project-grid": ["project cards", "portfolio section"],
+	"portfolio-section": ["project cards"],
 	"job-openings": ["job listings", "vacancies", "job board"],
 	"social-links": ["follow us links"],
 	"language-switcher": ["country selector", "region picker"],
-	"cookie-banner": ["GDPR banner", "cookie popup"],
+	"cookie-consent": ["cookie consent banner", "GDPR banner", "cookie popup"],
 	"error-page": ["broken link page", "500 page"],
 	"maintenance-page": ["under construction page", "503 page"],
 	"session-expired": ["idle timeout warning", "re-authentication dialog"],
@@ -148,7 +147,7 @@ export const otherNames: Record<string, string[]> = {
 	"buy-box": ["product form", "purchase panel"],
 	"color-swatches": ["color selector", "colorway picker"],
 	"size-selector": ["variant buttons"],
-	"product-faq": ["product accordion"],
+	"faq-accordion": ["product accordion"],
 	"product-details-tabs": ["product data tabs"],
 	"mega-menu": ["wide dropdown menu"],
 	"product-search": ["product search bar"],
@@ -173,7 +172,7 @@ export const otherNames: Record<string, string[]> = {
 	"phone-input": ["telephone input", "international phone input"],
 	"radio-cards": ["choicebox", "radio tiles"],
 	"time-slot-picker": ["appointment scheduler", "availability picker"],
-	"offer-popup": ["offer modal", "newsletter popup"],
+	"discount-popup": ["offer modal", "newsletter popup"],
 	// The last forty: charts and small parts of apps.
 	"box-plot": ["box and whisker chart"],
 	"violin-plot": ["bean plot"],
@@ -431,7 +430,7 @@ export const describedAs: Record<
 			"size buttons s m l",
 			"choose the size of a product",
 		],
-		"product-faq": [
+		"faq-accordion": [
 			"questions about a product",
 			"questions below a product that open",
 		],
@@ -565,7 +564,7 @@ export const describedAs: Record<
 			"choose a time for an appointment",
 			"available times",
 		],
-		"offer-popup": [
+		"discount-popup": [
 			"10% off popup",
 			"popup that asks for my email",
 			"get a discount for your email",
@@ -1137,7 +1136,7 @@ export const describedAs: Record<
 			"rows that alternate",
 			"left right left right",
 		],
-		"masonry-layout": [
+		"masonry-grid": [
 			"pictures that do not line up in rows",
 			"photo grid",
 			"photo wall",
@@ -1147,15 +1146,18 @@ export const describedAs: Record<
 			"photos of different heights",
 			"columns of pictures",
 		],
-		"navigation-bar": [
+		navbar: [
+			"strip at the top of the page",
+			"top of the page",
+			"top menu",
+			"sticky header",
+			"fixed header",
+			"sticky top bar",
+			"bar at the top with logo",
+			"bar that stays at the top",
 			"menu bar",
-			"menu at the bottom of the phone",
-			"main menu",
 			"links at the top",
 			"nav",
-			"bottom bar",
-			"bottom menu",
-			"icons at the bottom of an app",
 			"links across the top",
 			"row of links",
 		],
@@ -1235,17 +1237,6 @@ export const describedAs: Record<
 			"slides in from the right",
 			"slides in from the side",
 			"hidden menu on the side",
-		],
-		"site-header": [
-			"strip at the top of the page",
-			"header",
-			"top of the page",
-			"top menu",
-			"sticky header",
-			"fixed header",
-			"sticky top bar",
-			"bar at the top with logo",
-			"bar that stays at the top",
 		],
 		slider: [
 			"drag to choose a number",
@@ -1788,7 +1779,7 @@ export const describedAs: Record<
 			"name email and message form",
 			"book a demo form",
 		],
-		"project-grid": [
+		"portfolio-section": [
 			"my work with pictures",
 			"portfolio",
 			"designer website with projects",
@@ -1818,7 +1809,7 @@ export const describedAs: Record<
 			"flags to change the language",
 			"choose country and currency",
 		],
-		"cookie-banner": [
+		"cookie-consent": [
 			"cookie message",
 			"this website uses cookies",
 			"accept cookies",
@@ -2641,7 +2632,7 @@ export const missingWords: MissingWord[] = [
 			"load more button",
 		],
 		note: "A page that loads more as you reach the end has infinite scroll.",
-		near: ["masonry-layout"],
+		near: ["masonry-grid"],
 		add: "Add infinite scroll to this page.",
 	},
 
@@ -2707,7 +2698,7 @@ export const missingWords: MissingWord[] = [
 	{
 		names: ["link", "hyperlink"],
 		note: "A link takes someone to another page or place when they select it.",
-		near: ["breadcrumb", "navigation-bar", "sidebar"],
+		near: ["breadcrumb", "navbar", "sidebar"],
 		idea: true,
 	},
 	{

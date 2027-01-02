@@ -14,8 +14,8 @@ Use it to explain a few things one after another, each with its own picture. Wit
 |------|------|
 | **Zigzag layout** (Root) | The whole stack of rows |
 | **Row** | One picture with the text that belongs to it |
-| **Flipped row** | The next row, with the picture on the other side |
-| **Row media** | Picture, drawing or video of one thing |
+| **Reversed row** | The next row, with the picture on the other side |
+| **Image** | Picture, drawing or video of one thing |
 | **Row content** | Title and a few lines about the picture beside it |
 
 ## Common use cases

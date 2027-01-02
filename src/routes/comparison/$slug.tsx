@@ -10,8 +10,6 @@ const COMPARISON_TITLES: Record<string, string> = {
 	"drawer-vs-sheet": "Drawer vs Sheet: Bottom vs Side Panel - Shadtionary",
 	"logo-cloud-vs-marquee":
 		"Logo Cloud vs Marquee: Static vs Scrolling - Shadtionary",
-	"site-header-vs-navigation-bar":
-		"Site Header vs Navigation Bar: Key Differences - Shadtionary",
 	"tooltip-vs-popover-vs-hover-card":
 		"Tooltip vs Popover vs Hover Card (UI Guide) - Shadtionary",
 	"combobox-vs-select":
@@ -25,8 +23,8 @@ const COMPARISON_TITLES: Record<string, string> = {
 		"Date Input vs Date Picker: Typed vs Calendar - Shadtionary",
 	"checkbox-vs-switch":
 		"Checkbox vs Switch: Submit vs Instant Toggle - Shadtionary",
-	"bento-grid-vs-masonry-layout":
-		"Bento Grid vs Masonry Layout: Key Differences - Shadtionary",
+	"bento-grid-vs-masonry-grid":
+		"Bento Grid vs Masonry Grid: Key Differences - Shadtionary",
 	"split-layout-vs-zigzag-layout":
 		"Split vs Zigzag Layout: Key Differences - Shadtionary",
 	"full-bleed-vs-split-layout":

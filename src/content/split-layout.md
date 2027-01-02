@@ -15,9 +15,9 @@ Use it when words and picture matter equally, such as a sign-up form next to a p
 |------|------|
 | **SplitLayout** (Root) | The whole section with its two halves |
 | **Content** | The half with the words, a form or a button |
-| **Media** | The half with the picture, filled from edge to edge |
+| **Image** | The half with the picture, filled from edge to edge |
 | **Title** | The headline |
-| **Action** | Button for the next step |
+| **CTA button** | Button for the next step |
 
 ## Common use cases
 
